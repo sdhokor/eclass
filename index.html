@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>신동호국어 e클래스</title>
+<meta name="robots" content="noindex, nofollow" />
+<style>
+  :root {
+    --bg: #FBF9F5;
+    --card: #FFFFFF;
+    --soft: #F4EEE4;
+    --ink: #222222;
+    --sub: #5A5A5A;
+    --terra: #DA561F;
+    --amber: #E6AB3B;
+    --sand: #CEB086;
+    --line: #E5DDD0;
+    --green: #2E7D5B;
+    --blue: #2F5D8A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; }
+  body { background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  header {
+    background: var(--card); border-bottom: 1px solid var(--line);
+    padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 20; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; letter-spacing: -0.2px; }
+  .dot-group { display: flex; align-items: flex-end; gap: 2px; }
+  .d1 { width: 18px; height: 10px; background: var(--sand); border-radius: 18px 18px 0 0; }
+  .d2 { width: 14px; height: 14px; background: var(--amber); border-radius: 50%; margin-left: -6px; margin-bottom: 4px; }
+  .d3 { width: 8px; height: 8px; background: var(--terra); border-radius: 50%; margin-left: -4px; margin-bottom: 2px; }
+  .user-pill { background: var(--soft); padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .user-pill.ghost { display: none; }
+  .container { max-width: 880px; margin: 0 auto; padding: 20px 16px 80px; }
+  .login-box {
+    max-width: 440px; margin: 30px auto; background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 30px 24px; box-shadow: 0 8px 26px rgba(34,34,34,0.04); text-align: center;
+  }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--terra); background: #FFF2EC; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+  h1 { font-size: 22px; margin-bottom: 8px; letter-spacing: -0.4px; }
+  .desc { font-size: 14px; color: var(--sub); margin-bottom: 22px; }
+  .gbtn-wrap { display: flex; justify-content: center; min-height: 44px; }
+  .helper { font-size: 12.5px; color: var(--sub); margin-top: 18px; line-height: 1.7; text-align: left; background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .helper b { color: var(--ink); }
+  .tabs { display: none; position: sticky; top: 57px; z-index: 15; background: var(--bg); padding: 8px 0 10px; border-bottom: 1px solid var(--line); }
+  .tabs.on { display: flex; gap: 6px; max-width: 880px; margin: 0 auto; padding: 8px 16px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tab-btn {
+    flex: 1 0 auto; padding: 10px 8px; border-radius: 11px; border: 1px solid var(--line); background: var(--card);
+    color: var(--sub); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .tab-btn.hide { display: none; }
+  .pane { display: none; }
+  .pane.on { display: block; }
+  .banner {
+    background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--terra);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;
+  }
+  .banner h2 { font-size: 18px; margin-bottom: 3px; letter-spacing: -0.3px; }
+  .banner p { font-size: 12.5px; color: var(--sub); }
+  .sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 2px 10px; }
+  .sec-title h3 { font-size: 15.5px; letter-spacing: -0.3px; }
+  .sec-title span { font-size: 12px; color: var(--sub); }
+  .audio {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .audio .ah { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  .audio .wk { font-size: 11.5px; font-weight: 700; color: #A66E00; background: #FFF5E1; padding: 2px 8px; border-radius: 6px; }
+  .audio .at { font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; }
+  .audio .ad { font-size: 12.5px; color: var(--sub); margin-bottom: 10px; }
+  .audio audio { width: 100%; height: 40px; }
+  .speed-row { display: flex; align-items: center; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .speed-row .lbl { font-size: 11.5px; color: var(--sub); font-weight: 700; margin-right: 2px; }
+  .speed-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--sub); font-size: 12px; font-weight: 700; cursor: pointer; }
+  .speed-btn.active { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .vcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: var(--soft) center/cover no-repeat; border-bottom: 1px solid var(--line); }
+  .thumb .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, rgba(34,34,34,0.06), rgba(34,34,34,0.28)); border: 0; cursor: pointer; width: 100%; }
+  .thumb .play span { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+  .thumb .play span::after { content: ""; display: block; margin-left: 4px; border-left: 15px solid var(--terra); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  .vbody { padding: 14px 16px 16px; }
+  .vbadge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; display: inline-block; margin-bottom: 8px; }
+  .b-open { background: #FFF5E1; color: #A66E00; }
+  .b-review { background: #FFF0EA; color: var(--terra); }
+  .vtitle { font-size: 15.5px; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.2px; }
+  .vmeta { font-size: 12.5px; color: var(--sub); margin-bottom: 12px; }
+  .vbtn { padding: 9px 12px; border-radius: 9px; border: 1px solid var(--terra); background: #fff; color: var(--terra); font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
+  .empty { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 24px; text-align: center; color: var(--sub); font-size: 13.5px; }
+  .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 18px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--sub); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.small { padding: 5px 10px; font-size: 12px; }
+  input[type=text], input[type=number], textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px;
+    background: #fff; color: var(--ink); outline: none;
+  }
+  input[type=text]:focus, input[type=number]:focus, textarea:focus { border-color: var(--sand); }
+  textarea { min-height: 92px; resize: vertical; line-height: 1.6; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .submit-btn { width: 100%; padding: 12px; border-radius: 11px; border: 0; background: var(--terra); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .submit-btn:disabled { background: var(--sand); cursor: default; }
+  .hint { font-size: 11.5px; color: var(--sub); margin-top: 8px; line-height: 1.6; }
+  .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 22px; background: rgba(34,34,34,0.92); color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 60; max-width: 88vw; text-align: center; }
+  .toast.on { opacity: 1; }
+  .qitem { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  .qhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .qmeta { font-size: 12px; color: var(--sub); }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+  .badge.wait { background: #FFF5E1; color: #A66E00; }
+  .badge.done { background: #EAF6F0; color: var(--green); }
+  .qtext { font-size: 14px; white-space: pre-wrap; }
+  .answer { margin-top: 10px; background: var(--soft); border-radius: 10px; padding: 11px 13px; font-size: 13.5px; white-space: pre-wrap; }
+  .answer b { display: block; font-size: 11.5px; color: var(--terra); margin-bottom: 4px; letter-spacing: 0.2px; }
+  .wkbar { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
+  .wkbar .chip { flex: 0 0 auto; }
+  .study-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .study-bar .progress { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+  .ghost-btn { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .ghost-btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .flash {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 10px;
+    cursor: pointer; transition: border-color .15s;
+  }
+  .flash.known { border-color: #BFE3D2; background: #FAFEFC; }
+  .flash.miss { border-color: #F3C9B8; background: #FFF9F6; }
+  .flash-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .flash-no { font-size: 11.5px; font-weight: 700; color: #A66E00; background: #FFF5E1; border-radius: 6px; padding: 2px 8px; display: inline-block; margin-bottom: 6px; }
+  .flash-word { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+  .flash-hanja { font-size: 12.5px; color: var(--sub); margin-top: 3px; }
+  .flash-body { display: none; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .flash.open .flash-body { display: block; }
+  .flash-mean { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .flash-ex { font-size: 13px; color: var(--sub); line-height: 1.7; }
+  .know-btn { border: 1px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .know-btn.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .test-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .test-btns button { border-radius: 9px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--sub); }
+  .test-btns .y { border-color: #BFE3D2; color: var(--green); }
+  .test-btns .y.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .test-btns .n { border-color: #F3C9B8; color: var(--terra); }
+  .test-btns .n.on { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .retry-box { background: #FFF6F3; border: 1px solid #F3D2C6; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; }
+  .retry-box b { color: var(--terra); }
+  .retry-box .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+  /* 성적 */
+  .score-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .score-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .score-card .k { font-size: 11.5px; color: var(--sub); font-weight: 700; margin-bottom: 4px; }
+  .score-card .v { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+  .score-card .v small { font-size: 12px; font-weight: 700; color: var(--sub); margin-left: 3px; }
+  .score-card .s { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .trend { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 10px; margin-bottom: 14px; }
+  .trend .cap { font-size: 12.5px; color: var(--sub); margin-bottom: 14px; }
+  .bars { display: flex; align-items: flex-end; gap: 12px; height: 150px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .bar-val { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+  .bar-stack { position: relative; width: 100%; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+  .bar { width: 100%; max-width: 46px; background: linear-gradient(180deg, var(--amber), var(--terra)); border-radius: 7px 7px 0 0; min-height: 3px; }
+  .avg-mark { position: absolute; left: 2%; right: 2%; height: 0; border-top: 2px dashed var(--sand); }
+  .bar-lbl { font-size: 11px; color: var(--sub); margin-top: 6px; text-align: center; line-height: 1.3; }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--sub); margin-top: 10px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .gtable { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 13px; }
+  .gtable th { background: var(--soft); font-size: 11.5px; color: var(--sub); text-align: left; padding: 9px 10px; font-weight: 700; }
+  .gtable td { padding: 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  .gtable td.num { font-weight: 700; white-space: nowrap; }
+  .gtable .cmt { font-size: 12px; color: var(--sub); line-height: 1.6; }
+  .kind { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--soft); color: var(--sub); white-space: nowrap; }
+  .kind.lit { background: #FFF5E1; color: #A66E00; }
+  .kind.task { background: #EFF4FA; color: var(--blue); }
+  .grade-group { margin-bottom: 18px; }
+  .grade-group h4 { font-size: 13.5px; margin: 0 2px 8px; }
+  .grade-group h4 span { font-size: 12px; color: var(--sub); font-weight: 600; }
+
+  /* OX 퀴즈 */
+  .ox-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; margin-bottom: 10px; }
+  .ox-q { display: flex; gap: 9px; font-size: 14.5px; line-height: 1.65; }
+  .ox-no { font-size: 11.5px; font-weight: 800; color: #A66E00; background: #FFF5E1; border-radius: 6px; padding: 2px 7px; height: 22px; flex-shrink: 0; }
+  .ox-btns { display: flex; gap: 8px; margin-top: 12px; }
+  .ox-btns button { flex: 1; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 15px; font-weight: 800; color: var(--sub); cursor: pointer; }
+  .ox-btns button.o.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .ox-btns button.x.on { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .ox-res { margin-top: 12px; border-radius: 10px; padding: 11px 13px; font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
+  .ox-res.ok { background: #EAF6F0; }
+  .ox-res.no { background: #FFF3EE; }
+  .ox-res b { display: block; font-size: 12px; margin-bottom: 3px; }
+  .ox-res.ok b { color: var(--green); }
+  .ox-res.no b { color: var(--terra); }
+  .ox-summary { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; }
+  .ox-summary b { font-size: 15px; }
+
+  /* 마일리지 */
+  .mile-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 13px; }
+  .mile-table th { background: var(--soft); font-size: 11.5px; color: var(--sub); text-align: left; padding: 9px 10px; font-weight: 700; }
+  .mile-table td { padding: 9px 10px; border-top: 1px solid var(--line); }
+  .mile-table td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .mile-table tr.me td { background: #FFFBF3; }
+  .rank-no { display: inline-block; width: 20px; text-align: center; font-weight: 800; color: var(--sub); }
+
+  footer { text-align: center; font-size: 11.5px; color: #8B8578; padding: 20px 0 8px; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(20,18,16,0.82); z-index: 50; padding: 20px 14px; overflow-y: auto; }
+  .modal.open { display: flex; align-items: center; justify-content: center; }
+  .player { width: 100%; max-width: 960px; background: #16130F; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+  .player-head { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; color: #F6F1E8; gap: 12px; }
+  .player-head .pt { font-size: 13.5px; font-weight: 700; }
+  .player-head .px { background: none; border: 1px solid rgba(255,255,255,0.35); color: #F6F1E8; border-radius: 8px; padding: 6px 11px; cursor: pointer; font-size: 12.5px; }
+  .frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player-foot { padding: 9px 14px 13px; font-size: 12px; color: #C8BFB2; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .player-foot a { color: var(--amber); text-decoration: none; }
+  .spinner { text-align: center; color: var(--sub); font-size: 14px; padding: 36px 0; }
+  .error-box { background: #FFF6F3; border: 1px solid #F3D2C6; color: #8A3A1C; border-radius: 14px; padding: 18px 20px; font-size: 14px; line-height: 1.7; }
+  .error-box b { display: block; margin-bottom: 6px; font-size: 15px; }
+  .error-box button { margin-top: 12px; padding: 9px 15px; border-radius: 8px; border: 1px solid #F3D2C6; background: #fff; color: #8A3A1C; font-weight: 700; cursor: pointer; font-size: 13px; }
+
+  /* ===================== 데스크톱 · PC 와이드 (≥ 900px) ===================== */
+  /* 900px 미만(모바일)은 위 기본 스타일을 그대로 씁니다. */
+  @media (min-width: 900px) {
+    :root { --bar-scale: 2.2px; }
+
+    /* 상단 헤더 + 탭 내비게이션 */
+    header {
+      height: 66px;
+      padding: 0 max(32px, calc((100vw - 1120px) / 2 + 32px));
+      box-shadow: 0 1px 0 rgba(34, 34, 34, 0.02);
+    }
+    .brand { font-size: 19px; gap: 10px; }
+    .user-pill { font-size: 13.5px; padding: 7px 16px; }
+
+    .container { max-width: 1120px; padding: 26px 32px 96px; }
+
+    .tabs.on {
+      top: 66px;
+      max-width: 100%;
+      margin: 0;
+      padding: 10px 0 12px;
+      gap: 8px;
+      justify-content: flex-start;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .tab-btn { flex: 0 0 auto; padding: 11px 20px; font-size: 13.5px; border-radius: 11px; }
+    .tab-btn.active { box-shadow: 0 4px 12px rgba(218, 86, 31, 0.18); }
+
+    /* 로그인 */
+    .login-box { max-width: 480px; margin: 56px auto; padding: 40px 36px 36px; border-radius: 20px; }
+    .login-box h1 { font-size: 27px; }
+    .desc { font-size: 14.5px; }
+    .helper { font-size: 13px; }
+
+    /* 공통 */
+    .banner { padding: 18px 24px; margin-bottom: 18px; }
+    .banner h2 { font-size: 22px; }
+    .banner p { font-size: 13.5px; }
+    .sec-title { margin: 26px 2px 12px; }
+    .sec-title h3 { font-size: 17px; }
+    .sec-title span { font-size: 12.5px; }
+    footer { font-size: 12px; padding: 28px 0 8px; }
+
+    /* 🎬 강의 */
+    #videoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    #videoGrid > .vcard:only-child { grid-column: 1 / -1; width: min(560px, 100%); justify-self: center; }
+    .vbody { padding: 16px 18px 18px; }
+    .vtitle { font-size: 17px; }
+    .vmeta { font-size: 13px; }
+    .vbadge { font-size: 12px; }
+    .vbtn { padding: 11px; font-size: 13.5px; }
+    .thumb .play span { width: 62px; height: 62px; }
+    .thumb .play span::after { border-left-width: 19px; border-top-width: 11px; border-bottom-width: 11px; }
+
+    /* 🔁 복습 — 왼쪽 오디오 · 오른쪽 OX */
+    .review-grid { display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 26px; align-items: start; }
+    .review-ox .sec-title { margin-top: 2px; }
+    .review-audio { position: sticky; top: 142px; }
+    .audio { padding: 18px 20px; }
+    .audio .at { font-size: 16px; }
+    .audio .ad { font-size: 13px; }
+    .audio audio { height: 46px; }
+    .ox-card { padding: 16px 18px; }
+    .ox-q { font-size: 15px; }
+    .ox-btns button { padding: 12px; font-size: 16px; }
+    .ox-summary b { font-size: 16px; }
+
+    /* 📊 성적 — 왼쪽 KPI·추이, 오른쪽 성적표·마일리지 */
+    .grade-grid { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 26px; align-items: start; }
+    .grade-grid.solo { grid-template-columns: minmax(0, 1fr); }
+    .grade-left:not(:empty) { position: sticky; top: 142px; }
+    .score-card { padding: 16px 18px; }
+    .grade-left .score-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grade-left .score-cards > .score-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .score-card .k { font-size: 12px; }
+    .score-card .v { font-size: 30px; }
+    .score-card .v small { font-size: 13px; }
+    .score-card .s { font-size: 12.5px; }
+    .trend { padding: 18px 18px 12px; }
+    .trend .cap { font-size: 13px; margin-bottom: 18px; }
+    .bars { height: 250px; gap: 16px; }
+    .bar { max-width: 54px; }
+    .bar-val { font-size: 13px; }
+    .bar-lbl { font-size: 12px; }
+    .gtable { font-size: 13.5px; }
+    .gtable th { font-size: 12px; padding: 11px 12px; white-space: nowrap; }
+    .gtable td { padding: 12px; }
+    .gtable .cmt { font-size: 12.5px; }
+    .grade-group h4 { font-size: 15px; margin-bottom: 10px; }
+
+    /* 📖 어휘 — 카드 2열 */
+    #vocabList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    #vocabList .flash { margin-bottom: 0; }
+    .flash { padding: 16px 18px; }
+    .flash-word { font-size: 21px; }
+    .wkbar { gap: 8px; margin-bottom: 14px; }
+    .wkbar .chip { padding: 8px 14px; font-size: 13px; }
+    .study-bar .progress { font-size: 13.5px; }
+    .ghost-btn { font-size: 13px; padding: 9px 14px; }
+
+    /* 💬 질문 — 왼쪽 작성폼, 오른쪽 질문·답변 */
+    .qna-grid { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 26px; align-items: start; }
+    .qna-list .sec-title { margin-top: 2px; }
+    .form-card { padding: 20px 22px 22px; }
+    .qitem { padding: 16px 18px; }
+    .qtext { font-size: 14.5px; }
+    .answer { font-size: 14px; }
+
+    /* 🏅 마일리지 */
+    .mile-table { font-size: 13.5px; }
+    .mile-table th { font-size: 12px; padding: 11px 12px; }
+    .mile-table td { padding: 11px 12px; }
+    #mileBody .mile-table { max-width: 860px; }
+
+    /* 영상 재생 */
+    .player { max-width: 1120px; }
+    .player-head .pt { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="dot-group"><div class="d1"></div><div class="d2"></div><div class="d3"></div></div>
+    <span>신동호국어 e클래스</span>
+  </div>
+  <div class="user-pill ghost" id="pill">수강생 인증 필요</div>
+</header>
+
+<div class="container">
+  <div class="login-box" id="loginBox">
+    <span class="tag">대일외고 수강생 전용</span>
+    <h1>강의 · 복습 · 성적 · 질문</h1>
+    <p class="desc">학원에 등록한 구글 계정으로 로그인하면,<br />본인에게 허용된 강의와 복습 오디오,<br />성적·어휘지가 열립니다.</p>
+    <div class="gbtn-wrap" id="gbtn"></div>
+    <div class="helper">
+      <b>처음 오셨나요?</b><br />
+      학원에 제출하신 구글 계정 그대로 로그인해 주세요.<br />
+      다른 계정으로 로그인하면 수강생으로 확인되지 않습니다.
+    </div>
+  </div>
+
+  <div class="spinner" id="loading" style="display:none;">확인 중입니다…</div>
+
+  <div class="error-box" id="errorBox" style="display:none;">
+    <b id="errTitle">안내</b>
+    <div id="errBody"></div>
+    <button onclick="resetRoom()">다른 구글 계정으로 로그인</button>
+  </div>
+
+  <nav class="tabs" id="tabBar">
+    <button class="tab-btn active" data-tab="class">🎬 강의</button>
+    <button class="tab-btn" data-tab="review">🔁 복습</button>
+    <button class="tab-btn" data-tab="grade">📊 성적</button>
+    <button class="tab-btn" data-tab="vocab">📖 어휘</button>
+    <button class="tab-btn" data-tab="qna">💬 질문</button>
+    <button class="tab-btn hide" data-tab="mileage" id="tabMileage">🏅 마일리지</button>
+  </nav>
+
+  <section class="pane" id="pane-class">
+    <div class="banner">
+      <h2 id="stuName">학생</h2>
+      <p id="stuMeta">수강 허용 범위</p>
+    </div>
+    <div class="sec-title">
+      <h3>🎬 보강 · 복습 영상</h3>
+      <span id="videoCount">0강</span>
+    </div>
+    <div class="grid" id="videoGrid"></div>
+    <div class="empty" id="videoEmpty" style="display:none;">지금은 열린 영상이 없어요. 복습 오디오는 🔁 복습 탭에서 바로 들을 수 있습니다.</div>
+  </section>
+
+  <section class="pane" id="pane-review">
+    <div class="review-grid">
+      <div class="review-col review-audio">
+        <div class="sec-title" style="margin-top:2px;">
+          <h3>🎧 핵심 복습 오디오</h3>
+          <span id="audioNote">수강생 전원 · 주차 제한 없음</span>
+        </div>
+        <div id="audioList"></div>
+      </div>
+      <div class="review-col review-ox">
+        <div class="sec-title">
+          <h3>🔁 복습 OX 퀴즈</h3>
+          <span id="oxNote">주차별 5문항 · 정답 해설 바로</span>
+        </div>
+        <div class="wkbar" id="oxWeekBar"></div>
+        <div id="oxList"></div>
+        <div class="empty" id="oxEmpty" style="display:none;">이 주차에는 등록된 퀴즈가 아직 없습니다.</div>
+        <p class="hint" id="oxHint">듣고 나서 5문항만 확인하면 됩니다. 한 주차는 한 번 제출합니다. 점수는 마일리지에 쌓입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-grade">
+    <div class="grade-grid" id="gradeGrid">
+      <div class="grade-left" id="gradeHead"></div>
+      <div class="grade-right">
+        <div id="gradeBody"></div>
+        <div id="mileMini"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-vocab">
+    <div class="wkbar" id="weekBar"></div>
+    <div class="study-bar">
+      <span class="progress" id="vocabProgress">0 / 0 외움</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="ghost-btn" id="testBtn" onclick="toggleTest()">자가 테스트</button>
+        <button class="ghost-btn" id="revealAllBtn" onclick="toggleRevealAll()">전체 뜻 보기</button>
+      </div>
+    </div>
+    <div id="retryBox"></div>
+    <div id="vocabList"></div>
+    <div class="empty" id="vocabEmpty" style="display:none;">이 주차에는 등록된 어휘가 아직 없습니다.</div>
+    <p class="hint" id="vocabHint">카드를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다.</p>
+  </section>
+
+  <section class="pane" id="pane-qna">
+    <div class="qna-grid">
+    <div class="qna-form">
+    <div class="form-card">
+      <div class="field">
+        <label>교재</label>
+        <div class="chips" id="bookChips"></div>
+      </div>
+      <div id="qBlocks"></div>
+      <button class="ghost-btn" id="addQBtn" style="width:100%; margin-bottom:10px;" onclick="addQuestionBlock()">+ 문항 추가 (최대 3개)</button>
+      <button class="submit-btn" id="submitBtn" onclick="submitQuestion()">질문 보내기</button>
+      <p class="hint" id="qHint">질문과 답변은 나만 볼 수 있습니다. 선생님이 확인한 뒤 답변을 달면 이 화면에 바로 표시됩니다.</p>
+    </div>
+    </div>
+    <div class="qna-list">
+    <div class="sec-title">
+      <h3 id="qTitle">내가 보낸 질문</h3>
+      <span id="qCount">0개</span>
+    </div>
+    <div id="qList"></div>
+    <div class="empty" id="qEmpty">아직 보낸 질문이 없습니다.</div>
+    </div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-mileage">
+    <div class="sec-title" style="margin-top:2px;">
+      <h3>🏅 마일리지 순위</h3>
+      <span id="mileNote">연말 시상용 · 잠금 없음</span>
+    </div>
+    <div id="mileBody"></div>
+    <p class="hint">점수는 OX 완료 주차 10점 + OX 정답 1개 2점 + 질문 1건 5점입니다. 잠금 해제에는 쓰지 않습니다.</p>
+  </section>
+
+  <footer>신동호국어 수강생만 볼 수 있습니다.</footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="player">
+    <div class="player-head">
+      <div class="pt" id="playerTitle">영상</div>
+      <button class="px" onclick="closePlayer()">닫기 ✕</button>
+    </div>
+    <div class="frame" id="frameBox"></div>
+    <div class="player-foot">
+      <span>재생이 안 되면 유튜브에서 열어 주세요.</span>
+      <a id="ytLink" href="#" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+  var API_URL = 'https://script.google.com/macros/s/AKfycbx0bLL1F4MZNoU99rb43x-s8epNTVVgJEaEeG-wx4mle28FOKsgZe3MQPcysNruxg/exec';
+  var CLIENT_ID = '1030410103' + '401-9cglrc85uds9ol8mg83n9jvkfaaf0agj.apps.googleusercontent.com';
+
+  var STATE = {
+    token: '',
+    data: null,
+    books: ['IDEA', 'SIMUL', 'SIMUL O', 'SIMUL X', 'SIMUL+', '리트머스 모의고사', '동형 모의고사', '기타'],
+    book: 'IDEA',
+    week: null,
+    oxWeek: null,
+    oxAnswers: {},
+    revealAll: false,
+    test: false,
+    testJudge: {},
+    retryOnly: null,
+    submitting: false,
+    blocks: []
+  };
+  var MAX_Q = 3;
+  var PICKS = [1, 2, 3, 4, 5];
+
+  function $(id) { return document.getElementById(id); }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove('on'); }, 2800);
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- 구글 로그인 ---------- */
+  function initGsi() {
+    if (!(window.google && google.accounts && google.accounts.id)) {
+      setTimeout(initGsi, 200);
+      return;
+    }
+    google.accounts.id.initialize({
+      client_id: CLIENT_ID,
+      callback: onCredential,
+      auto_select: false,
+      cancel_on_tap_outside: true,
+      use_fedcm_for_button: false
+    });
+    google.accounts.id.renderButton($('gbtn'), {
+      type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
+      text: 'signin_with', logo_alignment: 'left', locale: 'ko', width: 300
+    });
+  }
+
+  function onCredential(resp) {
+    if (!resp || !resp.credential) return;
+    try { sessionStorage.setItem('sdl_id_token', resp.credential); } catch (e) {}
+    STATE.token = resp.credential;
+    showLoading();
+    requestRoom(resp.credential);
+  }
+
+  function showLoading() {
+    $('loginBox').style.display = 'none';
+    $('errorBox').style.display = 'none';
+    $('tabBar').classList.remove('on');
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.remove('on'); });
+    $('loading').style.display = 'block';
+  }
+
+  function showLogin() {
+    $('loading').style.display = 'none';
+    $('errorBox').style.display = 'none';
+    $('tabBar').classList.remove('on');
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.remove('on'); });
+    $('loginBox').style.display = 'block';
+    $('pill').textContent = '수강생 인증 필요';
+    $('pill').classList.add('ghost');
+  }
+
+  function showError(title, body) {
+    $('loading').style.display = 'none';
+    $('loginBox').style.display = 'none';
+    $('tabBar').classList.remove('on');
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.remove('on'); });
+    $('errTitle').textContent = title;
+    $('errBody').textContent = body;
+    $('errorBox').style.display = 'block';
+    $('pill').textContent = '인증 실패';
+    $('pill').classList.add('ghost');
+  }
+
+  function resetRoom() {
+    try { sessionStorage.removeItem('sdl_id_token'); } catch (e) {}
+    if (window.google && google.accounts && google.accounts.id) {
+      google.accounts.id.disableAutoSelect();
+    }
+    STATE.token = '';
+    STATE.data = null;
+    showLogin();
+    initGsi();
+  }
+
+  /* ---------- 서버 호출 ---------- */
+  var cbSeq = 0;
+  function callApi(params, done) {
+    var name = '__sdl_cb_' + (++cbSeq) + '_' + Math.floor(Math.random() * 1e6);
+    var finished = false;
+    window[name] = function (data) {
+      finished = true;
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      done(data);
+    };
+    var qs = [];
+    Object.keys(params).forEach(function (k) {
+      qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    });
+    var s = document.createElement('script');
+    s.src = API_URL + '?callback=' + name + '&' + qs.join('&') + '&t=' + Date.now();
+    s.onerror = function () {
+      if (finished) return;
+      finished = true;
+      done({ ok: false, code: 'NETWORK', message: '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.' });
+    };
+    document.body.appendChild(s);
+    setTimeout(function () {
+      if (finished) return;
+      finished = true;
+      done({ ok: false, code: 'TIMEOUT', message: '서버 응답이 없습니다. 잠시 후 다시 시도해 주세요.' });
+    }, 25000);
+  }
+
+  function requestRoom(token, quiet) {
+    callApi({ id_token: token }, function (data) {
+      if (!data) {
+        showError('연결 오류', '서버 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+      if (!data.ok) {
+        var title = '안내';
+        if (data.code === 'NOT_REGISTERED') title = '등록된 수강생이 아닙니다';
+        else if (data.code === 'NOT_ACTIVE') title = '수강 상태를 확인해 주세요';
+        else if (data.code === 'EXPIRED' || data.code === 'INVALID_TOKEN') title = '로그인이 만료되었습니다';
+        if (quiet) { toast(data.message || '다시 확인해 주세요.'); return; }
+        showError(title, data.message || '잠시 후 다시 시도해 주세요.');
+        return;
+      }
+      renderRoom(data);
+    });
+  }
+
+  /* ---------- 화면 그리기 ---------- */
+  function renderRoom(data) {
+    STATE.data = data;
+    var st = data.student || {};
+    var isAdmin = !!(data.admin || st.admin);
+    STATE.isAdmin = isAdmin;
+    $('loading').style.display = 'none';
+    $('loginBox').style.display = 'none';
+    $('errorBox').style.display = 'none';
+    $('tabBar').classList.add('on');
+    $('tabMileage').classList.toggle('hide', !isAdmin);
+    $('pill').textContent = isAdmin ? ((st.name || '관리자') + ' · 전체 열람') : ((st.name || '수강생') + ' · ' + (st.cls || ''));
+    $('pill').classList.remove('ghost');
+    $('stuName').textContent = isAdmin ? ((st.name || '관리자') + ' 선생님') : ((st.name || '수강생') + ' 학생');
+    var scope;
+    if (isAdmin) {
+      scope = '관리자 전체 열람 · 모든 반 · 모든 주차 · 성적 · OX · 어휘 · 학생 질문 · 마일리지';
+    } else {
+      scope = (st.cls || '') + ' · ' + (st.startWeek || 1) + '주차부터 수강';
+      if (st.reviewWeeks && st.reviewWeeks.length) scope += ' · 복습 허용 ' + st.reviewWeeks.join(', ') + '주차';
+    }
+    $('stuMeta').textContent = scope;
+    $('audioNote').textContent = isAdmin ? '전체 반 · 주차 제한 없음' : '수강생 전원 · 주차 제한 없음';
+    $('qTitle').textContent = isAdmin ? '전체 학생 질문 (답변 대기 먼저)' : '내가 보낸 질문';
+    $('qHint').textContent = isAdmin ? '관리자 화면입니다. 모든 학생의 질문이 표시됩니다. 답변은 시트 질문답변 탭에서 달아 주세요.' : '질문과 답변은 나만 볼 수 있습니다. 선생님이 확인한 뒤 답변을 달면 이 화면에 바로 표시됩니다.';
+    if (data.books && data.books.length) STATE.books = data.books;
+    renderAudios(data.audios || []);
+    renderVideos(data.videos || []);
+    renderOx(data.ox || []);
+    renderGrades(data.grades || []);
+    renderMileage(data.mileage || null);
+    renderBooks();
+    renderBlocks();
+    renderQuestions(data.questions || []);
+    renderVocab(data.vocab || []);
+    showPane(currentTab());
+    if (data.justSubmitted) {
+      var js = data.justSubmitted;
+      toast('OX ' + js.total + '문항 중 ' + js.score + '문항 정답. 마일리지에 기록했습니다.');
+    }
+  }
+
+  function currentTab() {
+    var btn = document.querySelector('.tab-btn.active');
+    return btn ? btn.getAttribute('data-tab') : 'class';
+  }
+
+  function showPane(name) {
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === name);
+    });
+    document.querySelectorAll('.pane').forEach(function (p) {
+      p.classList.toggle('on', p.id === 'pane-' + name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () { showPane(b.getAttribute('data-tab')); });
+  });
+
+  function renderAudios(list) {
+    var box = $('audioList');
+    box.innerHTML = '';
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">이번 주 복습 오디오는 아직 올라오지 않았습니다.</div>';
+      return;
+    }
+    list.forEach(function (a) {
+      var d = el('div', 'audio');
+      var head = el('div', 'ah');
+      if (a.week) head.appendChild(el('span', 'wk', a.week + '주차'));
+      head.appendChild(el('span', 'at', (STATE.isAdmin && a.cls ? a.cls + ' · ' : '') + (a.title || '복습 오디오')));
+      d.appendChild(head);
+      if (a.desc) d.appendChild(el('div', 'ad', a.desc));
+      var au = document.createElement('audio');
+      au.controls = true;
+      au.preload = 'metadata';
+      au.src = a.url;
+      d.appendChild(au);
+      d.appendChild(buildSpeedRow(au));
+      box.appendChild(d);
+    });
+  }
+
+  var SPEEDS = [0.8, 1.0, 1.25, 1.5, 2.0];
+
+  function savedSpeed() {
+    var v = 1;
+    try { v = parseFloat(localStorage.getItem('sdl_speed') || '1'); } catch (e) {}
+    if (SPEEDS.indexOf(v) < 0) v = 1;
+    return v;
+  }
+
+  function setSpeed(audio, rate) {
+    try { audio.playbackRate = rate; } catch (e) {}
+    try { localStorage.setItem('sdl_speed', String(rate)); } catch (e) {}
+    return rate;
+  }
+
+  function buildSpeedRow(au) {
+    var row = el('div', 'speed-row');
+    row.appendChild(el('span', 'lbl', '속도'));
+    SPEEDS.forEach(function (rate) {
+      var b = el('button', 'speed-btn', (rate === 1 || rate === 2 ? rate.toFixed(1) : String(rate)) + 'x');
+      b.type = 'button';
+      b.setAttribute('data-rate', String(rate));
+      b.addEventListener('click', function () {
+        var r = parseFloat(b.getAttribute('data-rate'));
+        setSpeed(au, r);
+        document.querySelectorAll('.speed-row').forEach(function (r2) {
+          var a2 = r2.parentNode ? r2.parentNode.querySelector('audio') : null;
+          if (a2) applyRowOnly(r2, a2, r);
+        });
+        if (au.paused) { try { au.play(); } catch (e) {} }
+      });
+      row.appendChild(b);
+    });
+    au.addEventListener('ratechange', function () { applyRowOnly(row, au, au.playbackRate); });
+    applyRowOnly(row, au, savedSpeed());
+    try { au.playbackRate = savedSpeed(); } catch (e) {}
+    return row;
+  }
+
+  function applyRowOnly(row, au, rate) {
+    row.querySelectorAll('.speed-btn').forEach(function (b) {
+      b.classList.toggle('active', Math.abs(parseFloat(b.getAttribute('data-rate')) - rate) < 0.001);
+    });
+  }
+
+  function renderVideos(list) {
+    var grid = $('videoGrid');
+    grid.innerHTML = '';
+    $('videoCount').textContent = list.length + '강';
+    $('videoEmpty').style.display = list.length ? 'none' : 'block';
+    list.forEach(function (v) {
+      var card = el('div', 'vcard');
+      var badge = v.kind === 'review' ? '복습 승인' : '정규 수강';
+      var badgeCls = v.kind === 'review' ? 'b-review' : 'b-open';
+      var badgeText = (STATE.isAdmin && v.cls ? v.cls + ' · ' : '') + badge + ' · ' + v.week + '주차';
+      var thumb = v.videoId ? 'https://i.ytimg.com/vi/' + v.videoId + '/hqdefault.jpg' : '';
+      card.innerHTML =
+        '<div class="thumb" style="background-image:url(' + thumb + ')">' +
+          '<button class="play" type="button" aria-label="영상 재생"><span></span></button>' +
+        '</div>' +
+        '<div class="vbody">' +
+          '<span class="vbadge ' + badgeCls + '"></span>' +
+          '<div class="vtitle"></div>' +
+          '<div class="vmeta"></div>' +
+          '<button class="vbtn" type="button">영상 시청하기</button>' +
+        '</div>';
+      card.querySelector('.vbadge').textContent = badgeText;
+      card.querySelector('.vtitle').textContent = v.title || (v.week + '주차 강의');
+      card.querySelector('.vmeta').textContent = v.desc || '';
+      var open = function () { openPlayer(v); };
+      card.querySelector('.play').addEventListener('click', open);
+      card.querySelector('.vbtn').addEventListener('click', open);
+      grid.appendChild(card);
+    });
+  }
+
+  function openPlayer(v) {
+    $('playerTitle').textContent = v.week + '주차 · ' + (v.title || '영상');
+    var box = $('frameBox');
+    box.innerHTML = '';
+    if (v.videoId) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.videoId + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      f.title = v.title || '강의 영상';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      $('ytLink').href = v.url || ('https://youtu.be/' + v.videoId);
+      $('ytLink').style.display = 'inline';
+    } else {
+      box.innerHTML = '<div style="color:#F6F1E8;display:flex;align-items:center;justify-content:center;height:100%;font-size:14px;">영상 주소를 확인할 수 없습니다.</div>';
+      $('ytLink').style.display = 'none';
+    }
+    $('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePlayer() {
+    $('modal').classList.remove('open');
+    $('frameBox').innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePlayer();
+  });
+
+  /* ---------- 복습 OX 퀴즈 ---------- */
+  function oxGroups() { return (STATE.data && STATE.data.ox) ? STATE.data.ox : []; }
+
+  function currentOxGroup() {
+    var groups = oxGroups();
+    for (var i = 0; i < groups.length; i++) { if (oxKey(groups[i]) === STATE.oxWeek) return groups[i]; }
+    return null;
+  }
+
+  function oxKey(g) { return (g.cls || '') + '|' + g.week; }
+
+  function renderOx(groups) {
+    var bar = $('oxWeekBar');
+    bar.innerHTML = '';
+    if (!groups.length) {
+      $('oxList').innerHTML = '';
+      $('oxEmpty').style.display = 'block';
+      $('oxWeekBar').style.display = 'none';
+      return;
+    }
+    $('oxEmpty').style.display = 'none';
+    $('oxWeekBar').style.display = 'flex';
+    var keys = groups.map(oxKey);
+    if (!STATE.oxWeek || keys.indexOf(STATE.oxWeek) < 0) STATE.oxWeek = keys[keys.length - 1];
+    groups.forEach(function (g) {
+      var label = (STATE.isAdmin && g.cls ? g.cls + ' · ' : '') + g.week + '주차';
+      var c = el('button', 'chip' + (oxKey(g) === STATE.oxWeek ? ' active' : ''), label);
+      c.type = 'button';
+      c.addEventListener('click', function () {
+        STATE.oxWeek = oxKey(g);
+        STATE.oxAnswers = {};
+        renderOx(groups);
+      });
+      bar.appendChild(c);
+    });
+    drawOx(currentOxGroup());
+  }
+
+  function drawOx(g) {
+    var box = $('oxList');
+    box.innerHTML = '';
+    if (!g) { $('oxEmpty').style.display = 'block'; return; }
+    $('oxEmpty').style.display = 'none';
+
+    if (g.done) {
+      var sum = el('div', 'ox-summary');
+      sum.innerHTML = '<b>제출 완료 · ' + (g.myScore === null ? 0 : g.myScore) + ' / ' + (g.myTotal || g.total) + '문항 정답</b>' +
+        (g.doneAt ? '<div class="hint" style="margin-top:4px;">' + g.doneAt + ' 제출</div>' : '');
+      box.appendChild(sum);
+    }
+
+    var answers = STATE.oxAnswers;
+    g.items.forEach(function (it) {
+      var card = el('div', 'ox-card');
+      var q = el('div', 'ox-q');
+      q.appendChild(el('span', 'ox-no', it.no + '번'));
+      q.appendChild(el('span', '', it.q));
+      card.appendChild(q);
+
+      var chosen = g.done ? null : answers[it.no];
+      var btns = el('div', 'ox-btns');
+      ['O', 'X'].forEach(function (mark) {
+        var b = el('button', mark, mark === 'O' ? 'O' : 'X');
+        b.type = 'button';
+        if (chosen === mark) b.classList.add(mark.toLowerCase(), 'on');
+        if (g.done) { b.disabled = true; b.style.opacity = '0.55'; }
+        b.addEventListener('click', function () {
+          if (g.done) { toast('이미 제출한 주차입니다. 해설만 볼 수 있습니다.'); return; }
+          answers[it.no] = mark;
+          drawOx(g);
+        });
+        btns.appendChild(b);
+      });
+      card.appendChild(btns);
+
+      if (chosen || g.done) {
+        var ok = chosen ? (chosen === it.ans) : false;
+        var res = el('div', 'ox-res ' + (chosen && ok ? 'ok' : (chosen ? 'no' : '')));
+        var head = chosen ? (ok ? '정답입니다.' : '틀렸습니다. 정답은 ' + it.ans + '입니다.') : '정답 ' + it.ans;
+        res.appendChild(el('b', '', head));
+        res.appendChild(document.createTextNode(it.why || ''));
+        card.appendChild(res);
+      }
+      box.appendChild(card);
+    });
+
+    if (!g.done) {
+      var answered = g.items.filter(function (it) { return !!answers[it.no]; }).length;
+      var wrap = el('div', '');
+      wrap.style.marginTop = '4px';
+      var btn = el('button', 'submit-btn', '제출하고 마일리지 받기 (' + answered + '/' + g.items.length + ')');
+      btn.type = 'button';
+      btn.id = 'oxSubmitBtn';
+      btn.disabled = answered < g.items.length;
+      btn.addEventListener('click', function () { submitOx(g); });
+      wrap.appendChild(btn);
+      wrap.appendChild(el('p', 'hint', '제출하면 이번 주차 점수가 기록됩니다. 제출 뒤에도 해설은 다시 볼 수 있습니다.'));
+      box.appendChild(wrap);
+    }
+  }
+
+  function submitOx(g) {
+    if (STATE.submitting) return;
+    var answers = '';
+    for (var i = 0; i < g.items.length; i++) {
+      var a = STATE.oxAnswers[g.items[i].no];
+      if (!a) { toast('답하지 않은 문항이 있습니다.'); return; }
+      answers += a;
+    }
+    STATE.submitting = true;
+    var btn = $('oxSubmitBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
+    postForm({
+      action: 'submitOx',
+      id_token: STATE.token,
+      week: g.week,
+      cls: g.cls,
+      answers: answers,
+      cid: 'O' + Date.now().toString(36)
+    });
+    confirmOx(g.week, 0);
+  }
+
+  function confirmOx(week, tries) {
+    callApi({ id_token: STATE.token }, function (data) {
+      var g = null;
+      if (data && data.ok && data.ox) {
+        for (var i = 0; i < data.ox.length; i++) {
+          if (data.ox[i].week === week && (data.ox[i].cls === (currentOxGroup() ? currentOxGroup().cls : data.ox[i].cls))) { g = data.ox[i]; break; }
+        }
+      }
+      if (g && g.done) {
+        STATE.submitting = false;
+        STATE.oxAnswers = {};
+        renderRoom(data);
+        showPane('review');
+        return;
+      }
+      if (tries >= 4) {
+        STATE.submitting = false;
+        var b2 = $('oxSubmitBtn');
+        if (b2) { b2.disabled = false; b2.textContent = '제출하고 마일리지 받기'; }
+        toast('전송 확인이 늦어지고 있습니다. 잠시 뒤 새로고침해 확인해 주세요.');
+        return;
+      }
+      setTimeout(function () { confirmOx(week, tries + 1); }, 1600);
+    });
+  }
+
+  /* ---------- 성적 ---------- */
+  function gradeKindCls(kind) {
+    if (kind.indexOf('리트머스') >= 0) return 'kind lit';
+    if (kind.indexOf('과제') >= 0) return 'kind task';
+    return 'kind';
+  }
+
+  /* 막대 높이 배율: 모바일 1.05px/점, 데스크톱(≥900px)은 CSS --bar-scale */
+  function barScale() {
+    var v = NaN;
+    try { v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-scale')); } catch (e) {}
+    return (isFinite(v) && v > 0) ? v : 1.05;
+  }
+
+  var deskMq = window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
+  if (deskMq) {
+    var onDeskChange = function () { if (STATE.data) renderGrades(STATE.data.grades || []); };
+    if (deskMq.addEventListener) deskMq.addEventListener('change', onDeskChange);
+    else if (deskMq.addListener) deskMq.addListener(onDeskChange);
+  }
+
+  function renderGrades(list) {
+    var head = $('gradeHead');
+    var body = $('gradeBody');
+    var gg = $('gradeGrid');
+    if (gg) gg.classList.toggle('solo', !!STATE.isAdmin);
+    head.innerHTML = '';
+    body.innerHTML = '';
+    if (!list.length) {
+      body.innerHTML = '<div class="empty">아직 등록된 성적이 없습니다. 학원에 문의해 주세요.</div>';
+      return;
+    }
+
+    var students = [];
+    var byStu = {};
+    list.forEach(function (g) {
+      var k = g.email;
+      if (!byStu[k]) { byStu[k] = { email: g.email, who: g.who, cls: g.cls, rows: [] }; students.push(byStu[k]); }
+      byStu[k].rows.push(g);
+    });
+
+    if (!STATE.isAdmin) {
+      var mine = students[0];
+      var lit = mine ? mine.rows.filter(function (r) { return r.kind.indexOf('리트머스') >= 0; }) : [];
+      var last = lit.length ? lit[lit.length - 1] : null;
+      var avgAll = lit.filter(function (r) { return r.avgNum !== null; });
+      var avgLast = avgAll.length ? avgAll[avgAll.length - 1] : null;
+
+      var cards = el('div', 'score-cards');
+      var c1 = el('div', 'score-card');
+      c1.appendChild(el('div', 'k', '최근 리트머스 복테'));
+      var v1 = el('div', 'v');
+      v1.appendChild(document.createTextNode(last && last.scoreNum !== null ? String(last.scoreNum) : '—'));
+      v1.appendChild(el('small', '', '점'));
+      c1.appendChild(v1);
+      c1.appendChild(el('div', 's', last ? last.exam : '기록 없음'));
+      cards.appendChild(c1);
+
+      var c2 = el('div', 'score-card');
+      c2.appendChild(el('div', 'k', '반 평균'));
+      c2.appendChild(el('div', 'v', avgLast ? avgLast.avg : '—'));
+      c2.appendChild(el('div', 's', avgLast ? avgLast.exam.replace(/^[0-9]+주차 /, '') + ' 기준' : ''));
+      cards.appendChild(c2);
+
+      var c3 = el('div', 'score-card');
+      c3.appendChild(el('div', 'k', '석차'));
+      c3.appendChild(el('div', 'v', last && last.grade ? last.grade : '—'));
+      c3.appendChild(el('div', 's', '43기 응시생 기준'));
+      cards.appendChild(c3);
+      head.appendChild(cards);
+
+      var bs = barScale();
+      if (lit.length) {
+        var trend = el('div', 'trend');
+        trend.appendChild(el('div', 'cap', '리트머스 복테 추이 · 주차별 점수와 반 평균'));
+        var bars = el('div', 'bars');
+        lit.forEach(function (r) {
+          var w = el('div', 'bar-wrap');
+          w.appendChild(el('div', 'bar-val', r.scoreNum !== null ? String(r.scoreNum) : '—'));
+          var stack = el('div', 'bar-stack');
+          var b = el('div', 'bar');
+          b.style.height = Math.max(3, Math.round((r.scoreNum || 0) * bs)) + 'px';
+          stack.appendChild(b);
+          if (r.avgNum !== null) {
+            var mk = el('div', 'avg-mark');
+            mk.style.bottom = Math.round(r.avgNum * bs) + 'px';
+            stack.appendChild(mk);
+          }
+          w.appendChild(stack);
+          w.appendChild(el('div', 'bar-lbl', r.week + '주차'));
+          bars.appendChild(w);
+        });
+        trend.appendChild(bars);
+        var legend = el('div', 'legend');
+        var l1 = el('span', ''); l1.innerHTML = '<i style="background:#DA561F"></i>내 점수';
+        var l2 = el('span', ''); l2.innerHTML = '<i style="background:transparent;border-top:2px dashed #CEB086;height:0;vertical-align:3px;"></i>반 평균';
+        legend.appendChild(l1); legend.appendChild(l2);
+        trend.appendChild(legend);
+        head.appendChild(trend);
+      }
+    }
+
+    students.forEach(function (stu) {
+      var wrap = el('div', 'grade-group');
+      if (STATE.isAdmin) {
+        var h = el('h4', '', (stu.who || stu.email) + ' ');
+        h.appendChild(el('span', '', '· ' + (stu.cls || '') + ' · ' + stu.email));
+        wrap.appendChild(h);
+      } else {
+        var h2 = el('h4', '', '주차별 성적표 ');
+        h2.appendChild(el('span', '', '· ' + (stu.cls || '')));
+        wrap.appendChild(h2);
+      }
+      var tbl = el('table', 'gtable');
+      var thead = document.createElement('thead');
+      var tr = document.createElement('tr');
+      ['구분', '주차·시험', '점수', '석차', '반 평균', '코멘트'].forEach(function (t) { tr.appendChild(el('th', '', t)); });
+      thead.appendChild(tr);
+      tbl.appendChild(thead);
+      var tb = document.createElement('tbody');
+      stu.rows.forEach(function (r) {
+        var row = document.createElement('tr');
+        var td0 = document.createElement('td');
+        td0.appendChild(el('span', gradeKindCls(r.kind), r.kind || '—'));
+        row.appendChild(td0);
+        row.appendChild(el('td', '', r.exam));
+        row.appendChild(el('td', 'num', r.score));
+        row.appendChild(el('td', 'num', r.grade || '—'));
+        row.appendChild(el('td', 'num', r.avg || '—'));
+        var cm = el('td', 'cmt', r.comment || '');
+        row.appendChild(cm);
+        tb.appendChild(row);
+      });
+      tbl.appendChild(tb);
+      wrap.appendChild(tbl);
+      body.appendChild(wrap);
+    });
+  }
+
+  /* ---------- 마일리지 ---------- */
+  function renderMileage(mile) {
+    var mini = $('mileMini');
+    mini.innerHTML = '';
+    var body = $('mileBody');
+    body.innerHTML = '';
+    if (!mile) return;
+
+    if (!STATE.isAdmin && mile.mine) {
+      var m = mile.mine;
+      var box = el('div', 'score-cards');
+      var c = el('div', 'score-card');
+      c.appendChild(el('div', 'k', '내 마일리지'));
+      var v = el('div', 'v');
+      v.appendChild(document.createTextNode(String(m.total || 0)));
+      v.appendChild(el('small', '', '점'));
+      c.appendChild(v);
+      c.appendChild(el('div', 's', (m.rankNo ? m.rankNo + '위' : '') + (mile.count ? ' / ' + mile.count + '명' : '')));
+      box.appendChild(c);
+      var c2 = el('div', 'score-card');
+      c2.appendChild(el('div', 'k', 'OX 완료'));
+      c2.appendChild(el('div', 'v', String(m.oxWeeks || 0)));
+      c2.appendChild(el('div', 's', '주차 · 정답 ' + (m.oxCorrect || 0) + '개'));
+      box.appendChild(c2);
+      var c3 = el('div', 'score-card');
+      c3.appendChild(el('div', 'k', '질문'));
+      c3.appendChild(el('div', 'v', String(m.questions || 0)));
+      c3.appendChild(el('div', 's', '건'));
+      box.appendChild(c3);
+      mini.appendChild(box);
+      mini.appendChild(el('p', 'hint', 'OX 완료 주차 10점 + 정답 1개 2점 + 질문 1건 5점. 연말 시상에 쓰고, 잠금 해제에는 쓰지 않습니다.'));
+    }
+
+    if (STATE.isAdmin && mile.rank && mile.rank.length) {
+      var t = el('table', 'mile-table');
+      var thead = document.createElement('thead');
+      var tr = document.createElement('tr');
+      ['#', '이름', '반', 'OX 완료', 'OX 정답', '질문', '총점'].forEach(function (x, i) { tr.appendChild(el('th', '', x)); });
+      thead.appendChild(tr);
+      t.appendChild(thead);
+      var tb = document.createElement('tbody');
+      mile.rank.forEach(function (r, i) {
+        var row = document.createElement('tr');
+        var td0 = document.createElement('td');
+        td0.appendChild(el('span', 'rank-no', String(i + 1)));
+        row.appendChild(td0);
+        row.appendChild(el('td', '', r.who || r.email));
+        row.appendChild(el('td', '', r.cls || ''));
+        row.appendChild(el('td', 'n', String(r.oxWeeks)));
+        row.appendChild(el('td', 'n', String(r.oxCorrect)));
+        row.appendChild(el('td', 'n', String(r.questions)));
+        row.appendChild(el('td', 'n', String(r.total)));
+        tb.appendChild(row);
+      });
+      t.appendChild(tb);
+      body.appendChild(t);
+    } else if (STATE.isAdmin) {
+      body.innerHTML = '<div class="empty">아직 집계된 마일리지가 없습니다.</div>';
+    }
+  }
+
+  /* ---------- 질문 ---------- */
+  function renderBooks() {
+    var box = $('bookChips');
+    box.innerHTML = '';
+    if (STATE.books.indexOf(STATE.book) < 0) STATE.book = STATE.books[0];
+    STATE.books.forEach(function (b) {
+      var c = el('button', 'chip' + (b === STATE.book ? ' active' : ''), b);
+      c.type = 'button';
+      c.addEventListener('click', function () {
+        STATE.book = b;
+        renderBooks();
+      });
+      box.appendChild(c);
+    });
+  }
+
+  function newBlock() {
+    return { page: '', no: '', picks: [], text: '' };
+  }
+
+  function renderBlocks() {
+    var box = $('qBlocks');
+    if (!STATE.blocks.length) STATE.blocks = [newBlock()];
+    box.innerHTML = '';
+    STATE.blocks.forEach(function (blk, idx) {
+      var card = el('div', 'field');
+      card.style.border = '1px solid var(--line)';
+      card.style.borderRadius = '12px';
+      card.style.padding = '12px 12px 6px';
+      card.style.marginBottom = '10px';
+
+      var top = el('div', '');
+      top.style.display = 'flex';
+      top.style.justifyContent = 'space-between';
+      top.style.alignItems = 'center';
+      top.style.marginBottom = '8px';
+      top.appendChild(el('label', '', '문항 ' + (idx + 1) + (idx === 0 ? ' (필수)' : ' (선택)')));
+      if (idx > 0) {
+        var rm = el('button', 'ghost-btn', '삭제');
+        rm.type = 'button';
+        rm.style.padding = '4px 10px';
+        rm.addEventListener('click', function () {
+          STATE.blocks.splice(idx, 1);
+          renderBlocks();
+        });
+        top.appendChild(rm);
+      }
+      card.appendChild(top);
+
+      var two = el('div', 'two-col');
+      var f1 = el('div', '');
+      f1.appendChild(el('label', '', '주차 (선택)'));
+      var wIn = document.createElement('input');
+      wIn.type = 'number';
+      wIn.min = '1';
+      wIn.placeholder = '예: 1';
+      wIn.value = blk.week || '';
+      wIn.addEventListener('input', function () { blk.week = wIn.value; });
+      f1.appendChild(wIn);
+      two.appendChild(f1);
+
+      var f2 = el('div', '');
+      f2.appendChild(el('label', '', '쪽 (선택)'));
+      var pIn = document.createElement('input');
+      pIn.type = 'text';
+      pIn.placeholder = '예: 34';
+      pIn.value = blk.page || '';
+      pIn.addEventListener('input', function () { blk.page = pIn.value; });
+      f2.appendChild(pIn);
+      two.appendChild(f2);
+      card.appendChild(two);
+
+      var f3 = el('div', '');
+      f3.style.marginTop = '10px';
+      f3.appendChild(el('label', '', '문항 번호'));
+      var nIn = document.createElement('input');
+      nIn.type = 'text';
+      nIn.placeholder = '예: 2';
+      nIn.value = blk.no || '';
+      nIn.addEventListener('input', function () { blk.no = nIn.value; });
+      f3.appendChild(nIn);
+      card.appendChild(f3);
+
+      var f4 = el('div', '');
+      f4.style.marginTop = '10px';
+      f4.appendChild(el('label', '', '궁금한 선택지 (중복 선택 가능)'));
+      var chips = el('div', 'chips');
+      PICKS.forEach(function (p) {
+        var c = el('button', 'chip small' + (blk.picks.indexOf(p) >= 0 ? ' active' : ''), String(p));
+        c.type = 'button';
+        c.addEventListener('click', function () {
+          var at = blk.picks.indexOf(p);
+          if (at >= 0) blk.picks.splice(at, 1); else blk.picks.push(p);
+          blk.picks.sort();
+          renderBlocks();
+        });
+        chips.appendChild(c);
+      });
+      f4.appendChild(chips);
+      card.appendChild(f4);
+
+      var f5 = el('div', '');
+      f5.style.marginTop = '10px';
+      f5.appendChild(el('label', '', '질문 내용' + (idx === 0 ? ' (필수)' : '')));
+      var tIn = document.createElement('textarea');
+      tIn.placeholder = '어디가 어떻게 이해되지 않는지 구체적으로 적어 주세요. (5자 이상)';
+      tIn.maxLength = 1000;
+      tIn.value = blk.text || '';
+      tIn.addEventListener('input', function () { blk.text = tIn.value; });
+      f5.appendChild(tIn);
+      card.appendChild(f5);
+
+      box.appendChild(card);
+    });
+    $('addQBtn').style.display = STATE.blocks.length >= MAX_Q ? 'none' : 'block';
+  }
+
+  function addQuestionBlock() {
+    if (STATE.blocks.length >= MAX_Q) { toast('한 번에 ' + MAX_Q + '문항까지 보낼 수 있습니다.'); return; }
+    STATE.blocks.push(newBlock());
+    renderBlocks();
+  }
+
+  function newCid() {
+    return 'Q' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+  }
+
+  function postForm(payload) {
+    var name = 'sdl_post_' + Date.now();
+    var iframe = document.createElement('iframe');
+    iframe.name = name;
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = API_URL;
+    form.target = name;
+    form.style.display = 'none';
+    Object.keys(payload).forEach(function (k) {
+      var i = document.createElement('input');
+      i.type = 'hidden';
+      i.name = k;
+      i.value = payload[k];
+      form.appendChild(i);
+    });
+    document.body.appendChild(form);
+    form.submit();
+    setTimeout(function () {
+      try { form.parentNode.removeChild(form); } catch (e) {}
+      try { iframe.parentNode.removeChild(iframe); } catch (e) {}
+    }, 20000);
+  }
+
+  function submitQuestion() {
+    if (STATE.submitting) return;
+    if (!STATE.token) { toast('다시 로그인해 주세요.'); return; }
+    var blocks = STATE.blocks.filter(function (b) { return (b.text || '').trim().length > 0 || (b.no || '').trim().length > 0; });
+    if (!blocks.length) { toast('질문 내용을 5자 이상 적어 주세요.'); return; }
+    var items = [];
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if ((b.text || '').trim().length < 5) { toast((i + 1) + '번째 질문 내용을 5자 이상 적어 주세요.'); return; }
+      items.push({
+        book: STATE.book,
+        week: b.week || '',
+        page: (b.page || '').trim(),
+        no: (b.no || '').trim(),
+        picks: b.picks || [],
+        text: (b.text || '').trim()
+      });
+    }
+    var cid = newCid();
+    var btn = $('submitBtn');
+    STATE.submitting = true;
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+    postForm({
+      action: 'submitQuestion',
+      id_token: STATE.token,
+      cid: cid,
+      items: JSON.stringify(items)
+    });
+    confirmQuestion(cid, 0);
+  }
+
+  function confirmQuestion(cid, tries) {
+    callApi({ id_token: STATE.token }, function (data) {
+      var found = false;
+      if (data && data.ok && data.questions) {
+        found = data.questions.some(function (x) { return x.id === cid || x.id.indexOf(cid + '-') === 0; });
+      }
+      if (found) {
+        STATE.submitting = false;
+        var btn = $('submitBtn');
+        btn.disabled = false;
+        btn.textContent = '질문 보내기';
+        STATE.blocks = [newBlock()];
+        renderRoom(data);
+        showPane('qna');
+        toast('질문을 보냈습니다. 선생님 답변이 달리면 여기에서 볼 수 있어요.');
+        return;
+      }
+      if (tries >= 4) {
+        STATE.submitting = false;
+        var b2 = $('submitBtn');
+        b2.disabled = false;
+        b2.textContent = '질문 보내기';
+        toast('전송 확인이 늦어지고 있습니다. 잠시 뒤 새로고침해 확인해 주세요.');
+        return;
+      }
+      setTimeout(function () { confirmQuestion(cid, tries + 1); }, 1600);
+    });
+  }
+
+  function renderQuestions(list) {
+    var box = $('qList');
+    box.innerHTML = '';
+    $('qCount').textContent = list.length + '개';
+    $('qEmpty').style.display = list.length ? 'none' : 'block';
+    list.forEach(function (q) {
+      var d = el('div', 'qitem');
+      var head = el('div', 'qhead');
+      var bits = [];
+      if (STATE.isAdmin && q.who) bits.push(q.who + (q.cls && q.cls !== '전체' ? ' (' + q.cls + ')' : ''));
+      if (q.date) bits.push(q.date);
+      if (q.book) bits.push(q.book);
+      if (q.week) bits.push(q.week + '주차');
+      if (q.pageItem) bits.push(q.pageItem);
+      if (q.picks) bits.push('선택지 ' + q.picks);
+      head.appendChild(el('div', 'qmeta', bits.join(' · ')));
+      head.appendChild(el('span', 'badge ' + (q.status === '답변완료' ? 'done' : 'wait'), q.status || '답변대기'));
+      d.appendChild(head);
+      d.appendChild(el('div', 'qtext', q.question || ''));
+      if (q.answer) {
+        var a = el('div', 'answer');
+        a.appendChild(el('b', '', '선생님 답변' + (q.answerDate ? ' · ' + q.answerDate : '')));
+        a.appendChild(document.createTextNode(q.answer));
+        d.appendChild(a);
+      }
+      box.appendChild(d);
+    });
+  }
+
+  /* ---------- 어휘지 ---------- */
+  function memKey(email, week, no) {
+    return 'sdl_vocab_' + (email || '') + '_' + week + '_' + no;
+  }
+
+  function isKnown(email, week, no) {
+    try { return localStorage.getItem(memKey(email, week, no)) === '1'; } catch (e) { return false; }
+  }
+
+  function setKnown(email, week, no, on) {
+    try {
+      if (on) localStorage.setItem(memKey(email, week, no), '1');
+      else localStorage.removeItem(memKey(email, week, no));
+    } catch (e) {}
+  }
+
+  function vocabWeeks(list) {
+    var weeks = [];
+    list.forEach(function (v) { if (weeks.indexOf(v.week) < 0) weeks.push(v.week); });
+    weeks.sort(function (a, b) { return a - b; });
+    return weeks;
+  }
+
+  function renderVocab(list) {
+    var weeks = vocabWeeks(list);
+    var bar = $('weekBar');
+    bar.innerHTML = '';
+    if (!weeks.length) {
+      $('vocabList').innerHTML = '';
+      $('vocabEmpty').style.display = 'block';
+      $('vocabProgress').textContent = '0 / 0 외움';
+      return;
+    }
+    $('vocabEmpty').style.display = 'none';
+    if (STATE.week === null || weeks.indexOf(STATE.week) < 0) STATE.week = weeks[weeks.length - 1];
+    weeks.forEach(function (w) {
+      var c = el('button', 'chip' + (w === STATE.week ? ' active' : ''), w + '주차');
+      c.type = 'button';
+      c.addEventListener('click', function () {
+        STATE.week = w;
+        STATE.revealAll = false;
+        STATE.testJudge = {};
+        STATE.retryOnly = null;
+        $('revealAllBtn').textContent = '전체 뜻 보기';
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      });
+      bar.appendChild(c);
+    });
+    $('testBtn').classList.toggle('on', STATE.test);
+    $('testBtn').textContent = STATE.test ? '자가 테스트 중' : '자가 테스트';
+    $('vocabHint').textContent = STATE.test
+      ? '표제어만 보고 «알아요 / 몰라요»로 넘깁니다. 몰라요로 표시한 단어는 마지막에 다시 냅니다.'
+      : '카드를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다.';
+    drawCards(list);
+  }
+
+  function toggleTest() {
+    STATE.test = !STATE.test;
+    STATE.testJudge = {};
+    STATE.retryOnly = null;
+    STATE.revealAll = false;
+    $('revealAllBtn').textContent = '전체 뜻 보기';
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  function drawCards(list) {
+    var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
+    var items = list.filter(function (v) { return v.week === STATE.week; });
+    var box = $('vocabList');
+    box.innerHTML = '';
+    $('retryBox').innerHTML = '';
+    var knownCount = 0;
+    items.forEach(function (v) { if (isKnown(email, v.week, v.no)) knownCount++; });
+
+    var view = items;
+    if (STATE.retryOnly && STATE.retryOnly.length) {
+      view = items.filter(function (v) { return STATE.retryOnly.indexOf(v.no) >= 0; });
+      var rb = el('div', 'retry-box');
+      var b = el('b', '', '틀린 단어 ' + view.length + '개 다시 보기');
+      rb.appendChild(b);
+      rb.appendChild(el('div', '', '몰라요로 표시한 단어만 다시 냅니다. 다 확인하면 원래 목록으로 돌아옵니다.'));
+      var row = el('div', 'row');
+      var back = el('button', 'ghost-btn', '전체 목록으로');
+      back.type = 'button';
+      back.addEventListener('click', function () { STATE.retryOnly = null; renderVocab(STATE.data ? (STATE.data.vocab || []) : []); });
+      row.appendChild(back);
+      rb.appendChild(row);
+      $('retryBox').appendChild(rb);
+    }
+
+    view.forEach(function (v) {
+      var known = isKnown(email, v.week, v.no);
+      var judged = STATE.testJudge[v.no];
+      var card = el('div', 'flash' + (known ? ' known' : '') + (judged === 'x' ? ' miss' : '') + (STATE.revealAll && !STATE.test ? ' open' : ''));
+      var top = el('div', 'flash-top');
+      var left = el('div', '');
+      left.appendChild(el('div', 'flash-no', (STATE.isAdmin && v.cls ? v.cls + ' · ' : '') + v.no + '번'));
+      left.appendChild(el('div', 'flash-word', v.word || ''));
+      if (v.hanja && !STATE.test) left.appendChild(el('div', 'flash-hanja', v.hanja));
+      top.appendChild(left);
+
+      if (STATE.test) {
+        var tb = el('div', 'test-btns');
+        var yb = el('button', 'y' + (judged === 'o' ? ' on' : ''), '알아요');
+        var nb = el('button', 'n' + (judged === 'x' ? ' on' : ''), '몰라요');
+        yb.type = 'button';
+        nb.type = 'button';
+        yb.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          STATE.testJudge[v.no] = 'o';
+          setKnown(email, v.week, v.no, true);
+          drawCards(list);
+          checkTestDone(view);
+        });
+        nb.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          STATE.testJudge[v.no] = 'x';
+          setKnown(email, v.week, v.no, false);
+          drawCards(list);
+          checkTestDone(view);
+        });
+        tb.appendChild(yb);
+        tb.appendChild(nb);
+        top.appendChild(tb);
+      } else {
+        var kb = el('button', 'know-btn' + (known ? ' on' : ''), known ? '외움 ✓' : '외움');
+        kb.type = 'button';
+        kb.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var now = !isKnown(email, v.week, v.no);
+          setKnown(email, v.week, v.no, now);
+          drawCards(list);
+        });
+        top.appendChild(kb);
+      }
+      card.appendChild(top);
+
+      var body = el('div', 'flash-body');
+      if (v.mean) body.appendChild(el('div', 'flash-mean', v.mean));
+      if (v.ex) body.appendChild(el('div', 'flash-ex', v.ex));
+      card.appendChild(body);
+      if (!STATE.test) card.addEventListener('click', function () { card.classList.toggle('open'); });
+      box.appendChild(card);
+    });
+
+    var judgedCount = 0;
+    view.forEach(function (v) { if (STATE.testJudge[v.no]) judgedCount++; });
+    if (STATE.test) {
+      $('vocabProgress').textContent = judgedCount + ' / ' + view.length + ' 확인';
+    } else {
+      $('vocabProgress').textContent = knownCount + ' / ' + items.length + ' 외움';
+    }
+  }
+
+  function checkTestDone(items) {
+    var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
+    var all = items.every(function (v) { return !!STATE.testJudge[v.no]; });
+    if (!all) return;
+    var wrong = items.filter(function (v) { return STATE.testJudge[v.no] === 'x'; }).map(function (v) { return v.no; });
+    if (!wrong.length) {
+      toast('전부 확인했습니다. 틀린 단어가 없습니다.');
+      return;
+    }
+    var box = $('retryBox');
+    box.innerHTML = '';
+    var rb = el('div', 'retry-box');
+    rb.appendChild(el('b', '', '몰라요 ' + wrong.length + '개 · 한 번 더'));
+    rb.appendChild(el('div', '', '지금 다시 보고, 외운 단어는 «외움»에 남겨 둡니다.'));
+    var row = el('div', 'row');
+    var go = el('button', 'ghost-btn on', '틀린 단어 ' + wrong.length + '개 다시 보기');
+    go.type = 'button';
+    go.addEventListener('click', function () {
+      STATE.retryOnly = wrong.slice();
+      STATE.testJudge = {};
+      renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+    });
+    row.appendChild(go);
+    rb.appendChild(row);
+    box.appendChild(rb);
+  }
+
+  function toggleRevealAll() {
+    STATE.revealAll = !STATE.revealAll;
+    $('revealAllBtn').textContent = STATE.revealAll ? '전체 뜻 가리기' : '전체 뜻 보기';
+    drawCards(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  /* ---------- 시작 ---------- */
+  window.addEventListener('load', function () {
+    initGsi();
+    var saved = null;
+    try { saved = sessionStorage.getItem('sdl_id_token'); } catch (e) {}
+    if (saved) {
+      STATE.token = saved;
+      showLoading();
+      requestRoom(saved);
+    }
+  });
+</script>
+</body>
+</html>
