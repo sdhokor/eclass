@@ -745,7 +745,7 @@
       <div class="pv-track" id="tryTrack" style="display:none;">
         <span id="tryNow">0:00</span>
         <span class="tb"><i id="tryBar"></i></span>
-        <span>1:00</span>
+        <span>미리듣기 1:00</span>
       </div>
       <div class="pv-cut" id="tryCut">
         <b>수강생 로그인 후 전체 오디오를 들을 수 있습니다</b>
@@ -1022,7 +1022,7 @@
       var d = au.duration;
       if (isFinite(d) && d > 0) {
         var pd = document.querySelector('#tryAudioPanel .pd');
-        if (pd) pd.textContent = '앞 1분이 지나면 재생이 멈춥니다. 전체는 약 ' + Math.floor(d / 60) + '분 ' + Math.round(d % 60) + '초입니다.';
+        if (pd) pd.textContent = '앞 1분이 지나면 재생이 멈춥니다. 전체는 약 ' + Math.floor(d / 60) + '분 ' + Math.floor(d % 60) + '초입니다.';
       }
     });
     au.addEventListener('timeupdate', function () {
@@ -1103,7 +1103,8 @@
         var ok = TRY_STATE.answered[qi] === it.ans;
         var res = el('div', 'pq-res ' + (ok ? 'ok' : 'no'));
         res.appendChild(el('b', '', ok ? '정답입니다.' : '정답은 ' + CIRCLED[it.ans] + ' ' + it.opts[it.ans] + '입니다.'));
-        res.appendChild(el('div', '', it.h + (it.note ? ' · ' + it.note : '')));
+        res.appendChild(el('div', '', '뜻 · ' + it.opts[it.ans] + (it.note ? ' · ' + it.note : '')));
+        res.appendChild(el('div', '', '어원 · ' + it.h));
         if (it.ex) res.appendChild(el('div', '', '예문 · ' + it.ex));
         card.appendChild(res);
       }
