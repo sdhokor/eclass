@@ -1731,6 +1731,12 @@
 
   function isOverallRow(kind) { return String(kind || '').indexOf('종합') >= 0; }
 
+  /* 종합 스코어 표기 — 이 스코어는 소수 첫째 자리까지 쓰는 값이라 78 → 78.0 으로 맞춘다 */
+  function fmtScore(v) {
+    if (v === null || v === undefined || v === '' || isNaN(Number(v))) return '—';
+    return Number(v).toFixed(1);
+  }
+
   /* 연간 종합 스코어 + 분기 스코어 카드 */
   function buildTotalScore(rows) {
     var wrap = el('div', 'total-score');
@@ -1743,7 +1749,7 @@
     });
     wrap.appendChild(el('div', 'ts-k', '종합 스코어'));
     var v = el('div', 'ts-v');
-    v.appendChild(document.createTextNode(annual && annual.scoreNum !== null && annual.scoreNum !== undefined ? String(annual.scoreNum) : '—'));
+    v.appendChild(document.createTextNode(annual ? fmtScore(annual.scoreNum) : '—'));
     v.appendChild(el('small', '', '점'));
     wrap.appendChild(v);
     wrap.appendChild(el('div', 'ts-s', annual ? ((annual.exam ? annual.exam + ' · ' : '') + (annual.comment || '')) : '연간 종합 스코어가 아직 등록되지 않았습니다.'));
@@ -1754,7 +1760,7 @@
       var ongoing = /진행/.test(String(r.comment || ''));
       var d = el('div', 'q' + (ongoing ? ' prog' : ''));
       d.appendChild(el('div', 'lbl', q + '분기' + (ongoing ? ' 진행' : '')));
-      d.appendChild(el('div', 'num', r.scoreNum !== null && r.scoreNum !== undefined ? String(r.scoreNum) : '—'));
+      d.appendChild(el('div', 'num', fmtScore(r.scoreNum)));
       var bar = el('div', 'qbar');
       var i = document.createElement('i');
       i.style.width = Math.max(2, Math.min(100, Number(r.scoreNum) || 0)) + '%';
