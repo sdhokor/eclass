@@ -153,6 +153,10 @@
 
   /* 좁은 화면 성적표 — 다섯 칸이 짜부라지지 않게 */
   @media (max-width: 899px) {
+    header { padding: 8px 12px; gap: 6px; }
+    .brand-div, .brand-eclass { display: none; }
+    .brand-logo { height: 24px; }
+    .user-pill { max-width: 168px; }
     .gtable { font-size: 11.5px; }
     .gtable th { font-size: 10px; padding: 7px 5px; letter-spacing: -0.2px; }
     .gtable td { padding: 8px 5px; }
@@ -885,7 +889,12 @@
     $('errorBox').style.display = 'none';
     $('tabBar').classList.add('on');
     $('tabMileage').classList.toggle('hide', !isAdmin);
-    $('pill').textContent = isAdmin ? ((st.name || '관리자') + ' · 전체 열람') : ((st.name || '수강생') + ' · ' + (st.cls || ''));
+    var narrow = window.innerWidth < 900;
+    if (isAdmin) {
+      $('pill').textContent = narrow ? ((st.name || '관리자') + ' 선생님') : ((st.name || '관리자') + ' · 전체 열람');
+    } else {
+      $('pill').textContent = narrow ? ((st.name || '수강생') + ' 학생') : ((st.name || '수강생') + ' · ' + (st.cls || ''));
+    }
     $('pill').classList.remove('ghost');
     $('stuName').textContent = isAdmin ? ((st.name || '관리자') + ' 선생님') : ((st.name || '수강생') + ' 학생');
     var scope;
