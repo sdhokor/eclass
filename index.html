@@ -354,6 +354,128 @@
   .error-box b { display: block; margin-bottom: 6px; font-size: 15px; }
   .error-box button { margin-top: 12px; padding: 9px 15px; border-radius: 8px; border: 1px solid #F3D2C6; background: #fff; color: #8A3A1C; font-weight: 700; cursor: pointer; font-size: 13px; }
 
+  /* ===================== 로그인 전 맛보기 ===================== */
+  .try-sec { margin-top: 34px; }
+  .try-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .try-card {
+    background: var(--card); border: 1px solid #EDE2D2; border-radius: 16px; padding: 15px 16px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .try-top { display: flex; align-items: center; gap: 10px; }
+  .try-top .f-ico { width: 32px; height: 32px; font-size: 16px; }
+  .try-title { font-size: 14px; letter-spacing: -0.3px; font-weight: 800; }
+  .try-badge {
+    margin-left: auto; font-size: 11px; font-weight: 800; color: #8A5620;
+    background: #FFF3DF; border: 1px solid #F3E3C8; border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+  }
+  .try-card p { font-size: 12px; color: #6B655C; line-height: 1.6; }
+  .try-btn {
+    margin-top: 2px; width: 100%; padding: 10px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--terra); background: #fff; color: var(--terra); font-size: 13px; font-weight: 800;
+  }
+  .try-btn.on { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .try-panel { display: none; margin-top: 12px; background: var(--card); border: 1px solid #EDE2D2; border-radius: 16px; padding: 16px; }
+  .try-panel.on { display: block; }
+  .try-panel h5 { font-size: 13.5px; letter-spacing: -0.2px; margin-bottom: 4px; }
+  .try-panel .pd { font-size: 12px; color: var(--sub); line-height: 1.6; }
+  .pv-audio { margin-top: 12px; }
+  .pv-audio audio { width: 100%; height: 42px; }
+  .pv-track { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .pv-track .tb { flex: 1; height: 6px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+  .pv-track .tb i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--amber), var(--terra)); }
+  .pv-cut {
+    display: none; margin-top: 12px; background: #FFF6E8; border: 1px solid #F2DEBE; border-radius: 12px;
+    padding: 12px 13px; font-size: 12.5px; color: #7A5A1E; line-height: 1.65;
+  }
+  .pv-cut.on { display: block; }
+  .pv-cut b { display: block; color: #6B4A10; margin-bottom: 3px; font-size: 13px; }
+  .pv-cut button { margin-top: 9px; border: 0; background: var(--ink); color: #fff; border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .pq-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .pq-prog { font-size: 12px; font-weight: 800; color: var(--sub); white-space: nowrap; }
+  .pq-item { border: 1px solid var(--line); border-radius: 13px; padding: 13px 14px; margin-bottom: 10px; background: #fff; }
+  .pq-word { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+  .pq-hanja { font-size: 11.5px; color: var(--sub); margin: 2px 0 10px; }
+  .pq-opts { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .pq-opt {
+    text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); font-size: 13px; cursor: pointer; line-height: 1.45;
+  }
+  .pq-opt.sel { border-color: var(--terra); background: #FFF4EE; }
+  .pq-opt.ok { border-color: var(--green); background: #EAF6F0; color: #1F5C42; font-weight: 700; }
+  .pq-opt.no { border-color: var(--terra); background: #FFF3EE; color: #8A3A1C; }
+  .pq-opt:disabled { cursor: default; }
+  .pq-res { margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.65; }
+  .pq-res.ok { background: #EAF6F0; }
+  .pq-res.no { background: #FFF3EE; }
+  .pq-res b { display: block; font-size: 12px; margin-bottom: 2px; }
+  .pq-res.ok b { color: var(--green); }
+  .pq-res.no b { color: var(--terra); }
+  .pq-sum { border-radius: 13px; padding: 14px 15px; margin-top: 4px; font-size: 13px; line-height: 1.7; border: 1px solid #EDE2D2; background: #FCF7EF; }
+  .pq-sum b { font-size: 15px; display: block; margin-bottom: 4px; }
+  .pq-sum div { font-size: 12.5px; color: #6B655C; }
+  .pq-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .pq-btns button { flex: 1 1 130px; padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .pq-btns .go { border: 0; background: var(--terra); color: #fff; }
+  .pq-btns .go:disabled { background: var(--sand); cursor: default; }
+  .pq-btns .again { border: 1px solid var(--line); background: #fff; color: var(--sub); }
+
+  /* ===================== 성적 탭 · 나의 취약점 ===================== */
+  .weak { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: 14px; padding: 16px 16px 18px; margin-bottom: 18px; }
+  .weak-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .weak-head h3 { font-size: 16px; letter-spacing: -0.3px; }
+  .weak-head span { font-size: 11.5px; color: var(--sub); }
+  .weak-sub { font-size: 12px; color: var(--sub); line-height: 1.6; }
+  .weak-empty { margin-top: 12px; background: #FCF7EF; border: 1px dashed #E7D6B8; border-radius: 12px; padding: 14px 15px; }
+  .weak-empty b { display: block; font-size: 13.5px; color: #6B4A10; margin-bottom: 5px; }
+  .weak-empty p { font-size: 12.5px; color: #7A7368; line-height: 1.65; }
+  .weak-empty ul { margin: 9px 0 0 17px; }
+  .weak-empty li { font-size: 12.5px; color: #6B655C; line-height: 1.75; }
+  .slot-legend { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
+  .slot-legend .sl { font-size: 11px; font-weight: 700; color: #8A7A62; background: var(--soft); border-radius: 999px; padding: 3px 9px; }
+  .weak-sec { margin-top: 18px; }
+  .weak-sec h4 { font-size: 13px; color: var(--ink); margin-bottom: 9px; letter-spacing: -0.2px; }
+  .weak-sec h4 span { font-size: 11.5px; color: var(--sub); font-weight: 600; }
+  .top3 { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .top3-row { display: flex; align-items: center; gap: 9px; background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 11px; padding: 10px 12px; }
+  .top3-no { width: 20px; height: 20px; border-radius: 6px; background: var(--terra); color: #fff; font-size: 11px; font-weight: 800; display: inline-grid; place-items: center; flex: 0 0 auto; }
+  .top3-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; min-width: 50px; }
+  .top3-bar { flex: 1; display: block; height: 6px; border-radius: 999px; background: #EFE5D4; overflow: hidden; }
+  .top3-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--amber), var(--terra)); }
+  .top3-cnt { font-size: 11.5px; font-weight: 800; color: var(--sub); white-space: nowrap; }
+  .area-row { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .area-row:last-child { border-bottom: 0; }
+  .area-row .an { font-weight: 700; letter-spacing: -0.2px; }
+  .area-row .aw { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--terra); white-space: nowrap; }
+  .wq-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .wq { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: #fff; }
+  .wq-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
+  .wq-name { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; }
+  .wq-killer { font-size: 10.5px; font-weight: 800; color: #8A3A1C; background: #FFE9DF; border: 1px solid #F6CDBC; border-radius: 999px; padding: 2px 8px; }
+  .wq-mid { font-size: 12.5px; color: var(--sub); }
+  .wq-mid .my { color: #B0451F; font-weight: 700; }
+  .wq-mid .an { color: var(--green); font-weight: 700; }
+  .wq-slot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .wq-slot .sl { font-size: 11px; font-weight: 800; color: #8A5620; background: #FFF3DF; border-radius: 999px; padding: 2px 9px; }
+  .wq-slot .md { font-size: 11px; font-weight: 700; color: var(--blue); }
+  .wq-slot .ch { font-size: 11.5px; color: var(--sub); }
+  .weak-foot { margin-top: 12px; font-size: 11px; color: #A79E90; }
+
+  /* ===================== 종합 스코어 ===================== */
+  .total-score { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; margin-bottom: 14px; }
+  .total-score .ts-k { font-size: 11.5px; font-weight: 800; color: #8A5620; letter-spacing: 0.2px; }
+  .total-score .ts-v { font-size: 34px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.15; margin-top: 3px; }
+  .total-score .ts-v small { font-size: 13px; font-weight: 700; color: var(--sub); margin-left: 3px; }
+  .total-score .ts-s { font-size: 11.5px; color: var(--sub); margin-top: 3px; line-height: 1.55; }
+  .ts-q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 13px; }
+  .ts-q .q { background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 10px; padding: 8px 8px 9px; }
+  .ts-q .q .lbl { font-size: 10px; font-weight: 800; color: var(--sub); letter-spacing: -0.2px; }
+  .ts-q .q .num { font-size: 15px; font-weight: 800; letter-spacing: -0.4px; margin-top: 1px; }
+  .ts-q .q .qbar { height: 4px; border-radius: 999px; background: #EDE2D2; margin-top: 6px; overflow: hidden; }
+  .ts-q .q .qbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--amber), var(--terra)); }
+  .ts-q .q .wk { font-size: 9px; color: #A79E90; margin-top: 4px; }
+  .ts-q .q.prog { border-style: dashed; }
+  .kind.total { background: #FFF2E4; color: #8A5620; }
+
   /* ===================== 데스크톱 · PC 와이드 (≥ 900px) ===================== */
   /* 900px 미만(모바일)은 위 기본 스타일을 그대로 씁니다. */
   @media (min-width: 900px) {
@@ -505,6 +627,46 @@
     /* 영상 재생 */
     .player { max-width: 1120px; }
     .player-head .pt { font-size: 15px; }
+
+    /* 로그인 전 맛보기 */
+    .try-sec { margin-top: 46px; }
+    .try-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .try-card { padding: 18px 20px; border-radius: 18px; gap: 10px; }
+    .try-top .f-ico { width: 38px; height: 38px; font-size: 18px; }
+    .try-title { font-size: 15px; }
+    .try-card p { font-size: 12.5px; }
+    .try-btn { padding: 11px; font-size: 13.5px; }
+    .try-panel { padding: 20px 22px; border-radius: 18px; }
+    .try-panel h5 { font-size: 15px; }
+    .try-panel .pd { font-size: 12.5px; }
+    .pv-audio audio { height: 46px; }
+    .pq-item { padding: 15px 17px; }
+    .pq-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pq-word { font-size: 17px; }
+    .pq-btns button { flex: 0 1 190px; padding: 11px; font-size: 13px; }
+
+    /* 성적 탭 취약점 */
+    .weak { padding: 20px 22px 22px; }
+    .weak-head h3 { font-size: 18px; }
+    .weak-sub { font-size: 12.5px; }
+    .top3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .top3-row { display: block; padding: 13px 15px; }
+    .top3-row .top3-no { margin-right: 7px; vertical-align: 1px; }
+    .top3-name { display: inline; font-size: 14.5px; }
+    .top3-bar { margin-top: 9px; }
+    .top3-cnt { display: block; margin-top: 6px; }
+    .wq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .area-row { font-size: 13.5px; }
+    .weak-sec h4 { font-size: 14px; }
+
+    /* 종합 스코어 */
+    .total-score { padding: 18px 20px 20px; }
+    .total-score .ts-v { font-size: 42px; }
+    .ts-q { gap: 9px; }
+    .ts-q .q { padding: 10px 11px 11px; }
+    .ts-q .q .lbl { font-size: 11px; }
+    .ts-q .q .num { font-size: 17px; }
+    .ts-q .q .wk { font-size: 10px; }
   }
 </style>
 </head>
@@ -533,8 +695,8 @@
       <span class="eyebrow"><i></i>대일외고 국어 · 신동호국어연구소</span>
       <h1>학생의 시선이<br /><span class="hl">출제자의 눈</span>이 될 때까지</h1>
       <p class="lead"><b>수업이 끝난 뒤에도 이어지는</b><span>나만의 국어 학습 공간, 신동호국어 e클래스</span></p>
-      <p class="sub">매주 10분 복습 오디오부터 리트머스 성적 추이, 모바일 어휘 테스트, 익명 질의응답까지 한곳에서 이어집니다.</p>
-      <div class="hero-meta"><span>대일외고 42·43기</span><span>매주 업데이트</span><span>휴대폰에서 바로 복습</span></div>
+      <p class="sub">매주 오디오 리뷰부터 리트머스 성적 추이, 모바일 어휘 테스트, 익명 질의응답까지 한곳에서 이어집니다.</p>
+      <div class="hero-meta"><span>대일외고 42·43·44기</span><span>매주 업데이트</span><span>휴대폰에서 바로 복습</span></div>
     </section>
 
     <section class="login-card" id="loginBox">
@@ -550,6 +712,65 @@
     </section>
   </div>
 
+  <section class="try-sec" id="trySection">
+    <div class="feat-head">
+      <h3>로그인 전에 먼저 체험해 보세요</h3>
+      <p>가입 없이 오디오 리뷰 1분 · 고전어휘 5문항</p>
+    </div>
+    <div class="try-grid">
+      <article class="try-card">
+        <div class="try-top">
+          <div class="f-ico">🎧</div>
+          <span class="try-title">오디오 리뷰 맛보기</span>
+          <span class="try-badge">1분 미리듣기</span>
+        </div>
+        <p>1주차 리뷰 앞 1분만 들려 드립니다. 1분이 지나면 재생이 멈추고, 전체는 수강생 로그인 후 이어집니다.</p>
+        <button class="try-btn" id="tryAudioBtn" type="button" onclick="toggleTryAudio()">1분 들어보기</button>
+      </article>
+      <article class="try-card">
+        <div class="try-top">
+          <div class="f-ico">📖</div>
+          <span class="try-title">모바일 어휘 테스트 맛보기</span>
+          <span class="try-badge">5문항</span>
+        </div>
+        <p>고전어휘 대표 5문항을 바로 풀고 채점·해설까지 확인합니다. 여기서 폰 기록은 저장되지 않습니다.</p>
+        <button class="try-btn" id="tryVocabBtn" type="button" onclick="toggleTryVocab()">5문항 풀어보기</button>
+      </article>
+    </div>
+
+    <div class="try-panel" id="tryAudioPanel">
+      <h5>오디오 리뷰 맛보기 · 1주차</h5>
+      <p class="pd">앞 1분이 지나면 재생이 멈춥니다.</p>
+      <div class="pv-audio" id="tryAudioBody"></div>
+      <div class="pv-track" id="tryTrack" style="display:none;">
+        <span id="tryNow">0:00</span>
+        <span class="tb"><i id="tryBar"></i></span>
+        <span>1:00</span>
+      </div>
+      <div class="pv-cut" id="tryCut">
+        <b>수강생 로그인 후 전체 오디오를 들을 수 있습니다</b>
+        1분 미리듣기가 끝났습니다. 로그인하면 1주차 리뷰 전체와 지난 주차 오디오가 열립니다.
+        <button type="button" onclick="scrollToLogin()">수강생 로그인</button>
+      </div>
+    </div>
+
+    <div class="try-panel" id="tryVocabPanel">
+      <div class="pq-head">
+        <div>
+          <h5>모바일 어휘 테스트 맛보기</h5>
+          <p class="pd">어휘지 1주차 고전어휘에서 5문항을 냅니다. 답을 고르고 채점하면 해설이 바로 나옵니다.</p>
+        </div>
+        <span class="pq-prog" id="pqProg">0 / 5 선택</span>
+      </div>
+      <div id="pqList"></div>
+      <div id="pqSum"></div>
+      <div class="pq-btns">
+        <button class="go" id="pqGradeBtn" type="button" onclick="gradeTryVocab()" disabled>채점하기</button>
+        <button class="again" type="button" onclick="resetTryVocab()">다시 풀기</button>
+      </div>
+    </div>
+  </section>
+
   <section class="features">
     <div class="feat-head">
       <h3>수업 밖 학습을 붙잡는 네 가지</h3>
@@ -558,7 +779,7 @@
     <div class="feat-grid">
       <article class="feat">
         <div class="f-ico">🎧</div>
-        <div><h4>10분 복습 오디오</h4><p>이동 중·취침 전 강사 목소리로 핵심 요약 복습</p></div>
+        <div><h4>오디오 리뷰</h4><p>이동 중·취침 전 강사 목소리로 핵심 요약 복습</p></div>
       </article>
       <article class="feat">
         <div class="f-ico">📊</div>
@@ -605,14 +826,14 @@
       <span id="videoCount">0강</span>
     </div>
     <div class="grid" id="videoGrid"></div>
-    <div class="empty" id="videoEmpty" style="display:none;">지금은 열린 영상이 없어요. 복습 오디오는 🔁 복습 탭에서 바로 들을 수 있습니다.</div>
+    <div class="empty" id="videoEmpty" style="display:none;">지금은 열린 영상이 없어요. 오디오 리뷰는 🔁 복습 탭에서 바로 들을 수 있습니다.</div>
   </section>
 
   <section class="pane" id="pane-review">
     <div class="review-grid">
       <div class="review-col review-audio">
         <div class="sec-title" style="margin-top:2px;">
-          <h3>🎧 핵심 복습 오디오</h3>
+          <h3>🎧 오디오 리뷰</h3>
           <span id="audioNote">수강생 전원 · 주차 제한 없음</span>
         </div>
         <div id="audioList"></div>
@@ -631,6 +852,7 @@
   </section>
 
   <section class="pane" id="pane-grade">
+    <div id="weakReport"></div>
     <div class="grade-grid" id="gradeGrid">
       <div class="grade-left" id="gradeHead"></div>
       <div class="grade-right">
@@ -748,6 +970,187 @@
     return e;
   }
 
+  /* ---------- 로그인 전 맛보기 (Opening Preview Mode) ---------- */
+  var TRY_CAP = 60;                 // 오디오 리뷰 미리듣기 길이(초)
+  var TRY_AUDIO_SRC = 'audio/week1-review.mp3';
+  var TRY_STATE = { built: false, answered: {}, graded: false };
+
+  /* 어휘지 1주차 고전어휘에서 골라 낸 5문항 (표제어 · 한자어원 · 뜻 · 예문은 어휘지 값 그대로) */
+  var TRY_QUIZ = [
+    { w: '제도(制度)', h: '억제할 제 · 법도 도', ans: 1, opts: ['헛된 일', '격식', '황제', '석양'], ex: '' },
+    { w: '허사(虛事)', h: '빌 허 · 일 사', ans: 2, opts: ['석양', '흰머리', '헛된 일', '격식'], ex: '' },
+    { w: '백발(白髮)', h: '흰 백 · 터럭 발', ans: 3, opts: ['푸른 버들', '저녁', '아주 넓은 넓이', '흰머리'], note: '늙음을 나타내며 홍안(紅顔)과 대비됩니다', ex: '외로운 신하가 임금 곁을 떠나매 백발이 많기도 많구나 — 정철, 「관동별곡」' },
+    { w: '만경(萬頃)', h: '일만 만 · 이랑 경', ans: 0, opts: ['아주 넓은 넓이', '옛 그대로', '해', '푸른 버들'], note: "직역하면 '만 이랑'. 만경창파(萬頃蒼波)는 끝없이 넓은 바다", ex: '진홍 대단 여러 필을 물 위에 펼친 듯 만경창파가 일시에 붉어 — 의유당, 「동명일기」' },
+    { w: '천자(天子)', h: '하늘 천 · 아들 자', ans: 1, opts: ['주인', '황제', '헛된 일', '석양'], ex: '' }
+  ];
+  var CIRCLED = ['①', '②', '③', '④', '⑤'];
+
+  function toggleTryAudio() {
+    var p = $('tryAudioPanel');
+    if (p.classList.contains('on')) { closeTryAudio(); return; }
+    hideTryVocab();
+    p.classList.add('on');
+    $('tryAudioBtn').classList.add('on');
+    $('tryAudioBtn').textContent = '맛보기 접기';
+    if (!TRY_STATE.built) buildTryAudio();
+  }
+
+  function closeTryAudio() {
+    $('tryAudioPanel').classList.remove('on');
+    $('tryAudioBtn').classList.remove('on');
+    $('tryAudioBtn').textContent = '1분 들어보기';
+    stopTryAudio();
+  }
+
+  function stopTryAudio() {
+    var au = $('tryAudio');
+    if (au) { try { au.pause(); } catch (e) {} }
+  }
+
+  function buildTryAudio() {
+    var body = $('tryAudioBody');
+    body.innerHTML = '';
+    var au = document.createElement('audio');
+    au.id = 'tryAudio';
+    au.controls = true;
+    au.preload = 'metadata';
+    au.src = TRY_AUDIO_SRC;
+    body.appendChild(au);
+    TRY_STATE.built = true;
+    $('tryTrack').style.display = 'flex';
+    au.addEventListener('loadedmetadata', function () {
+      var d = au.duration;
+      if (isFinite(d) && d > 0) {
+        var pd = document.querySelector('#tryAudioPanel .pd');
+        if (pd) pd.textContent = '앞 1분이 지나면 재생이 멈춥니다. 전체는 약 ' + Math.floor(d / 60) + '분 ' + Math.round(d % 60) + '초입니다.';
+      }
+    });
+    au.addEventListener('timeupdate', function () {
+      if (au.currentTime >= TRY_CAP) {
+        try { au.pause(); } catch (e) {}
+        try { au.currentTime = TRY_CAP; } catch (e) {}
+        showTryCut();
+      }
+      drawTryTrack(au);
+    });
+    au.addEventListener('seeking', function () {
+      if (au.currentTime > TRY_CAP) {
+        try { au.currentTime = TRY_CAP; } catch (e) {}
+        showTryCut();
+      }
+      drawTryTrack(au);
+    });
+    au.addEventListener('ended', showTryCut);
+  }
+
+  function drawTryTrack(au) {
+    var t = Math.min(au.currentTime || 0, TRY_CAP);
+    var bar = $('tryBar');
+    if (bar) bar.style.width = Math.round((t / TRY_CAP) * 100) + '%';
+    var now = $('tryNow');
+    if (now) now.textContent = Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2);
+  }
+
+  function showTryCut() { $('tryCut').classList.add('on'); }
+
+  function scrollToLogin() {
+    $('tryCut').classList.remove('on');
+    var box = $('loginBox');
+    if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function hideTryVocab() {
+    $('tryVocabPanel').classList.remove('on');
+    $('tryVocabBtn').classList.remove('on');
+    $('tryVocabBtn').textContent = '5문항 풀어보기';
+  }
+
+  function toggleTryVocab() {
+    var p = $('tryVocabPanel');
+    if (p.classList.contains('on')) { hideTryVocab(); return; }
+    closeTryAudio();
+    p.classList.add('on');
+    $('tryVocabBtn').classList.add('on');
+    $('tryVocabBtn').textContent = '맛보기 접기';
+    if (!$('pqList').children.length) drawTryVocab();
+  }
+
+  function drawTryVocab() {
+    var box = $('pqList');
+    box.innerHTML = '';
+    TRY_QUIZ.forEach(function (it, qi) {
+      var card = el('div', 'pq-item');
+      card.appendChild(el('div', 'pq-word', (qi + 1) + '. ' + it.w));
+      card.appendChild(el('div', 'pq-hanja', it.h));
+      var opts = el('div', 'pq-opts');
+      it.opts.forEach(function (o, oi) {
+        var picked = TRY_STATE.answered[qi] === oi;
+        var b = el('button', 'pq-opt', CIRCLED[oi] + ' ' + o);
+        b.type = 'button';
+        if (picked) b.classList.add('sel');
+        if (TRY_STATE.graded && oi === it.ans) b.classList.add('ok');
+        if (TRY_STATE.graded && picked && oi !== it.ans) b.classList.add('no');
+        b.disabled = TRY_STATE.graded;
+        b.addEventListener('click', function () {
+          if (TRY_STATE.graded) return;
+          TRY_STATE.answered[qi] = oi;
+          drawTryVocab();
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      if (TRY_STATE.graded) {
+        var ok = TRY_STATE.answered[qi] === it.ans;
+        var res = el('div', 'pq-res ' + (ok ? 'ok' : 'no'));
+        res.appendChild(el('b', '', ok ? '정답입니다.' : '정답은 ' + CIRCLED[it.ans] + ' ' + it.opts[it.ans] + '입니다.'));
+        res.appendChild(el('div', '', it.h + (it.note ? ' · ' + it.note : '')));
+        if (it.ex) res.appendChild(el('div', '', '예문 · ' + it.ex));
+        card.appendChild(res);
+      }
+      box.appendChild(card);
+    });
+    updatePqProg();
+  }
+
+  function tryScore() {
+    var s = 0;
+    TRY_QUIZ.forEach(function (it, qi) { if (TRY_STATE.answered[qi] === it.ans) s++; });
+    return s;
+  }
+
+  function updatePqProg() {
+    var n = Object.keys(TRY_STATE.answered).length;
+    $('pqProg').textContent = TRY_STATE.graded
+      ? ('채점 완료 · ' + tryScore() + ' / ' + TRY_QUIZ.length + ' 정답')
+      : (n + ' / ' + TRY_QUIZ.length + ' 선택');
+    var btn = $('pqGradeBtn');
+    btn.disabled = TRY_STATE.graded || n < TRY_QUIZ.length;
+    btn.textContent = TRY_STATE.graded ? '채점 완료' : '채점하기';
+  }
+
+  function gradeTryVocab() {
+    if (Object.keys(TRY_STATE.answered).length < TRY_QUIZ.length) { toast('5문항 모두 답을 골라 주세요.'); return; }
+    TRY_STATE.graded = true;
+    drawTryVocab();
+    var s = tryScore();
+    var sum = $('pqSum');
+    sum.innerHTML = '';
+    var box = el('div', 'pq-sum');
+    box.appendChild(el('b', '', TRY_QUIZ.length + '문항 중 ' + s + '문항 정답'));
+    box.appendChild(el('div', '', s === TRY_QUIZ.length
+      ? '전부 맞혔습니다. 실제 어휘 테스트는 주차마다 20문항입니다.'
+      : '틀린 문항의 한자 어원과 예문을 다시 읽어 보세요. 실제 어휘 테스트는 주차마다 20문항입니다.'));
+    box.appendChild(el('div', '', '여기서 푼 기록은 저장되지 않습니다. 로그인하면 내 주차 어휘와 오답 재시험이 열립니다.'));
+    sum.appendChild(box);
+  }
+
+  function resetTryVocab() {
+    TRY_STATE.answered = {};
+    TRY_STATE.graded = false;
+    $('pqSum').innerHTML = '';
+    drawTryVocab();
+  }
+
   /* ---------- 구글 로그인 ---------- */
   function initGsi() {
     if (!(window.google && google.accounts && google.accounts.id)) {
@@ -777,6 +1180,7 @@
   }
 
   function showLoading() {
+    stopTryAudio();
     document.body.classList.remove('is-opening');
     $('loginBox').style.display = 'none';
     $('errorBox').style.display = 'none';
@@ -878,6 +1282,7 @@
 
   /* ---------- 화면 그리기 ---------- */
   function renderRoom(data) {
+    stopTryAudio();
     STATE.data = data;
     var st = data.student || {};
     var isAdmin = !!(data.admin || st.admin);
@@ -1007,6 +1412,7 @@
       questions: questions,
       grades: mine,
       ox: ox,
+      weakness: null,
       mileage: { rank: [], mine: myMile, count: list.length || 1 },
       books: src.books,
       rule: src.rule,
@@ -1038,14 +1444,14 @@
     var box = $('audioList');
     box.innerHTML = '';
     if (!list.length) {
-      box.innerHTML = '<div class="empty">이번 주 복습 오디오는 아직 올라오지 않았습니다.</div>';
+      box.innerHTML = '<div class="empty">이번 주 오디오 리뷰는 아직 올라오지 않았습니다.</div>';
       return;
     }
     list.forEach(function (a) {
       var d = el('div', 'audio');
       var head = el('div', 'ah');
       if (a.week) head.appendChild(el('span', 'wk', a.week + '주차'));
-      head.appendChild(el('span', 'at', (STATE.isAdmin && a.cls ? a.cls + ' · ' : '') + (a.title || '복습 오디오')));
+      head.appendChild(el('span', 'at', (STATE.isAdmin && a.cls ? a.cls + ' · ' : '') + (a.title || '오디오 리뷰')));
       d.appendChild(head);
       if (a.desc) d.appendChild(el('div', 'ad', a.desc));
       var au = document.createElement('audio');
@@ -1319,7 +1725,159 @@
   function gradeKindCls(kind) {
     if (kind.indexOf('리트머스') >= 0) return 'kind lit';
     if (kind.indexOf('과제') >= 0) return 'kind task';
+    if (kind.indexOf('종합') >= 0) return 'kind total';
     return 'kind';
+  }
+
+  function isOverallRow(kind) { return String(kind || '').indexOf('종합') >= 0; }
+
+  /* 연간 종합 스코어 + 분기 스코어 카드 */
+  function buildTotalScore(rows) {
+    var wrap = el('div', 'total-score');
+    var annual = null;
+    var quarters = {};
+    rows.forEach(function (r) {
+      var m = String(r.exam || '').match(/([1-4])\s*분기/);
+      if (m) { quarters[parseInt(m[1], 10)] = r; return; }
+      if (!annual) annual = r;
+    });
+    wrap.appendChild(el('div', 'ts-k', '종합 스코어'));
+    var v = el('div', 'ts-v');
+    v.appendChild(document.createTextNode(annual && annual.scoreNum !== null && annual.scoreNum !== undefined ? String(annual.scoreNum) : '—'));
+    v.appendChild(el('small', '', '점'));
+    wrap.appendChild(v);
+    wrap.appendChild(el('div', 'ts-s', annual ? ((annual.exam ? annual.exam + ' · ' : '') + (annual.comment || '')) : '연간 종합 스코어가 아직 등록되지 않았습니다.'));
+    var grid = el('div', 'ts-q');
+    [1, 2, 3, 4].forEach(function (q) {
+      var r = quarters[q];
+      if (!r) return;
+      var ongoing = /진행/.test(String(r.comment || ''));
+      var d = el('div', 'q' + (ongoing ? ' prog' : ''));
+      d.appendChild(el('div', 'lbl', q + '분기' + (ongoing ? ' 진행' : '')));
+      d.appendChild(el('div', 'num', r.scoreNum !== null && r.scoreNum !== undefined ? String(r.scoreNum) : '—'));
+      var bar = el('div', 'qbar');
+      var i = document.createElement('i');
+      i.style.width = Math.max(2, Math.min(100, Number(r.scoreNum) || 0)) + '%';
+      bar.appendChild(i);
+      d.appendChild(bar);
+      var wkm = String(r.comment || '').match(/유효\s*([0-9]+)\s*주/);
+      d.appendChild(el('div', 'wk', wkm ? ('유효 ' + wkm[1] + '주') : ''));
+      grid.appendChild(d);
+    });
+    if (grid.children.length) wrap.appendChild(grid);
+    return wrap;
+  }
+
+  /* ---------- 나의 취약점 · 놓친 슬롯 (SIMUL X 오답선지 판정) ---------- */
+  var SLOT_NAMES = ['주체', '객체', '원인', '목적', '근거', '방식', '시간', '공간', '강도', '긍부정', '의미'];
+
+  function renderWeakness(w) {
+    var box = $('weakReport');
+    if (!box) return;
+    box.innerHTML = '';
+    if (STATE.isAdmin) return;
+
+    var slots = (w && w.slots) ? w.slots.slice() : [];
+    var areas = (w && w.areas) ? w.areas.slice() : [];
+    var qs = (w && w.questions) ? w.questions.slice() : [];
+
+    var sec = el('section', 'weak');
+    var head = el('div', 'weak-head');
+    head.appendChild(el('h3', '', '🎯 나의 취약점 · 놓친 슬롯'));
+    head.appendChild(el('span', '', qs.length ? ('SIMUL X 오답 ' + qs.length + '문항 분석') : 'SIMUL X 오답선지 판정'));
+    sec.appendChild(head);
+    sec.appendChild(el('p', 'weak-sub', '내가 고른 선지가 정답과 어긋난 자리를 슬롯으로 묶어, 자주 놓치는 함정과 다시 볼 문항을 정리합니다.'));
+
+    if (!slots.length && !areas.length && !qs.length) {
+      var em = el('div', 'weak-empty');
+      em.appendChild(el('b', '', '오답·슬롯 데이터가 등록되면 자동으로 표시됩니다.'));
+      em.appendChild(el('p', '', 'SIMUL X를 제출하면 문항마다 내가 고른 선지와 정답이 어긋난 자리(슬롯)를 판정해 이 자리에 쌓입니다. 아직 이 학생의 문항별·슬롯 데이터가 등록되지 않아 비워 두었습니다.'));
+      var ul = document.createElement('ul');
+      ['자주 놓친 슬롯 TOP 3', '취약 영역 · 문항 유형', '틀린 문항 · 고른 선지 모아보기 (반 최다 오답 배지 포함)'].forEach(function (t) {
+        ul.appendChild(el('li', '', t));
+      });
+      em.appendChild(ul);
+      var lg = el('div', 'slot-legend');
+      SLOT_NAMES.forEach(function (n) { lg.appendChild(el('span', 'sl', n)); });
+      em.appendChild(lg);
+      sec.appendChild(em);
+      box.appendChild(sec);
+      return;
+    }
+
+    if (slots.length) {
+      slots.sort(function (a, b) { return (b.count || 0) - (a.count || 0); });
+      var s1 = el('div', 'weak-sec');
+      var h1 = el('h4', '', '자주 놓친 슬롯 ');
+      h1.appendChild(el('span', '', '상위 3개'));
+      s1.appendChild(h1);
+      var t3 = el('div', 'top3');
+      var top = slots[0].count || 1;
+      slots.slice(0, 3).forEach(function (s, i) {
+        var row = el('div', 'top3-row');
+        row.appendChild(el('span', 'top3-no', String(i + 1)));
+        row.appendChild(el('span', 'top3-name', s.name || '—'));
+        var bar = el('span', 'top3-bar');
+        var bi = document.createElement('i');
+        bi.style.width = Math.round(((s.count || 0) / top) * 100) + '%';
+        bar.appendChild(bi);
+        row.appendChild(bar);
+        row.appendChild(el('span', 'top3-cnt', (s.count || 0) + '회'));
+        t3.appendChild(row);
+      });
+      s1.appendChild(t3);
+      sec.appendChild(s1);
+    }
+
+    if (areas.length) {
+      areas.sort(function (a, b) { return (b.wrong || 0) - (a.wrong || 0); });
+      var s2 = el('div', 'weak-sec');
+      var h2 = el('h4', '', '취약 영역 · 문항 유형 ');
+      h2.appendChild(el('span', '', '오답이 많은 순'));
+      s2.appendChild(h2);
+      areas.slice(0, 6).forEach(function (a) {
+        var row = el('div', 'area-row');
+        row.appendChild(el('span', 'an', (a.area || '') + (a.type ? (a.area ? ' · ' : '') + a.type : '')));
+        row.appendChild(el('span', 'aw', (a.wrong || 0) + '문항'));
+        s2.appendChild(row);
+      });
+      sec.appendChild(s2);
+    }
+
+    if (qs.length) {
+      var s3 = el('div', 'weak-sec');
+      var h3 = el('h4', '', '틀린 문항 · 고른 선지 ');
+      h3.appendChild(el('span', '', '내 답 → 정답 · 슬롯'));
+      s3.appendChild(h3);
+      var list = el('div', 'wq-list');
+      qs.forEach(function (q) {
+        var d = el('div', 'wq');
+        var top2 = el('div', 'wq-top');
+        var label = q.exam || '—';
+        if (q.no && label.indexOf(q.no + '번') < 0) label += ' ' + q.no + '번';
+        top2.appendChild(el('span', 'wq-name', label));
+        if (q.killer) top2.appendChild(el('span', 'wq-killer', '🔥 반 최다 오답'));
+        d.appendChild(top2);
+        var mid = el('div', 'wq-mid');
+        mid.appendChild(el('span', 'my', '내 답 ' + (q.mine || '—')));
+        mid.appendChild(document.createTextNode(' → '));
+        mid.appendChild(el('span', 'an', '정답 ' + (q.ans || '—')));
+        d.appendChild(mid);
+        if (q.slot || q.mode || q.changed) {
+          var sl = el('div', 'wq-slot');
+          if (q.slot) sl.appendChild(el('span', 'sl', q.slot));
+          if (q.mode) sl.appendChild(el('span', 'md', q.mode));
+          if (q.changed) sl.appendChild(el('span', 'ch', q.changed));
+          d.appendChild(sl);
+        }
+        list.appendChild(d);
+      });
+      s3.appendChild(list);
+      sec.appendChild(s3);
+    }
+
+    if (w && w.updated) sec.appendChild(el('div', 'weak-foot', '기준 · ' + w.updated));
+    box.appendChild(sec);
   }
 
   /* 막대 높이 배율: 모바일 1.05px/점, 데스크톱(≥900px)은 CSS --bar-scale */
@@ -1343,6 +1901,7 @@
     if (gg) gg.classList.toggle('solo', !!STATE.isAdmin);
     head.innerHTML = '';
     body.innerHTML = '';
+    renderWeakness(STATE.data ? STATE.data.weakness : null);
     if (!list.length) {
       body.innerHTML = '<div class="empty">아직 등록된 성적이 없습니다. 학원에 문의해 주세요.</div>';
       return;
@@ -1358,12 +1917,14 @@
 
     if (!STATE.isAdmin) {
       var mine = students[0];
-      var lit = mine ? mine.rows.filter(function (r) { return r.kind.indexOf('리트머스') >= 0; }) : [];
+      var overall = mine ? mine.rows.filter(function (r) { return isOverallRow(r.kind); }) : [];
+      var lit = mine ? mine.rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; }) : [];
       var last = lit.length ? lit[lit.length - 1] : null;
       var avgAll = lit.filter(function (r) { return r.avgNum !== null; });
       var avgLast = avgAll.length ? avgAll[avgAll.length - 1] : null;
 
       var cards = el('div', 'score-cards');
+      if (overall.length) head.appendChild(buildTotalScore(overall));
       var c1 = el('div', 'score-card');
       c1.appendChild(el('div', 'k', '최근 리트머스 복테'));
       var v1 = el('div', 'v');
@@ -1436,6 +1997,7 @@
       tbl.appendChild(thead);
       var tb = document.createElement('tbody');
       stu.rows.forEach(function (r) {
+        if (!STATE.isAdmin && isOverallRow(r.kind)) return;   // 종합 스코어는 위 카드에서 보여 준다
         var note = String(r.comment || '').trim();
         var row = document.createElement('tr');
         if (note) row.className = 'has-comment';
