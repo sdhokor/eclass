@@ -47,9 +47,9 @@
   .container { max-width: 880px; margin: 0 auto; padding: 20px 16px 80px; }
 
   /* ===================== 오프닝(로그인) 화면 ===================== */
-  body.opening header { display: none; }
+  body.is-opening header { display: none; }
   .opening { display: none; }
-  body.opening .opening { display: block; }
+  body.is-opening .opening { display: block; }
   .opening {
     position: relative; overflow: hidden;
     padding: 30px 18px 46px;
@@ -500,7 +500,7 @@
   }
 </style>
 </head>
-<body class="opening">
+<body class="is-opening">
 <header>
   <div class="brand">
     <img class="brand-logo" src="assets/logo.png" alt="신동호국어연구소" />
@@ -769,7 +769,7 @@
   }
 
   function showLoading() {
-    document.body.classList.remove('opening');
+    document.body.classList.remove('is-opening');
     $('loginBox').style.display = 'none';
     $('errorBox').style.display = 'none';
     $('tabBar').classList.remove('on');
@@ -783,7 +783,7 @@
     STATE.canPreview = false;
     document.body.classList.remove('student-preview');
     $('previewBtn').classList.remove('show', 'on');
-    document.body.classList.add('opening');
+    document.body.classList.add('is-opening');
     $('loading').style.display = 'none';
     $('errorBox').style.display = 'none';
     $('tabBar').classList.remove('on');
@@ -795,7 +795,7 @@
 
   function showError(title, body) {
     STATE.studentView = false;
-    document.body.classList.remove('student-preview', 'opening');
+    document.body.classList.remove('student-preview', 'is-opening');
     $('loading').style.display = 'none';
     $('loginBox').style.display = 'none';
     $('tabBar').classList.remove('on');
@@ -874,7 +874,7 @@
     var st = data.student || {};
     var isAdmin = !!(data.admin || st.admin);
     STATE.isAdmin = isAdmin;
-    document.body.classList.remove('opening');
+    document.body.classList.remove('is-opening');
     document.body.classList.toggle('student-preview', !!STATE.studentView);
     $('previewBtn').classList.toggle('show', !!STATE.canPreview);
     $('previewBtn').classList.toggle('on', !!STATE.studentView);
