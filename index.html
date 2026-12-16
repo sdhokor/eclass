@@ -1044,7 +1044,7 @@
   }
 
   function fmtDur(sec) {
-    var s = Math.max(0, Math.round(sec));
+    var s = Math.max(0, Math.floor(sec));
     return Math.floor(s / 60) + '분 ' + (s % 60) + '초';
   }
 
