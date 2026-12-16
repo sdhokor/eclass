@@ -691,7 +691,7 @@
 </header>
 
 <div class="preview-notice" id="previewNotice">
-  <span>학생 시점 미리보기 중 <b>(<span id="pvWho">최영진</span> · <span id="pvCls">대일외고 43기</span>)</b></span>
+  <span>학생 시점 미리보기 중 <b>(<span id="pvWho">김대일</span> · <span id="pvCls">대일외고 43기</span>)</b></span>
   <button type="button" onclick="toggleStudentView()">관리자 화면으로 복귀</button>
 </div>
 
@@ -723,17 +723,17 @@
   <section class="try-sec" id="trySection">
     <div class="feat-head">
       <h3>로그인 전에 먼저 체험해 보세요</h3>
-      <p>가입 없이 오디오 리뷰 1분 · 고전어휘 5문항</p>
+      <p>가입 없이 오디오 리뷰 10분 · 고전어휘 5문항</p>
     </div>
     <div class="try-grid">
       <article class="try-card">
         <div class="try-top">
           <div class="f-ico">🎧</div>
           <span class="try-title">오디오 리뷰 맛보기</span>
-          <span class="try-badge">1분 미리듣기</span>
+          <span class="try-badge">10분 미리듣기</span>
         </div>
-        <p>1주차 리뷰 앞 1분만 들려 드립니다. 1분이 지나면 재생이 멈추고, 전체는 수강생 로그인 후 이어집니다.</p>
-        <button class="try-btn" id="tryAudioBtn" type="button" onclick="toggleTryAudio()">1분 들어보기</button>
+        <p>1주차 리뷰 앞 10분만 들려 드립니다. 10분이 지나면 재생이 멈추고, 전체는 수강생 로그인 후 이어집니다.</p>
+        <button class="try-btn" id="tryAudioBtn" type="button" onclick="toggleTryAudio()">10분 들어보기</button>
       </article>
       <article class="try-card">
         <div class="try-top">
@@ -748,16 +748,16 @@
 
     <div class="try-panel" id="tryAudioPanel">
       <h5>오디오 리뷰 맛보기 · 1주차</h5>
-      <p class="pd">앞 1분이 지나면 재생이 멈춥니다.</p>
+      <p class="pd">앞 10분이 지나면 재생이 멈춥니다.</p>
       <div class="pv-audio" id="tryAudioBody"></div>
       <div class="pv-track" id="tryTrack" style="display:none;">
         <span id="tryNow">0:00</span>
         <span class="tb"><i id="tryBar"></i></span>
-        <span>미리듣기 1:00</span>
+        <span>미리듣기 10:00</span>
       </div>
       <div class="pv-cut" id="tryCut">
         <b>수강생 로그인 후 전체 오디오를 들을 수 있습니다</b>
-        1분 미리듣기가 끝났습니다. 로그인하면 1주차 리뷰 전체와 지난 주차 오디오가 열립니다.
+        10분 미리듣기가 끝났습니다. 로그인하면 1주차 리뷰 전체와 지난 주차 오디오가 열립니다.
         <button type="button" onclick="scrollToLogin()">수강생 로그인</button>
       </div>
     </div>
@@ -817,7 +817,7 @@
 
   <nav class="tabs" id="tabBar">
     <button class="tab-btn active" data-tab="class">🎬 강의</button>
-    <button class="tab-btn" data-tab="review">🔁 복습</button>
+    <button class="tab-btn" data-tab="review">🎧 오디오 리뷰</button>
     <button class="tab-btn" data-tab="grade">📊 성적</button>
     <button class="tab-btn" data-tab="vocab">📖 어휘</button>
     <button class="tab-btn" data-tab="qna">💬 질문</button>
@@ -834,7 +834,7 @@
       <span id="videoCount">0강</span>
     </div>
     <div class="grid" id="videoGrid"></div>
-    <div class="empty" id="videoEmpty" style="display:none;">지금은 열린 영상이 없어요. 오디오 리뷰는 🔁 복습 탭에서 바로 들을 수 있습니다.</div>
+    <div class="empty" id="videoEmpty" style="display:none;">지금은 열린 영상이 없어요. 오디오 리뷰는 🎧 오디오 리뷰 탭에서 바로 들을 수 있습니다.</div>
   </section>
 
   <section class="pane" id="pane-review">
@@ -979,7 +979,7 @@
   }
 
   /* ---------- 로그인 전 맛보기 (Opening Preview Mode) ---------- */
-  var TRY_CAP = 60;                 // 오디오 리뷰 미리듣기 길이(초)
+  var TRY_CAP = 600;                // 오디오 리뷰 미리듣기 길이(초) = 10분
   var TRY_AUDIO_SRC = 'audio/week1-review.mp3';
   var TRY_STATE = { built: false, answered: {}, graded: false };
 
@@ -1006,7 +1006,7 @@
   function closeTryAudio() {
     $('tryAudioPanel').classList.remove('on');
     $('tryAudioBtn').classList.remove('on');
-    $('tryAudioBtn').textContent = '1분 들어보기';
+    $('tryAudioBtn').textContent = '10분 들어보기';
     stopTryAudio();
   }
 
@@ -1030,7 +1030,7 @@
       var d = au.duration;
       if (isFinite(d) && d > 0) {
         var pd = document.querySelector('#tryAudioPanel .pd');
-        if (pd) pd.textContent = '앞 1분이 지나면 재생이 멈춥니다. 전체는 약 ' + Math.floor(d / 60) + '분 ' + Math.floor(d % 60) + '초입니다.';
+        if (pd) pd.textContent = '앞 10분이 지나면 재생이 멈춥니다. 전체는 약 ' + Math.floor(d / 60) + '분 ' + Math.floor(d % 60) + '초입니다.';
       }
     });
     au.addEventListener('timeupdate', function () {
@@ -1348,7 +1348,7 @@
   }
 
   /* ---------- 학생 시점 미리보기 (관리자 전용) ---------- */
-  var PREVIEW = { email: 'jjdcau@gmail.com', who: '최영진', cls: '대일외고 43기' };
+  var PREVIEW = { email: 'preview@example.invalid', who: '김대일', cls: '대일외고 43기' };
 
   function toggleStudentView() {
     if (!STATE.canPreview) return;
