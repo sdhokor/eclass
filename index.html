@@ -345,6 +345,26 @@
   .ox-res.no b { color: var(--terra); }
   .ox-summary { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; }
   .ox-summary b { font-size: 15px; }
+  .ox-lock { background: var(--card); border: 1px dashed #E3CDA6; border-radius: 14px; padding: 26px 18px 22px; text-align: center; }
+  .ox-lock-ico { width: 46px; height: 46px; margin: 0 auto 10px; border-radius: 50%; background: #FFF5E1; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .ox-lock b { display: block; font-size: 14.5px; letter-spacing: -0.2px; line-height: 1.5; }
+  .ox-lock p { font-size: 12.5px; color: var(--sub); margin-top: 5px; line-height: 1.6; }
+  .ox-lock .pbar { max-width: 320px; margin: 16px auto 0; }
+  .ox-lock-pct { font-size: 12px; font-weight: 700; color: #A66E00; margin-top: 7px; }
+  .audio-prog { margin-top: 4px; }
+  .audio-prog .ap-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.5px; color: var(--sub); margin-top: 6px; }
+  .audio-prog .ap-pct { font-weight: 800; color: #A66E00; white-space: nowrap; }
+  .audio-prog.done .ap-txt { color: var(--green); font-weight: 700; }
+  .audio-prog.done .ap-pct { color: var(--green); }
+  .audio-prog.done .pbar > i { background: var(--green); }
+  .ox-res .ox-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .ox-pill { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); white-space: nowrap; }
+  .ox-pill.ans { background: var(--soft); }
+  .ox-res.ok .ox-pill.ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .ox-res.no .ox-pill.no { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .ox-why { white-space: pre-wrap; }
+  .ox-btns button:disabled { cursor: default; opacity: 0.45; }
+  .ox-btns button.picked, .ox-btns button.picked:disabled { opacity: 1; background: var(--soft); border-color: var(--ink); color: var(--ink); }
 
   /* 마일리지 */
   .mile-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 13px; }
@@ -1656,6 +1676,229 @@
     b.addEventListener('click', function () { showPane(b.getAttribute('data-tab')); });
   });
 
+  /* ---------- 오디오 리뷰 청취 추적 · 빨리감기 차단 · 완주 ---------- */
+  var AUDIO_DONE_PCT = 0.9;  // 오디오 길이의 90% 이상 들으면 완주
+  var AUDIO_JUMP_MAX = 3;    // timeupdate에서 한 번에 3초 이상 뛴 비정상 점프는 무시
+  var AUDIO_SEEK_TOL = 2;    // maxHeard + 2초를 넘어서는 앞으로 건너뛰기는 차단
+
+  function audioWho() {
+    var st = (STATE.data && STATE.data.student) || {};
+    return String(st.email || st.cls || '').toLowerCase();
+  }
+
+  function isTrackedStudent() {
+    return !STATE.isAdmin && !STATE.studentView && !!(STATE.data && STATE.data.student);
+  }
+
+  function audioForWeek(week) {
+    var list = (STATE.data && STATE.data.audios) || [];
+    var cls = String((STATE.data && STATE.data.student && STATE.data.student.cls) || '');
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (Number(a.week) !== Number(week)) continue;
+      if (a.cls && cls && String(a.cls) !== cls) continue;
+      return a;
+    }
+    return null;
+  }
+
+  function oxForWeek(week) {
+    var list = oxGroups();
+    var cls = String((STATE.data && STATE.data.student && STATE.data.student.cls) || '');
+    for (var i = 0; i < list.length; i++) {
+      var g = list[i];
+      if (Number(g.week) !== Number(week)) continue;
+      if (g.cls && cls && String(g.cls) !== cls) continue;
+      return g;
+    }
+    return null;
+  }
+
+  function audioDoneKey(week) { return 'sdl_audio_done_' + audioWho() + '_' + week; }
+  function audioProgKey(week) { return 'sdl_audio_prog_' + audioWho() + '_' + week; }
+
+  function isAudioDone(week) {
+    try { return localStorage.getItem(audioDoneKey(week)) === '1'; } catch (e) { return false; }
+  }
+
+  function savedAudioProg(week) {
+    try {
+      var p = JSON.parse(localStorage.getItem(audioProgKey(week)) || 'null');
+      if (p && typeof p === 'object') return p;
+    } catch (e) {}
+    return null;
+  }
+
+  function audioPct(week) {
+    if (isAudioDone(week)) return 100;
+    var p = savedAudioProg(week);
+    if (p && isFinite(p.pct)) return Math.max(0, Math.min(100, Math.round(Number(p.pct))));
+    return 0;
+  }
+
+  // OX 잠금 대상: 로그인한 실제 학생 · 해당 주차 오디오 있음 · OX 미제출 · 아직 완주 전
+  function audioLockActive(week) {
+    if (!isTrackedStudent()) return false;
+    if (!audioForWeek(week)) return false;
+    var g = oxForWeek(week);
+    if (!g || g.done) return false;
+    return !isAudioDone(week);
+  }
+
+  function saveAudioProgress(week, maxHeard, dur, done) {
+    try {
+      var pct = done ? 100 : ((isFinite(dur) && dur > 0) ? Math.min(100, Math.floor((maxHeard / dur) * 100)) : 0);
+      localStorage.setItem(audioProgKey(week), JSON.stringify({
+        max: Math.round(maxHeard * 10) / 10,
+        pct: pct,
+        dur: (isFinite(dur) ? Math.round(dur) : 0)
+      }));
+      if (done) localStorage.setItem(audioDoneKey(week), '1');
+    } catch (e) {}
+  }
+
+  function refreshAudioProgressUI(week, pct, done) {
+    var ap = $('audioProg' + week);
+    if (ap) {
+      var fill = ap.querySelector('.pbar > i');
+      if (fill) fill.style.width = pct + '%';
+      var pctEl = ap.querySelector('.ap-pct');
+      if (pctEl) pctEl.textContent = done ? '완주 100%' : pct + '%';
+      var txt = ap.querySelector('.ap-txt');
+      if (txt) txt.textContent = done ? '오디오 리뷰 완주 · OX 5문항이 열렸습니다' : '빨리감기 없이 끝까지 듣기 · 90% 이상에서 OX 5문항 열림';
+      ap.classList.toggle('done', !!done);
+    }
+    var lock = $('oxLockCard');
+    if (lock && Number(lock.getAttribute('data-week')) === Number(week)) {
+      var lf = $('oxLockBar');
+      if (lf) lf.style.width = pct + '%';
+      var lp = $('oxLockPct');
+      if (lp) lp.textContent = '현재 청취 진행률 ' + pct + '%';
+      setBar('oxBarFill', pct);
+    }
+  }
+
+  function markAudioDone(week, maxH, dur) {
+    if (!isTrackedStudent()) return;
+    if (isAudioDone(week)) return;
+    var prev = savedAudioProg(week) || {};
+    var m = (typeof maxH === 'number' && isFinite(maxH)) ? maxH : (isFinite(prev.max) ? Number(prev.max) : 0);
+    var d = (typeof dur === 'number' && isFinite(dur) && dur > 0) ? dur : (isFinite(prev.dur) ? Number(prev.dur) : 0);
+    saveAudioProgress(week, m, d, true);
+    refreshAudioProgressUI(week, 100, true);
+    var cur = currentOxGroup();
+    if (cur && Number(cur.week) === Number(week)) drawOx(cur);
+    toast('오디오 리뷰를 다 들었습니다. 아래 OX 5문항을 풀고 마일리지를 받으세요!');
+  }
+
+  function wireAudioTracking(au, week) {
+    var prog = savedAudioProg(week) || {};
+    var maxHeard = isFinite(prog.max) ? Math.max(0, Number(prog.max)) : 0;
+    var durRef = 0;
+    var lastT = 0;
+    var lastSave = 0;
+    var lastPct = -1;
+    var lastSavedMax = -1;
+    var seekNoticeAt = 0;
+
+    function curDur() {
+      if (isFinite(au.duration) && au.duration > 0) return au.duration;
+      return durRef;
+    }
+    function pctNow() {
+      if (isAudioDone(week)) return 100;
+      var dur = curDur();
+      if (!dur) return 0;
+      return Math.max(0, Math.min(100, Math.floor((maxHeard / dur) * 100)));
+    }
+    function persist(force) {
+      if (isAudioDone(week)) return;
+      var now = Date.now();
+      var pct = pctNow();
+      var moved = maxHeard - lastSavedMax >= 1;
+      if (!force && !moved && now - lastSave < 900 && pct === lastPct) return;
+      lastSave = now;
+      lastPct = pct;
+      lastSavedMax = maxHeard;
+      saveAudioProgress(week, maxHeard, curDur(), false);
+      refreshAudioProgressUI(week, pct, false);
+    }
+    function initMeta() {
+      var dur = curDur();
+      if (!dur) return;
+      durRef = dur;
+      if (maxHeard > dur) maxHeard = dur;
+      // 새로고침해도 들은 지점 다음부터 이어 듣는다
+      if (!isAudioDone(week) && maxHeard > 1 && maxHeard < dur * AUDIO_DONE_PCT && au.currentTime < 1) {
+        try { au.currentTime = maxHeard; lastT = maxHeard; } catch (e) {}
+      }
+      refreshAudioProgressUI(week, pctNow(), isAudioDone(week));
+    }
+
+    au.addEventListener('loadedmetadata', initMeta);
+    au.addEventListener('durationchange', initMeta);
+
+    // 빨리감기 차단: 이미 들은 지점(maxHeard)보다 2초를 넘어 앞으로 건너뛰면 되돌린다. 되감기는 허용.
+    au.addEventListener('seeking', function () {
+      if (isAudioDone(week)) return;
+      var dur = curDur();
+      if (!dur) return;
+      var t = au.currentTime;
+      if (t > maxHeard + AUDIO_SEEK_TOL) {
+        var back = Math.min(maxHeard, Math.max(0, dur - 0.05));
+        try { au.currentTime = back; } catch (e) {}
+        lastT = back;
+        var now = Date.now();
+        if (now - seekNoticeAt > 700) {
+          seekNoticeAt = now;
+          toast('빨리감기 없이 순서대로 들어 주세요.');
+        }
+      }
+    });
+
+    au.addEventListener('timeupdate', function () {
+      var dur = curDur();
+      var t = au.currentTime;
+      if (!dur) { lastT = t; return; }
+      if (!au.paused) {
+        var d = t - lastT;
+        if (d > 0 && d <= AUDIO_JUMP_MAX) {
+          if (t > maxHeard) maxHeard = Math.min(t, dur);
+          lastT = t;
+        } else if (d > AUDIO_JUMP_MAX) {
+          // 연속 재생으로 보기 어려운 점프는 무시하고 들은 지점으로 되돌린다
+          if (!isAudioDone(week)) {
+            var back = Math.min(maxHeard, Math.max(0, dur - 0.05));
+            try { au.currentTime = back; } catch (e) {}
+            lastT = back;
+          } else {
+            lastT = t;
+          }
+        } else {
+          lastT = t;
+        }
+      } else {
+        lastT = t;
+      }
+
+      if (!isAudioDone(week) && (au.ended || maxHeard >= dur * AUDIO_DONE_PCT)) {
+        markAudioDone(week, maxHeard, dur);
+        return;
+      }
+      persist(false);
+    });
+
+    au.addEventListener('ended', function () {
+      if (isAudioDone(week)) return;
+      var dur = curDur() || au.duration;
+      if (isFinite(dur) && dur > 0) maxHeard = dur;
+      markAudioDone(week, maxHeard, dur);
+    });
+
+    if (au.readyState >= 1) initMeta();
+    refreshAudioProgressUI(week, audioPct(week), isAudioDone(week));
+  }
+
   function renderAudios(list) {
     var box = $('audioList');
     box.innerHTML = '';
@@ -1675,6 +1918,29 @@
       au.preload = 'metadata';
       au.src = a.url;
       d.appendChild(au);
+
+      var tracked = isTrackedStudent();
+      var og = (tracked && a.week) ? oxForWeek(a.week) : null;
+      var showProg = !!(tracked && og && !og.done);
+      if (showProg) {
+        var done0 = isAudioDone(a.week);
+        var pct0 = audioPct(a.week);
+        var progBox = el('div', 'audio-prog' + (done0 ? ' done' : ''));
+        progBox.id = 'audioProg' + a.week;
+        var bar = el('div', 'pbar sm');
+        bar.style.marginTop = '12px';
+        var fill = el('i');
+        fill.style.width = pct0 + '%';
+        bar.appendChild(fill);
+        progBox.appendChild(bar);
+        var prow = el('div', 'ap-row');
+        prow.appendChild(el('span', 'ap-txt', done0 ? '오디오 리뷰 완주 · OX 5문항이 열렸습니다' : '빨리감기 없이 끝까지 듣기 · 90% 이상에서 OX 5문항 열림'));
+        prow.appendChild(el('span', 'ap-pct', done0 ? '완주 100%' : pct0 + '%'));
+        progBox.appendChild(prow);
+        d.appendChild(progBox);
+        wireAudioTracking(au, a.week);
+      }
+
       d.appendChild(buildSpeedRow(au));
       box.appendChild(d);
     });
@@ -1826,11 +2092,50 @@
     drawOx(currentOxGroup());
   }
 
+  function oxChoiceKey(g) { return 'sdl_ox_choice_' + audioWho() + '_' + g.week; }
+
+  function saveOxChoices(g) {
+    try { localStorage.setItem(oxChoiceKey(g), JSON.stringify(STATE.oxAnswers || {})); } catch (e) {}
+  }
+
+  function savedOxChoices(g) {
+    try {
+      var v = JSON.parse(localStorage.getItem(oxChoiceKey(g)) || '{}');
+      if (v && typeof v === 'object') return v;
+    } catch (e) {}
+    return {};
+  }
+
+  function drawOxLock(g) {
+    var box = $('oxList');
+    var pct = audioPct(g.week);
+    var card = el('div', 'ox-lock');
+    card.id = 'oxLockCard';
+    card.setAttribute('data-week', String(g.week));
+    card.appendChild(el('div', 'ox-lock-ico', '🎧'));
+    card.appendChild(el('b', '', '먼저 위 오디오 리뷰를 끝까지 들으면 OX 5문항이 열립니다.'));
+    card.appendChild(el('p', '', '빨리감기 없이 ' + g.week + '주차 오디오 리뷰를 90% 이상 들으면 이 자리에서 바로 문항이 열립니다.'));
+    var bar = el('div', 'pbar sm');
+    var fill = el('i');
+    fill.id = 'oxLockBar';
+    fill.style.width = pct + '%';
+    bar.appendChild(fill);
+    card.appendChild(bar);
+    var pl = el('div', 'ox-lock-pct', '현재 청취 진행률 ' + pct + '%');
+    pl.id = 'oxLockPct';
+    card.appendChild(pl);
+    box.appendChild(card);
+    setBar('oxBarFill', pct);
+  }
+
   function drawOx(g) {
     var box = $('oxList');
     box.innerHTML = '';
     if (!g) { $('oxEmpty').style.display = 'block'; return; }
     $('oxEmpty').style.display = 'none';
+
+    // 오디오 리뷰를 아직 끝까지 듣지 않았으면 OX 5문항 대신 잠금 안내를 보여 준다.
+    if (audioLockActive(g.week)) { drawOxLock(g); return; }
 
     if (g.done) {
       var sum = el('div', 'ox-summary');
@@ -1840,6 +2145,7 @@
     }
 
     var answers = STATE.oxAnswers;
+    var saved = g.done ? savedOxChoices(g) : null;
     g.items.forEach(function (it) {
       var card = el('div', 'ox-card');
       var q = el('div', 'ox-q');
@@ -1847,13 +2153,17 @@
       q.appendChild(el('span', '', it.q));
       card.appendChild(q);
 
-      var chosen = g.done ? null : answers[it.no];
+      var chosen = g.done ? (saved && saved[it.no]) || null : answers[it.no];
       var btns = el('div', 'ox-btns');
       ['O', 'X'].forEach(function (mark) {
-        var b = el('button', mark, mark === 'O' ? 'O' : 'X');
+        var b = el('button', mark, mark);
         b.type = 'button';
-        if (chosen === mark) b.classList.add(mark.toLowerCase(), 'on');
-        if (g.done) { b.disabled = true; b.style.opacity = '0.55'; }
+        if (g.done) {
+          if (chosen === mark) b.classList.add('picked');
+          b.disabled = true;
+        } else if (chosen === mark) {
+          b.classList.add(mark.toLowerCase(), 'on');
+        }
         b.addEventListener('click', function () {
           if (g.done) { toast('이미 제출한 주차입니다. 해설만 볼 수 있습니다.'); return; }
           answers[it.no] = mark;
@@ -1863,12 +2173,22 @@
       });
       card.appendChild(btns);
 
-      if (chosen || g.done) {
-        var ok = chosen ? (chosen === it.ans) : false;
-        var res = el('div', 'ox-res ' + (chosen && ok ? 'ok' : (chosen ? 'no' : '')));
-        var head = chosen ? (ok ? '정답입니다.' : '틀렸습니다. 정답은 ' + it.ans + '입니다.') : '정답 ' + it.ans;
-        res.appendChild(el('b', '', head));
-        res.appendChild(document.createTextNode(it.why || ''));
+      // 제출 전(!g.done)에는 O/X 선택만 강조하고 정답·해설은 절대 보여 주지 않는다.
+      // 제출 완료(g.done) 뒤에만 내 선택·정답·맞음/틀림·해설을 바로 보여 준다.
+      if (g.done) {
+        var my = chosen || null;
+        var ok = my ? (my === it.ans) : false;
+        var res = el('div', 'ox-res ' + (my ? (ok ? 'ok' : 'no') : ''));
+        if (my) {
+          var vd = el('div', 'ox-verdict');
+          vd.appendChild(el('span', 'ox-pill mine', '내 선택 ' + my));
+          vd.appendChild(el('span', 'ox-pill ans', '정답 ' + it.ans));
+          vd.appendChild(el('span', 'ox-pill ' + (ok ? 'ok' : 'no'), ok ? '맞음' : '틀림'));
+          res.appendChild(vd);
+        } else {
+          res.appendChild(el('b', '', '정답 ' + it.ans));
+        }
+        res.appendChild(el('div', 'ox-why', it.why || ''));
         card.appendChild(res);
       }
       box.appendChild(card);
@@ -1886,7 +2206,7 @@
       btn.disabled = answeredNow < g.items.length;
       btn.addEventListener('click', function () { submitOx(g); });
       wrap.appendChild(btn);
-      wrap.appendChild(el('p', 'hint', '제출하면 이번 주차 점수가 기록됩니다. 제출 뒤에도 해설은 다시 볼 수 있습니다.'));
+      wrap.appendChild(el('p', 'hint', '제출하면 이번 주차 점수가 기록됩니다. 제출한 뒤에 내 답·정답·해설이 바로 표시됩니다.'));
       box.appendChild(wrap);
     }
   }
@@ -1900,6 +2220,8 @@
       if (!a) { toast('답하지 않은 문항이 있습니다.'); return; }
       answers += a;
     }
+    // 제출 직전에 고른 답을 이 기기에 저장해 둔다(제출 완료 화면에서 내 선택과 정답을 나란히 보여 주기 위해).
+    saveOxChoices(g);
     STATE.submitting = true;
     var btn = $('oxSubmitBtn');
     if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
