@@ -162,9 +162,9 @@
     .brand-div, .brand-eclass { display: none; }
     .brand-logo { height: 24px; }
     .user-pill { max-width: 168px; }
-    .tabs.on { gap: 4px; padding: 8px 12px 9px; }
+    .tabs.on { gap: 6px; padding: 8px 14px 10px; scroll-padding-inline: 14px; scrollbar-width: none; }
     .tabs.on::-webkit-scrollbar { display: none; }
-    .tab-btn { padding: 9px 6px; font-size: 12px; }
+    .tab-btn { flex: 0 0 auto; padding: 9px 12px; font-size: 12px; }
     .gtable { font-size: 11.5px; }
     .gtable th { font-size: 10px; padding: 7px 5px; letter-spacing: -0.2px; }
     .gtable td { padding: 8px 5px; }
@@ -364,7 +364,7 @@
   .try-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .try-card {
     background: var(--card); border: 1px solid #EDE2D2; border-radius: 16px; padding: 15px 16px;
-    display: flex; flex-direction: column; gap: 9px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
   }
   .try-top { display: flex; align-items: center; gap: 10px; }
   .try-top .f-ico { width: 32px; height: 32px; font-size: 16px; }
@@ -375,7 +375,7 @@
   }
   .try-card p { font-size: 12px; color: #6B655C; line-height: 1.6; }
   .try-btn {
-    margin-top: 2px; width: 100%; padding: 10px; border-radius: 10px; cursor: pointer;
+    margin-top: auto; width: 100%; padding: 10px; border-radius: 10px; cursor: pointer;
     border: 1px solid var(--terra); background: #fff; color: var(--terra); font-size: 13px; font-weight: 800;
   }
   .try-btn.on { background: var(--terra); border-color: var(--terra); color: #fff; }
@@ -385,9 +385,6 @@
   .try-panel .pd { font-size: 12px; color: var(--sub); line-height: 1.6; }
   .pv-audio { margin-top: 12px; }
   .pv-audio audio { width: 100%; height: 42px; }
-  .pv-track { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--sub); font-variant-numeric: tabular-nums; }
-  .pv-track .tb { flex: 1; height: 6px; border-radius: 999px; background: var(--soft); overflow: hidden; }
-  .pv-track .tb i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--amber), var(--terra)); }
   .pv-cut {
     display: none; margin-top: 12px; background: #FFF6E8; border: 1px solid #F2DEBE; border-radius: 12px;
     padding: 12px 13px; font-size: 12.5px; color: #7A5A1E; line-height: 1.65;
@@ -645,7 +642,6 @@
     .try-panel h5 { font-size: 15px; }
     .try-panel .pd { font-size: 12.5px; }
     .pv-audio audio { height: 46px; max-width: 680px; }
-    .pv-track { max-width: 680px; }
     .pv-cut { max-width: 680px; }
     .pq-item { padding: 15px 17px; }
     .pq-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -702,7 +698,7 @@
       <span class="eyebrow"><i></i>대일외고 국어 · 신동호국어연구소</span>
       <h1>학생의 시선이<br /><span class="hl">출제자의 눈</span>이 될 때까지</h1>
       <p class="lead"><b>수업이 끝난 뒤에도 이어지는</b><span>나만의 국어 학습 공간, 신동호국어 e클래스</span></p>
-      <p class="sub">매주 오디오 리뷰부터 리트머스 성적 추이, 모바일 어휘 테스트, 익명 질의응답까지 한곳에서 이어집니다.</p>
+      <p class="sub">매주 오디오 리뷰부터 리트머스 성적 추이, 모바일 어휘 테스트, 1:1 질의응답까지 한곳에서 이어집니다.</p>
       <div class="hero-meta"><span>대일외고 42·43·44기</span><span>매주 업데이트</span><span>휴대폰에서 바로 복습</span></div>
     </section>
 
@@ -732,7 +728,7 @@
           <span class="try-title">오디오 리뷰 맛보기</span>
           <span class="try-badge">10분 미리듣기</span>
         </div>
-        <p>1주차 리뷰 앞 10분만 들려 드립니다. 10분이 지나면 재생이 멈추고, 전체는 수강생 로그인 후 이어집니다.</p>
+        <p>1주차 리뷰 샘플을 로그인 없이 바로 들어 봅니다. 미리듣기는 최대 10분까지 열리고, 전체는 수강생 로그인 후 이어집니다.</p>
         <button class="try-btn" id="tryAudioBtn" type="button" onclick="toggleTryAudio()">10분 들어보기</button>
       </article>
       <article class="try-card">
@@ -748,16 +744,11 @@
 
     <div class="try-panel" id="tryAudioPanel">
       <h5>오디오 리뷰 맛보기 · 1주차</h5>
-      <p class="pd">앞 10분이 지나면 재생이 멈춥니다.</p>
+      <p class="pd">1주차 오디오 리뷰 샘플입니다.</p>
       <div class="pv-audio" id="tryAudioBody"></div>
-      <div class="pv-track" id="tryTrack" style="display:none;">
-        <span id="tryNow">0:00</span>
-        <span class="tb"><i id="tryBar"></i></span>
-        <span>미리듣기 10:00</span>
-      </div>
       <div class="pv-cut" id="tryCut">
         <b>수강생 로그인 후 전체 오디오를 들을 수 있습니다</b>
-        10분 미리듣기가 끝났습니다. 로그인하면 1주차 리뷰 전체와 지난 주차 오디오가 열립니다.
+        <span id="tryCutMsg">로그인하면 1주차 리뷰 전체와 지난 주차 오디오가 열립니다.</span>
         <button type="button" onclick="scrollToLogin()">수강생 로그인</button>
       </div>
     </div>
@@ -799,7 +790,7 @@
       </article>
       <article class="feat">
         <div class="f-ico">💬</div>
-        <div><h4>익명·실명 질의응답</h4><p>24시간 질문 등록 및 연말 시상 마일리지 적립</p></div>
+        <div><h4>1:1 질의응답</h4><p>24시간 질문 등록 및 연말 시상 마일리지 적립</p></div>
       </article>
     </div>
   </section>
@@ -1025,41 +1016,47 @@
     au.src = TRY_AUDIO_SRC;
     body.appendChild(au);
     TRY_STATE.built = true;
-    $('tryTrack').style.display = 'flex';
     au.addEventListener('loadedmetadata', function () {
       var d = au.duration;
-      if (isFinite(d) && d > 0) {
-        var pd = document.querySelector('#tryAudioPanel .pd');
-        if (pd) pd.textContent = '앞 10분이 지나면 재생이 멈춥니다. 전체는 약 ' + Math.floor(d / 60) + '분 ' + Math.floor(d % 60) + '초입니다.';
-      }
+      if (!isFinite(d) || d <= 0) return;
+      var pd = document.querySelector('#tryAudioPanel .pd');
+      if (!pd) return;
+      pd.textContent = (d <= TRY_CAP)
+        ? '1주차 오디오 리뷰 샘플 전체(약 ' + fmtDur(d) + ')를 바로 들을 수 있습니다.'
+        : '앞 10분이 지나면 재생이 멈춥니다. 전체는 약 ' + fmtDur(d) + '입니다.';
     });
     au.addEventListener('timeupdate', function () {
       if (au.currentTime >= TRY_CAP) {
         try { au.pause(); } catch (e) {}
         try { au.currentTime = TRY_CAP; } catch (e) {}
-        showTryCut();
+        showTryCut('cut');
       }
-      drawTryTrack(au);
     });
     au.addEventListener('seeking', function () {
       if (au.currentTime > TRY_CAP) {
         try { au.currentTime = TRY_CAP; } catch (e) {}
-        showTryCut();
+        showTryCut('cut');
       }
-      drawTryTrack(au);
     });
-    au.addEventListener('ended', showTryCut);
+    au.addEventListener('ended', function () {
+      showTryCut(isFinite(au.duration) && au.duration <= TRY_CAP ? 'end' : 'cut');
+    });
   }
 
-  function drawTryTrack(au) {
-    var t = Math.min(au.currentTime || 0, TRY_CAP);
-    var bar = $('tryBar');
-    if (bar) bar.style.width = Math.round((t / TRY_CAP) * 100) + '%';
-    var now = $('tryNow');
-    if (now) now.textContent = Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2);
+  function fmtDur(sec) {
+    var s = Math.max(0, Math.round(sec));
+    return Math.floor(s / 60) + '분 ' + (s % 60) + '초';
   }
 
-  function showTryCut() { $('tryCut').classList.add('on'); }
+  function showTryCut(mode) {
+    var msg = $('tryCutMsg');
+    if (msg) {
+      msg.textContent = (mode === 'end')
+        ? '샘플 재생이 끝났습니다. 전체 주차 리뷰는 수강생 로그인 후 들을 수 있습니다.'
+        : '10분 미리듣기가 끝났습니다. 로그인하면 1주차 리뷰 전체와 지난 주차 오디오가 열립니다.';
+    }
+    $('tryCut').classList.add('on');
+  }
 
   function scrollToLogin() {
     $('tryCut').classList.remove('on');
@@ -1963,7 +1960,8 @@
       var c3 = el('div', 'score-card');
       c3.appendChild(el('div', 'k', '석차'));
       c3.appendChild(el('div', 'v', last && last.grade ? last.grade : '—'));
-      c3.appendChild(el('div', 's', '43기 응시생 기준'));
+      var rankCls = (mine && mine.cls) || (STATE.data && STATE.data.student && STATE.data.student.cls) || '';
+      c3.appendChild(el('div', 's', rankCls ? rankCls + ' 응시생 기준' : '반 응시생 기준'));
       cards.appendChild(c3);
       head.appendChild(cards);
 
