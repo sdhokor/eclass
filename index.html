@@ -44,6 +44,16 @@
   .preview-btn.on { background: var(--ink); border-color: var(--ink); color: #F7F0E4; }
   .user-pill { background: var(--soft); padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
   .user-pill.ghost { display: none; }
+  .logout-btn {
+    display: none; align-items: center; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--sub);
+    font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .15s ease, color .15s ease, background-color .15s ease, transform .12s ease;
+  }
+  .logout-btn.show { display: inline-flex; }
+  .logout-btn:hover { border-color: #D9C7AE; color: var(--ink); background: #FCF9F4; }
+  .logout-btn:active { transform: scale(0.97); }
   .container { max-width: 880px; margin: 0 auto; padding: 20px 16px 80px; }
 
   /* ===================== 오프닝(로그인) 화면 ===================== */
@@ -162,6 +172,7 @@
     .brand-div, .brand-eclass { display: none; }
     .brand-logo { height: 24px; }
     .user-pill { max-width: 168px; }
+    .logout-btn { padding: 5px 10px; }
     .tabs.on { gap: 6px; padding: 8px 14px 10px; scroll-padding-inline: 14px; scrollbar-width: none; }
     .tabs.on::-webkit-scrollbar { display: none; }
     .tab-btn { padding: 9px 6px; font-size: 12px; }
@@ -544,6 +555,7 @@
     .brand-eclass { font-size: 12.5px; }
     .preview-btn { font-size: 12.5px; padding: 7px 13px; }
     .user-pill { font-size: 13px; padding: 6px 14px; max-width: none; }
+    .logout-btn { font-size: 13px; padding: 7px 14px; }
     .preview-notice { font-size: 12.5px; padding: 8px 16px; }
 
     /* 공통 */
@@ -750,6 +762,7 @@
   <div class="head-right">
     <button class="preview-btn" id="previewBtn" type="button" onclick="toggleStudentView()">👁️ 학생 시점 보기</button>
     <div class="user-pill ghost" id="pill">수강생 인증 필요</div>
+    <button class="logout-btn" id="logoutBtn" type="button" onclick="resetRoom()">로그아웃</button>
   </div>
 </header>
 
@@ -786,17 +799,17 @@
   <section class="try-sec" id="trySection">
     <div class="feat-head">
       <h3>로그인 전에 먼저 체험해 보세요</h3>
-      <p>가입 없이 오디오 리뷰 10분 · 고전어휘 5문항</p>
+      <p>가입 없이 오디오 리뷰 전체 · 고전어휘 5문항</p>
     </div>
     <div class="try-grid">
       <article class="try-card">
         <div class="try-top">
           <div class="f-ico">🎧</div>
           <span class="try-title">오디오 리뷰 맛보기</span>
-          <span class="try-badge">10분 미리듣기</span>
+          <span class="try-badge">전체 듣기</span>
         </div>
-        <p>1주차 리뷰 샘플을 로그인 없이 바로 들어 봅니다. 미리듣기는 최대 10분까지 열리고, 전체는 수강생 로그인 후 이어집니다.</p>
-        <button class="try-btn" id="tryAudioBtn" type="button" onclick="toggleTryAudio()">10분 들어보기</button>
+        <p>43기 윈터 OT 샘플을 로그인 없이 끝까지 바로 들어 봅니다.</p>
+        <button class="try-btn" id="tryAudioBtn" type="button" onclick="toggleTryAudio()">전체 들어보기</button>
       </article>
       <article class="try-card">
         <div class="try-top">
@@ -810,12 +823,12 @@
     </div>
 
     <div class="try-panel" id="tryAudioPanel">
-      <h5>오디오 리뷰 맛보기 · 1주차</h5>
-      <p class="pd">1주차 오디오 리뷰 샘플입니다.</p>
+      <h5>오디오 리뷰 맛보기 · 43기 윈터 OT 샘플</h5>
+      <p class="pd">43기 윈터 OT 샘플입니다.</p>
       <div class="pv-audio" id="tryAudioBody"></div>
       <div class="pv-cut" id="tryCut">
-        <b>수강생 로그인 후 전체 오디오를 들을 수 있습니다</b>
-        <span id="tryCutMsg">로그인하면 1주차 리뷰 전체와 지난 주차 오디오가 열립니다.</span>
+        <b>수강생 로그인 후 지난 주차 오디오를 들을 수 있습니다</b>
+        <span id="tryCutMsg">43기 윈터 OT 샘플 재생이 끝났습니다. 로그인하면 매주 새 오디오 리뷰와 지난 주차 오디오가 열립니다.</span>
         <button type="button" onclick="scrollToLogin()">수강생 로그인</button>
       </div>
     </div>
@@ -1172,8 +1185,7 @@
   }
 
   /* ---------- 로그인 전 맛보기 (Opening Preview Mode) ---------- */
-  var TRY_CAP = 600;                // 오디오 리뷰 미리듣기 길이(초) = 10분
-  var TRY_AUDIO_SRC = 'audio/week1-review.mp3?v=2';   // 2판(2026-12-15 대43 윈터OT 10분 요약) — 캐시 갱신용 버전
+  var TRY_AUDIO_SRC = 'audio/week1-review.mp3?v=2';   // 43기 윈터 OT 샘플(10분 23초) — 캐시 갱신용 버전
   var TRY_STATE = { built: false, answered: {}, graded: false };
 
   /* 어휘지 1주차 고전어휘에서 골라 낸 5문항 (표제어 · 한자어원 · 뜻 · 예문은 어휘지 값 그대로) */
@@ -1199,7 +1211,7 @@
   function closeTryAudio() {
     $('tryAudioPanel').classList.remove('on');
     $('tryAudioBtn').classList.remove('on');
-    $('tryAudioBtn').textContent = '10분 들어보기';
+    $('tryAudioBtn').textContent = '전체 들어보기';
     stopTryAudio();
   }
 
@@ -1223,25 +1235,10 @@
       if (!isFinite(d) || d <= 0) return;
       var pd = document.querySelector('#tryAudioPanel .pd');
       if (!pd) return;
-      pd.textContent = (d <= TRY_CAP)
-        ? '1주차 오디오 리뷰 샘플 전체(약 ' + fmtDur(d) + ')를 바로 들을 수 있습니다.'
-        : '앞 10분이 지나면 재생이 멈춥니다. 전체는 약 ' + fmtDur(d) + '입니다.';
-    });
-    au.addEventListener('timeupdate', function () {
-      if (au.currentTime >= TRY_CAP) {
-        try { au.pause(); } catch (e) {}
-        try { au.currentTime = TRY_CAP; } catch (e) {}
-        showTryCut('cut');
-      }
-    });
-    au.addEventListener('seeking', function () {
-      if (au.currentTime > TRY_CAP) {
-        try { au.currentTime = TRY_CAP; } catch (e) {}
-        showTryCut('cut');
-      }
+      pd.textContent = '43기 윈터 OT 샘플 전체(약 ' + fmtDur(d) + ')를 끝까지 바로 들을 수 있습니다.';
     });
     au.addEventListener('ended', function () {
-      showTryCut(isFinite(au.duration) && au.duration <= TRY_CAP ? 'end' : 'cut');
+      showTryCut();
     });
   }
 
@@ -1250,12 +1247,10 @@
     return Math.floor(s / 60) + '분 ' + (s % 60) + '초';
   }
 
-  function showTryCut(mode) {
+  function showTryCut() {
     var msg = $('tryCutMsg');
     if (msg) {
-      msg.textContent = (mode === 'end')
-        ? '샘플 재생이 끝났습니다. 전체 주차 리뷰는 수강생 로그인 후 들을 수 있습니다.'
-        : '10분 미리듣기가 끝났습니다. 로그인하면 1주차 리뷰 전체와 지난 주차 오디오가 열립니다.';
+      msg.textContent = '43기 윈터 OT 샘플 재생이 끝났습니다. 로그인하면 매주 새 오디오 리뷰와 지난 주차 오디오가 열립니다.';
     }
     $('tryCut').classList.add('on');
   }
@@ -1396,6 +1391,7 @@
 
   function showLoading() {
     stopTryAudio();
+    $('logoutBtn').classList.remove('show');
     document.body.classList.remove('is-opening');
     $('loginBox').style.display = 'none';
     $('errorBox').style.display = 'none';
@@ -1418,6 +1414,7 @@
     $('loginBox').style.display = 'block';
     $('pill').textContent = '수강생 인증 필요';
     $('pill').classList.add('ghost');
+    $('logoutBtn').classList.remove('show');
   }
 
   function showError(title, body) {
@@ -1432,6 +1429,7 @@
     $('errorBox').style.display = 'block';
     $('pill').textContent = '인증 실패';
     $('pill').classList.add('ghost');
+    $('logoutBtn').classList.remove('show');
   }
 
   function resetRoom() {
@@ -1439,10 +1437,12 @@
     if (window.google && google.accounts && google.accounts.id) {
       google.accounts.id.disableAutoSelect();
     }
+    document.querySelectorAll('audio').forEach(function (a) { try { a.pause(); } catch (e) {} });
     STATE.token = '';
     STATE.data = null;
     showLogin();
     initGsi();
+    window.scrollTo(0, 0);
   }
 
   /* ---------- 서버 호출 ---------- */
@@ -1519,6 +1519,7 @@
       $('pill').textContent = narrow ? ((st.name || '수강생') + ' 학생') : ((st.name || '수강생') + ' · ' + (st.cls || ''));
     }
     $('pill').classList.remove('ghost');
+    $('logoutBtn').classList.toggle('show', !STATE.studentView);
     $('stuName').textContent = isAdmin ? ((st.name || '관리자') + ' 선생님') : ((st.name || '수강생') + ' 학생');
     var scope;
     if (isAdmin) {
