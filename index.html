@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>신동호국어 e클래스</title>
 <meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#FAF7F2" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="e클래스" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <style>
   :root {
     --bg: #FAF8F5;
@@ -770,6 +778,120 @@
     .skel-line { animation: none; }
     .spin-ring { animation-duration: 2.4s; }
   }
+
+  /* ===================== PWA 설치 안내 · 탭 배지 · 질문 필터 (2026-12-18) ===================== */
+  .install-box { display: none; margin-top: 14px; background: #FCF7EF; border: 1px solid #F0E4D1; border-radius: 12px; padding: 11px 12px; text-align: left; position: relative; }
+  .install-box.show { display: block; }
+  .install-box .ib-row, .install-bar .ib-row { display: flex; align-items: center; gap: 9px; }
+  .install-box .ib-ico, .install-bar .ib-ico { width: 30px; height: 30px; border-radius: 9px; background: #FFF3DF; border: 1px solid #F3E3C8; display: grid; place-items: center; font-size: 15px; flex: 0 0 auto; }
+  .install-box .ib-txt, .install-bar .ib-txt { flex: 1; min-width: 0; }
+  .install-box .ib-txt b, .install-bar .ib-txt b { display: block; font-size: 12.5px; color: var(--ink); line-height: 1.45; }
+  .install-box .ib-txt span, .install-bar .ib-txt span { display: block; font-size: 11.5px; color: #7A7368; line-height: 1.55; }
+  .install-box .ib-btn, .install-bar .ib-btn { border: 0; background: var(--terra); color: #fff; border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+  .install-box .ib-close, .install-bar .ib-close { border: 0; background: none; color: #A79E90; font-size: 15px; cursor: pointer; width: 28px; height: 28px; border-radius: 50%; line-height: 1; flex: 0 0 auto; }
+  .install-box .ib-close { position: absolute; top: 3px; right: 3px; }
+  .install-box .ib-txt, .install-bar .ib-txt { padding-right: 14px; }
+  .install-box .ib-txt { padding-right: 18px; }
+  .install-box .ib-steps, .install-bar .ib-steps { margin: 6px 0 0; padding: 0; list-style: none; }
+  .install-box .ib-steps li, .install-bar .ib-steps li { font-size: 11.5px; color: #6B655C; line-height: 1.7; display: flex; gap: 6px; align-items: baseline; }
+  .install-box .ib-steps li i, .install-bar .ib-steps li i { font-style: normal; width: 16px; height: 16px; border-radius: 50%; background: #FFF3DF; border: 1px solid #F3E3C8; font-size: 9.5px; font-weight: 800; color: #8A5620; display: inline-grid; place-items: center; flex: 0 0 auto; }
+  .install-box.ios .ib-row, .install-bar.ios .ib-row { align-items: flex-start; }
+
+  .install-bar { display: none; align-items: center; gap: 10px; background: var(--card); border: 1px solid #EDE2D2; border-radius: 13px; padding: 10px 12px; margin-bottom: 14px; position: relative; }
+  .install-bar.show { display: flex; }
+  .install-bar.show.ios .ib-row { align-items: flex-start; }
+  .install-bar .ib-txt { padding-right: 20px; }
+
+  .tab-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: var(--terra); color: #fff; font-size: 10.5px; font-weight: 800; line-height: 1; vertical-align: 1px; }
+  .tab-badge.hide { display: none; }
+  .tab-btn.active .tab-badge { background: #fff; color: var(--terra); }
+  .qbadges { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .badge.new { background: var(--terra); color: #fff; }
+  .qitem.is-new { border-color: #F0C4A8; box-shadow: inset 0 0 0 1px rgba(217,98,43,0.07); }
+
+  .qfilter { display: none; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+  .qfilter.show { display: flex; }
+  .qfilter .chip { padding: 6px 11px; font-size: 12px; }
+
+  .preview-notice .pv-sels { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .preview-notice .pv-sels.hide { display: none; }
+  .preview-notice select { border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.12); color: #fff; border-radius: 8px; padding: 3px 6px; font-size: 11.5px; font-weight: 700; max-width: 190px; outline: none; }
+  .preview-notice select option { color: var(--ink); background: #fff; }
+
+  /* 이번 주 학습 요약 카드 */
+  .week-sum { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px 14px; margin-bottom: 14px; position: relative; overflow: hidden; }
+  .week-sum::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--sand), var(--amber) 52%, var(--terra)); }
+  .week-sum .ws-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
+  .week-sum .ws-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #A66E00; margin-bottom: 2px; }
+  .week-sum .ws-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.4; }
+  .week-sum .ws-cap { font-size: 11px; color: var(--sub); }
+  .week-sum .ws-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .week-sum .ws-cell { background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 11px; padding: 10px 11px; min-width: 0; }
+  .week-sum .ws-cell .lbl { font-size: 10.5px; font-weight: 800; color: var(--sub); letter-spacing: -0.1px; }
+  .week-sum .ws-cell .num { font-size: 20px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.25; margin-top: 2px; }
+  .week-sum .ws-cell .num small { font-size: 11.5px; font-weight: 700; color: var(--sub); margin-left: 2px; letter-spacing: 0; }
+  .week-sum .ws-cell .sub { font-size: 11px; color: #7A7368; margin-top: 2px; line-height: 1.5; overflow-wrap: anywhere; }
+  .week-sum .ws-cell .sub b { color: var(--green); font-weight: 800; }
+  .week-sum .ws-cell .sub b.down { color: var(--terra); }
+  .week-sum .ws-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .week-sum .ws-chip { flex: 1 1 140px; background: var(--soft); border-radius: 9px; padding: 7px 10px; font-size: 11.5px; color: var(--sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .week-sum .ws-chip b { font-size: 12px; color: var(--ink); font-weight: 800; white-space: nowrap; }
+
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; }
+
+  @media (min-width: 900px) {
+    .week-sum { padding: 18px 20px 16px; }
+    .week-sum::before { left: 20px; right: 20px; }
+    .week-sum .ws-title { font-size: 17px; }
+    .week-sum .ws-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .week-sum .ws-cell { padding: 11px 12px; }
+    .week-sum .ws-cell .num { font-size: 23px; }
+    .week-sum .ws-chip { flex: 1 1 0; font-size: 12px; }
+    .install-box .ib-txt b, .install-bar .ib-txt b { font-size: 13px; }
+    .install-box .ib-txt span, .install-bar .ib-txt span { font-size: 12px; }
+  }
+
+  /* ===================== 모바일 가독성 (≤640px, 2026-12-18) ===================== */
+  @media (max-width: 640px) {
+    .container { padding: 16px 14px 72px; }
+    .tabs.on { gap: 5px; padding: 8px 12px 10px; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scroll-padding-inline: 12px; }
+    .tab-btn { min-height: 42px; padding: 9px 11px; font-size: 12.5px; touch-action: manipulation; scroll-snap-align: start; }
+    .week-sum { padding: 14px 13px 13px; border-radius: 15px; }
+    .week-sum::before { left: 13px; right: 13px; }
+    .week-sum .ws-cell { padding: 9px 10px; }
+    .week-sum .ws-cell .num { font-size: 19px; }
+    .week-sum .ws-chip { flex: 1 1 100%; }
+    .table-scroll { border-radius: 13px; }
+    .table-scroll .mile-table { min-width: 540px; }
+    .gtable { font-size: 12px; }
+    .gtable th { font-size: 10.5px; padding: 8px 5px; letter-spacing: -0.3px; }
+    .gtable td { padding: 8px 5px; line-height: 1.5; overflow-wrap: anywhere; }
+    .gtable td.num { font-size: 12px; padding-left: 4px; padding-right: 4px; }
+    .gtable td:nth-child(2) { min-width: 88px; word-break: keep-all; }
+    .gtable .kind { font-size: 9.5px; padding: 2px 5px; white-space: normal; word-break: keep-all; line-height: 1.35; display: inline-block; }
+    .gtable tr.grade-comment-row td { padding: 0 8px 9px; font-size: 11.5px; }
+    .mile-table { font-size: 12px; }
+    .mile-table th { padding: 8px 6px; font-size: 10.5px; }
+    .mile-table td { padding: 8px 6px; }
+    .form-card { padding: 14px 13px 16px; }
+    .form-card .field { margin-bottom: 11px; }
+    .form-card input[type=text], .form-card input[type=number], .form-card textarea { font-size: 16px; padding: 11px 12px; }
+    .form-card textarea { min-height: 104px; }
+    .form-card .two-col { gap: 7px; }
+    .form-card .chips { gap: 5px; }
+    .submit-btn { min-height: 46px; }
+    .ghost-btn { min-height: 40px; }
+    .chip { min-height: 36px; }
+    .chip.small { min-height: 32px; padding: 5px 11px; }
+    .qitem { padding: 12px 13px; }
+    .qtext { font-size: 13.5px; line-height: 1.65; }
+    .answer { padding: 10px 11px; font-size: 13px; }
+    .sec-title { margin: 18px 2px 9px; }
+    .study-bar { gap: 8px; }
+    .score-card { padding: 12px 13px; }
+    .score-card .v { font-size: 22px; }
+    footer { padding: 16px 0 6px; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -787,7 +909,11 @@
 </header>
 
 <div class="preview-notice" id="previewNotice">
-  <span>학생 시점 미리보기 중 <b>(<span id="pvWho">김대일</span> · <span id="pvCls">대일외고 43기</span>)</b></span>
+  <span>학생 시점 미리보기 <b>(<span id="pvWho">김대일</span> · <span id="pvCls">대일외고 43기</span>)</b></span>
+  <span class="pv-sels hide" id="pvSels">
+    <select id="pvClsSel" aria-label="미리보기 반 선택"></select>
+    <select id="pvStuSel" aria-label="미리보기 학생 선택"></select>
+  </span>
   <button type="button" onclick="toggleStudentView()">관리자 화면으로 복귀</button>
 </div>
 
@@ -813,6 +939,7 @@
         <span>다른 계정으로 로그인하면 수강생으로 확인되지 않습니다.</span>
       </div>
       <p class="lc-foot">신동호국어연구소 · 수강생 전용</p>
+      <div class="install-box" id="installOpening"></div>
     </section>
   </div>
 
@@ -932,9 +1059,11 @@
     <button class="tab-btn" data-tab="review">🎧 오디오 리뷰</button>
     <button class="tab-btn" data-tab="grade">📊 성적</button>
     <button class="tab-btn" data-tab="vocab">📖 어휘</button>
-    <button class="tab-btn" data-tab="qna">💬 질문</button>
+    <button class="tab-btn" data-tab="qna">💬 질문<span class="tab-badge hide" id="qnaBadge">0</span></button>
     <button class="tab-btn hide" data-tab="mileage" id="tabMileage">🏅 마일리지</button>
   </nav>
+
+  <div class="install-bar" id="installMain"></div>
 
   <section class="pane" id="pane-class">
     <div class="banner">
@@ -973,6 +1102,7 @@
   </section>
 
   <section class="pane" id="pane-grade">
+    <div id="weekSummary"></div>
     <div id="weakReport"></div>
     <div class="grade-grid" id="gradeGrid">
       <div class="grade-left" id="gradeHead"></div>
@@ -1018,6 +1148,7 @@
       <h3 id="qTitle">내가 보낸 질문</h3>
       <span id="qCount">0개</span>
     </div>
+    <div class="qfilter" id="qFilterBar"></div>
     <div id="qList"></div>
     <div class="empty" id="qEmpty">아직 보낸 질문이 없습니다.</div>
     </div>
@@ -1071,7 +1202,9 @@
     testCelebrated: false,
     retryOnly: null,
     submitting: false,
-    blocks: []
+    blocks: [],
+    previewPick: null,
+    qFilter: 'all'
   };
   var MAX_Q = 3;
   var PICKS = [1, 2, 3, 4, 5];
@@ -1092,6 +1225,119 @@
     if (text !== undefined && text !== null) e.textContent = text;
     return e;
   }
+
+  /* ---------- PWA 앱 설치 안내 ---------- */
+  var INSTALL = { promptEvent: null, installed: false };
+  var INSTALL_HIDE_KEY = 'sdl_install_hide';
+
+  function isStandaloneApp() {
+    try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch (e) {}
+    return window.navigator.standalone === true;
+  }
+
+  function isIosDevice() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
+
+  function isIosSafari() {
+    if (window.MSStream) return false;
+    if (!isIosDevice()) return false;
+    var ua = navigator.userAgent || '';
+    // iOS의 Chrome·Firefox·Edge·네이버앱 등은 자체 UI(하단 공유 버튼 없음)라 제외
+    if (/CriOS|FxiOS|EdgiOS|OPiOS|Whale|NAVER|Daum|KAKAOTALK/i.test(ua)) return false;
+    return /Safari/i.test(ua);
+  }
+
+  function installHidden() {
+    if (INSTALL.installed || isStandaloneApp()) return true;
+    try { return localStorage.getItem(INSTALL_HIDE_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function installMode() {
+    if (installHidden()) return 'none';
+    if (INSTALL.promptEvent) return 'prompt';        // beforeinstallprompt 준비됨 → 원클릭 설치 버튼
+    if (isIosSafari()) return 'ios';                  // iOS Safari → 공유 버튼 안내 2줄
+    if (/Android|Chrome|Chromium|Edg\//i.test(navigator.userAgent || '')) return 'manual';
+    return 'none';
+  }
+
+  function installHTML(mode, compact) {
+    var close = '<button class="ib-close" type="button" aria-label="설치 안내 닫기" onclick="dismissInstallGuide()">✕</button>';
+    if (mode === 'prompt' || mode === 'manual') {
+      return '<div class="ib-row">' +
+        '<div class="ib-ico">📱</div>' +
+        '<div class="ib-txt"><b>' + (compact ? '홈 화면에 앱으로 설치' : 'e클래스를 앱처럼 설치하세요') + '</b>' +
+        '<span>' + (compact ? '주소창 없이 전체 화면으로 바로 열립니다.' : '홈 화면에 추가하면 주소창 없이 앱처럼 바로 열립니다.') + '</span></div>' +
+        '<button class="ib-btn" type="button" onclick="doInstallApp()">앱으로 설치</button>' + close + '</div>';
+    }
+    if (mode === 'ios') {
+      return '<div class="ib-row">' +
+        '<div class="ib-ico">📱</div>' +
+        '<div class="ib-txt"><b>' + (compact ? '홈 화면에 앱으로 설치' : 'e클래스를 홈 화면에 추가하세요') + '</b>' +
+        '<ul class="ib-steps">' +
+          '<li><i>1</i><span>하단 공유 버튼(□↑)을 누르고</span></li>' +
+          '<li><i>2</i><span>‘홈 화면에 추가’를 선택하세요</span></li>' +
+        '</ul></div>' + close + '</div>';
+    }
+    return '';
+  }
+
+  function renderInstallUI() {
+    var mode = installMode();
+    var targets = [
+      { id: 'installOpening', base: 'install-box', compact: false },
+      { id: 'installMain', base: 'install-bar', compact: true }
+    ];
+    targets.forEach(function (t) {
+      var node = $(t.id);
+      if (!node) return;
+      if (mode === 'none') { node.className = t.base; node.innerHTML = ''; return; }
+      node.className = t.base + ' show' + (mode === 'ios' ? ' ios' : '');
+      node.innerHTML = installHTML(mode, t.compact);
+    });
+  }
+
+  function dismissInstallGuide() {
+    try { localStorage.setItem(INSTALL_HIDE_KEY, '1'); } catch (e) {}
+    renderInstallUI();
+  }
+
+  function doInstallApp() {
+    if (INSTALL.promptEvent) {
+      var ev = INSTALL.promptEvent;
+      INSTALL.promptEvent = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && ev.userChoice.then) {
+          ev.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') INSTALL.installed = true;
+            renderInstallUI();
+          });
+        } else {
+          renderInstallUI();
+        }
+      } catch (e) {
+        toast('브라우저 메뉴의 «앱 설치»에서 홈 화면에 추가할 수 있습니다.');
+        renderInstallUI();
+      }
+      return;
+    }
+    if (/Android/i.test(navigator.userAgent || '')) toast('브라우저 오른쪽 위 메뉴 ⋮ → «홈 화면에 추가»를 선택하세요.');
+    else toast('주소창 오른쪽의 설치 아이콘 또는 브라우저 메뉴의 «앱 설치»를 선택하세요.');
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    INSTALL.promptEvent = e;
+    renderInstallUI();
+  });
+  window.addEventListener('appinstalled', function () {
+    INSTALL.installed = true;
+    INSTALL.promptEvent = null;
+    renderInstallUI();
+  });
 
   /* ---------- 진행바 · 컨페티 · 모션 설정 ---------- */
   var CONF_COLORS = ['#D9622B', '#E8B04A', '#B5352B', '#2E6F40', '#F4D06F'];
@@ -1424,6 +1670,9 @@
     STATE.studentView = false;
     STATE.adminSnapshot = null;
     STATE.canPreview = false;
+    STATE.previewPick = null;
+    STATE.qFilter = 'all';
+    document.documentElement.style.removeProperty('--notice-h');
     document.body.classList.remove('student-preview');
     $('previewBtn').classList.remove('show', 'on');
     document.body.classList.add('is-opening');
@@ -1563,6 +1812,8 @@
     renderQuestions(data.questions || []);
     renderVocab(data.vocab || []);
     showPane(currentTab());
+    if (STATE.studentView) renderPreviewBar();
+    else syncPreviewNoticeHeight();
     if (data.justSubmitted) {
       var js = data.justSubmitted;
       toast('OX ' + js.total + '문항 중 ' + js.score + '문항 정답. 마일리지에 기록했습니다.');
@@ -1577,10 +1828,145 @@
     if (STATE.studentView) exitStudentView(); else enterStudentView();
   }
 
+  /* 관리자 스냅숏의 grades · questions · mileage.rank에서 반/학생 명단을 동적으로 추출 */
+  function previewRoster(src) {
+    var map = {}, order = [];
+    function add(cls, email, who) {
+      cls = String(cls || '').trim() || '공통반';
+      email = String(email || '').trim().toLowerCase();
+      who = String(who || '').trim();
+      if (!email && !who) return;
+      var c = map[cls];
+      if (!c) { c = { cls: cls, students: [] }; map[cls] = c; order.push(c); }
+      var found = null;
+      for (var i = 0; i < c.students.length; i++) {
+        var s = c.students[i];
+        if (email && s.email && s.email === email) { found = s; break; }
+        if (who && s.who && s.who === who) { found = s; break; }
+      }
+      if (!found) { c.students.push({ email: email, who: who || email, cls: cls }); return; }
+      if (email && !found.email) found.email = email;
+      if (who && !found.who) found.who = who;
+    }
+    (src.grades || []).forEach(function (g) { add(g.cls, g.email, g.who); });
+    ((src.mileage && src.mileage.rank) || []).forEach(function (r) { add(r.cls, r.email, r.who); });
+    (src.questions || []).forEach(function (q) { add(q.cls, '', q.who); });
+    order.forEach(function (c) {
+      c.students.sort(function (a, b) { return String(a.who).localeCompare(String(b.who), 'ko'); });
+    });
+    order.sort(function (a, b) { return String(a.cls).localeCompare(String(b.cls), 'ko'); });
+    return order;
+  }
+
+  function previewStudentKey(s) { return s.email ? String(s.email).toLowerCase() : ('name:' + s.who); }
+
+  function previewSameStudent(s, pick) {
+    if (!s || !pick) return false;
+    if (pick.email && s.email) return String(s.email).toLowerCase() === String(pick.email).toLowerCase();
+    return !!pick.who && String(s.who || '') === String(pick.who);
+  }
+
+  function previewPickValid(roster, pick) {
+    if (!pick) return false;
+    for (var i = 0; i < roster.length; i++) {
+      if (roster[i].cls !== pick.cls) continue;
+      for (var j = 0; j < roster[i].students.length; j++) {
+        if (previewSameStudent(roster[i].students[j], pick)) return true;
+      }
+    }
+    return false;
+  }
+
+  /* 선택이 없거나 명단에서 사라졌으면 명단의 첫 학생으로 맞춘다. 명단이 비면 PREVIEW 폴백. */
+  function ensurePreviewPick() {
+    var roster = previewRoster(STATE.adminSnapshot || {});
+    if (!roster.length) { STATE.previewPick = null; return roster; }
+    if (!previewPickValid(roster, STATE.previewPick)) {
+      var first = roster[0].students[0];
+      STATE.previewPick = { cls: roster[0].cls, email: first.email || '', who: first.who || '' };
+    }
+    return roster;
+  }
+
+  function syncPreviewNoticeHeight() {
+    var pn = $('previewNotice');
+    if (!pn) return;
+    if (STATE.studentView) {
+      var h = pn.offsetHeight;
+      document.documentElement.style.setProperty('--notice-h', (h || 42) + 'px');
+    } else {
+      document.documentElement.style.removeProperty('--notice-h');
+    }
+  }
+
+  function renderPreviewBar() {
+    if (!STATE.studentView) { syncPreviewNoticeHeight(); return; }
+    var roster = ensurePreviewPick();
+    var sels = $('pvSels'), cs = $('pvClsSel'), ss = $('pvStuSel');
+    if (sels && cs && ss) {
+      if (!roster.length) {
+        sels.classList.add('hide');
+      } else {
+        sels.classList.remove('hide');
+        var curCls = STATE.previewPick ? STATE.previewPick.cls : roster[0].cls;
+        cs.innerHTML = '';
+        roster.forEach(function (c) {
+          var o = document.createElement('option');
+          o.value = c.cls;
+          o.textContent = c.cls + ' (' + c.students.length + '명)';
+          if (c.cls === curCls) o.selected = true;
+          cs.appendChild(o);
+        });
+        var cur = null;
+        roster.forEach(function (c) { if (c.cls === curCls) cur = c; });
+        ss.innerHTML = '';
+        if (cur) {
+          cur.students.forEach(function (s) {
+            var o = document.createElement('option');
+            o.value = previewStudentKey(s);
+            o.textContent = s.who + (s.email && s.email !== s.who ? ' · ' + s.email : '');
+            if (STATE.previewPick && previewSameStudent(s, STATE.previewPick)) o.selected = true;
+            ss.appendChild(o);
+          });
+        }
+        cs.onchange = function () {
+          var c = null;
+          roster.forEach(function (x) { if (x.cls === cs.value) c = x; });
+          if (!c || !c.students.length) return;
+          STATE.previewPick = { cls: c.cls, email: c.students[0].email || '', who: c.students[0].who || '' };
+          applyStudentPreview();
+        };
+        ss.onchange = function () {
+          var c = null;
+          roster.forEach(function (x) { if (x.cls === curCls) c = x; });
+          if (!c) return;
+          var s = null;
+          c.students.forEach(function (x) { if (previewStudentKey(x) === ss.value) s = x; });
+          if (!s) return;
+          STATE.previewPick = { cls: c.cls, email: s.email || '', who: s.who || '' };
+          applyStudentPreview();
+        };
+      }
+    }
+    syncPreviewNoticeHeight();
+  }
+
+  function applyStudentPreview() {
+    if (!STATE.adminSnapshot) return;
+    var mock = buildStudentView_(STATE.adminSnapshot, STATE.previewPick);
+    STATE.studentView = true;
+    STATE.oxAnswers = {};
+    STATE.test = false;
+    STATE.testJudge = {};
+    STATE.retryOnly = null;
+    renderRoom(mock);
+  }
+
   function enterStudentView() {
     if (!STATE.data) return;
     if (!STATE.adminSnapshot) STATE.adminSnapshot = STATE.data;
-    var mock = buildStudentView_(STATE.adminSnapshot);
+    ensurePreviewPick();
+    var mock = buildStudentView_(STATE.adminSnapshot, STATE.previewPick);
     STATE.studentView = true;
     STATE.oxAnswers = {};
     STATE.test = false;
@@ -1595,22 +1981,54 @@
     STATE.studentView = false;
     STATE.oxAnswers = {};
     document.body.classList.remove('student-preview');
+    document.documentElement.style.removeProperty('--notice-h');
     renderRoom(STATE.adminSnapshot);
     toast('관리자 화면으로 돌아왔습니다.');
   }
 
-  function buildStudentView_(src) {
-    var email = PREVIEW.email, who = PREVIEW.who, cls = PREVIEW.cls;
+  /* 관리자 스냅숏의 취약점 데이터에 학생 식별자(who/email)가 있으면 선택 학생 것만 추려 쓴다 */
+  function pickWeakness_(w, email, who) {
+    if (!w) return null;
+    var anyId = false;
+    var out = { slots: [], areas: [], questions: [], updated: w.updated || '' };
+    ['slots', 'areas', 'questions'].forEach(function (k) {
+      (w[k] || []).forEach(function (it) {
+        if (!it || (!it.email && !it.who)) return;
+        anyId = true;
+        var em = String(it.email || '').toLowerCase();
+        if ((email && em && em === email) || (who && String(it.who || '') === who)) out[k].push(it);
+      });
+    });
+    if (!anyId) return null;
+    return out;
+  }
+
+  function buildStudentView_(src, pick) {
+    var picked = !!(pick && pick.cls);
+    var email = picked && pick.email ? String(pick.email).toLowerCase() : PREVIEW.email;
+    var who = picked && pick.who ? String(pick.who) : PREVIEW.who;
+    var cls = picked ? String(pick.cls) : PREVIEW.cls;
     var sameCls = function (x) { return !x.cls || String(x.cls) === cls; };
 
     var clsGrades = (src.grades || []).filter(function (g) { return String(g.cls || '') === cls; });
-    var mine = clsGrades.filter(function (g) { return String(g.email || '').toLowerCase() === email; });
-    if (!mine.length) mine = clsGrades.filter(function (g) { return String(g.who || '') === who; });
-    if (!mine.length) mine = clsGrades;
-    if (mine.length) {
-      email = String(mine[0].email || email).toLowerCase();
-      who = String(mine[0].who || who);
-      cls = String(mine[0].cls || cls);
+    var mine = [];
+    if (picked) {
+      mine = clsGrades.filter(function (g) {
+        var ge = String(g.email || '').toLowerCase();
+        if (email && ge) return ge === email;
+        return String(g.who || '') === who;
+      });
+      if (!mine.length) mine = clsGrades.filter(function (g) { return String(g.who || '') === who; });
+      if (mine.length && mine[0].email) email = String(mine[0].email).toLowerCase();
+    } else {
+      mine = clsGrades.filter(function (g) { return String(g.email || '').toLowerCase() === email; });
+      if (!mine.length) mine = clsGrades.filter(function (g) { return String(g.who || '') === who; });
+      if (!mine.length) mine = clsGrades;
+      if (mine.length) {
+        email = String(mine[0].email || email).toLowerCase();
+        who = String(mine[0].who || who);
+        cls = String(mine[0].cls || cls);
+      }
     }
 
     var questions = (src.questions || []).filter(function (q) {
@@ -1629,7 +2047,13 @@
     var list = (src.mileage && src.mileage.rank) ? src.mileage.rank : [];
     var found = null, rankNo = 0;
     for (var i = 0; i < list.length; i++) {
-      if (String(list[i].email || '').toLowerCase() === email) { found = list[i]; rankNo = i + 1; break; }
+      var re = String(list[i].email || '').toLowerCase();
+      if (email && re && re === email) { found = list[i]; rankNo = i + 1; break; }
+    }
+    if (!found) {
+      for (var j = 0; j < list.length; j++) {
+        if (String(list[j].who || '') === who && (!list[j].cls || String(list[j].cls) === cls)) { found = list[j]; rankNo = j + 1; break; }
+      }
     }
     var myMile = { email: email, who: who, cls: cls, oxWeeks: 0, oxCorrect: 0, questions: questions.length, total: 0 };
     if (found) { for (var f in found) { myMile[f] = found[f]; } }
@@ -1648,7 +2072,7 @@
       questions: questions,
       grades: mine,
       ox: ox,
-      weakness: null,
+      weakness: pickWeakness_(src.weakness, email, who),
       mileage: { rank: [], mine: myMile, count: list.length || 1 },
       books: src.books,
       rule: src.rule,
@@ -1656,6 +2080,8 @@
       justSubmitted: null
     };
   }
+
+  renderInstallUI();
 
   function currentTab() {
     var btn = document.querySelector('.tab-btn.active');
@@ -1669,6 +2095,7 @@
     document.querySelectorAll('.pane').forEach(function (p) {
       p.classList.toggle('on', p.id === 'pane-' + name);
     });
+    if (name === 'qna') markQnaSeen();
     window.scrollTo(0, 0);
   }
 
@@ -2051,6 +2478,10 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closePlayer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (STATE.studentView) syncPreviewNoticeHeight();
   });
 
   /* ---------- 복습 OX 퀴즈 ---------- */
@@ -2445,6 +2876,157 @@
     else if (deskMq.addListener) deskMq.addListener(onDeskChange);
   }
 
+  /* ---------- 이번 주 학습 요약 카드 (성적 탭 최상단) ---------- */
+  function fmtSigned(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '';
+    if (Math.abs(n) < 0.05) return '±0.0';
+    return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(1);
+  }
+
+  function latestOxGroup() {
+    var groups = oxGroups();
+    if (!groups.length) return null;
+    var best = groups[0];
+    for (var i = 1; i < groups.length; i++) {
+      var a = groups[i];
+      if (Number(a.week) > Number(best.week)) best = a;
+      else if (Number(a.week) === Number(best.week) && a.done && !best.done) best = a;
+    }
+    return best;
+  }
+
+  function renderWeekSummary(list) {
+    var box = $('weekSummary');
+    if (!box) return;
+    box.innerHTML = '';
+    if (STATE.isAdmin) return;
+
+    var rows = list || [];
+    var lit = rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; });
+    var tasks = rows.filter(function (r) { return String(r.kind || '').indexOf('과제') >= 0; });
+    var last = lit.length ? lit[lit.length - 1] : null;
+    var task = tasks.length ? tasks[tasks.length - 1] : null;
+    var myOx = latestOxGroup();
+    var weak = STATE.data ? STATE.data.weakness : null;
+    var hasWeak = !!(weak && ((weak.slots && weak.slots.length) || (weak.areas && weak.areas.length) || (weak.questions && weak.questions.length)));
+    var wrongN = (weak && weak.questions) ? weak.questions.length : 0;
+
+    // 어휘: 가장 최근 주차 기준으로 외운 개수 (이 기기 localStorage)
+    var vocabList = (STATE.data && STATE.data.vocab) || [];
+    var vocabWk = vocabWeeks(vocabList);
+    var vWeek = vocabWk.length ? vocabWk[vocabWk.length - 1] : null;
+    var vEmail = STATE.data && STATE.data.student ? STATE.data.student.email : '';
+    var vItems = vWeek === null ? [] : vocabList.filter(function (v) { return v.week === vWeek; });
+    var vKnown = 0;
+    vItems.forEach(function (v) { if (isKnown(vEmail, v.week, v.no)) vKnown++; });
+
+    if (!last && !task && !myOx && !vItems.length && !hasWeak) return;
+
+    var sec = el('section', 'week-sum');
+    var head = el('div', 'ws-head');
+    var left = el('div', '');
+    left.appendChild(el('span', 'ws-kicker', '이번 주 학습 요약'));
+    left.appendChild(el('h3', 'ws-title', last && last.exam ? last.exam : '최근 학습 현황'));
+    head.appendChild(left);
+    head.appendChild(el('span', 'ws-cap', '최근 등록 회차 기준'));
+    sec.appendChild(head);
+
+    var grid = el('div', 'ws-grid');
+
+    // 1) 최근 리트머스 점수
+    var c1 = el('div', 'ws-cell');
+    c1.appendChild(el('div', 'lbl', '최근 리트머스'));
+    var n1 = el('div', 'num');
+    var sVal = '—';
+    if (last) {
+      if (last.scoreNum !== null && last.scoreNum !== undefined && !isNaN(Number(last.scoreNum))) sVal = String(Number(last.scoreNum));
+      else if (last.score !== undefined && last.score !== null && last.score !== '') sVal = String(last.score);
+    }
+    n1.appendChild(document.createTextNode(sVal));
+    if (sVal !== '—' && /^[0-9.]+$/.test(sVal)) n1.appendChild(el('small', '', '점'));
+    c1.appendChild(n1);
+    var sub1 = '기록 없음';
+    if (last) {
+      if (last.grade) sub1 = '석차 ' + last.grade;
+      else if (last.week) sub1 = last.week + '주차';
+      else sub1 = last.exam || '';
+    }
+    c1.appendChild(el('div', 'sub', sub1));
+    grid.appendChild(c1);
+
+    // 2) 반 평균 (+ 내 점수와 차이)
+    var c2 = el('div', 'ws-cell');
+    c2.appendChild(el('div', 'lbl', '반 평균'));
+    var n2 = el('div', 'num');
+    if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
+      n2.appendChild(document.createTextNode(String(last.avg)));
+      n2.appendChild(el('small', '', '점'));
+    } else {
+      n2.appendChild(document.createTextNode('—'));
+    }
+    c2.appendChild(n2);
+    var sub2 = el('div', 'sub');
+    if (last && last.avgNum !== null && last.avgNum !== undefined && last.scoreNum !== null && last.scoreNum !== undefined) {
+      var diff = Number(last.scoreNum) - Number(last.avgNum);
+      sub2.appendChild(document.createTextNode('내 점수 대비 '));
+      sub2.appendChild(el('b', diff < 0 ? 'down' : '', fmtSigned(diff) + '점'));
+    } else {
+      sub2.textContent = last ? '반 평균 없음' : '기록 없음';
+    }
+    c2.appendChild(sub2);
+    grid.appendChild(c2);
+
+    // 3) 최근 과제
+    var c3 = el('div', 'ws-cell');
+    c3.appendChild(el('div', 'lbl', '최근 과제'));
+    var n3 = el('div', 'num');
+    var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
+    n3.appendChild(document.createTextNode(tVal));
+    if (task && /^[0-9.]+$/.test(tVal)) n3.appendChild(el('small', '', '점'));
+    c3.appendChild(n3);
+    c3.appendChild(el('div', 'sub', task ? (task.exam || '') : '과제 기록 없음'));
+    grid.appendChild(c3);
+
+    // 4) 오답 문항 (SIMUL X 오답선지 판정)
+    var c4 = el('div', 'ws-cell');
+    c4.appendChild(el('div', 'lbl', '오답 문항'));
+    var n4 = el('div', 'num');
+    if (hasWeak) {
+      n4.appendChild(document.createTextNode(String(wrongN)));
+      n4.appendChild(el('small', '', '개'));
+    } else {
+      n4.appendChild(document.createTextNode('—'));
+    }
+    c4.appendChild(n4);
+    c4.appendChild(el('div', 'sub', hasWeak ? (wrongN ? 'SIMUL X 다시 볼 문항' : '틀린 문항 없음') : '분석 자료 없음'));
+    grid.appendChild(c4);
+
+    sec.appendChild(grid);
+
+    // 하단 한 줄: OX · 어휘
+    var foot = el('div', 'ws-foot');
+    var fx = el('div', 'ws-chip');
+    fx.appendChild(el('span', '', '🎧 OX' + (myOx ? ' ' + myOx.week + '주차' : '')));
+    var fxB = el('b', '');
+    if (myOx) {
+      fxB.textContent = myOx.done
+        ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || (myOx.items ? myOx.items.length : 0)) + ' 정답')
+        : '아직 미응시';
+    } else {
+      fxB.textContent = '등록된 퀴즈 없음';
+    }
+    fx.appendChild(fxB);
+    foot.appendChild(fx);
+    var fv = el('div', 'ws-chip');
+    fv.appendChild(el('span', '', '📖 어휘' + (vWeek !== null ? ' ' + vWeek + '주차' : '')));
+    fv.appendChild(el('b', '', vItems.length ? (vKnown + ' / ' + vItems.length + ' 외움') : '등록된 어휘 없음'));
+    foot.appendChild(fv);
+    sec.appendChild(foot);
+
+    box.appendChild(sec);
+  }
+
   function renderGrades(list) {
     var head = $('gradeHead');
     var body = $('gradeBody');
@@ -2453,6 +3035,7 @@
     head.innerHTML = '';
     body.innerHTML = '';
     renderWeakness(STATE.data ? STATE.data.weakness : null);
+    renderWeekSummary(list);
     if (!list.length) {
       body.innerHTML = '<div class="empty">아직 등록된 성적이 없습니다. 학원에 문의해 주세요.</div>';
       return;
@@ -2573,7 +3156,9 @@
         }
       });
       tbl.appendChild(tb);
-      wrap.appendChild(tbl);
+      var tblScroll = el('div', 'table-scroll');
+      tblScroll.appendChild(tbl);
+      wrap.appendChild(tblScroll);
       body.appendChild(wrap);
     });
   }
@@ -2633,7 +3218,9 @@
         tb.appendChild(row);
       });
       t.appendChild(tb);
-      body.appendChild(t);
+      var tScroll = el('div', 'table-scroll');
+      tScroll.appendChild(t);
+      body.appendChild(tScroll);
     } else if (STATE.isAdmin) {
       body.innerHTML = '<div class="empty">아직 집계된 마일리지가 없습니다.</div>';
     }
@@ -2854,12 +3441,105 @@
     });
   }
 
+  /* ---------- 1:1 질문 새 답장 배지 · 관리자 답변 대기 필터 ---------- */
+  function qnaWhoKey() {
+    var st = (STATE.data && STATE.data.student) || {};
+    return String(st.email || ((st.name || '') + '@' + (st.cls || '')) || 'guest').toLowerCase();
+  }
+  function qnaSeenKey() { return 'sdl_qna_seen_' + qnaWhoKey(); }
+  function qnaSeenMap() {
+    try {
+      var v = JSON.parse(localStorage.getItem(qnaSeenKey()) || '{}');
+      if (v && typeof v === 'object') return v;
+    } catch (e) {}
+    return {};
+  }
+  function qnaKey(q) {
+    return String(q.id || ((q.date || '') + '|' + String(q.question || '').slice(0, 24)));
+  }
+  function qnaHasAnswer(q) { return !!(q && q.answer && String(q.answer).trim()); }
+  function qnaAnswerHash(q) {
+    var s = String(q.answer || '') + '|' + String(q.answerDate || '');
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  function qnaIsUnread(q, seen) {
+    if (!qnaHasAnswer(q)) return false;
+    return seen[qnaKey(q)] !== qnaAnswerHash(q);
+  }
+  function updateQnaBadge() {
+    var badge = $('qnaBadge');
+    if (!badge) return;
+    if (STATE.isAdmin) { badge.classList.add('hide'); badge.textContent = '0'; return; }
+    var list = (STATE.data && STATE.data.questions) || [];
+    var seen = qnaSeenMap();
+    var n = 0;
+    list.forEach(function (q) { if (qnaIsUnread(q, seen)) n++; });
+    badge.textContent = n > 99 ? '99+' : String(n);
+    badge.classList.toggle('hide', n <= 0);
+  }
+  function markQnaSeen() {
+    if (STATE.isAdmin) { updateQnaBadge(); return; }
+    var list = (STATE.data && STATE.data.questions) || [];
+    var seen = qnaSeenMap();
+    var changed = false;
+    list.forEach(function (q) {
+      if (!qnaHasAnswer(q)) return;
+      var k = qnaKey(q);
+      var h = qnaAnswerHash(q);
+      if (seen[k] !== h) { seen[k] = h; changed = true; }
+    });
+    if (changed) { try { localStorage.setItem(qnaSeenKey(), JSON.stringify(seen)); } catch (e) {} }
+    updateQnaBadge();
+  }
+
   function renderQuestions(list) {
     var box = $('qList');
     box.innerHTML = '';
-    $('qCount').textContent = list.length + '개';
-    $('qEmpty').style.display = list.length ? 'none' : 'block';
-    list.forEach(function (q) {
+    var isAdminView = STATE.isAdmin && !STATE.studentView;
+    var filterBar = $('qFilterBar');
+    var shown = list;
+
+    if (isAdminView) {
+      var answered = 0;
+      list.forEach(function (q) { if (qnaHasAnswer(q) || q.status === '답변완료') answered++; });
+      var waiting = list.length - answered;
+      if (STATE.qFilter !== 'wait' && STATE.qFilter !== 'done') STATE.qFilter = 'all';
+      filterBar.innerHTML = '';
+      [
+        { k: 'all', label: '전체 (' + list.length + ')' },
+        { k: 'wait', label: '답변 대기 (' + waiting + ')' },
+        { k: 'done', label: '답변 완료 (' + answered + ')' }
+      ].forEach(function (f) {
+        var b = el('button', 'chip small' + (STATE.qFilter === f.k ? ' active' : ''), f.label);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          STATE.qFilter = f.k;
+          renderQuestions((STATE.data && STATE.data.questions) || []);
+        });
+        filterBar.appendChild(b);
+      });
+      filterBar.classList.add('show');
+      if (STATE.qFilter === 'wait') shown = list.filter(function (q) { return !(qnaHasAnswer(q) || q.status === '답변완료'); });
+      else if (STATE.qFilter === 'done') shown = list.filter(function (q) { return qnaHasAnswer(q) || q.status === '답변완료'; });
+    } else {
+      filterBar.classList.remove('show');
+      filterBar.innerHTML = '';
+    }
+
+    $('qCount').textContent = shown.length === list.length ? (list.length + '개') : (shown.length + ' / ' + list.length + '개');
+    $('qEmpty').style.display = shown.length ? 'none' : 'block';
+    $('qEmpty').textContent = shown.length ? '' : (list.length ? '조건에 맞는 질문이 없습니다.' : (isAdminView ? '아직 등록된 학생 질문이 없습니다.' : '아직 보낸 질문이 없습니다.'));
+
+    // 학생/학부모: 아직 확인하지 않은 선생님 답변을 NEW로 표시
+    var seen = qnaSeenMap();
+    var unreadKeys = {};
+    if (!isAdminView) {
+      list.forEach(function (q) { if (qnaIsUnread(q, seen)) unreadKeys[qnaKey(q)] = true; });
+    }
+
+    shown.forEach(function (q) {
       var d = el('div', 'qitem');
       var head = el('div', 'qhead');
       var bits = [];
@@ -2870,7 +3550,13 @@
       if (q.pageItem) bits.push(q.pageItem);
       if (q.picks) bits.push('선택지 ' + q.picks);
       head.appendChild(el('div', 'qmeta', bits.join(' · ')));
-      head.appendChild(el('span', 'badge ' + (q.status === '답변완료' ? 'done' : 'wait'), q.status || '답변대기'));
+      var right = el('div', 'qbadges');
+      if (!isAdminView && unreadKeys[qnaKey(q)]) {
+        d.classList.add('is-new');
+        right.appendChild(el('span', 'badge new', 'NEW'));
+      }
+      right.appendChild(el('span', 'badge ' + (q.status === '답변완료' ? 'done' : 'wait'), q.status || '답변대기'));
+      head.appendChild(right);
       d.appendChild(head);
       d.appendChild(el('div', 'qtext', q.question || ''));
       if (q.answer) {
@@ -2881,6 +3567,7 @@
       }
       box.appendChild(d);
     });
+    updateQnaBadge();
   }
 
   /* ---------- 어휘지 ---------- */
@@ -3084,6 +3771,10 @@
   /* ---------- 시작 ---------- */
   window.addEventListener('load', function () {
     initGsi();
+    renderInstallUI();
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+    }
     var saved = null;
     try { saved = sessionStorage.getItem('sdl_id_token'); } catch (e) {}
     if (saved) {
