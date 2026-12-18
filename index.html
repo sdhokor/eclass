@@ -892,6 +892,42 @@
     .score-card .v { font-size: 22px; }
     footer { padding: 16px 0 6px; }
   }
+
+  /* ===================== 검색·완료 체크 · 관리자 인라인 답변 (2026-12-18) ===================== */
+  .media-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+  .media-tools.hide { display: none; }
+  .media-search { flex: 1 1 180px; min-width: 0; padding: 8px 12px; font-size: 13.5px; border-radius: 10px; }
+  .media-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .media-count { font-size: 12px; font-weight: 700; color: var(--sub); white-space: nowrap; margin-left: auto; }
+  .filter-empty { margin-top: 2px; }
+  .done-toggle {
+    width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 9px; border: 1px dashed var(--line);
+    background: #fff; color: var(--sub); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .done-toggle.on { border-style: solid; border-color: #BFE3D2; background: #EAF6F0; color: var(--green); }
+  .done-toggle:active { transform: scale(0.98); }
+  .vcard.is-done { border-color: #BFE3D2; }
+  .audio.is-done { border-color: #BFE3D2; }
+
+  .ans-box { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .ans-box textarea { width: 100%; min-height: 76px; font-size: 13.5px; line-height: 1.6; }
+  .ans-row { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .ans-btn { padding: 8px 14px; border-radius: 9px; border: 0; background: var(--terra); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .ans-btn:disabled { background: var(--sand); cursor: default; }
+  .ans-btn:active { transform: scale(0.97); }
+  .ans-msg { margin-top: 8px; border-radius: 9px; padding: 8px 10px; font-size: 12px; line-height: 1.55; }
+  .ans-msg.err { background: #FFF3EE; border: 1px solid #F3D2C6; color: #A3401C; }
+  .ans-msg.info { background: var(--soft); color: var(--sub); }
+
+  @media (max-width: 640px) {
+    .media-tools { gap: 6px; }
+    .media-search { flex: 1 1 100%; font-size: 16px; padding: 10px 12px; min-height: 44px; }
+    .media-chips { flex: 1 1 auto; }
+    .media-count { margin-left: auto; }
+    .done-toggle { min-height: 40px; font-size: 13px; }
+    .ans-box textarea { font-size: 16px; min-height: 84px; }
+    .ans-btn { min-height: 40px; padding: 9px 14px; font-size: 13px; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -1074,7 +1110,13 @@
       <h3>🎬 보강 · 복습 영상</h3>
       <span id="videoCount">0강</span>
     </div>
+    <div class="media-tools" id="videoTools">
+      <input type="text" class="media-search" id="videoSearch" placeholder="주차·제목·설명 검색" autocomplete="off" aria-label="영상 검색" />
+      <div class="media-chips" id="videoChips"></div>
+      <span class="media-count" id="videoDoneCount">완료 0 / 전체 0</span>
+    </div>
     <div class="grid" id="videoGrid"></div>
+    <div class="empty filter-empty" id="videoFilterEmpty" style="display:none;">검색·필터 조건에 맞는 영상이 없습니다.</div>
     <div class="empty" id="videoEmpty" style="display:none;">지금은 열린 영상이 없어요. 오디오 리뷰는 🎧 오디오 리뷰 탭에서 바로 들을 수 있습니다.</div>
   </section>
 
@@ -1085,7 +1127,13 @@
           <h3>🎧 오디오 리뷰</h3>
           <span id="audioNote">수강생 전원 · 주차 제한 없음</span>
         </div>
+        <div class="media-tools" id="audioTools">
+          <input type="text" class="media-search" id="audioSearch" placeholder="주차·제목·설명 검색" autocomplete="off" aria-label="오디오 리뷰 검색" />
+          <div class="media-chips" id="audioChips"></div>
+          <span class="media-count" id="audioDoneCount">완료 0 / 전체 0</span>
+        </div>
         <div id="audioList"></div>
+        <div class="empty filter-empty" id="audioFilterEmpty" style="display:none;">검색·필터 조건에 맞는 오디오 리뷰가 없습니다.</div>
       </div>
       <div class="review-col review-ox">
         <div class="sec-title">
@@ -1204,7 +1252,17 @@
     submitting: false,
     blocks: [],
     previewPick: null,
-    qFilter: 'all'
+    qFilter: 'all',
+    answerDrafts: {},
+    answerEdit: {},
+    answerSaving: {},
+    answerError: {},
+    videoQuery: '',
+    videoFilter: 'all',
+    audioQuery: '',
+    audioFilter: 'all',
+    vDone: null,
+    aDone: null
   };
   var MAX_Q = 3;
   var PICKS = [1, 2, 3, 4, 5];
@@ -1800,8 +1858,10 @@
     $('stuMeta').textContent = scope;
     $('audioNote').textContent = isAdmin ? '전체 반 · 주차 제한 없음' : '수강생 전원 · 주차 제한 없음';
     $('qTitle').textContent = isAdmin ? '전체 학생 질문 (답변 대기 먼저)' : '내가 보낸 질문';
-    $('qHint').textContent = isAdmin ? '관리자 화면입니다. 모든 학생의 질문이 표시됩니다. 답변은 시트 질문답변 탭에서 달아 주세요.' : '질문과 답변은 나만 볼 수 있습니다. 선생님이 확인한 뒤 답변을 달면 이 화면에 바로 표시됩니다.';
+    $('qHint').textContent = isAdmin ? '관리자 화면입니다. 카드에서 바로 답변을 저장하거나 시트 질문답변 탭에서 달 수 있습니다.' : '질문과 답변은 나만 볼 수 있습니다. 선생님이 확인한 뒤 답변을 달면 이 화면에 바로 표시됩니다.';
     if (data.books && data.books.length) STATE.books = data.books;
+    STATE.vDone = loadDoneMap('videos');
+    STATE.aDone = loadDoneMap('audios');
     renderAudios(data.audios || []);
     renderVideos(data.videos || []);
     renderOx(data.ox || []);
@@ -2082,6 +2142,7 @@
   }
 
   renderInstallUI();
+  initMediaControls();
 
   function currentTab() {
     var btn = document.querySelector('.tab-btn.active');
@@ -2213,6 +2274,7 @@
     var d = (typeof dur === 'number' && isFinite(dur) && dur > 0) ? dur : (isFinite(prev.dur) ? Number(prev.dur) : 0);
     saveAudioProgress(week, m, d, true);
     refreshAudioProgressUI(week, 100, true);
+    syncAudioDoneItems(week);
     var cur = currentOxGroup();
     if (cur && Number(cur.week) === Number(week)) drawOx(cur);
     toast('오디오 리뷰를 다 들었습니다. 아래 OX 5문항을 풀고 마일리지를 받으세요!');
@@ -2326,13 +2388,181 @@
     refreshAudioProgressUI(week, audioPct(week), isAudioDone(week));
   }
 
+  /* ---------- 영상·오디오 완료 체크 · 검색/상태 필터 ---------- */
+  var VIDEO_CARDS = [];
+  var AUDIO_CARDS = [];
+
+  function mediaOwner() {
+    var st = (STATE.data && STATE.data.student) || {};
+    var email = String(st.email || '').trim().toLowerCase();
+    if (!email) email = String(audioWho() || 'guest').trim().toLowerCase();
+    return email || 'guest';
+  }
+  function doneMapKey(kind) { return 'sdl_done_' + kind + '_' + mediaOwner(); }
+  function loadDoneMap(kind) {
+    try {
+      var v = JSON.parse(localStorage.getItem(doneMapKey(kind)) || '{}');
+      if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    } catch (e) {}
+    return {};
+  }
+  function saveDoneMap(kind, map) {
+    try { localStorage.setItem(doneMapKey(kind), JSON.stringify(map || {})); } catch (e) {}
+  }
+  function videoDoneId(v) { return String(v.videoId || v.url || ((v.week || '') + '|' + (v.title || ''))); }
+  function audioDoneId(a) { return String((a.week || '') + '|' + (a.url || a.title || '')); }
+
+  function isVideoDone(v) { return !!(STATE.vDone && STATE.vDone[videoDoneId(v)]); }
+  function isAudioDoneItem(a) {
+    var id = audioDoneId(a);
+    if (STATE.aDone && Object.prototype.hasOwnProperty.call(STATE.aDone, id)) return !!STATE.aDone[id];
+    return (!STATE.isAdmin && !!(a.week && isAudioDone(a.week)));
+  }
+
+  function updateVideoCard(c) {
+    var on = isVideoDone(c.v);
+    c.el.classList.toggle('is-done', on);
+    c.btn.classList.toggle('on', on);
+    c.btn.textContent = on ? '✓ 시청 완료' : '완료 표시';
+    c.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function updateAudioCard(c) {
+    var on = isAudioDoneItem(c.a);
+    c.el.classList.toggle('is-done', on);
+    c.btn.classList.toggle('on', on);
+    c.btn.textContent = on ? '✓ 청취 완료' : '완료 표시';
+    c.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function toggleVideoDone(v) {
+    if (!STATE.vDone) STATE.vDone = loadDoneMap('videos');
+    var id = videoDoneId(v);
+    if (STATE.vDone[id]) delete STATE.vDone[id]; else STATE.vDone[id] = 1;
+    saveDoneMap('videos', STATE.vDone);
+    applyVideoFilter();
+  }
+  function toggleAudioDone(a) {
+    if (!STATE.aDone) STATE.aDone = loadDoneMap('audios');
+    var id = audioDoneId(a);
+    var on = !isAudioDoneItem(a);
+    STATE.aDone[id] = on ? 1 : 0;
+    saveDoneMap('audios', STATE.aDone);
+    applyAudioFilter();
+    if (on) toast('오디오 리뷰를 청취 완료로 표시했습니다.');
+  }
+  // 기존 90% 완주(markAudioDone) 시 같은 주차 오디오를 새 완료 목록에도 자동 반영
+  function syncAudioDoneItems(week) {
+    if (!STATE.aDone) STATE.aDone = loadDoneMap('audios');
+    var list = (STATE.data && STATE.data.audios) || [];
+    var cls = String((STATE.data && STATE.data.student && STATE.data.student.cls) || '');
+    var changed = false;
+    list.forEach(function (a) {
+      if (Number(a.week) !== Number(week)) return;
+      if (a.cls && cls && String(a.cls) !== cls) return;
+      STATE.aDone[audioDoneId(a)] = 1;
+      changed = true;
+    });
+    if (changed) {
+      saveDoneMap('audios', STATE.aDone);
+      applyAudioFilter();
+    }
+  }
+
+  function mediaHay(parts) {
+    return parts.filter(function (x) { return x !== undefined && x !== null && String(x).trim() !== ''; }).join(' ').toLowerCase();
+  }
+  function videoHay(v) {
+    return mediaHay([v.week, v.week ? v.week + '주차' : '', v.title, v.desc, v.cls, v.kind === 'review' ? '복습' : '정규']);
+  }
+  function audioHay(a) {
+    return mediaHay([a.week, a.week ? a.week + '주차' : '', a.title, a.desc, a.cls]);
+  }
+
+  function applyVideoFilter() {
+    var q = String(STATE.videoQuery || '').trim().toLowerCase();
+    var f = STATE.videoFilter || 'all';
+    var done = 0, shown = 0;
+    VIDEO_CARDS.forEach(function (c) {
+      var isDone = isVideoDone(c.v);
+      if (isDone) done++;
+      var ok = (!q || videoHay(c.v).indexOf(q) >= 0) && (f === 'all' || (f === 'done' ? isDone : !isDone));
+      c.el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+      updateVideoCard(c);
+    });
+    var dEl = $('videoDoneCount');
+    if (dEl) dEl.textContent = '완료 ' + done + ' / 전체 ' + VIDEO_CARDS.length;
+    var fEl = $('videoFilterEmpty');
+    if (fEl) fEl.style.display = (VIDEO_CARDS.length && shown === 0) ? 'block' : 'none';
+    document.querySelectorAll('#videoChips .chip').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === f);
+    });
+  }
+
+  function applyAudioFilter() {
+    var q = String(STATE.audioQuery || '').trim().toLowerCase();
+    var f = STATE.audioFilter || 'all';
+    var done = 0, shown = 0;
+    AUDIO_CARDS.forEach(function (c) {
+      var isDone = isAudioDoneItem(c.a);
+      if (isDone) done++;
+      var ok = (!q || audioHay(c.a).indexOf(q) >= 0) && (f === 'all' || (f === 'done' ? isDone : !isDone));
+      c.el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+      updateAudioCard(c);
+    });
+    var dEl = $('audioDoneCount');
+    if (dEl) dEl.textContent = '완료 ' + done + ' / 전체 ' + AUDIO_CARDS.length;
+    var fEl = $('audioFilterEmpty');
+    if (fEl) fEl.style.display = (AUDIO_CARDS.length && shown === 0) ? 'block' : 'none';
+    document.querySelectorAll('#audioChips .chip').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === f);
+    });
+  }
+
+  function initMediaControls() {
+    [
+      { kind: 'video', chips: 'videoChips', input: 'videoSearch' },
+      { kind: 'audio', chips: 'audioChips', input: 'audioSearch' }
+    ].forEach(function (t) {
+      var box = $(t.chips);
+      if (!box) return;
+      box.innerHTML = '';
+      [['all', '전체'], ['todo', '미완료'], ['done', '완료']].forEach(function (f) {
+        var cur = t.kind === 'video' ? STATE.videoFilter : STATE.audioFilter;
+        var b = el('button', 'chip small' + (cur === f[0] ? ' active' : ''), f[1]);
+        b.type = 'button';
+        b.setAttribute('data-filter', f[0]);
+        b.addEventListener('click', function () {
+          if (t.kind === 'video') { STATE.videoFilter = f[0]; applyVideoFilter(); }
+          else { STATE.audioFilter = f[0]; applyAudioFilter(); }
+        });
+        box.appendChild(b);
+      });
+      var input = $(t.input);
+      if (input) {
+        input.value = t.kind === 'video' ? (STATE.videoQuery || '') : (STATE.audioQuery || '');
+        input.addEventListener('input', function () {
+          if (t.kind === 'video') { STATE.videoQuery = input.value; applyVideoFilter(); }
+          else { STATE.audioQuery = input.value; applyAudioFilter(); }
+        });
+      }
+    });
+  }
+
   function renderAudios(list) {
     var box = $('audioList');
     box.innerHTML = '';
+    AUDIO_CARDS = [];
+    var tools = $('audioTools');
     if (!list.length) {
+      if (tools) tools.classList.add('hide');
+      $('audioFilterEmpty').style.display = 'none';
+      $('audioDoneCount').textContent = '완료 0 / 전체 0';
       box.innerHTML = '<div class="empty">이번 주 오디오 리뷰는 아직 올라오지 않았습니다.</div>';
       return;
     }
+    if (tools) tools.classList.remove('hide');
     list.forEach(function (a) {
       var d = el('div', 'audio');
       var head = el('div', 'ah');
@@ -2369,8 +2599,16 @@
       }
 
       d.appendChild(buildSpeedRow(au));
+
+      var doneBtn = el('button', 'done-toggle', '완료 표시');
+      doneBtn.type = 'button';
+      doneBtn.setAttribute('data-audio-done', audioDoneId(a));
+      doneBtn.addEventListener('click', function () { toggleAudioDone(a); });
+      d.appendChild(doneBtn);
+      AUDIO_CARDS.push({ el: d, a: a, btn: doneBtn });
       box.appendChild(d);
     });
+    applyAudioFilter();
   }
 
   var SPEEDS = [0.8, 1.0, 1.25, 1.5, 2.0];
@@ -2421,8 +2659,16 @@
   function renderVideos(list) {
     var grid = $('videoGrid');
     grid.innerHTML = '';
+    VIDEO_CARDS = [];
     $('videoCount').textContent = list.length + '강';
     $('videoEmpty').style.display = list.length ? 'none' : 'block';
+    var tools = $('videoTools');
+    if (tools) tools.classList.toggle('hide', !list.length);
+    if (!list.length) {
+      $('videoFilterEmpty').style.display = 'none';
+      $('videoDoneCount').textContent = '완료 0 / 전체 0';
+      return;
+    }
     list.forEach(function (v) {
       var card = el('div', 'vcard');
       var badge = v.kind === 'review' ? '복습 승인' : '정규 수강';
@@ -2438,6 +2684,7 @@
           '<div class="vtitle"></div>' +
           '<div class="vmeta"></div>' +
           '<button class="vbtn" type="button">영상 시청하기</button>' +
+          '<button class="done-toggle" type="button" aria-pressed="false">완료 표시</button>' +
         '</div>';
       card.querySelector('.vbadge').textContent = badgeText;
       card.querySelector('.vtitle').textContent = v.title || (v.week + '주차 강의');
@@ -2445,8 +2692,12 @@
       var open = function () { openPlayer(v); };
       card.querySelector('.play').addEventListener('click', open);
       card.querySelector('.vbtn').addEventListener('click', open);
+      var doneBtn = card.querySelector('.done-toggle');
+      doneBtn.addEventListener('click', function () { toggleVideoDone(v); });
+      VIDEO_CARDS.push({ el: card, v: v, btn: doneBtn });
       grid.appendChild(card);
     });
+    applyVideoFilter();
   }
 
   function openPlayer(v) {
@@ -3494,6 +3745,124 @@
     updateQnaBadge();
   }
 
+  /* ---------- 관리자 인라인 답변 저장 ---------- */
+  function qFindById(list, qid) {
+    for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(qid)) return list[i]; }
+    return null;
+  }
+
+  function qReRender() {
+    renderQuestions((STATE.data && STATE.data.questions) || []);
+  }
+
+  function buildAnswerBox(q) {
+    var qid = q.id ? String(q.id) : '';
+    var hasAns = qnaHasAnswer(q);
+    var editing = !!(qid && STATE.answerEdit[qid]);
+    var box = el('div', 'ans-box');
+    if (!qid) {
+      box.appendChild(el('div', 'ans-msg info', '질문 ID가 없어 카드에서 바로 저장할 수 없습니다. 시트 질문답변 탭에서 답변을 달아 주세요.'));
+      return box;
+    }
+    if (hasAns && !editing) {
+      var editBtn = el('button', 'ghost-btn ans-edit-btn', '답변 수정');
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', function () {
+        STATE.answerEdit[qid] = true;
+        STATE.answerError[qid] = '';
+        qReRender();
+        var ta = document.querySelector('.ans-ta[data-qid="' + qid + '"]');
+        if (ta) { try { ta.focus(); } catch (e) {} }
+      });
+      box.appendChild(editBtn);
+      return box;
+    }
+    var draft = STATE.answerDrafts[qid];
+    var ta = document.createElement('textarea');
+    ta.className = 'ans-ta';
+    ta.setAttribute('data-qid', qid);
+    ta.maxLength = 2000;
+    ta.placeholder = '답변을 적어 주세요. (학생 화면과 질문 카드에 바로 표시됩니다)';
+    ta.value = (draft !== undefined) ? String(draft) : (hasAns ? String(q.answer || '') : '');
+    ta.addEventListener('input', function () { STATE.answerDrafts[qid] = ta.value; });
+    box.appendChild(ta);
+
+    var row = el('div', 'ans-row');
+    if (editing) {
+      var cancel = el('button', 'ghost-btn', '취소');
+      cancel.type = 'button';
+      cancel.addEventListener('click', function () {
+        STATE.answerEdit[qid] = false;
+        STATE.answerError[qid] = '';
+        delete STATE.answerDrafts[qid];
+        qReRender();
+      });
+      row.appendChild(cancel);
+    }
+    var saving = !!STATE.answerSaving[qid];
+    var save = el('button', 'ans-btn', saving ? '저장 중…' : '답변 저장');
+    save.type = 'button';
+    save.disabled = saving;
+    save.addEventListener('click', function () { submitAnswer(qid); });
+    row.appendChild(save);
+    box.appendChild(row);
+
+    if (STATE.answerError[qid]) {
+      box.appendChild(el('div', 'ans-msg err', STATE.answerError[qid]));
+    }
+    return box;
+  }
+
+  function submitAnswer(qid) {
+    if (!STATE.isAdmin || STATE.studentView) return;
+    if (!STATE.token) { toast('다시 로그인해 주세요.'); return; }
+    if (STATE.answerSaving[qid]) return;
+    var q = qFindById((STATE.data && STATE.data.questions) || [], qid);
+    if (!q) { toast('질문을 찾을 수 없습니다. 새로고침해 주세요.'); return; }
+    var text = String(STATE.answerDrafts[qid] !== undefined ? STATE.answerDrafts[qid] : (q.answer || '')).trim();
+    if (!text) { toast('답변 내용을 적어 주세요.'); return; }
+    if (text === String(q.answer || '').trim()) {
+      toast('변경된 내용이 없습니다.');
+      return;
+    }
+    STATE.answerSaving[qid] = true;
+    STATE.answerError[qid] = '';
+    qReRender();
+    postForm({
+      action: 'submitAnswer',
+      id_token: STATE.token,
+      qid: qid,
+      answer: text
+    });
+    setTimeout(function () { verifyAnswerSaved(qid, text, 0); }, 1500);
+  }
+
+  function verifyAnswerSaved(qid, text, tries) {
+    callApi({ id_token: STATE.token }, function (data) {
+      if (data && data.ok && data.questions) {
+        var hit = qFindById(data.questions, qid);
+        if (hit && String(hit.answer || '').trim() === text) {
+          STATE.answerSaving[qid] = false;
+          STATE.answerEdit[qid] = false;
+          STATE.answerError[qid] = '';
+          delete STATE.answerDrafts[qid];
+          STATE.data = data;
+          qReRender();
+          toast('답변을 저장했습니다.');
+          return;
+        }
+      }
+      if (tries < 1) {
+        setTimeout(function () { verifyAnswerSaved(qid, text, tries + 1); }, 1600);
+        return;
+      }
+      STATE.answerSaving[qid] = false;
+      STATE.answerError[qid] = '시트(GAS)에 답변 저장 코드가 아직 연결되지 않았거나 저장에 실패했습니다. 잠시 후 다시 확인하거나 시트 질문답변 탭에서 직접 달아 주세요.';
+      qReRender();
+      toast('답변 저장을 확인하지 못했습니다. GAS에 submitAnswer 코드가 연결됐는지 확인해 주세요.');
+    });
+  }
+
   function renderQuestions(list) {
     var box = $('qList');
     box.innerHTML = '';
@@ -3565,6 +3934,7 @@
         a.appendChild(document.createTextNode(q.answer));
         d.appendChild(a);
       }
+      if (isAdminView) d.appendChild(buildAnswerBox(q));
       box.appendChild(d);
     });
     updateQnaBadge();
