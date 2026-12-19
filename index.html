@@ -138,6 +138,30 @@
     text-decoration: underline; text-underline-offset: 3px; padding: 2px 4px;
   }
 
+  /* ---- 학생 / 학부모 로그인 탭 ---- */
+  .login-tabs { display: flex; gap: 2px; background: var(--soft); border-radius: 999px; padding: 3px; margin: 12px auto 14px; max-width: 300px; }
+  .login-tab { flex: 1; border: 0; background: transparent; color: #7A7368; font-size: 12.5px; font-weight: 700; padding: 8px 10px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .login-tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(29,29,31,0.12); }
+  .login-pane.hide { display: none; }
+  .parent-form { text-align: left; margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .pf-label { font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+  .pf-label span { font-weight: 500; color: #8A8378; font-size: 11px; }
+  .pf-input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font-size: 15px; background: #fff; color: var(--ink); outline: none; }
+  .pf-input:focus { border-color: var(--terra); box-shadow: 0 0 0 3px rgba(217,98,43,0.12); }
+  .pf-err { min-height: 18px; font-size: 12px; color: #C0392B; margin-top: 6px; line-height: 1.45; }
+  .pf-submit { border: 0; border-radius: 12px; background: var(--ink); color: #F7F0E4; font-size: 14px; font-weight: 800; padding: 12px 14px; cursor: pointer; margin-top: 4px; }
+  .pf-submit:disabled { opacity: .6; cursor: default; }
+  .pf-cancel { border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--sub); font-size: 13px; font-weight: 700; padding: 10px 14px; cursor: pointer; margin-top: 8px; }
+  .pin-btn { display: none; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; border: 1px solid #EBDCC6; background: #FFF8EC; color: #8A5620; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .pin-btn.show { display: inline-flex; }
+  body.parent-mode #weakReport, body.parent-mode #mileMini, body.parent-mode .ws-foot { display: none !important; }
+  /* ---- PIN 변경 모달 ---- */
+  .pin-box { width: 100%; max-width: 380px; background: #fff; border-radius: 16px; padding: 16px 16px 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+  .pin-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .pin-head .pt { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .pin-head .px { background: none; border: 1px solid var(--line); color: var(--sub); border-radius: 8px; padding: 6px 11px; cursor: pointer; font-size: 12.5px; }
+  #pinForm { display: flex; flex-direction: column; }
+
   /* ---- 네 가지 기능 카드 ---- */
   .features { margin-top: 34px; }
   .feat-head { margin-bottom: 13px; }
@@ -939,18 +963,20 @@
   </div>
   <div class="head-right">
     <button class="preview-btn" id="previewBtn" type="button" onclick="toggleStudentView()">👁️ 학생 시점 보기</button>
+    <button class="preview-btn" id="parentPreviewBtn" type="button" onclick="toggleParentView()">👪 학부모 화면 보기</button>
+    <button class="pin-btn" id="pinBtn" type="button" onclick="openPinModal()">🔑 PIN 변경</button>
     <div class="user-pill ghost" id="pill">수강생 인증 필요</div>
     <button class="logout-btn" id="logoutBtn" type="button" onclick="resetRoom()">로그아웃</button>
   </div>
 </header>
 
 <div class="preview-notice" id="previewNotice">
-  <span>학생 시점 미리보기 <b>(<span id="pvWho">김대일</span> · <span id="pvCls">대일외고 43기</span>)</b></span>
+  <span><span id="pvModeLabel">학생 시점 미리보기</span> <b>(<span id="pvWho">김대일</span> · <span id="pvCls">대일외고 43기</span>)</b></span>
   <span class="pv-sels hide" id="pvSels">
     <select id="pvClsSel" aria-label="미리보기 반 선택"></select>
     <select id="pvStuSel" aria-label="미리보기 학생 선택"></select>
   </span>
-  <button type="button" onclick="toggleStudentView()">관리자 화면으로 복귀</button>
+  <button type="button" onclick="exitPreviewToAdmin()">관리자 화면으로 복귀</button>
 </div>
 
 <main class="opening" id="loginScreen">
@@ -966,15 +992,46 @@
 
     <section class="login-card" id="loginBox">
       <span class="lc-kicker">E-CLASS LOGIN</span>
-      <h2>수강생 로그인</h2>
-      <p class="lc-desc">학원에 제출한 Google 계정으로 바로 시작합니다.</p>
-      <div class="gbtn-wrap" id="gbtn"></div>
-      <button class="lc-try" type="button" onclick="scrollToTry()">로그인 없이 먼저 체험하기 ↓</button>
-      <div class="lc-note">
-        <b>수강 등록 시 제출한 Google 계정으로 로그인해 주세요.</b>
-        <span>다른 계정으로 로그인하면 수강생으로 확인되지 않습니다.</span>
+      <div class="login-tabs" role="tablist" aria-label="로그인 구분">
+        <button class="login-tab active" id="tabStuLogin" type="button" role="tab" aria-selected="true" aria-controls="loginStudent" onclick="setLoginMode('student')">학생 로그인</button>
+        <button class="login-tab" id="tabParLogin" type="button" role="tab" aria-selected="false" aria-controls="loginParent" onclick="setLoginMode('parent')">학부모 로그인</button>
       </div>
-      <p class="lc-foot">신동호국어연구소 · 수강생 전용</p>
+      <div class="login-pane" id="loginStudent">
+        <h2>수강생 로그인</h2>
+        <p class="lc-desc">학원에 제출한 Google 계정으로 바로 시작합니다.</p>
+        <div class="gbtn-wrap" id="gbtn"></div>
+        <div class="lc-note">
+          <b>수강 등록 시 제출한 Google 계정으로 로그인해 주세요.</b>
+          <span>다른 계정으로 로그인하면 수강생으로 확인되지 않습니다.</span>
+        </div>
+      </div>
+      <div class="login-pane hide" id="loginParent">
+        <h2>학부모 로그인</h2>
+        <p class="lc-desc">학생 이름과 PIN 4자리로 성적·과제·주간 학습 요약을 확인합니다.</p>
+        <form class="parent-form" id="parentForm" onsubmit="return submitParentLogin(event)" novalidate>
+          <label class="pf-label" for="pName">학생 이름</label>
+          <input class="pf-input" id="pName" name="name" type="text" autocomplete="name" placeholder="예: 김래은" required />
+          <label class="pf-label" for="pPin">PIN 4자리</label>
+          <input class="pf-input" id="pPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="숫자 4자리" required />
+          <label class="pf-label" for="pCls">반 <span>(선택 · 같은 이름이 여러 명일 때)</span></label>
+          <select class="pf-input" id="pCls" name="cls">
+            <option value="">선택 안 함</option>
+            <option value="대일외고 43기">대일외고 43기</option>
+            <option value="대일외고 42기">대일외고 42기</option>
+            <option value="학공 예비고1">학공 예비고1</option>
+            <option value="중3">중3</option>
+            <option value="신일고">신일고</option>
+          </select>
+          <div class="pf-err" id="pErr" role="alert" aria-live="polite"></div>
+          <button class="pf-submit" id="pSubmit" type="submit">학부모 로그인</button>
+        </form>
+        <div class="lc-note">
+          <b>PIN 초기값은 학원에 등록한 학부모 연락처의 뒤 4자리입니다.</b>
+          <span>로그인 후 상단 ‘PIN 변경’에서 새 PIN으로 바꿀 수 있습니다.</span>
+        </div>
+      </div>
+      <button class="lc-try" type="button" onclick="scrollToTry()">로그인 없이 먼저 체험하기 ↓</button>
+      <p class="lc-foot">신동호국어연구소 · 수강생·학부모 전용</p>
       <div class="install-box" id="installOpening"></div>
     </section>
   </div>
@@ -1125,7 +1182,7 @@
       <div class="review-col review-audio">
         <div class="sec-title" style="margin-top:2px;">
           <h3>🎧 오디오 리뷰</h3>
-          <span id="audioNote">수강생 전원 · 주차 제한 없음</span>
+          <span id="audioNote">내 등원 주차부터 노출</span>
         </div>
         <div class="media-tools" id="audioTools">
           <input type="text" class="media-search" id="audioSearch" placeholder="주차·제목·설명 검색" autocomplete="off" aria-label="오디오 리뷰 검색" />
@@ -1212,7 +1269,7 @@
     <p class="hint">점수는 OX 완료 주차 10점 + OX 정답 1개 2점 + 질문 1건 5점입니다. 잠금 해제에는 쓰지 않습니다.</p>
   </section>
 
-  <footer>신동호국어 수강생만 볼 수 있습니다.</footer>
+  <footer id="pageFoot">신동호국어 수강생만 볼 수 있습니다.</footer>
 </div>
 
 <div class="modal" id="modal">
@@ -1226,6 +1283,26 @@
       <span>재생이 안 되면 유튜브에서 열어 주세요.</span>
       <a id="ytLink" href="#" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <div class="pin-box">
+    <div class="pin-head">
+      <div class="pt" id="pinModalTitle">PIN 변경</div>
+      <button class="px" type="button" onclick="closePinModal()">닫기 ✕</button>
+    </div>
+    <form id="pinForm" onsubmit="return submitChangePin(event)" novalidate>
+      <label class="pf-label" for="cPinNow">현재 PIN</label>
+      <input class="pf-input" id="cPinNow" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="현재 PIN 4자리" required />
+      <label class="pf-label" for="cPinNew">새 PIN 4자리</label>
+      <input class="pf-input" id="cPinNew" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="새 PIN 4자리" required />
+      <label class="pf-label" for="cPinNew2">새 PIN 확인</label>
+      <input class="pf-input" id="cPinNew2" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="새 PIN 한 번 더" required />
+      <div class="pf-err" id="cPinErr" role="alert" aria-live="polite"></div>
+      <button class="pf-submit" id="cPinSubmit" type="submit">PIN 변경하기</button>
+      <button class="pf-cancel" type="button" onclick="closePinModal()">취소</button>
+    </form>
   </div>
 </div>
 
@@ -1262,7 +1339,14 @@
     audioQuery: '',
     audioFilter: 'all',
     vDone: null,
-    aDone: null
+    aDone: null,
+    parentToken: '',
+    parentSession: false,
+    parentPreview: false,
+    loginMode: 'student',
+    parentLogging: false,
+    pinSaving: false,
+    isParentView: false
   };
   var MAX_Q = 3;
   var PICKS = [1, 2, 3, 4, 5];
@@ -1698,6 +1782,7 @@
       cancel_on_tap_outside: true,
       use_fedcm_for_button: false
     });
+    if ($('gbtn')) $('gbtn').innerHTML = '';
     google.accounts.id.renderButton($('gbtn'), {
       type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
       text: 'signin_with', logo_alignment: 'left', locale: 'ko',
@@ -1709,8 +1794,154 @@
     if (!resp || !resp.credential) return;
     try { sessionStorage.setItem('sdl_id_token', resp.credential); } catch (e) {}
     STATE.token = resp.credential;
+    STATE.parentSession = false;
     showLoading();
     requestRoom(resp.credential);
+  }
+
+  /* ---------- 학부모 로그인 (학생 이름 + PIN 4자리) ---------- */
+  function saveParentToken(t) {
+    STATE.parentToken = t || '';
+    try { sessionStorage.setItem('sdl_parent_token', t); } catch (e) {}
+    try { localStorage.setItem('sdl_parent_token', t); } catch (e) {}
+  }
+
+  function loadParentToken() {
+    var t = '';
+    try { t = sessionStorage.getItem('sdl_parent_token') || ''; } catch (e) {}
+    if (!t) { try { t = localStorage.getItem('sdl_parent_token') || ''; } catch (e) {} }
+    return t;
+  }
+
+  function clearParentToken() {
+    STATE.parentToken = '';
+    try { sessionStorage.removeItem('sdl_parent_token'); } catch (e) {}
+    try { localStorage.removeItem('sdl_parent_token'); } catch (e) {}
+  }
+
+  function setLoginMode(mode) {
+    var isParent = mode === 'parent';
+    STATE.loginMode = isParent ? 'parent' : 'student';
+    var ls = $('loginStudent'), lp = $('loginParent');
+    if (ls) ls.classList.toggle('hide', isParent);
+    if (lp) lp.classList.toggle('hide', !isParent);
+    var ts = $('tabStuLogin'), tp = $('tabParLogin');
+    if (ts) { ts.classList.toggle('active', !isParent); ts.setAttribute('aria-selected', String(!isParent)); }
+    if (tp) { tp.classList.toggle('active', isParent); tp.setAttribute('aria-selected', String(isParent)); }
+    if ($('pErr')) $('pErr').textContent = '';
+    if (!isParent) initGsi();
+  }
+
+  function submitParentLogin(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var name = String(($('pName') || {}).value || '').trim();
+    var pin = String(($('pPin') || {}).value || '').replace(/\D/g, '');
+    var cls = String(($('pCls') || {}).value || '').trim();
+    var err = $('pErr');
+    if (!name) { if (err) err.textContent = '학생 이름을 입력해 주세요.'; return false; }
+    if (!/^\d{4}$/.test(pin)) { if (err) err.textContent = 'PIN은 숫자 4자리입니다.'; return false; }
+    if (STATE.parentLogging) return false;
+    STATE.parentLogging = true;
+    var btn = $('pSubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+    if (err) err.textContent = '';
+    callApi({ action: 'parentLogin', name: name, pin: pin, cls: cls }, function (data) {
+      STATE.parentLogging = false;
+      if (btn) { btn.disabled = false; btn.textContent = '학부모 로그인'; }
+      if (!data) { if (err) err.textContent = '서버 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
+      if (!data.ok) {
+        if (data.code === 'AMBIGUOUS_NAME' && data.candidates && data.candidates.length) {
+          var sel = $('pCls');
+          if (sel) {
+            var first = String(data.candidates[0].cls || '');
+            if (first) sel.value = first;
+          }
+        }
+        if (err) err.textContent = data.message || '이름 또는 PIN이 일치하지 않습니다.';
+        return;
+      }
+      var token = data.parentToken || data.token || '';
+      if (!token) { if (err) err.textContent = '로그인 응답을 읽지 못했습니다. 다시 시도해 주세요.'; return; }
+      saveParentToken(token);
+      STATE.parentSession = true;
+      STATE.parentPreview = false;
+      data.mode = 'parent';
+      showLoading();
+      renderRoom(data);
+      if (data.pinInitial) toast('초기 PIN으로 로그인했습니다. 상단 PIN 변경에서 새 PIN으로 바뀌어 주세요.');
+    });
+    return false;
+  }
+
+  function requestParentRoom(token, quiet) {
+    callApi({ action: 'parentRoom', parentToken: token }, function (data) {
+      if (!data || !data.ok) {
+        clearParentToken();
+        STATE.parentSession = false;
+        showLogin();
+        setLoginMode('parent');
+        if (quiet) toast((data && data.message) || '학부모 로그인이 만료되었습니다. 다시 로그인해 주세요.');
+        else if ($('pErr')) $('pErr').textContent = (data && data.message) || '로그인 정보를 확인하지 못했습니다. 다시 로그인해 주세요.';
+        return;
+      }
+      STATE.parentSession = true;
+      STATE.parentPreview = false;
+      data.mode = 'parent';
+      renderRoom(data);
+    });
+  }
+
+  function openPinModal() {
+    if (!STATE.isParentView) return;
+    if ($('cPinErr')) $('cPinErr').textContent = '';
+    ['cPinNow', 'cPinNew', 'cPinNew2'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+    $('pinModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { $('cPinNow').focus(); } catch (e) {} }, 30);
+  }
+
+  function closePinModal() {
+    var m = $('pinModal');
+    if (m) m.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function submitChangePin(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (STATE.studentView) { toast('미리보기에서는 PIN을 바꿀 수 없습니다.'); return false; }
+    var now = String(($('cPinNow') || {}).value || '').replace(/\D/g, '');
+    var n1 = String(($('cPinNew') || {}).value || '').replace(/\D/g, '');
+    var n2 = String(($('cPinNew2') || {}).value || '').replace(/\D/g, '');
+    var err = $('cPinErr');
+    if (!/^\d{4}$/.test(now)) { if (err) err.textContent = '현재 PIN 4자리를 입력해 주세요.'; return false; }
+    if (!/^\d{4}$/.test(n1)) { if (err) err.textContent = '새 PIN은 숫자 4자리입니다.'; return false; }
+    if (n1 !== n2) { if (err) err.textContent = '새 PIN 두 번 입력이 서로 다릅니다.'; return false; }
+    if (n1 === now) { if (err) err.textContent = '현재 PIN과 다른 새 PIN을 입력해 주세요.'; return false; }
+    if (STATE.pinSaving) return false;
+    STATE.pinSaving = true;
+    var btn = $('cPinSubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '변경 중…'; }
+    if (err) err.textContent = '';
+    callApi({ action: 'changePin', parentToken: STATE.parentToken || '', currentPin: now, newPin: n1 }, function (data) {
+      STATE.pinSaving = false;
+      if (btn) { btn.disabled = false; btn.textContent = 'PIN 변경하기'; }
+      if (!data || !data.ok) {
+        if (data && data.code === 'INVALID_TOKEN') {
+          closePinModal();
+          clearParentToken();
+          STATE.parentSession = false;
+          showLogin();
+          setLoginMode('parent');
+          if ($('pErr')) $('pErr').textContent = '로그인이 만료되었습니다. 다시 로그인해 주세요.';
+          return;
+        }
+        if (err) err.textContent = (data && data.message) || 'PIN을 바꾸지 못했습니다. 다시 시도해 주세요.';
+        return;
+      }
+      closePinModal();
+      toast('PIN이 변경되었습니다.');
+    });
+    return false;
   }
 
   function showLoading() {
@@ -1726,13 +1957,17 @@
 
   function showLogin() {
     STATE.studentView = false;
+    STATE.parentPreview = false;
+    STATE.isParentView = false;
     STATE.adminSnapshot = null;
     STATE.canPreview = false;
     STATE.previewPick = null;
     STATE.qFilter = 'all';
     document.documentElement.style.removeProperty('--notice-h');
-    document.body.classList.remove('student-preview');
+    document.body.classList.remove('student-preview', 'parent-mode');
     $('previewBtn').classList.remove('show', 'on');
+    if ($('parentPreviewBtn')) $('parentPreviewBtn').classList.remove('show', 'on');
+    if ($('pinBtn')) $('pinBtn').classList.remove('show');
     document.body.classList.add('is-opening');
     $('loading').style.display = 'none';
     $('errorBox').style.display = 'none';
@@ -1761,6 +1996,15 @@
 
   function resetRoom() {
     try { sessionStorage.removeItem('sdl_id_token'); } catch (e) {}
+    clearParentToken();
+    STATE.parentSession = false;
+    STATE.parentPreview = false;
+    STATE.parentLogging = false;
+    STATE.pinSaving = false;
+    STATE.isParentView = false;
+    document.body.classList.remove('parent-mode');
+    try { $('pinModal').classList.remove('open'); } catch (e) {}
+    document.body.style.overflow = '';
     if (window.google && google.accounts && google.accounts.id) {
       google.accounts.id.disableAutoSelect();
     }
@@ -1768,7 +2012,7 @@
     STATE.token = '';
     STATE.data = null;
     showLogin();
-    initGsi();
+    setLoginMode('student');
     window.scrollTo(0, 0);
   }
 
@@ -1853,6 +2097,8 @@
         return;
       }
       STATE.canPreview = !!(data.admin || (data.student && data.student.admin));
+      STATE.parentSession = false;
+      STATE.parentPreview = false;
       if (STATE.studentView) STATE.studentView = false;
       renderRoom(data);
     });
@@ -1865,39 +2111,58 @@
     var st = data.student || {};
     var isAdmin = !!(data.admin || st.admin);
     STATE.isAdmin = isAdmin;
+    var isParentView = !isAdmin && (data.mode === 'parent' || !!(STATE.parentPreview && STATE.studentView));
+    STATE.isParentView = isParentView;
     document.body.classList.remove('is-opening');
     document.body.classList.toggle('student-preview', !!STATE.studentView);
+    document.body.classList.toggle('parent-mode', isParentView);
     $('previewBtn').classList.toggle('show', !!STATE.canPreview);
-    $('previewBtn').classList.toggle('on', !!STATE.studentView);
-    $('previewBtn').textContent = STATE.studentView ? '↩ 관리자로 복귀' : '👁️ 학생 시점 보기';
+    $('previewBtn').classList.toggle('on', !!STATE.studentView && !STATE.parentPreview);
+    $('previewBtn').textContent = (STATE.studentView && !STATE.parentPreview) ? '↩ 관리자로 복귀' : '👁️ 학생 시점 보기';
+    if ($('parentPreviewBtn')) {
+      $('parentPreviewBtn').classList.toggle('show', !!STATE.canPreview);
+      $('parentPreviewBtn').classList.toggle('on', !!STATE.studentView && !!STATE.parentPreview);
+      $('parentPreviewBtn').textContent = (STATE.studentView && STATE.parentPreview) ? '↩ 관리자로 복귀' : '👪 학부모 화면 보기';
+    }
+    if ($('pinBtn')) $('pinBtn').classList.toggle('show', isParentView);
     $('loading').style.display = 'none';
     $('loginBox').style.display = 'none';
     $('errorBox').style.display = 'none';
     $('tabBar').classList.add('on');
-    $('tabMileage').classList.toggle('hide', !isAdmin);
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      var tab = b.getAttribute('data-tab');
+      var hide = isParentView ? (tab !== 'grade') : (tab === 'mileage' && !isAdmin);
+      b.classList.toggle('hide', hide);
+    });
     var narrow = window.innerWidth < 900;
     if (isAdmin) {
       $('pill').textContent = narrow ? ((st.name || '관리자') + ' 선생님') : ((st.name || '관리자') + ' · 전체 열람');
+    } else if (isParentView) {
+      $('pill').textContent = narrow ? ((st.name || '학생') + ' 학부모') : ((st.name || '학생') + ' 학부모 · ' + (st.cls || ''));
     } else {
       $('pill').textContent = narrow ? ((st.name || '수강생') + ' 학생') : ((st.name || '수강생') + ' · ' + (st.cls || ''));
     }
     $('pill').classList.remove('ghost');
     $('logoutBtn').classList.toggle('show', !STATE.studentView);
-    $('stuName').textContent = isAdmin ? ((st.name || '관리자') + ' 선생님') : ((st.name || '수강생') + ' 학생');
+    $('stuName').textContent = isAdmin ? ((st.name || '관리자') + ' 선생님') : ((st.name || '수강생') + (isParentView ? ' 학부모님' : ' 학생'));
     var scope;
     if (isAdmin) {
       scope = '관리자 전체 열람 · 모든 반 · 모든 주차 · 성적 · OX · 어휘 · 학생 질문 · 마일리지';
+    } else if (isParentView) {
+      scope = (st.cls || '') + ' · 학부모 화면 · 성적 · 과제 · 주간 학습 요약';
     } else {
       scope = (st.cls || '') + ' · ' + (st.startWeek || 1) + '주차부터 수강';
       if (st.reviewWeeks && st.reviewWeeks.length) scope += ' · 복습 허용 ' + st.reviewWeeks.join(', ') + '주차';
     }
     $('stuMeta').textContent = scope;
-    $('audioNote').textContent = isAdmin ? '전체 반 · 주차 제한 없음' : '수강생 전원 · 주차 제한 없음';
+    if ($('pageFoot')) $('pageFoot').textContent = isParentView ? '신동호국어 학부모님께만 열린 화면입니다.' : '신동호국어 수강생만 볼 수 있습니다.';
+    $('audioNote').textContent = isAdmin ? '전체 반 · 주차 제한 없음' : '내 등원 주차부터 노출';
     $('qTitle').textContent = isAdmin ? '전체 학생 질문 (답변 대기 먼저)' : '내가 보낸 질문';
     $('qHint').textContent = isAdmin ? '관리자 화면입니다. 카드에서 바로 답변을 저장하거나 시트 질문답변 탭에서 달 수 있습니다.' : '질문과 답변은 나만 볼 수 있습니다. 선생님이 확인한 뒤 답변을 달면 이 화면에 바로 표시됩니다.';
     if (data.books && data.books.length) STATE.books = data.books;
     STATE.vDone = loadDoneMap('videos');
     STATE.aDone = loadDoneMap('audios');
+    applyStudentScope(data, isParentView);
     renderAudios(data.audios || []);
     renderVideos(data.videos || []);
     renderOx(data.ox || []);
@@ -1907,7 +2172,7 @@
     renderBlocks();
     renderQuestions(data.questions || []);
     renderVocab(data.vocab || []);
-    showPane(currentTab());
+    showPane(isParentView ? 'grade' : currentTab());
     if (STATE.studentView) renderPreviewBar();
     else syncPreviewNoticeHeight();
     if (data.justSubmitted) {
@@ -1916,12 +2181,75 @@
     }
   }
 
+  /* ---------- 소속 반 · 등원(시작)주차 이중 방어 필터 ---------- */
+  function isRealAdmin() { return !!(STATE.isAdmin && !STATE.studentView); }
+  function normCls(v) { return String(v === undefined || v === null ? '' : v).trim(); }
+
+  function weekAllowedForStudent(week, st) {
+    if (week === undefined || week === null || week === '') return true;
+    var w = Number(week);
+    if (!isFinite(w)) return true;
+    var start = Number(st && st.startWeek);
+    if (!isFinite(start) || start <= 0) start = 1;
+    var rw = (st && st.reviewWeeks) || [];
+    for (var i = 0; i < rw.length; i++) { if (Number(rw[i]) === w) return true; }
+    return w >= start;
+  }
+
+  function filterMediaForStudent_(list) {
+    if (isRealAdmin()) return list || [];
+    var st = (STATE.data && STATE.data.student) || {};
+    var cls = normCls(st.cls);
+    return (list || []).filter(function (item) {
+      if (cls && item.cls && normCls(item.cls) !== cls) return false;
+      return weekAllowedForStudent(item.week, st);
+    });
+  }
+
+  function applyStudentScope(data, isParentView) {
+    if (!data || isRealAdmin()) return;
+    if (isParentView) {
+      // 학부모 화면: 수업 영상·오디오·OX·어휘·질문 등 학생 학습 데이터는 받지도 그리지도 않는다.
+      data.videos = [];
+      data.audios = [];
+      data.ox = [];
+      data.vocab = [];
+      data.questions = [];
+      return;
+    }
+    data.videos = filterMediaForStudent_(data.videos || []);
+    data.audios = filterMediaForStudent_(data.audios || []);
+    data.vocab = filterMediaForStudent_(data.vocab || []);
+    data.ox = filterMediaForStudent_(data.ox || []);
+  }
+
   /* ---------- 학생 시점 미리보기 (관리자 전용) ---------- */
   var PREVIEW = { email: 'preview@example.invalid', who: '김대일', cls: '대일외고 43기' };
 
   function toggleStudentView() {
     if (!STATE.canPreview) return;
-    if (STATE.studentView) exitStudentView(); else enterStudentView();
+    if (STATE.studentView && !STATE.parentPreview) exitStudentView();
+    else { STATE.parentPreview = false; enterStudentView(); }
+  }
+
+  function toggleParentView() {
+    if (!STATE.canPreview) return;
+    if (STATE.studentView && STATE.parentPreview) exitStudentView();
+    else {
+      if (!STATE.data) return;
+      if (!STATE.adminSnapshot) STATE.adminSnapshot = STATE.data;
+      STATE.parentPreview = true;
+      ensurePreviewPick();
+      var mock = buildStudentView_(STATE.adminSnapshot, STATE.previewPick);
+      mock.mode = 'parent';
+      STATE.studentView = true;
+      STATE.oxAnswers = {};
+      STATE.test = false;
+      STATE.testJudge = {};
+      STATE.retryOnly = null;
+      renderRoom(mock);
+      toast('학부모 화면 미리보기입니다. 화면만 보는 모드입니다.');
+    }
   }
 
   /* 관리자 스냅숏의 grades · questions · mileage.rank에서 반/학생 명단을 동적으로 추출 */
@@ -1997,6 +2325,7 @@
 
   function renderPreviewBar() {
     if (!STATE.studentView) { syncPreviewNoticeHeight(); return; }
+    if ($('pvModeLabel')) $('pvModeLabel').textContent = STATE.parentPreview ? '학부모 화면 미리보기' : '학생 시점 미리보기';
     var roster = ensurePreviewPick();
     var sels = $('pvSels'), cs = $('pvClsSel'), ss = $('pvStuSel');
     if (sels && cs && ss) {
@@ -2050,6 +2379,7 @@
   function applyStudentPreview() {
     if (!STATE.adminSnapshot) return;
     var mock = buildStudentView_(STATE.adminSnapshot, STATE.previewPick);
+    if (STATE.parentPreview) mock.mode = 'parent';
     STATE.studentView = true;
     STATE.oxAnswers = {};
     STATE.test = false;
@@ -2061,6 +2391,7 @@
   function enterStudentView() {
     if (!STATE.data) return;
     if (!STATE.adminSnapshot) STATE.adminSnapshot = STATE.data;
+    STATE.parentPreview = false;
     ensurePreviewPick();
     var mock = buildStudentView_(STATE.adminSnapshot, STATE.previewPick);
     STATE.studentView = true;
@@ -2075,11 +2406,16 @@
   function exitStudentView() {
     if (!STATE.adminSnapshot) return;
     STATE.studentView = false;
+    STATE.parentPreview = false;
     STATE.oxAnswers = {};
-    document.body.classList.remove('student-preview');
+    document.body.classList.remove('student-preview', 'parent-mode');
     document.documentElement.style.removeProperty('--notice-h');
     renderRoom(STATE.adminSnapshot);
     toast('관리자 화면으로 돌아왔습니다.');
+  }
+
+  function exitPreviewToAdmin() {
+    if (STATE.studentView) exitStudentView();
   }
 
   /* 관리자 스냅숏의 취약점 데이터에 학생 식별자(who/email)가 있으면 선택 학생 것만 추려 쓴다 */
@@ -2186,6 +2522,7 @@
   }
 
   function showPane(name) {
+    if (STATE.isParentView && name !== 'grade') name = 'grade';
     document.querySelectorAll('.tab-btn').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-tab') === name);
     });
@@ -2587,6 +2924,7 @@
   }
 
   function renderAudios(list) {
+    list = filterMediaForStudent_(list);
     var box = $('audioList');
     box.innerHTML = '';
     AUDIO_CARDS = [];
@@ -2693,6 +3031,7 @@
   }
 
   function renderVideos(list) {
+    list = filterMediaForStudent_(list);
     var grid = $('videoGrid');
     grid.innerHTML = '';
     VIDEO_CARDS = [];
@@ -2764,7 +3103,7 @@
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closePlayer();
+    if (e.key === 'Escape') { closePlayer(); closePinModal(); }
   });
 
   window.addEventListener('resize', function () {
@@ -2783,6 +3122,7 @@
   function oxKey(g) { return (g.cls || '') + '|' + g.week; }
 
   function renderOx(groups) {
+    groups = filterMediaForStudent_(groups);
     var bar = $('oxWeekBar');
     bar.innerHTML = '';
     if (!groups.length) {
@@ -3352,13 +3692,59 @@
     box.appendChild(sec);
   }
 
+  /* 성적 행 정규화 · 본인 행 매칭 (이메일이 없으면 이름+반으로 매칭) */
+  function normalizeGradeRow_(g) {
+    if (!g || typeof g !== 'object') return g;
+    if (!g.who && g.name) g.who = g.name;
+    if (!g.email && g.mail) g.email = g.mail;
+    var exam = String(g.exam === undefined || g.exam === null ? '' : g.exam);
+    if (g.week === undefined || g.week === null || g.week === '') {
+      var m = exam.match(/^(\d+)\s*주차/);
+      if (m) g.week = parseInt(m[1], 10);
+    }
+    var sc = (g.score === undefined || g.score === null) ? '' : String(g.score).trim();
+    if ((g.scoreNum === undefined || g.scoreNum === null || g.scoreNum === '') && /^[0-9.]+$/.test(sc)) g.scoreNum = Number(sc);
+    var av = (g.avg === undefined || g.avg === null) ? '' : String(g.avg).trim();
+    if ((g.avgNum === undefined || g.avgNum === null || g.avgNum === '') && /^[0-9.]+$/.test(av)) g.avgNum = Number(av);
+    if (g.avgNum === undefined) g.avgNum = null;
+    if (g.scoreNum === undefined) g.scoreNum = null;
+    return g;
+  }
+
+  function sameStudentGrade_(r, st) {
+    if (!r || !st) return false;
+    var re = normCls(st.email).toLowerCase();
+    var ge = normCls(r.email).toLowerCase();
+    if (re && ge && re === ge) return true;
+    var rw = normCls(r.who || r.name);
+    var sn = normCls(st.name);
+    var rc = normCls(r.cls);
+    var sc = normCls(st.cls);
+    if (rw && sn && rw === sn && (!rc || !sc || rc === sc)) return true;
+    return false;
+  }
+
+  function gradeGroupKey_(g) {
+    var em = normCls(g.email).toLowerCase();
+    if (em) return 'e:' + em + '|' + normCls(g.cls);
+    return 'n:' + normCls(g.cls) + '|' + normCls(g.who || g.name);
+  }
+
   function renderGrades(list) {
     var head = $('gradeHead');
     var body = $('gradeBody');
     var gg = $('gradeGrid');
-    if (gg) gg.classList.toggle('solo', !!STATE.isAdmin);
+    var isAdminView = isRealAdmin();
+    if (gg) gg.classList.toggle('solo', isAdminView);
     head.innerHTML = '';
     body.innerHTML = '';
+    var st = (STATE.data && STATE.data.student) || {};
+    list = (list || []).map(normalizeGradeRow_).filter(function (g) {
+      if (!g) return false;
+      var act = (g.active === undefined || g.active === null) ? 'TRUE' : String(g.active).toUpperCase();
+      return act !== 'FALSE';
+    });
+    if (!isAdminView) list = list.filter(function (g) { return sameStudentGrade_(g, st); });
     renderWeakness(STATE.data ? STATE.data.weakness : null);
     renderWeekSummary(list);
     if (!list.length) {
@@ -3368,11 +3754,15 @@
 
     var students = [];
     var byStu = {};
-    list.forEach(function (g) {
-      var k = g.email;
-      if (!byStu[k]) { byStu[k] = { email: g.email, who: g.who, cls: g.cls, rows: [] }; students.push(byStu[k]); }
-      byStu[k].rows.push(g);
-    });
+    if (!isAdminView) {
+      students.push({ email: st.email || '', who: st.name || '', cls: st.cls || '', rows: list });
+    } else {
+      list.forEach(function (g) {
+        var k = gradeGroupKey_(g);
+        if (!byStu[k]) { byStu[k] = { email: g.email, who: g.who, cls: g.cls, rows: [] }; students.push(byStu[k]); }
+        byStu[k].rows.push(g);
+      });
+    }
 
     if (!STATE.isAdmin) {
       var mine = students[0];
@@ -4040,6 +4430,7 @@
   }
 
   function renderVocab(list) {
+    list = filterMediaForStudent_(list);
     var weeks = vocabWeeks(list);
     var bar = $('weekBar');
     bar.innerHTML = '';
@@ -4227,6 +4618,14 @@
       STATE.token = saved;
       showLoading();
       requestRoom(saved);
+      return;
+    }
+    var savedParent = loadParentToken();
+    if (savedParent) {
+      STATE.parentToken = savedParent;
+      STATE.parentSession = true;
+      showLoading();
+      requestParentRoom(savedParent, true);
     }
   });
 </script>
