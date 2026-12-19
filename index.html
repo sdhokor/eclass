@@ -1071,6 +1071,84 @@
     .ab-pin-btn { width: 100%; min-height: 44px; font-size: 13.5px; }
     .vocab-top-prog .vtp-keys { font-size: 10.5px; }
   }
+
+  /* ===================== e클래스 v9: 학부모님 카톡 주간보고 생성 · 학생 학습 체크리스트 (2026-12-19) ===================== */
+  .ab-kakao { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .ab-kakao-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .ab-kakao-head h4 { font-size: 12.5px; font-weight: 800; }
+  .ab-kakao-head span { font-size: 11px; color: var(--sub); line-height: 1.5; }
+  .ab-kakao-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ab-kakao-row select { flex: 1 1 130px; min-width: 0; min-height: 38px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; }
+  .ab-kakao-all { min-height: 38px; padding: 8px 13px; border-radius: 10px; border: 0; background: var(--terra); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .ab-kakao-all:active { transform: scale(0.97); }
+  .ab-kakao-all:disabled { background: var(--sand); cursor: default; }
+  .ab-kakao-all.copied { background: var(--green); }
+  .ab-kakao-meta { display: flex; align-items: center; gap: 4px 9px; flex-wrap: wrap; margin: 9px 0 7px; font-size: 11px; color: var(--sub); }
+  .ab-kakao-meta b { color: var(--ink); font-weight: 800; }
+  .ab-kakao-meta .kk-warn { color: #A3401C; font-weight: 700; }
+  .ab-kakao-list { max-height: 560px; overflow-y: auto; padding: 1px 4px 1px 1px; -webkit-overflow-scrolling: touch; }
+  .kk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+  .kk-card { background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 12px; padding: 9px 10px 10px; min-width: 0; }
+  .kk-card.nodata { background: #FAF7F1; border-style: dashed; }
+  .kk-card-head { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
+  .kk-name { font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; margin-right: 2px; }
+  .kk-chip { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--soft); color: var(--sub); line-height: 1.3; white-space: nowrap; }
+  .kk-chip.good { background: #EAF6F0; color: #1F7A57; }
+  .kk-chip.warn { background: #FFF3EE; color: #B23A18; }
+  .kk-chip.muted { color: #8A8277; }
+  .kk-copy-btn { margin-left: auto; min-height: 30px; padding: 5px 11px; border-radius: 8px; border: 1px solid #EBD3B4; background: #fff; color: #8A5620; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .kk-copy-btn:active { transform: scale(0.96); }
+  .kk-copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
+  .kk-text { margin: 0; padding: 9px 10px; border-radius: 10px; background: #FFF8EC; border: 1px solid #F0E0C4; font-size: 11.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-family: inherit; cursor: text; user-select: text; -webkit-user-select: text; }
+  .kk-empty { padding: 14px 10px; text-align: center; font-size: 12px; color: var(--sub); background: var(--soft); border-radius: 10px; }
+
+  /* 학생: 이번 주 학습 체크리스트 */
+  .study-check { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px 14px; margin-bottom: 14px; position: relative; overflow: hidden; }
+  .study-check::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, #9CCFB5, var(--amber) 58%, var(--terra)); }
+  .study-check .sc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+  .study-check .sc-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #2E7D5B; margin-bottom: 2px; }
+  .study-check .sc-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.4; }
+  .study-check .sc-title .sc-week { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: 0; }
+  .study-check .sc-count { font-size: 12px; color: var(--sub); font-weight: 600; white-space: nowrap; }
+  .study-check .sc-count b { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+  .study-check .sc-prog { display: flex; align-items: center; gap: 8px; }
+  .study-check .sc-pbar { flex: 1 1 auto; height: 8px; margin: 0; }
+  .study-check .sc-pbar > i { background: linear-gradient(90deg, var(--amber), var(--terra)); }
+  .study-check.complete .sc-pbar > i { background: linear-gradient(90deg, #58B48B, var(--green)); }
+  .study-check .sc-pct { font-size: 12px; font-weight: 800; color: var(--ink); min-width: 36px; text-align: right; }
+  .study-check .sc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 11px; }
+  .study-check .sc-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 11px; padding: 9px 10px; cursor: pointer; font: inherit; color: var(--ink); -webkit-tap-highlight-color: transparent; transition: border-color .15s ease, background-color .15s ease, transform .12s ease; }
+  .study-check .sc-item:active { transform: scale(0.985); }
+  .study-check .sc-item.done { background: #F0F8F4; border-color: #BFE3D2; }
+  .study-check .sc-item.na { background: #F7F4EF; border-style: dashed; cursor: default; color: #8A8277; }
+  .study-check .sc-no { flex: 0 0 auto; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #A66E00; }
+  .study-check .sc-item.done .sc-no { color: var(--green); }
+  .study-check .sc-item.na .sc-no { color: #B4AB9D; }
+  .study-check .sc-txt { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+  .study-check .sc-txt b { font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.4; }
+  .study-check .sc-txt small { font-size: 10.5px; color: var(--sub); line-height: 1.45; overflow-wrap: anywhere; }
+  .study-check .sc-state { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: #FFF5E1; color: #A66E00; white-space: nowrap; }
+  .study-check .sc-item.done .sc-state { background: var(--green); color: #fff; }
+  .study-check .sc-item.na .sc-state { background: var(--soft); color: #8A8277; }
+  .study-check .sc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 11px; }
+  .study-check .sc-award { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: #8A8277; line-height: 1.3; }
+  .study-check .sc-award.done { background: #FFF5E1; border-color: #F0D9A8; color: #A66E00; }
+  .study-check .sc-award.streak.on { background: #FFF1E8; border-color: #F3C9B8; color: #B23A18; }
+  .study-check .sc-hint { font-size: 10.5px; color: var(--sub); margin-left: auto; }
+
+  @media (min-width: 900px) {
+    .study-check { padding: 18px 20px 16px; }
+    .study-check::before { left: 20px; right: 20px; }
+    .study-check .sc-title { font-size: 17px; }
+    .ab-kakao-list { max-height: 620px; }
+  }
+  @media (max-width: 640px) {
+    .ab-kakao-row select { flex: 1 1 100%; }
+    .ab-kakao-all { width: 100%; min-height: 44px; font-size: 13.5px; }
+    .kk-grid { grid-template-columns: minmax(0, 1fr); }
+    .ab-kakao-list { max-height: 480px; }
+    .study-check .sc-list { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -1204,7 +1282,7 @@
   <nav class="tabs" id="tabBar">
     <button class="tab-btn active" data-tab="class">🎬 강의</button>
     <button class="tab-btn" data-tab="review">🎧 오디오 리뷰</button>
-    <button class="tab-btn" data-tab="grade">📊 성적</button>
+    <button class="tab-btn" data-tab="grade">📊 성적<span class="tab-badge hide" id="checkBadge">0/4</span></button>
     <button class="tab-btn" data-tab="vocab">📖 어휘</button>
     <button class="tab-btn" data-tab="qna">💬 질문<span class="tab-badge hide" id="qnaBadge">0</span></button>
     <button class="tab-btn hide" data-tab="mileage" id="tabMileage">🏅 마일리지</button>
@@ -1264,6 +1342,7 @@
   </section>
 
   <section class="pane" id="pane-grade">
+    <div id="learningChecklist"></div>
     <div id="weekSummary"></div>
     <div id="weakReport"></div>
     <div class="grade-grid" id="gradeGrid">
@@ -1431,7 +1510,10 @@
     loginMode: 'student',
     parentLogging: false,
     pinSaving: false,
-    isParentView: false
+    isParentView: false,
+    kakaoClsSel: '',
+    kakaoWeekSel: 0,
+    kakaoItems: null
   };
   var MAX_Q = 3;
   var Q_CATS = ['수업 내용', '과제/리트머스', '문법', '독서', '문학', '기타'];
@@ -2667,6 +2749,7 @@
     syncAudioDoneItems(week);
     var cur = currentOxGroup();
     if (cur && Number(cur.week) === Number(week)) drawOx(cur);
+    updateChecklist_();
     toast('오디오 리뷰를 다 들었습니다. 아래 OX 5문항을 풀고 마일리지를 받으세요!');
   }
 
@@ -2920,6 +3003,7 @@
     STATE.aDone[id] = on ? 1 : 0;
     saveDoneMap('audios', STATE.aDone);
     applyAudioFilter();
+    updateChecklist_();
     if (on) toast('오디오 리뷰를 청취 완료로 표시했습니다.');
   }
   // 기존 90% 완주(markAudioDone) 시 같은 주차 오디오를 새 완료 목록에도 자동 반영
@@ -3265,6 +3349,7 @@
     entry.at = Date.now();
     out.push(entry);
     saveWrongList_(key, out);
+    updateChecklist_();
   }
 
   function removeWrong_(key, cls, week, no) {
@@ -3272,6 +3357,7 @@
     var list = loadWrongList_(key);
     var out = list.filter(function (x) { return wrongId_(x.cls, x.week, x.no) !== id; });
     if (out.length !== list.length) saveWrongList_(key, out);
+    updateChecklist_();
   }
 
   function addWrongVocab_(v) {
@@ -3624,6 +3710,7 @@
       g.doneAt = '미리보기 · 서버에 저장되지 않음';
       STATE.oxAnswers = {};
       renderOx(STATE.data ? (STATE.data.ox || []) : []);
+      updateChecklist_();
       if (its.length && (sc === its.length || sc / its.length >= 0.8)) fireConfetti();
       toast('미리보기 채점 · ' + sc + ' / ' + its.length + '문항 정답 (서버에 저장되지 않습니다)');
       return;
@@ -4038,6 +4125,229 @@
     else if (deskMq.addListener) deskMq.addListener(onDeskChange);
   }
 
+  /* ---------- 이번 주 내 학습 체크리스트 & 연속 학습 배지 (v9) ---------- */
+  var CHECKLIST_DONE_KEY = 'sdl_checklist_done_v1_';
+  var VOCAB_TEST_DONE_KEY = 'sdl_vocab_test_done_v1_';
+
+  function vocabTestDoneKey_(week) { return VOCAB_TEST_DONE_KEY + audioWho() + '_' + week; }
+  function isVocabTestDone_(week) {
+    if (week === null || week === undefined || week === '') return false;
+    try { return localStorage.getItem(vocabTestDoneKey_(week)) === '1'; } catch (e) { return false; }
+  }
+
+  function checklistDoneMap_() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CHECKLIST_DONE_KEY + audioWho()) || '{}');
+      if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    } catch (e) {}
+    return {};
+  }
+  function saveChecklistDoneMap_(map) {
+    try { localStorage.setItem(CHECKLIST_DONE_KEY + audioWho(), JSON.stringify(map || {})); } catch (e) {}
+  }
+  /* 완료한 주차가 이어서 몇 주나 쌓였는지 (최신 완료 주차에서 뒤로 연속) */
+  function checklistStreak_(week, allDone) {
+    var map = checklistDoneMap_();
+    if (allDone && week) { map[String(week)] = seoulTodayKey_(); saveChecklistDoneMap_(map); }
+    var weeks = Object.keys(map).map(function (k) { return Number(k); }).filter(function (n) { return isFinite(n) && n > 0; }).sort(function (a, b) { return a - b; });
+    if (!weeks.length) return 0;
+    var top = weeks[weeks.length - 1];
+    var n = 0;
+    for (var w = top; map[String(w)]; w--) n++;
+    return n;
+  }
+
+  /* 이번 주 = 학생에게 열린 학습 콘텐츠(오디오·OX·어휘)의 최신 주차. 콘텐츠가 없으면 null(체크리스트 숨김). */
+  function checklistData_() {
+    if (!STATE.data) return null;
+    if (STATE.isAdmin) return null;
+    if (STATE.isParentView) return null;
+    if (document.body && document.body.classList.contains('parent-mode')) return null;
+    var st = STATE.data.student || {};
+    if (studentNotStartedYet_(st)) return null;
+
+    var audios = (STATE.data.audios || []);
+    var aWeeks = [];
+    audios.forEach(function (a) {
+      var w = Number(a && a.week);
+      if (isFinite(w) && w > 0 && aWeeks.indexOf(w) < 0) aWeeks.push(w);
+    });
+    aWeeks.sort(function (x, y) { return x - y; });
+    var aWeek = aWeeks.length ? aWeeks[aWeeks.length - 1] : null;
+
+    var oGroup = null;
+    oxGroups().forEach(function (g) {
+      if (!g || !g.items || !g.items.length) return;
+      var w = Number(g.week);
+      if (!isFinite(w) || w <= 0) return;
+      if (!oGroup || w > Number(oGroup.week)) oGroup = g;
+    });
+    var oWeek = oGroup ? Number(oGroup.week) : null;
+
+    var vocabList = (STATE.data.vocab || []);
+    var vWeeks = vocabWeeks(vocabList);
+    var vWeek = vWeeks.length ? vWeeks[vWeeks.length - 1] : null;
+    var vItems = vWeek === null ? [] : vocabList.filter(function (v) { return Number(v.week) === Number(vWeek); });
+
+    if (aWeek === null && oWeek === null && !vItems.length) return null;
+
+    var email = st.email || '';
+    var items = [];
+
+    /* ① 오디오 리뷰 듣기 */
+    if (aWeek !== null) {
+      var weekAudios = audios.filter(function (a) { return Number(a.week) === Number(aWeek); });
+      var aDone = weekAudios.some(function (a) { return isAudioDoneItem(a); });
+      var pctA = Math.max(aDone ? 100 : 0, audioPct(aWeek));
+      items.push({
+        key: 'audio', no: '①', label: '오디오 리뷰 듣기', done: aDone, na: false, week: aWeek,
+        detail: aDone ? (aWeek + '주차 · 완주 ' + pctA + '%') : (aWeek + '주차 · ' + (pctA > 0 ? ('청취 ' + pctA + '%') : '아직 안 들음'))
+      });
+    } else {
+      items.push({ key: 'audio', no: '①', label: '오디오 리뷰 듣기', done: false, na: true, detail: '등록된 오디오 리뷰 없음' });
+    }
+
+    /* ② 복습 OX 퀴즈 제출 */
+    if (oWeek !== null) {
+      var oDone = !!oGroup.done;
+      var oTotal = Number(oGroup.total || (oGroup.items ? oGroup.items.length : 0));
+      var oScore = (oGroup.myScore === null || oGroup.myScore === undefined) ? null : Number(oGroup.myScore);
+      items.push({
+        key: 'ox', no: '②', label: '복습 OX 퀴즈 제출', done: oDone, na: false, week: oWeek,
+        detail: oDone ? (oWeek + '주차 · ' + (oScore === null ? 0 : oScore) + ' / ' + (oGroup.myTotal || oTotal) + ' 정답') : (oWeek + '주차 · 아직 미제출')
+      });
+    } else {
+      items.push({ key: 'ox', no: '②', label: '복습 OX 퀴즈 제출', done: false, na: true, detail: '등록된 OX 퀴즈 없음' });
+    }
+
+    /* ③ 고전어휘 테스트 완료 */
+    if (vItems.length) {
+      var vKnown = 0;
+      vItems.forEach(function (v) { if (isKnown(email, v.week, v.no)) vKnown++; });
+      var vDone = isVocabTestDone_(vWeek) || vKnown >= vItems.length;
+      items.push({
+        key: 'vocab', no: '③', label: '고전어휘 테스트 완료', done: vDone, na: false, week: vWeek,
+        detail: vDone ? (vWeek + '주차 · ' + (vKnown >= vItems.length ? (vItems.length + ' / ' + vItems.length + ' 외움') : '테스트 완료')) : (vWeek + '주차 · ' + vKnown + ' / ' + vItems.length + ' 외움')
+      });
+    } else {
+      items.push({ key: 'vocab', no: '③', label: '고전어휘 테스트 완료', done: false, na: true, detail: '등록된 어휘 없음' });
+    }
+
+    /* ④ 오답 노트 0개 달성 (시험 약점 + 어휘 오답 + OX 오답) */
+    var weak = STATE.data.weakness;
+    var wrongExam = (weak && weak.questions) ? weak.questions.length : 0;
+    var wrongVocab = scopedWrong_(WRONG_VOCAB_KEY).length;
+    var wrongOx = scopedWrong_(WRONG_OX_KEY).length;
+    var wrongTotal = wrongExam + wrongVocab + wrongOx;
+    items.push({
+      key: 'wrong', no: '④', label: '오답 노트 0개 달성', done: wrongTotal === 0, na: false, week: null,
+      detail: wrongTotal === 0 ? '복습할 오답 없음' : ('남은 오답 ' + wrongTotal + '개 (시험 ' + wrongExam + ' · 어휘 ' + wrongVocab + ' · OX ' + wrongOx + ')'),
+      wrongExam: wrongExam, wrongVocab: wrongVocab, wrongOx: wrongOx
+    });
+
+    var applicable = items.filter(function (it) { return !it.na; }).length;
+    var doneN = items.filter(function (it) { return !it.na && it.done; }).length;
+    var wks = [aWeek, oWeek, vWeek].filter(function (w) { return w !== null && w !== undefined; }).map(Number);
+    var scWeek = wks.length ? Math.max.apply(null, wks) : null;
+    return {
+      week: scWeek, items: items, applicable: applicable, done: doneN,
+      allDone: applicable > 0 && doneN === applicable,
+      pct: applicable ? Math.round((doneN / applicable) * 100) : 0
+    };
+  }
+
+  function updateChecklist_() { renderLearningChecklist(); }
+
+  function renderLearningChecklist() {
+    var box = $('learningChecklist');
+    if (!box) return;
+    var d = checklistData_();
+    var badge = $('checkBadge');
+    if (!d) {
+      box.innerHTML = '';
+      if (badge) badge.classList.add('hide');
+      return;
+    }
+    var streak = checklistStreak_(d.week, d.allDone);
+    if (badge) {
+      badge.classList.remove('hide');
+      badge.textContent = d.done + '/' + d.applicable;
+      badge.title = '이번 주 학습 체크리스트 ' + d.done + ' / ' + d.applicable + ' 완료';
+    }
+
+    box.innerHTML = '';
+    var sec = el('section', 'study-check' + (d.allDone ? ' complete' : ''));
+    sec.setAttribute('aria-label', '이번 주 학습 체크리스트');
+
+    var head = el('div', 'sc-head');
+    var left = el('div', '');
+    left.appendChild(el('span', 'sc-kicker', 'WEEKLY CHECKLIST'));
+    var h3 = el('h3', 'sc-title', '✅ 이번 주 학습 체크리스트');
+    if (d.week) h3.appendChild(el('span', 'sc-week', ' · ' + d.week + '주차'));
+    left.appendChild(h3);
+    head.appendChild(left);
+    var cnt = el('div', 'sc-count');
+    cnt.appendChild(el('b', '', String(d.done)));
+    cnt.appendChild(document.createTextNode(' / ' + d.applicable + ' 완료'));
+    head.appendChild(cnt);
+    sec.appendChild(head);
+
+    var prog = el('div', 'sc-prog');
+    var pb = el('div', 'pbar sc-pbar');
+    pb.setAttribute('role', 'progressbar');
+    pb.setAttribute('aria-label', '이번 주 학습 체크리스트 진행률');
+    pb.setAttribute('aria-valuemin', '0');
+    pb.setAttribute('aria-valuemax', '100');
+    pb.setAttribute('aria-valuenow', String(d.pct));
+    var fill = document.createElement('i');
+    fill.style.width = d.pct + '%';
+    pb.appendChild(fill);
+    prog.appendChild(pb);
+    prog.appendChild(el('span', 'sc-pct', d.pct + '%'));
+    sec.appendChild(prog);
+
+    var list = el('div', 'sc-list');
+    d.items.forEach(function (it) {
+      var b = el('button', 'sc-item' + (it.na ? ' na' : (it.done ? ' done' : '')));
+      b.type = 'button';
+      b.setAttribute('data-check', it.key);
+      if (it.na) b.disabled = true;
+      b.appendChild(el('span', 'sc-no', it.no));
+      var tx = el('span', 'sc-txt');
+      tx.appendChild(el('b', '', it.label));
+      tx.appendChild(el('small', '', it.detail));
+      b.appendChild(tx);
+      b.appendChild(el('span', 'sc-state', it.na ? '등록 전' : (it.done ? '완료 ✓' : '남음')));
+      if (!it.na) {
+        b.addEventListener('click', function () {
+          if (it.key === 'audio' || it.key === 'ox') showPane('review');
+          else if (it.key === 'vocab') showPane('vocab');
+          else if (it.key === 'wrong') {
+            if (it.wrongExam) {
+              showPane('grade');
+              setTimeout(function () {
+                var wr = $('weakReport');
+                if (wr) { try { wr.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+              }, 120);
+            } else {
+              showPane(it.wrongVocab ? 'vocab' : 'review');
+            }
+          }
+        });
+      }
+      list.appendChild(b);
+    });
+    sec.appendChild(list);
+
+    var foot = el('div', 'sc-foot');
+    foot.appendChild(el('span', 'sc-award' + (d.allDone ? ' done' : ''), d.allDone ? '🏅 이번 주 완료 배지 획득' : '🏅 이번 주 완료 배지'));
+    foot.appendChild(el('span', 'sc-award streak' + (streak > 0 ? ' on' : ''), streak > 0 ? ('🔥 연속 학습 ' + streak + '주') : '🔥 연속 학습 0주'));
+    foot.appendChild(el('span', 'sc-hint', d.allDone ? '이번 주 항목을 모두 마쳤습니다.' : '항목을 누르면 바로 이동합니다.'));
+    sec.appendChild(foot);
+
+    box.appendChild(sec);
+  }
+
   /* ---------- 이번 주 학습 요약 카드 (성적 탭 최상단) ---------- */
   function fmtSigned(v) {
     var n = Number(v);
@@ -4429,6 +4739,7 @@
     if (!isAdminView) list = list.filter(function (g) { return sameStudentGrade_(g, st); });
     renderWeakness(STATE.data ? STATE.data.weakness : null);
     renderWeekSummary(list);
+    renderLearningChecklist();
     if (!list.length) {
       body.innerHTML = '<div class="empty">아직 등록된 성적이 없습니다. 학원에 문의해 주세요.</div>';
       return;
@@ -4667,6 +4978,366 @@
     });
   }
 
+  /* ---------- 학부모님 카톡 주간보고 생성 (v9) ---------- */
+  var KAKAO_NOTICE = '지난 주차 기록과 성적 추이는 e클래스(https://sdhokor.github.io/eclass/)에서 학부모님 로그인으로 확인하실 수 있습니다.';
+  var KAKAO_SIGN = '신동호국어연구소';
+
+  function kakaoClassStudents_(cls) {
+    var roster = adminRosterList_();
+    var seen = {}, out = [];
+    roster.forEach(function (r) {
+      if (r.cls !== cls) return;
+      var name = String(r.name || '').trim();
+      if (!name || name === '김대일') return;
+      if (/휴원|퇴원/.test(String(r.status || ''))) return;
+      if (seen[name]) return;
+      seen[name] = true;
+      out.push({ name: name, sid: r.sid || '' });
+    });
+    out.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ko'); });
+    return out;
+  }
+
+  function kakaoClassRows_(cls) {
+    var out = [];
+    ((STATE.data && STATE.data.grades) || []).forEach(function (g0) {
+      if (String(g0.cls || '') !== cls) return;
+      var r = normalizeGradeRow_(g0);
+      if (!r) return;
+      var act = (r.active === undefined || r.active === null) ? 'TRUE' : String(r.active).toUpperCase();
+      if (act === 'FALSE') return;
+      out.push(r);
+    });
+    return out;
+  }
+
+  function kakaoWeeksForClass_(cls) {
+    var seen = {}, out = [];
+    kakaoClassRows_(cls).forEach(function (r) {
+      if (String(r.kind || '').indexOf('내신') >= 0) return;
+      var w = gradeWeekNum_(r);
+      if (isFinite(w) && w > 0 && !seen[w]) { seen[w] = true; out.push(w); }
+    });
+    out.sort(function (a, b) { return b - a; });   /* 최신 주차 먼저 */
+    return out;
+  }
+
+  function kakaoTaskStatus_(text) {
+    var s = String(text || '');
+    if (/과제\s*미제출/.test(s)) return '미제출';
+    if (/과제\s*일부\s*제출/.test(s)) return '일부 제출';
+    if (/과제\s*완료/.test(s)) return '완료';
+    return '';
+  }
+  function kakaoAttendance_(text) {
+    var s = String(text || '');
+    if (/결석/.test(s)) return '결석';
+    if (/지각/.test(s)) return '지각';
+    if (/수강\s*출석/.test(s)) return '수강 출석';
+    if (/출석/.test(s)) return '출석';
+    return '';
+  }
+
+  /* 동호말투원장 기준 — 합니다체 평서문, 이모지·느낌표·과장 표현 없이 수치와 근거만. */
+  function kakaoSigned_(v) {
+    var n = Math.round(Number(v) * 10) / 10;
+    if (!isFinite(n)) return '';
+    if (n === 0) return '±0';
+    return (n > 0 ? '+' : '−') + Math.abs(n);
+  }
+  function buildKakaoItem_(name, sid, cls, week, rows) {
+    var mine = [];
+    rows.forEach(function (r) { if (String(r.who || r.name || '').trim() === name) mine.push(r); });
+    var lit = null, task = null, prevLit = null, prevW = -1;
+    mine.forEach(function (r) {
+      var kind = String(r.kind || '');
+      var w = gradeWeekNum_(r);
+      if (kind.indexOf('리트머스') >= 0) {
+        if (Number(w) === Number(week) && !lit) lit = r;
+        if (isFinite(w) && w < Number(week) && r.scoreNum !== null && r.scoreNum !== undefined && isFinite(Number(r.scoreNum)) && w > prevW) { prevLit = r; prevW = w; }
+      } else if (kind.indexOf('과제') >= 0) {
+        if (Number(w) === Number(week) && !task) task = r;
+      }
+    });
+
+    var litCmt = (lit && lit.comment) || '';
+    var taskCmt = (task && task.comment) || '';
+    var attend = kakaoAttendance_(litCmt) || kakaoAttendance_(taskCmt);
+    var taskStatus = kakaoTaskStatus_(taskCmt) || kakaoTaskStatus_(litCmt);
+    var cmtForTask = taskCmt || litCmt;
+    var taskWrong = '', taskUn = '';
+    var mW = cmtForTask.match(/(\d+)\s*문항\s*오답/); if (mW) taskWrong = mW[1] + '문항 오답';
+    var mU = cmtForTask.match(/(\d+)\s*문항\s*미풀이/); if (mU) taskUn = mU[1] + '문항 미풀이';
+    var examT = task ? (String(task.exam || '').replace(/^\s*\d+\s*주차\s*/, '').trim() || '과제') : '';
+    var medal = task ? String(task.grade || '').trim() : '';
+    if (medal === '—' || medal === '-') medal = '';
+
+    var litLine = '';
+    if (lit) {
+      var ls = (lit.score === undefined || lit.score === null) ? '' : String(lit.score).trim();
+      var lNum = (lit.scoreNum !== null && lit.scoreNum !== undefined) ? Number(lit.scoreNum) : NaN;
+      if (ls && ls !== '—') {
+        var lExam = String(lit.exam || '').replace(/^\s*\d+\s*주차\s*/, '').trim() || '리트머스';
+        var bits = [];
+        var lAvg = (lit.avg === undefined || lit.avg === null) ? '' : String(lit.avg).trim();
+        var aNum = (lit.avgNum !== null && lit.avgNum !== undefined) ? Number(lit.avgNum) : NaN;
+        if (lAvg && lAvg !== '—' && isFinite(aNum)) bits.push('반 평균 ' + lAvg + '점');
+        if (isFinite(lNum) && isFinite(aNum)) bits.push('반 평균 대비 ' + kakaoSigned_(lNum - aNum) + '점');
+        if (isFinite(lNum) && prevLit && isFinite(Number(prevLit.scoreNum))) bits.push('직전 응시 대비 ' + kakaoSigned_(lNum - Number(prevLit.scoreNum)) + '점');
+        litLine = lExam + ': ' + ls + '점' + (bits.length ? ' (' + bits.join(', ') + ')' : '');
+      }
+    }
+
+    var taskLine = '';
+    if (task) {
+      var ts = (task.score === undefined || task.score === null) ? '' : String(task.score).trim();
+      var tbits = [];
+      if (taskWrong) tbits.push(taskWrong);
+      if (taskUn) tbits.push(taskUn);
+      if (taskStatus) tbits.push('과제 ' + taskStatus);
+      if (medal) tbits.push(medal);
+      if (ts && ts !== '—') taskLine = examT + ' ' + ts + (tbits.length ? ' (' + tbits.join(', ') + ')' : '');
+      else if (taskStatus) taskLine = taskStatus + (tbits.length ? ' (' + tbits.join(', ') + ')' : '');
+      else if (tbits.length) taskLine = examT + ' (' + tbits.join(', ') + ')';
+    } else if (taskStatus) {
+      taskLine = taskStatus;
+    }
+
+    var hasData = !!(attend || litLine || taskLine);
+    var L = [];
+    L.push('[' + week + '주차 주간 학습 보고]');
+    L.push('');
+    L.push(name + ' 학부모님, 안녕하세요. 신동호국어연구소입니다.');
+    if (!hasData) {
+      L.push(week + '주차 리트머스·과제 기록은 아직 등록되지 않았습니다.');
+    } else {
+      L.push(week + '주차 학습 현황을 안내드립니다.');
+      L.push('');
+      var n = 0;
+      if (attend) { n++; L.push(n + '. 출결: ' + attend); }
+      if (litLine) { n++; L.push(n + '. ' + litLine); }
+      if (taskLine) { n++; L.push(n + '. 과제: ' + taskLine); }
+    }
+    L.push('');
+    L.push(KAKAO_NOTICE);
+    L.push('');
+    L.push(KAKAO_SIGN);
+
+    var summary = [];
+    if (litLine) {
+      var sm = litLine.match(/^[^:]+:\s*([0-9.]+점)/);
+      if (sm) summary.push({ text: sm[1], tone: 'good' });
+    }
+    if (taskStatus) summary.push({ text: '과제 ' + taskStatus, tone: taskStatus === '미제출' ? 'warn' : (taskStatus === '완료' ? 'good' : '') });
+    else if (task && taskLine) summary.push({ text: '과제 기록', tone: '' });
+    if (attend) summary.push({ text: attend, tone: attend === '결석' ? 'warn' : 'good' });
+
+    return { name: name, sid: sid || '', cls: cls, hasData: hasData, summary: summary, text: L.join('\n') };
+  }
+
+  function buildKakaoReport_(cls, week) {
+    var rows = kakaoClassRows_(cls);
+    var items = kakaoClassStudents_(cls).map(function (s) {
+      return buildKakaoItem_(s.name, s.sid, cls, week, rows);
+    });
+    /* 이번 주 기록이 있는 학생을 먼저, 기록 없는 학생은 뒤에 (각각 이름 가나다순) */
+    items.sort(function (a, b) {
+      if (a.hasData !== b.hasData) return a.hasData ? -1 : 1;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    });
+    return items;
+  }
+
+  function copyText_(text, done) {
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      done(ok);
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function kakaoMsg_(kind, text) {
+    var m = $('kakaoMsg');
+    if (!m) return;
+    m.className = 'ab-msg show ' + (kind || 'info');
+    m.textContent = text || '';
+  }
+
+  function kakaoCopy_(btn, text, okLabel) {
+    if (!text) return;
+    copyText_(text, function (ok) {
+      if (!ok) {
+        kakaoMsg_('err', '복사하지 못했습니다. 문구를 길게 눌러 직접 복사해 주세요.');
+        return;
+      }
+      kakaoMsg_('ok', okLabel || '카톡 문구를 복사했습니다.');
+      if (btn) {
+        if (btn._t) clearTimeout(btn._t);
+        if (!btn._orig) btn._orig = btn.textContent;
+        btn.classList.add('copied');
+        btn.textContent = '복사됨';
+        btn._t = setTimeout(function () { btn.classList.remove('copied'); btn.textContent = btn._orig; }, 1600);
+      }
+    });
+  }
+
+  function drawKakaoList_(metaBox, box, cls, week, items) {
+    metaBox.innerHTML = '';
+    box.innerHTML = '';
+    if (!cls || !week) {
+      box.appendChild(el('div', 'kk-empty', '이 반에 등록된 주차별 성적·과제 기록이 없습니다.'));
+      return;
+    }
+    var rec = items.filter(function (x) { return x.hasData; }).length;
+    var no = items.length - rec;
+    var m = el('span', '');
+    m.appendChild(document.createTextNode(cls + ' · ' + week + '주차 · 재원생 '));
+    m.appendChild(el('b', '', String(items.length)));
+    m.appendChild(document.createTextNode('명'));
+    metaBox.appendChild(m);
+    metaBox.appendChild(el('span', '', '기록 있음 ' + rec + '명'));
+    if (no) metaBox.appendChild(el('span', 'kk-warn', '기록 없음 ' + no + '명'));
+    if (!items.length) { box.appendChild(el('div', 'kk-empty', '이 반에는 재원생이 없습니다.')); return; }
+
+    var grid = el('div', 'kk-grid');
+    items.forEach(function (it) {
+      var card = el('div', 'kk-card' + (it.hasData ? '' : ' nodata'));
+      var hd = el('div', 'kk-card-head');
+      hd.appendChild(el('b', 'kk-name', it.name));
+      var sum = it.summary || [];
+      if (!sum.length) hd.appendChild(el('span', 'kk-chip muted', '기록 없음'));
+      sum.forEach(function (s) { hd.appendChild(el('span', 'kk-chip' + (s.tone ? ' ' + s.tone : ''), s.text)); });
+      var btn = el('button', 'kk-copy-btn', '복사');
+      btn.type = 'button';
+      btn.setAttribute('data-name', it.name);
+      btn.setAttribute('aria-label', it.name + ' 카톡 문구 복사');
+      btn.addEventListener('click', function () {
+        kakaoCopy_(btn, it.text, it.name + ' 학부모님 카톡 문구를 복사했습니다.');
+      });
+      hd.appendChild(btn);
+      card.appendChild(hd);
+      var pre = el('div', 'kk-text', it.text);
+      pre.addEventListener('click', function () {
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(pre);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(r);
+        } catch (e) {}
+      });
+      card.appendChild(pre);
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);
+  }
+
+  function buildKakaoPanel_(classes) {
+    var wrap = el('div', 'ab-kakao');
+    var head = el('div', 'ab-kakao-head');
+    head.appendChild(el('h4', '', '💬 학부모님 카톡 주간보고 생성'));
+    head.appendChild(el('span', '', '반과 주차를 고르면 재원생별 카톡 발송용 문구를 만듭니다. 문구를 복사해 카톡으로 보내세요.'));
+    wrap.appendChild(head);
+
+    var row = el('div', 'ab-kakao-row');
+    var cs = document.createElement('select');
+    cs.id = 'kakaoClsSel';
+    cs.setAttribute('aria-label', '카톡 주간보고 반 선택');
+    classes.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; cs.appendChild(o); });
+    if (classes.indexOf(STATE.kakaoClsSel) < 0) STATE.kakaoClsSel = classes[0] || '';
+    cs.value = STATE.kakaoClsSel;
+    var ws = document.createElement('select');
+    ws.id = 'kakaoWeekSel';
+    ws.setAttribute('aria-label', '카톡 주간보고 주차 선택');
+    var btnAll = el('button', 'ab-kakao-all', '전체 복사');
+    btnAll.type = 'button';
+    btnAll.id = 'kakaoCopyAllBtn';
+    row.appendChild(cs); row.appendChild(ws); row.appendChild(btnAll);
+    wrap.appendChild(row);
+
+    var meta = el('div', 'ab-kakao-meta');
+    meta.id = 'kakaoMeta';
+    wrap.appendChild(meta);
+    var list = el('div', 'ab-kakao-list');
+    list.id = 'kakaoList';
+    wrap.appendChild(list);
+    var msg = el('div', 'ab-msg');
+    msg.id = 'kakaoMsg';
+    msg.setAttribute('role', 'status');
+    msg.setAttribute('aria-live', 'polite');
+    wrap.appendChild(msg);
+
+    function fillWeeks(cls, prefer) {
+      var weeks = kakaoWeeksForClass_(cls);
+      ws.innerHTML = '';
+      if (!weeks.length) {
+        var o0 = document.createElement('option');
+        o0.value = ''; o0.textContent = '등록된 주차 없음';
+        ws.appendChild(o0);
+        ws.disabled = true;
+        STATE.kakaoWeekSel = 0;
+        return 0;
+      }
+      ws.disabled = false;
+      var pick = 0;
+      if (prefer && weeks.indexOf(Number(prefer)) >= 0) pick = Number(prefer);
+      if (!pick) pick = weeks[0];
+      weeks.forEach(function (w) { var o = document.createElement('option'); o.value = String(w); o.textContent = w + '주차'; ws.appendChild(o); });
+      ws.value = String(pick);
+      STATE.kakaoWeekSel = pick;
+      return pick;
+    }
+
+    function refresh() {
+      var cls = cs.value;
+      var week = Number(ws.value) || 0;
+      STATE.kakaoClsSel = cls;
+      STATE.kakaoWeekSel = week;
+      var items = (cls && week) ? buildKakaoReport_(cls, week) : [];
+      STATE.kakaoItems = items;
+      drawKakaoList_(meta, list, cls, week, items);
+      btnAll.disabled = !items.length;
+      kakaoMsg_('info', '');
+      var mm = $('kakaoMsg'); if (mm) mm.className = 'ab-msg';
+    }
+
+    cs.addEventListener('change', function () {
+      STATE.kakaoClsSel = cs.value;
+      fillWeeks(cs.value, 0);
+      refresh();
+    });
+    ws.addEventListener('change', function () { refresh(); });
+    btnAll.addEventListener('click', function () {
+      var items = STATE.kakaoItems || [];
+      if (!items.length) return;
+      var text = items.map(function (it) { return '■ ' + it.name + '\n' + it.text; }).join('\n\n────────────\n\n');
+      kakaoCopy_(btnAll, text, '재원생 ' + items.length + '명의 카톡 문구를 전체 복사했습니다.');
+    });
+
+    fillWeeks(STATE.kakaoClsSel, STATE.kakaoWeekSel);
+    refresh();
+    return wrap;
+  }
+
   function renderAdminBoard() {
     var box = $('adminBoard');
     if (!box) return;
@@ -4743,6 +5414,7 @@
       grid.appendChild(card);
     });
     box.appendChild(grid);
+    box.appendChild(buildKakaoPanel_(classes));
 
     /* 학부모님 PIN 초기화 (관리자 전용 action=resetPin) */
     var pin = el('div', 'ab-pin');
@@ -5648,6 +6320,7 @@
     STATE.vocabScrollNext = (nextNo !== null);
     drawCards(list);
     checkTestDone(vocabViewItems_());
+    updateChecklist_();
   }
 
   /* 공부 모드 — 알아요(외움)는 다음 카드로, 몰라요는 뜻을 펼쳐 두고 그 카드에 머문다 */
@@ -5668,6 +6341,7 @@
       STATE.vocabOpenNos[v.no] = true;
     }
     drawCards(list);
+    updateChecklist_();
   }
 
   function onVocabKey_(e) {
@@ -5826,6 +6500,12 @@
     var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
     var all = items.every(function (v) { return !!STATE.testJudge[v.no]; });
     if (!all) return;
+    /* v9 체크리스트: 그 주차 어휘를 테스트 모드에서 모두 판정하면 '고전어휘 테스트 완료'로 기록한다 */
+    var weekItems = STATE.vocabWeekItems || items;
+    if (weekItems.length && weekItems.every(function (v) { return !!(STATE.testDone && STATE.testDone[v.no]); })) {
+      try { localStorage.setItem(vocabTestDoneKey_(STATE.week), '1'); } catch (e) {}
+      updateChecklist_();
+    }
     var known = items.filter(function (v) { return STATE.testJudge[v.no] !== 'x'; }).length;
     if (items.length && known / items.length >= 0.8 && !STATE.testCelebrated) {
       STATE.testCelebrated = true;
