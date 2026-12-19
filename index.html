@@ -340,8 +340,29 @@
   .bar { width: 100%; max-width: 46px; background: linear-gradient(180deg, var(--amber), var(--terra)); border-radius: 7px 7px 0 0; min-height: 3px; }
   .avg-mark { position: absolute; left: 2%; right: 2%; height: 0; border-top: 2px dashed var(--sand); }
   .bar-lbl { font-size: 11px; color: var(--sub); margin-top: 6px; text-align: center; line-height: 1.3; }
-  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--sub); margin-top: 10px; flex-wrap: wrap; }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--sub); margin-top: 10px; flex-wrap: wrap; align-items: center; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .legend .lg-line { width: 18px; height: 0; border-radius: 0; border-top: 2.5px solid #D97724; vertical-align: 3px; }
+  .legend .lg-line.avg { border-top: 2px dashed #9A9184; }
+  .legend .lg-dot { width: 8px; height: 8px; border-radius: 50%; background: #D97724; vertical-align: 0; }
+
+  /* 리트머스 추이 SVG 라인 차트 */
+  .trend-chart { margin: 0 -2px; }
+  .trend-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .trend-chart text { font-family: inherit; }
+
+  /* 오답 노트 · 오답만 5분 복습 배너 */
+  .wrong-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: linear-gradient(135deg, #FFF8EE, #FDEEE0); border: 1px solid #F1D3B3; border-radius: 12px; padding: 10px 13px; margin: 0 0 12px; }
+  .wrong-banner .wb-txt { min-width: 0; flex: 1 1 150px; }
+  .wrong-banner b { display: block; font-size: 13px; font-weight: 800; letter-spacing: -0.2px; color: #8A4A12; }
+  .wrong-banner .wb-sub { display: block; font-size: 11px; color: var(--sub); margin-top: 2px; line-height: 1.5; }
+  .wrong-banner button.wb-btn { border: 0; background: var(--terra); color: #fff; font-size: 12px; font-weight: 800; padding: 9px 13px; border-radius: 9px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .wrong-banner button.wb-btn:active { transform: scale(0.97); }
+  .wrong-banner.zero { background: #F5FBF3; border-color: #CDE6C6; }
+  .wrong-banner.zero b { color: var(--green); }
+  .review-head { background: #FFF6F3; border: 1px solid #F3D2C6; border-radius: 14px; padding: 12px 15px; margin-bottom: 12px; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
+  .review-head b { display: block; color: var(--terra); font-size: 14px; margin-bottom: 2px; }
+  .review-head .row { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
   .gtable { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 13px; }
   .gtable th { background: var(--soft); font-size: 11.5px; color: var(--sub); text-align: left; padding: 9px 10px; font-weight: 700; }
   .gtable td { padding: 10px; border-top: 1px solid var(--line); vertical-align: top; }
@@ -1197,6 +1218,7 @@
           <h3>🔁 복습 OX 퀴즈</h3>
           <span id="oxNote">주차별 5문항 · 정답 해설 바로</span>
         </div>
+        <div id="oxWrongBanner"></div>
         <div class="wkbar" id="oxWeekBar"></div>
         <div class="pbar sm" aria-hidden="true"><i id="oxBarFill"></i></div>
         <div id="oxList"></div>
@@ -1219,8 +1241,9 @@
   </section>
 
   <section class="pane" id="pane-vocab">
+    <div id="vocabWrongBanner"></div>
     <div class="wkbar" id="weekBar"></div>
-    <div class="study-bar">
+    <div class="study-bar" id="vocabStudyBar">
       <span class="progress" id="vocabProgress">0 / 0 외움</span>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="ghost-btn" id="testBtn" onclick="toggleTest()">자가 테스트</button>
@@ -1326,6 +1349,11 @@
     testJudge: {},
     testCelebrated: false,
     retryOnly: null,
+    vocabWrongReview: false,
+    vocabReviewMiss: {},
+    vocabReviewTotal: 0,
+    oxWrongReview: false,
+    oxReviewAns: {},
     submitting: false,
     blocks: [],
     previewPick: null,
@@ -2108,6 +2136,11 @@
   function renderRoom(data) {
     stopTryAudio();
     STATE.data = data;
+    STATE.vocabWrongReview = false;
+    STATE.vocabReviewMiss = {};
+    STATE.vocabReviewTotal = 0;
+    STATE.oxWrongReview = false;
+    STATE.oxReviewAns = {};
     var st = data.student || {};
     var isAdmin = !!(data.admin || st.admin);
     STATE.isAdmin = isAdmin;
@@ -3110,6 +3143,135 @@
     if (STATE.studentView) syncPreviewNoticeHeight();
   });
 
+  /* ---------- 오답 노트 (오답만 5분 복습) ---------- */
+  var WRONG_VOCAB_KEY = 'sdl_wrong_vocab_v1';
+  var WRONG_OX_KEY = 'sdl_wrong_ox_v1';
+
+  function loadWrongList_(key) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(v) ? v.filter(function (x) { return x && typeof x === 'object'; }) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveWrongList_(key, arr) {
+    try { localStorage.setItem(key, JSON.stringify(arr || [])); } catch (e) {}
+  }
+
+  function wrongId_(cls, week, no) {
+    return String(cls || '') + '|' + String(week === undefined || week === null ? '' : week) + '|' + String(no);
+  }
+
+  function wrongScopeOk_(e) {
+    if (isRealAdmin()) return true;
+    var st = (STATE.data && STATE.data.student) || {};
+    var cls = normCls(st.cls);
+    if (cls && e.cls && normCls(e.cls) !== cls) return false;
+    return weekAllowedForStudent(e.week, st);
+  }
+
+  function scopedWrong_(key) {
+    return loadWrongList_(key).filter(wrongScopeOk_);
+  }
+
+  function addWrong_(key, entry) {
+    var list = loadWrongList_(key);
+    var id = wrongId_(entry.cls, entry.week, entry.no);
+    var out = list.filter(function (x) { return wrongId_(x.cls, x.week, x.no) !== id; });
+    entry.id = id;
+    entry.at = Date.now();
+    out.push(entry);
+    saveWrongList_(key, out);
+  }
+
+  function removeWrong_(key, cls, week, no) {
+    var id = wrongId_(cls, week, no);
+    var list = loadWrongList_(key);
+    var out = list.filter(function (x) { return wrongId_(x.cls, x.week, x.no) !== id; });
+    if (out.length !== list.length) saveWrongList_(key, out);
+  }
+
+  function addWrongVocab_(v) {
+    addWrong_(WRONG_VOCAB_KEY, {
+      cls: v.cls || '', week: v.week, no: v.no,
+      word: v.word || '', hanja: v.hanja || '', mean: v.mean || '', ex: v.ex || ''
+    });
+  }
+
+  function removeWrongVocab_(v) {
+    removeWrong_(WRONG_VOCAB_KEY, v.cls || '', v.week, v.no);
+  }
+
+  function addWrongOx_(g, it, my) {
+    addWrong_(WRONG_OX_KEY, {
+      cls: g.cls || '', week: g.week, no: it.no,
+      q: it.q || '', ans: it.ans || '', why: it.why || '', my: my || ''
+    });
+  }
+
+  function removeWrongOx_(g, it) {
+    removeWrong_(WRONG_OX_KEY, g.cls || '', g.week, it.no);
+  }
+
+  /* 제출 완료된 OX 그룹의 내 선택과 정답을 대조해 오답 노트를 맞춘다.
+     제출 확인 직후에만 호출한다(5분 복습에서 맞혀 졸업한 문항을 다시 살리지 않도록). */
+  function recordWrongOxFromGroup_(g) {
+    if (!g || !g.done || !g.items) return;
+    var saved = savedOxChoices(g);
+    g.items.forEach(function (it) {
+      var my = saved ? saved[it.no] : null;
+      if (!my) return;
+      if (String(my) === String(it.ans)) removeWrongOx_(g, it);
+      else addWrongOx_(g, it, my);
+    });
+  }
+
+  function renderWrongBanner_(boxId, kind, count, active) {
+    var box = $(boxId);
+    if (!box) return;
+    box.innerHTML = '';
+    if (!count) {
+      var z = el('div', 'wrong-banner zero');
+      var zt = el('div', 'wb-txt');
+      zt.appendChild(el('b', '', '오답 없음 · 완벽해요!'));
+      zt.appendChild(el('span', 'wb-sub', kind === 'vocab'
+        ? '어휘 테스트에서 몰라요로 표시한 단어가 없습니다.'
+        : '복습 OX에서 틀린 문항이 없습니다.'));
+      z.appendChild(zt);
+      box.appendChild(z);
+      return;
+    }
+    var d = el('div', 'wrong-banner');
+    var t = el('div', 'wb-txt');
+    t.appendChild(el('b', '', '🔁 오답만 5분 복습 (' + count + '문항)'));
+    t.appendChild(el('span', 'wb-sub', kind === 'vocab'
+      ? '틀린 단어만 모아 다시 냅니다. 다시 맞히면 오답 노트에서 빠집니다.'
+      : '틀린 OX 문항만 모아 다시 냅니다. 다시 맞히면 오답 노트에서 빠집니다.'));
+    d.appendChild(t);
+    var b = el('button', 'wb-btn', active ? '복습 진행 중 · 그만 보기' : '5분 복습 시작');
+    b.type = 'button';
+    b.id = boxId + 'Btn';
+    b.addEventListener('click', function () {
+      if (kind === 'vocab') {
+        STATE.vocabWrongReview = !STATE.vocabWrongReview;
+        STATE.vocabReviewMiss = {};
+        STATE.vocabReviewTotal = STATE.vocabWrongReview ? scopedWrong_(WRONG_VOCAB_KEY).length : 0;
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      } else {
+        STATE.oxWrongReview = !STATE.oxWrongReview;
+        STATE.oxReviewAns = {};
+        renderOx(STATE.data ? (STATE.data.ox || []) : []);
+      }
+    });
+    d.appendChild(b);
+    box.appendChild(d);
+  }
+
+  function refreshWrongBanners_() {
+    renderWrongBanner_('vocabWrongBanner', 'vocab', scopedWrong_(WRONG_VOCAB_KEY).length, !!STATE.vocabWrongReview);
+    renderWrongBanner_('oxWrongBanner', 'ox', scopedWrong_(WRONG_OX_KEY).length, !!STATE.oxWrongReview);
+  }
+
   /* ---------- 복습 OX 퀴즈 ---------- */
   function oxGroups() { return (STATE.data && STATE.data.ox) ? STATE.data.ox : []; }
 
@@ -3121,10 +3283,32 @@
 
   function oxKey(g) { return (g.cls || '') + '|' + g.week; }
 
+  /* 제출 완료된 OX 그룹은 한 번만 오답 노트에 반영한다.
+     (5분 복습에서 맞혀 졸업한 문항을 다시 살리지 않도록 그룹별 1회 플래그를 둔다.) */
+  function seedWrongOxOnce_(groups) {
+    (groups || []).forEach(function (g) {
+      if (!g || !g.done || !g.items) return;
+      var k = 'sdl_ox_recorded_' + audioWho() + '_' + g.week;
+      try { if (localStorage.getItem(k) === '1') return; } catch (e) { return; }
+      recordWrongOxFromGroup_(g);
+      try { localStorage.setItem(k, '1'); } catch (e) {}
+    });
+  }
+
   function renderOx(groups) {
     groups = filterMediaForStudent_(groups);
+    seedWrongOxOnce_(groups);
+    var wrongOx = scopedWrong_(WRONG_OX_KEY);
+    if (STATE.oxWrongReview && !wrongOx.length) { STATE.oxWrongReview = false; STATE.oxReviewAns = {}; }
+    renderWrongBanner_('oxWrongBanner', 'ox', wrongOx.length, !!STATE.oxWrongReview);
     var bar = $('oxWeekBar');
     bar.innerHTML = '';
+    if (STATE.oxWrongReview) {
+      bar.style.display = 'none';
+      $('oxEmpty').style.display = 'none';
+      drawOxWrongReview_(wrongOx);
+      return;
+    }
     if (!groups.length) {
       $('oxList').innerHTML = '';
       $('oxEmpty').style.display = 'block';
@@ -3269,8 +3453,98 @@
     }
   }
 
+  /* 오답만 5분 복습 — 저장된 오답 OX만 모아 다시 푼다. 맞히면 오답 노트에서 졸업(제거). */
+  function drawOxWrongReview_(wrong) {
+    var box = $('oxList');
+    box.innerHTML = '';
+    var head = el('div', 'review-head');
+    head.appendChild(el('b', '', '🔁 오답만 5분 복습 · OX ' + wrong.length + '문항 남음'));
+    head.appendChild(el('div', '', '틀린 문항만 다시 냅니다. 맞히면 오답 노트에서 바로 빠지고, 틀리면 정답과 해설을 확인한 뒤 다시 도전합니다.'));
+    var row = el('div', 'row');
+    var back = el('button', 'ghost-btn', '그만 보기 · OX 목록으로');
+    back.type = 'button';
+    back.addEventListener('click', function () {
+      STATE.oxWrongReview = false;
+      STATE.oxReviewAns = {};
+      renderOx(STATE.data ? (STATE.data.ox || []) : []);
+    });
+    row.appendChild(back);
+    head.appendChild(row);
+    box.appendChild(head);
+
+    wrong.forEach(function (w) {
+      var card = el('div', 'ox-card');
+      var q = el('div', 'ox-q');
+      q.appendChild(el('span', 'ox-no', (w.week ? w.week + '주차 · ' : '') + w.no + '번'));
+      q.appendChild(el('span', '', w.q || ''));
+      card.appendChild(q);
+
+      var ans = (STATE.oxReviewAns && STATE.oxReviewAns[w.id]) || null;
+      var btns = el('div', 'ox-btns');
+      ['O', 'X'].forEach(function (mark) {
+        var b = el('button', mark, mark);
+        b.type = 'button';
+        if (ans && ans.pick === mark) b.classList.add(mark.toLowerCase(), 'on');
+        b.addEventListener('click', function () {
+          if (String(mark) === String(w.ans)) {
+            removeWrong_(WRONG_OX_KEY, w.cls, w.week, w.no);
+            var leftN = scopedWrong_(WRONG_OX_KEY).length;
+            if (!leftN) {
+              STATE.oxWrongReview = false;
+              STATE.oxReviewAns = {};
+              toast('오답을 모두 맞혔습니다. 오답 노트가 비었습니다.');
+            } else {
+              toast('정답! 오답 노트에서 뺐습니다. 남은 오답 ' + leftN + '문항');
+            }
+            renderOx(STATE.data ? (STATE.data.ox || []) : []);
+          } else {
+            STATE.oxReviewAns = STATE.oxReviewAns || {};
+            STATE.oxReviewAns[w.id] = { pick: mark };
+            renderOx(STATE.data ? (STATE.data.ox || []) : []);
+          }
+        });
+        btns.appendChild(b);
+      });
+      card.appendChild(btns);
+
+      if (ans) {
+        var ok = String(ans.pick) === String(w.ans);
+        var res = el('div', 'ox-res ' + (ok ? 'ok' : 'no'));
+        var vd = el('div', 'ox-verdict');
+        vd.appendChild(el('span', 'ox-pill mine', '내 선택 ' + ans.pick));
+        vd.appendChild(el('span', 'ox-pill ans', '정답 ' + w.ans));
+        vd.appendChild(el('span', 'ox-pill ' + (ok ? 'ok' : 'no'), ok ? '맞음' : '틀림'));
+        res.appendChild(vd);
+        res.appendChild(el('div', 'ox-why', w.why || ''));
+        if (!ok) res.appendChild(el('div', 'hint', '정답을 확인했으면 다시 골라 보세요. 맞히면 오답 노트에서 빠집니다.'));
+        card.appendChild(res);
+      }
+      box.appendChild(card);
+    });
+    setBar('oxBarFill', wrong.length ? 0 : 100);
+  }
+
   function submitOx(g) {
-    if (STATE.studentView) { toast('학생 시점 미리보기입니다. 제출해도 저장되지 않습니다.'); return; }
+    if (STATE.studentView) {
+      // 미리보기: 서버에 보내지 않고 이 기기에서만 채점한다(오답 노트 테스트용).
+      if (STATE.submitting) return;
+      var its = g.items || [];
+      for (var k = 0; k < its.length; k++) {
+        if (!STATE.oxAnswers[its[k].no]) { toast('답하지 않은 문항이 있습니다.'); return; }
+      }
+      saveOxChoices(g);
+      var sc = 0;
+      its.forEach(function (it) { if (String(STATE.oxAnswers[it.no]) === String(it.ans)) sc++; });
+      g.done = true;
+      g.myScore = sc;
+      g.myTotal = its.length;
+      g.doneAt = '미리보기 · 서버에 저장되지 않음';
+      STATE.oxAnswers = {};
+      renderOx(STATE.data ? (STATE.data.ox || []) : []);
+      if (its.length && (sc === its.length || sc / its.length >= 0.8)) fireConfetti();
+      toast('미리보기 채점 · ' + sc + ' / ' + its.length + '문항 정답 (서버에 저장되지 않습니다)');
+      return;
+    }
     if (STATE.submitting) return;
     var answers = '';
     for (var i = 0; i < g.items.length; i++) {
@@ -3322,6 +3596,151 @@
       }
       setTimeout(function () { confirmOx(week, tries + 1); }, 1600);
     });
+  }
+
+  /* 리트머스 주차별 성적 추이 SVG 라인 차트 (내 점수 vs 반 평균) */
+  function buildTrendChart_(rows) {
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    var W = 400, H = 248;
+    var padL = 30, padR = 14, padT = 28, padB = 34;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var baseY = padT + plotH;
+    function yOf(v) { return padT + plotH * (1 - Math.max(0, Math.min(100, Number(v))) / 100); }
+    var n = rows.length;
+    function xOf(i) { return n === 1 ? padL + plotW / 2 : padL + (plotW * i) / (n - 1); }
+
+    function sv(tag, attrs, text) {
+      var node = document.createElementNS(SVGNS, tag);
+      if (attrs) { for (var k in attrs) { if (attrs.hasOwnProperty(k)) node.setAttribute(k, attrs[k]); } }
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    var wrap = el('div', 'trend-chart');
+    var svg = sv('svg', {
+      viewBox: '0 0 ' + W + ' ' + H,
+      role: 'img',
+      'aria-label': '리트머스 주차별 내 점수와 반 평균 추이',
+      preserveAspectRatio: 'xMidYMid meet'
+    });
+
+    var defs = sv('defs');
+    var grad = sv('linearGradient', { id: 'trendAreaGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
+    grad.appendChild(sv('stop', { offset: '0%', 'stop-color': '#D97724', 'stop-opacity': '0.34' }));
+    grad.appendChild(sv('stop', { offset: '100%', 'stop-color': '#D97724', 'stop-opacity': '0.02' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    // 가로 눈금선 20/40/60/80/100 + 0 기준선
+    [20, 40, 60, 80, 100].forEach(function (v) {
+      var y = yOf(v);
+      svg.appendChild(sv('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: '#EFE5D4', 'stroke-width': 1 }));
+      svg.appendChild(sv('text', { x: padL - 6, y: y + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: '#A69C8C' }, String(v)));
+    });
+    svg.appendChild(sv('line', { x1: padL, y1: baseY, x2: W - padR, y2: baseY, stroke: '#E2D6C3', 'stroke-width': 1 }));
+    svg.appendChild(sv('text', { x: padL - 6, y: baseY + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: '#A69C8C' }, '0'));
+
+    // 포인트 수집 (내 점수 · 반 평균)
+    var myPts = [], avgPts = [];
+    rows.forEach(function (r, i) {
+      if (r.scoreNum !== null && r.scoreNum !== undefined && isFinite(Number(r.scoreNum))) {
+        myPts.push({ i: i, x: xOf(i), y: yOf(r.scoreNum), v: Number(r.scoreNum) });
+      }
+      if (r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) {
+        avgPts.push({ i: i, x: xOf(i), y: yOf(r.avgNum), v: Number(r.avgNum) });
+      }
+    });
+
+    function segments(pts) {
+      var out = [], cur = [];
+      pts.forEach(function (p) {
+        if (cur.length && p.i !== cur[cur.length - 1].i + 1) { out.push(cur); cur = []; }
+        cur.push(p);
+      });
+      if (cur.length) out.push(cur);
+      return out;
+    }
+
+    // 내 점수 아래 그라데이션 영역
+    segments(myPts).forEach(function (seg) {
+      if (seg.length < 2) return;
+      var d = 'M ' + seg[0].x.toFixed(1) + ' ' + baseY.toFixed(1);
+      seg.forEach(function (p) { d += ' L ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1); });
+      d += ' L ' + seg[seg.length - 1].x.toFixed(1) + ' ' + baseY.toFixed(1) + ' Z';
+      svg.appendChild(sv('path', { d: d, fill: 'url(#trendAreaGrad)', stroke: 'none' }));
+    });
+
+    // 내 점수 실선 (점이 하나면 점 + 수평선으로)
+    segments(myPts).forEach(function (seg) {
+      if (seg.length === 1) {
+        var p = seg[0];
+        var half = n === 1 ? 34 : 20;
+        svg.appendChild(sv('line', {
+          x1: Math.max(padL, p.x - half).toFixed(1), y1: p.y.toFixed(1),
+          x2: Math.min(W - padR, p.x + half).toFixed(1), y2: p.y.toFixed(1),
+          stroke: '#D97724', 'stroke-width': 2.6, 'stroke-linecap': 'round'
+        }));
+        return;
+      }
+      var d = '';
+      seg.forEach(function (pt, k) { d += (k ? ' L ' : 'M ') + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1); });
+      svg.appendChild(sv('path', { d: d, fill: 'none', stroke: '#D97724', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    });
+
+    // 반 평균 점선
+    segments(avgPts).forEach(function (seg) {
+      if (seg.length === 1) {
+        var p = seg[0];
+        var half = n === 1 ? 34 : 20;
+        svg.appendChild(sv('line', {
+          x1: Math.max(padL, p.x - half).toFixed(1), y1: p.y.toFixed(1),
+          x2: Math.min(W - padR, p.x + half).toFixed(1), y2: p.y.toFixed(1),
+          stroke: '#9A9184', 'stroke-width': 1.8, 'stroke-dasharray': '5 4', 'stroke-linecap': 'round'
+        }));
+        return;
+      }
+      var d = '';
+      seg.forEach(function (pt, k) { d += (k ? ' L ' : 'M ') + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1); });
+      svg.appendChild(sv('path', { d: d, fill: 'none', stroke: '#9A9184', 'stroke-width': 1.8, 'stroke-dasharray': '5 4', 'stroke-linecap': 'round' }));
+    });
+
+    function sameI_(arr, i) {
+      for (var k = 0; k < arr.length; k++) { if (arr[k].i === i) return arr[k]; }
+      return null;
+    }
+
+    // 반 평균 포인트 + 수치 라벨
+    avgPts.forEach(function (p) {
+      svg.appendChild(sv('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 3, fill: '#FFFFFF', stroke: '#9A9184', 'stroke-width': 1.8 }));
+      var mine = sameI_(myPts, p.i);
+      var ly = p.y + 15;
+      if (mine && mine.y > p.y && mine.y - p.y < 24) ly = p.y - 9;
+      if (ly > baseY - 4) ly = p.y - 9;
+      svg.appendChild(sv('text', { x: p.x.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600, fill: '#7A7368' }, String(p.v)));
+    });
+
+    // 내 점수 포인트 + 점수 라벨
+    myPts.forEach(function (p) {
+      svg.appendChild(sv('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 4.6, fill: '#D97724', stroke: '#FFFFFF', 'stroke-width': 2 }));
+      var av = sameI_(avgPts, p.i);
+      var ly = p.y - 11;
+      if (ly < 13) ly = p.y + 17;
+      if (av && av.y < p.y && p.y - av.y < 24) ly = p.y + 17;
+      if (ly > baseY - 2) ly = p.y - 11;
+      svg.appendChild(sv('text', { x: p.x.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: '#B45309' }, String(p.v)));
+    });
+
+    // 가로축 주차 라벨 (과거 → 최신)
+    rows.forEach(function (r, i) {
+      var wv = gradeWeekNum_(r);
+      var label = isFinite(wv) ? (wv + '주차') : '';
+      var x = xOf(i);
+      svg.appendChild(sv('line', { x1: x.toFixed(1), y1: baseY, x2: x.toFixed(1), y2: baseY + 4, stroke: '#D8CBB8', 'stroke-width': 1 }));
+      if (label) svg.appendChild(sv('text', { x: x.toFixed(1), y: H - 9, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#5E5A54' }, label));
+    });
+
+    wrap.appendChild(svg);
+    return wrap;
   }
 
   /* ---------- 성적 ---------- */
@@ -3555,6 +3974,28 @@
     return best;
   }
 
+  /* 주차 번호 파싱 · 오름차순 정렬 (과거 → 최신). week 필드가 없으면 시험명의 'N주차'에서 읽는다. */
+  function gradeWeekNum_(r) {
+    if (!r) return NaN;
+    var w = r.week;
+    if (w !== undefined && w !== null && w !== '') {
+      var n = Number(w);
+      if (isFinite(n) && n > 0) return n;
+    }
+    var m = String(r.exam || '').match(/(\d+)\s*주차/);
+    return m ? parseInt(m[1], 10) : NaN;
+  }
+
+  function sortByWeekAsc_(rows) {
+    return (rows || []).slice().sort(function (a, b) {
+      var wa = gradeWeekNum_(a), wb = gradeWeekNum_(b);
+      var fa = isFinite(wa), fb = isFinite(wb);
+      if (fa && fb && wa !== wb) return wa - wb;
+      if (fa !== fb) return fa ? -1 : 1;
+      return 0;
+    });
+  }
+
   function renderWeekSummary(list) {
     var box = $('weekSummary');
     if (!box) return;
@@ -3562,8 +4003,8 @@
     if (STATE.isAdmin) return;
 
     var rows = list || [];
-    var lit = rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; });
-    var tasks = rows.filter(function (r) { return String(r.kind || '').indexOf('과제') >= 0; });
+    var lit = sortByWeekAsc_(rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; }));
+    var tasks = sortByWeekAsc_(rows.filter(function (r) { return String(r.kind || '').indexOf('과제') >= 0; }));
     var last = lit.length ? lit[lit.length - 1] : null;
     var task = tasks.length ? tasks[tasks.length - 1] : null;
     var myOx = latestOxGroup();
@@ -3767,7 +4208,7 @@
     if (!STATE.isAdmin) {
       var mine = students[0];
       var overall = mine ? mine.rows.filter(function (r) { return isOverallRow(r.kind); }) : [];
-      var lit = mine ? mine.rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; }) : [];
+      var lit = sortByWeekAsc_(mine ? mine.rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; }) : []);
       var last = lit.length ? lit[lit.length - 1] : null;
       var avgAll = lit.filter(function (r) { return r.avgNum !== null; });
       var avgLast = avgAll.length ? avgAll[avgAll.length - 1] : null;
@@ -3798,31 +4239,14 @@
       cards.appendChild(c3);
       head.appendChild(cards);
 
-      var bs = barScale();
-      if (lit.length) {
+      var chartRows = lit.filter(function (r) { return r.scoreNum !== null || r.avgNum !== null; });
+      if (chartRows.length) {
         var trend = el('div', 'trend');
         trend.appendChild(el('div', 'cap', '리트머스 복테 추이 · 주차별 점수와 반 평균'));
-        var bars = el('div', 'bars');
-        lit.forEach(function (r) {
-          var w = el('div', 'bar-wrap');
-          w.appendChild(el('div', 'bar-val', r.scoreNum !== null ? String(r.scoreNum) : '—'));
-          var stack = el('div', 'bar-stack');
-          var b = el('div', 'bar');
-          b.style.height = Math.max(3, Math.round((r.scoreNum || 0) * bs)) + 'px';
-          stack.appendChild(b);
-          if (r.avgNum !== null) {
-            var mk = el('div', 'avg-mark');
-            mk.style.bottom = Math.round(r.avgNum * bs) + 'px';
-            stack.appendChild(mk);
-          }
-          w.appendChild(stack);
-          w.appendChild(el('div', 'bar-lbl', r.week + '주차'));
-          bars.appendChild(w);
-        });
-        trend.appendChild(bars);
+        trend.appendChild(buildTrendChart_(chartRows));
         var legend = el('div', 'legend');
-        var l1 = el('span', ''); l1.innerHTML = '<i style="background:#DA561F"></i>내 점수';
-        var l2 = el('span', ''); l2.innerHTML = '<i style="background:transparent;border-top:2px dashed #CEB086;height:0;vertical-align:3px;"></i>반 평균';
+        var l1 = el('span', ''); l1.innerHTML = '<i class="lg-line"></i>내 점수';
+        var l2 = el('span', ''); l2.innerHTML = '<i class="lg-line avg"></i>반 평균';
         legend.appendChild(l1); legend.appendChild(l2);
         trend.appendChild(legend);
         head.appendChild(trend);
@@ -4431,8 +4855,17 @@
 
   function renderVocab(list) {
     list = filterMediaForStudent_(list);
+    var wrongVocab = scopedWrong_(WRONG_VOCAB_KEY);
+    if (STATE.vocabWrongReview && !wrongVocab.length) { STATE.vocabWrongReview = false; STATE.vocabReviewMiss = {}; }
+    renderWrongBanner_('vocabWrongBanner', 'vocab', wrongVocab.length, !!STATE.vocabWrongReview);
+    if (STATE.vocabWrongReview) {
+      drawVocabWrongReview_(wrongVocab);
+      return;
+    }
+    var sb = $('vocabStudyBar'); if (sb) sb.style.display = '';
     var weeks = vocabWeeks(list);
     var bar = $('weekBar');
+    bar.style.display = '';
     bar.innerHTML = '';
     if (!weeks.length) {
       $('vocabList').innerHTML = '';
@@ -4463,6 +4896,88 @@
       ? '표제어만 보고 «알아요 / 몰라요»로 넘깁니다. 몰라요로 표시한 단어는 마지막에 다시 냅니다.'
       : '카드를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다.';
     drawCards(list);
+  }
+
+  /* 오답만 5분 복습 — 저장된 오답 단어만 모아 다시 냅니다. «알아요»를 누르면 오답 노트에서 졸업(제거). */
+  function drawVocabWrongReview_(wrong) {
+    var bar = $('weekBar'); if (bar) { bar.innerHTML = ''; bar.style.display = 'none'; }
+    var sb = $('vocabStudyBar'); if (sb) sb.style.display = 'none';
+    $('vocabEmpty').style.display = 'none';
+    $('vocabHint').textContent = '오답만 5분 복습 · «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 남습니다.';
+    var box = $('vocabList'); box.innerHTML = '';
+    var rb = $('retryBox'); rb.innerHTML = '';
+
+    if (!STATE.vocabReviewTotal || wrong.length > STATE.vocabReviewTotal) STATE.vocabReviewTotal = wrong.length;
+    var doneN = Math.max(0, STATE.vocabReviewTotal - wrong.length);
+    $('vocabProgress').textContent = '오답 복습 ' + doneN + ' / ' + STATE.vocabReviewTotal + ' 완료';
+    setBar('vocabBarFill', STATE.vocabReviewTotal ? Math.round((doneN / STATE.vocabReviewTotal) * 100) : 0);
+
+    var head = el('div', 'review-head');
+    head.appendChild(el('b', '', '🔁 오답만 5분 복습 · 어휘 ' + wrong.length + '문항 남음'));
+    head.appendChild(el('div', '', '틀린 단어만 다시 냅니다. 표제어를 보고 «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다.'));
+    var row = el('div', 'row');
+    var back = el('button', 'ghost-btn', '그만 보기 · 어휘 목록으로');
+    back.type = 'button';
+    back.addEventListener('click', function () {
+      STATE.vocabWrongReview = false;
+      STATE.vocabReviewMiss = {};
+      STATE.vocabReviewTotal = 0;
+      renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+    });
+    row.appendChild(back);
+    head.appendChild(row);
+    rb.appendChild(head);
+
+    var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
+    wrong.forEach(function (w) {
+      var miss = !!(STATE.vocabReviewMiss && STATE.vocabReviewMiss[w.id]);
+      var card = el('div', 'flash' + (miss ? ' miss open' : ''));
+      var top = el('div', 'flash-top');
+      var left = el('div', '');
+      left.appendChild(el('div', 'flash-no', (STATE.isAdmin && w.cls ? w.cls + ' · ' : '') + (w.week ? w.week + '주차 · ' : '') + w.no + '번'));
+      left.appendChild(el('div', 'flash-word', w.word || ''));
+      if (w.hanja) left.appendChild(el('div', 'flash-hanja', w.hanja));
+      top.appendChild(left);
+
+      var tb = el('div', 'test-btns');
+      var yb = el('button', 'y', '알아요');
+      var nb = el('button', 'n' + (miss ? ' on' : ''), '몰라요');
+      yb.type = 'button';
+      nb.type = 'button';
+      yb.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        setKnown(email, w.week, w.no, true);
+        removeWrong_(WRONG_VOCAB_KEY, w.cls, w.week, w.no);
+        if (STATE.vocabReviewMiss) delete STATE.vocabReviewMiss[w.id];
+        var leftN = scopedWrong_(WRONG_VOCAB_KEY).length;
+        if (!leftN) {
+          STATE.vocabWrongReview = false;
+          STATE.vocabReviewTotal = 0;
+          STATE.vocabReviewMiss = {};
+          toast('오답을 모두 맞혔습니다. 오답 노트가 비었습니다.');
+        } else {
+          toast('정답! 오답 노트에서 뺐습니다. 남은 오답 ' + leftN + '문항');
+        }
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      });
+      nb.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        setKnown(email, w.week, w.no, false);
+        STATE.vocabReviewMiss = STATE.vocabReviewMiss || {};
+        STATE.vocabReviewMiss[w.id] = true;
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      });
+      tb.appendChild(yb);
+      tb.appendChild(nb);
+      top.appendChild(tb);
+      card.appendChild(top);
+
+      var body = el('div', 'flash-body');
+      if (w.mean) body.appendChild(el('div', 'flash-mean', w.mean));
+      if (w.ex) body.appendChild(el('div', 'flash-ex', w.ex));
+      card.appendChild(body);
+      box.appendChild(card);
+    });
   }
 
   function toggleTest() {
@@ -4521,6 +5036,8 @@
           ev.stopPropagation();
           STATE.testJudge[v.no] = 'o';
           setKnown(email, v.week, v.no, true);
+          removeWrongVocab_(v);
+          refreshWrongBanners_();
           drawCards(list);
           checkTestDone(view);
         });
@@ -4528,6 +5045,8 @@
           ev.stopPropagation();
           STATE.testJudge[v.no] = 'x';
           setKnown(email, v.week, v.no, false);
+          addWrongVocab_(v);
+          refreshWrongBanners_();
           drawCards(list);
           checkTestDone(view);
         });
@@ -4541,6 +5060,8 @@
           ev.stopPropagation();
           var now = !isKnown(email, v.week, v.no);
           setKnown(email, v.week, v.no, now);
+          if (now) removeWrongVocab_(v);
+          refreshWrongBanners_();
           drawCards(list);
         });
         top.appendChild(kb);
