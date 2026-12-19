@@ -138,7 +138,7 @@
     text-decoration: underline; text-underline-offset: 3px; padding: 2px 4px;
   }
 
-  /* ---- 학생 / 학부모 로그인 탭 ---- */
+  /* ---- 학생 / 학부모님 로그인 탭 ---- */
   .login-tabs { display: flex; gap: 2px; background: var(--soft); border-radius: 999px; padding: 3px; margin: 12px auto 14px; max-width: 300px; }
   .login-tab { flex: 1; border: 0; background: transparent; color: #7A7368; font-size: 12.5px; font-weight: 700; padding: 8px 10px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .login-tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(29,29,31,0.12); }
@@ -243,6 +243,7 @@
   }
   .audio .ah { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
   .audio .wk { font-size: 11.5px; font-weight: 700; color: #A66E00; background: #FFF5E1; padding: 2px 8px; border-radius: 6px; }
+  .audio .resume-badge { font-size: 11px; font-weight: 800; color: #1F7A57; background: #EAF6F0; border: 1px solid #BFE3D2; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .audio .at { font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; }
   .audio .ad { font-size: 12.5px; color: var(--sub); margin-bottom: 10px; }
   .audio audio { width: 100%; height: 40px; }
@@ -852,7 +853,9 @@
   .tab-btn.active .tab-badge { background: #fff; color: var(--terra); }
   .qbadges { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .badge.new { background: var(--terra); color: #fff; }
+  .badge.cat { background: var(--soft); color: var(--sub); }
   .qitem.is-new { border-color: #F0C4A8; box-shadow: inset 0 0 0 1px rgba(217,98,43,0.07); }
+  #gradeFilterBar { margin: 0 0 12px; }
 
   .qfilter { display: none; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
   .qfilter.show { display: flex; }
@@ -881,6 +884,28 @@
   .week-sum .ws-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .week-sum .ws-chip { flex: 1 1 140px; background: var(--soft); border-radius: 9px; padding: 7px 10px; font-size: 11.5px; color: var(--sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .week-sum .ws-chip b { font-size: 12px; color: var(--ink); font-weight: 800; white-space: nowrap; }
+  .week-sum .ws-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .week-sum .ws-signal { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; border: 1px solid transparent; line-height: 1.3; }
+  .week-sum .ws-signal.good { background: #EAF6F0; color: #1F7A57; border-color: #BFE3D2; }
+  .week-sum .ws-signal.warn { background: #FFF3EE; color: #B23A18; border-color: #F3C9B8; }
+  .week-sum .ws-signal.muted { background: var(--soft); color: var(--sub); border-color: var(--line); }
+  .week-sum .ws-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .week-sum .ws-grid.three .ws-cell:first-child { grid-column: 1 / -1; }
+  .week-sum.is-parent .ws-cell:first-child .num { font-size: 30px; }
+  .week-sum .ws-cell .delta { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 2px; vertical-align: 1px; }
+  .week-sum .ws-cell .delta.up { background: #EAF6F0; color: #1F7A57; }
+  .week-sum .ws-cell .delta.down { background: #FFF3EE; color: #B23A18; }
+  .week-sum .ws-cell .grade-pill { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #FFF5E1; color: #A66E00; margin-left: 4px; vertical-align: 1px; }
+  .week-sum .ws-comment { margin-top: 10px; background: #FFF8EC; border: 1px solid #F0E0C4; border-left: 4px solid var(--amber); border-radius: 12px; padding: 11px 13px; }
+  .week-sum .ws-comment .lbl { font-size: 10.5px; font-weight: 800; color: #A66E00; letter-spacing: 0.2px; margin-bottom: 3px; }
+  .week-sum .ws-comment .txt { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (min-width: 900px) {
+    .week-sum .ws-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .week-sum .ws-grid.three .ws-cell:first-child { grid-column: auto; }
+    .week-sum.is-parent .ws-cell:first-child .num { font-size: 36px; }
+    .week-sum .ws-comment { padding: 13px 16px; }
+    .week-sum .ws-comment .txt { font-size: 14.5px; }
+  }
 
   .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; }
 
@@ -905,7 +930,10 @@
     .week-sum::before { left: 13px; right: 13px; }
     .week-sum .ws-cell { padding: 9px 10px; }
     .week-sum .ws-cell .num { font-size: 19px; }
+    .week-sum.is-parent .ws-cell:first-child .num { font-size: 28px; }
     .week-sum .ws-chip { flex: 1 1 100%; }
+    .week-sum .ws-signal { font-size: 11.5px; padding: 6px 10px; }
+    .week-sum .ws-comment .txt { font-size: 13.5px; }
     .table-scroll { border-radius: 13px; }
     .table-scroll .mile-table { min-width: 540px; }
     .gtable { font-size: 12px; }
@@ -984,7 +1012,7 @@
   </div>
   <div class="head-right">
     <button class="preview-btn" id="previewBtn" type="button" onclick="toggleStudentView()">👁️ 학생 시점 보기</button>
-    <button class="preview-btn" id="parentPreviewBtn" type="button" onclick="toggleParentView()">👪 학부모 화면 보기</button>
+    <button class="preview-btn" id="parentPreviewBtn" type="button" onclick="toggleParentView()">👪 학부모님 화면 보기</button>
     <button class="pin-btn" id="pinBtn" type="button" onclick="openPinModal()">🔑 PIN 변경</button>
     <div class="user-pill ghost" id="pill">수강생 인증 필요</div>
     <button class="logout-btn" id="logoutBtn" type="button" onclick="resetRoom()">로그아웃</button>
@@ -1015,7 +1043,7 @@
       <span class="lc-kicker">E-CLASS LOGIN</span>
       <div class="login-tabs" role="tablist" aria-label="로그인 구분">
         <button class="login-tab active" id="tabStuLogin" type="button" role="tab" aria-selected="true" aria-controls="loginStudent" onclick="setLoginMode('student')">학생 로그인</button>
-        <button class="login-tab" id="tabParLogin" type="button" role="tab" aria-selected="false" aria-controls="loginParent" onclick="setLoginMode('parent')">학부모 로그인</button>
+        <button class="login-tab" id="tabParLogin" type="button" role="tab" aria-selected="false" aria-controls="loginParent" onclick="setLoginMode('parent')">학부모님 로그인</button>
       </div>
       <div class="login-pane" id="loginStudent">
         <h2>수강생 로그인</h2>
@@ -1027,90 +1055,25 @@
         </div>
       </div>
       <div class="login-pane hide" id="loginParent">
-        <h2>학부모 로그인</h2>
+        <h2>학부모님 로그인</h2>
         <p class="lc-desc">학생 이름과 PIN 4자리로 성적·과제·주간 학습 요약을 확인합니다.</p>
         <form class="parent-form" id="parentForm" onsubmit="return submitParentLogin(event)" novalidate>
           <label class="pf-label" for="pName">학생 이름</label>
-          <input class="pf-input" id="pName" name="name" type="text" autocomplete="name" placeholder="예: 김래은" required />
+          <input class="pf-input" id="pName" name="name" type="text" autocomplete="name" placeholder="예: 신동호" required />
           <label class="pf-label" for="pPin">PIN 4자리</label>
           <input class="pf-input" id="pPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="숫자 4자리" required />
-          <label class="pf-label" for="pCls">반 <span>(선택 · 같은 이름이 여러 명일 때)</span></label>
-          <select class="pf-input" id="pCls" name="cls">
-            <option value="">선택 안 함</option>
-            <option value="대일외고 43기">대일외고 43기</option>
-            <option value="대일외고 42기">대일외고 42기</option>
-            <option value="학공 예비고1">학공 예비고1</option>
-            <option value="중3">중3</option>
-            <option value="신일고">신일고</option>
-          </select>
           <div class="pf-err" id="pErr" role="alert" aria-live="polite"></div>
-          <button class="pf-submit" id="pSubmit" type="submit">학부모 로그인</button>
+          <button class="pf-submit" id="pSubmit" type="submit">학부모님 로그인</button>
         </form>
         <div class="lc-note">
-          <b>PIN 초기값은 학원에 등록한 학부모 연락처의 뒤 4자리입니다.</b>
+          <b>PIN 초기값은 학원에 등록한 학부모님 연락처의 뒤 4자리입니다.</b>
           <span>로그인 후 상단 ‘PIN 변경’에서 새 PIN으로 바꿀 수 있습니다.</span>
         </div>
       </div>
-      <button class="lc-try" type="button" onclick="scrollToTry()">로그인 없이 먼저 체험하기 ↓</button>
-      <p class="lc-foot">신동호국어연구소 · 수강생·학부모 전용</p>
+      <p class="lc-foot">신동호국어연구소 · 학생·학부모님 전용</p>
       <div class="install-box" id="installOpening"></div>
     </section>
   </div>
-
-  <section class="try-sec" id="trySection">
-    <div class="feat-head">
-      <h3>로그인 전에 먼저 체험해 보세요</h3>
-      <p>가입 없이 오디오 리뷰 전체 · 고전어휘 5문항</p>
-    </div>
-    <div class="try-grid">
-      <article class="try-card">
-        <div class="try-top">
-          <div class="f-ico">🎧</div>
-          <span class="try-title">오디오 리뷰 맛보기</span>
-          <span class="try-badge">전체 듣기</span>
-        </div>
-        <p>윈터 OT 샘플을 로그인 없이 끝까지 바로 들어 봅니다.</p>
-        <button class="try-btn" id="tryAudioBtn" type="button" onclick="toggleTryAudio()">전체 들어보기</button>
-      </article>
-      <article class="try-card">
-        <div class="try-top">
-          <div class="f-ico">📖</div>
-          <span class="try-title">모바일 어휘 테스트 맛보기</span>
-          <span class="try-badge">5문항</span>
-        </div>
-        <p>고전어휘 대표 5문항을 바로 풀고 채점·해설까지 확인합니다. 여기서 폰 기록은 저장되지 않습니다.</p>
-        <button class="try-btn" id="tryVocabBtn" type="button" onclick="toggleTryVocab()">5문항 풀어보기</button>
-      </article>
-    </div>
-
-    <div class="try-panel" id="tryAudioPanel">
-      <h5>오디오 리뷰 맛보기 · 윈터 OT 샘플</h5>
-      <p class="pd">윈터 OT 샘플입니다.</p>
-      <div class="pv-audio" id="tryAudioBody"></div>
-      <div class="pv-cut" id="tryCut">
-        <b>수강생 로그인 후 지난 주차 오디오를 들을 수 있습니다</b>
-        <span id="tryCutMsg">윈터 OT 샘플 재생이 끝났습니다. 로그인하면 매주 새 오디오 리뷰와 지난 주차 오디오가 열립니다.</span>
-        <button type="button" onclick="scrollToLogin()">수강생 로그인</button>
-      </div>
-    </div>
-
-    <div class="try-panel" id="tryVocabPanel">
-      <div class="pq-head">
-        <div>
-          <h5>모바일 어휘 테스트 맛보기</h5>
-          <p class="pd">어휘지 1주차 고전어휘에서 5문항을 냅니다. 답을 고르고 채점하면 해설이 바로 나옵니다.</p>
-        </div>
-        <span class="pq-prog" id="pqProg">0 / 5 선택</span>
-      </div>
-      <div class="pbar" aria-hidden="true"><i id="pqBarFill"></i></div>
-      <div id="pqList"></div>
-      <div id="pqSum"></div>
-      <div class="pq-btns">
-        <button class="go" id="pqGradeBtn" type="button" onclick="gradeTryVocab()" disabled>채점하기</button>
-        <button class="again" type="button" onclick="resetTryVocab()">다시 풀기</button>
-      </div>
-    </div>
-  </section>
 
   <section class="features">
     <div class="feat-head">
@@ -1262,6 +1225,10 @@
     <div class="qna-form">
     <div class="form-card">
       <div class="field">
+        <label>질문 분류</label>
+        <div class="chips" id="catChips"></div>
+      </div>
+      <div class="field">
         <label>교재</label>
         <div class="chips" id="bookChips"></div>
       </div>
@@ -1277,6 +1244,7 @@
       <span id="qCount">0개</span>
     </div>
     <div class="qfilter" id="qFilterBar"></div>
+    <div class="qfilter" id="qCatBar"></div>
     <div id="qList"></div>
     <div class="empty" id="qEmpty">아직 보낸 질문이 없습니다.</div>
     </div>
@@ -1358,6 +1326,9 @@
     blocks: [],
     previewPick: null,
     qFilter: 'all',
+    qCat: '수업 내용',
+    qCatFilter: 'all',
+    gradeFilter: 'all',
     answerDrafts: {},
     answerEdit: {},
     answerSaving: {},
@@ -1377,6 +1348,7 @@
     isParentView: false
   };
   var MAX_Q = 3;
+  var Q_CATS = ['수업 내용', '과제/리트머스', '문법', '독서', '문학', '기타'];
   var PICKS = [1, 2, 3, 4, 5];
 
   function $(id) { return document.getElementById(id); }
@@ -1619,184 +1591,6 @@
     CONF.raf = 0;
     CONF.last = 0;
   }
-
-  /* ---------- 로그인 전 맛보기 (Opening Preview Mode) ---------- */
-  var TRY_AUDIO_SRC = 'audio/week1-review.mp3?v=3';   // 43기 윈터 OT 샘플(10분 26초) — 캐시 갱신용 버전
-  var TRY_STATE = { built: false, answered: {}, graded: false };
-
-  /* 어휘지 1주차 고전어휘에서 골라 낸 5문항 (표제어 · 한자어원 · 뜻 · 예문은 어휘지 값 그대로) */
-  var TRY_QUIZ = [
-    { w: '제도(制度)', h: '억제할 제 · 법도 도', ans: 1, opts: ['헛된 일', '격식', '황제', '석양'], ex: '' },
-    { w: '허사(虛事)', h: '빌 허 · 일 사', ans: 2, opts: ['석양', '흰머리', '헛된 일', '격식'], ex: '' },
-    { w: '백발(白髮)', h: '흰 백 · 터럭 발', ans: 3, opts: ['푸른 버들', '저녁', '아주 넓은 넓이', '흰머리'], note: '늙음을 나타내며 홍안(紅顔)과 대비됩니다', ex: '외로운 신하가 임금 곁을 떠나매 백발이 많기도 많구나 — 정철, 「관동별곡」' },
-    { w: '만경(萬頃)', h: '일만 만 · 이랑 경', ans: 0, opts: ['아주 넓은 넓이', '옛 그대로', '해', '푸른 버들'], note: "직역하면 '만 이랑'. 만경창파(萬頃蒼波)는 끝없이 넓은 바다", ex: '진홍 대단 여러 필을 물 위에 펼친 듯 만경창파가 일시에 붉어 — 의유당, 「동명일기」' },
-    { w: '천자(天子)', h: '하늘 천 · 아들 자', ans: 1, opts: ['주인', '황제', '헛된 일', '석양'], ex: '' }
-  ];
-  var CIRCLED = ['①', '②', '③', '④', '⑤'];
-
-  function toggleTryAudio() {
-    var p = $('tryAudioPanel');
-    if (p.classList.contains('on')) { closeTryAudio(); return; }
-    hideTryVocab();
-    p.classList.add('on');
-    $('tryAudioBtn').classList.add('on');
-    $('tryAudioBtn').textContent = '맛보기 접기';
-    if (!TRY_STATE.built) buildTryAudio();
-  }
-
-  function closeTryAudio() {
-    $('tryAudioPanel').classList.remove('on');
-    $('tryAudioBtn').classList.remove('on');
-    $('tryAudioBtn').textContent = '전체 들어보기';
-    stopTryAudio();
-  }
-
-  function stopTryAudio() {
-    var au = $('tryAudio');
-    if (au) { try { au.pause(); } catch (e) {} }
-  }
-
-  function buildTryAudio() {
-    var body = $('tryAudioBody');
-    body.innerHTML = '';
-    var au = document.createElement('audio');
-    au.id = 'tryAudio';
-    au.controls = true;
-    au.preload = 'metadata';
-    au.src = TRY_AUDIO_SRC;
-    body.appendChild(au);
-    TRY_STATE.built = true;
-    au.addEventListener('loadedmetadata', function () {
-      var d = au.duration;
-      if (!isFinite(d) || d <= 0) return;
-      var pd = document.querySelector('#tryAudioPanel .pd');
-      if (!pd) return;
-      pd.textContent = '윈터 OT 샘플 전체(약 ' + fmtDur(d) + ')를 끝까지 바로 들을 수 있습니다.';
-    });
-    au.addEventListener('ended', function () {
-      showTryCut();
-    });
-  }
-
-  function fmtDur(sec) {
-    var s = Math.max(0, Math.floor(sec));
-    return Math.floor(s / 60) + '분 ' + (s % 60) + '초';
-  }
-
-  function showTryCut() {
-    var msg = $('tryCutMsg');
-    if (msg) {
-      msg.textContent = '윈터 OT 샘플 재생이 끝났습니다. 로그인하면 매주 새 오디오 리뷰와 지난 주차 오디오가 열립니다.';
-    }
-    $('tryCut').classList.add('on');
-  }
-
-  function scrollToLogin() {
-    $('tryCut').classList.remove('on');
-    var box = $('loginBox');
-    if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  function scrollToTry() {
-    var sec = $('trySection');
-    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function hideTryVocab() {
-    $('tryVocabPanel').classList.remove('on');
-    $('tryVocabBtn').classList.remove('on');
-    $('tryVocabBtn').textContent = '5문항 풀어보기';
-  }
-
-  function toggleTryVocab() {
-    var p = $('tryVocabPanel');
-    if (p.classList.contains('on')) { hideTryVocab(); return; }
-    closeTryAudio();
-    p.classList.add('on');
-    $('tryVocabBtn').classList.add('on');
-    $('tryVocabBtn').textContent = '맛보기 접기';
-    if (!$('pqList').children.length) drawTryVocab();
-  }
-
-  function drawTryVocab() {
-    var box = $('pqList');
-    box.innerHTML = '';
-    TRY_QUIZ.forEach(function (it, qi) {
-      var card = el('div', 'pq-item');
-      card.appendChild(el('div', 'pq-word', (qi + 1) + '. ' + it.w));
-      card.appendChild(el('div', 'pq-hanja', it.h));
-      var opts = el('div', 'pq-opts');
-      it.opts.forEach(function (o, oi) {
-        var picked = TRY_STATE.answered[qi] === oi;
-        var b = el('button', 'pq-opt', CIRCLED[oi] + ' ' + o);
-        b.type = 'button';
-        if (picked) b.classList.add('sel');
-        if (TRY_STATE.graded && oi === it.ans) b.classList.add('ok');
-        if (TRY_STATE.graded && picked && oi !== it.ans) b.classList.add('no');
-        b.disabled = TRY_STATE.graded;
-        b.addEventListener('click', function () {
-          if (TRY_STATE.graded) return;
-          TRY_STATE.answered[qi] = oi;
-          drawTryVocab();
-        });
-        opts.appendChild(b);
-      });
-      card.appendChild(opts);
-      if (TRY_STATE.graded) {
-        var ok = TRY_STATE.answered[qi] === it.ans;
-        var res = el('div', 'pq-res ' + (ok ? 'ok' : 'no'));
-        res.appendChild(el('b', '', ok ? '정답입니다.' : '정답은 ' + CIRCLED[it.ans] + ' ' + it.opts[it.ans] + '입니다.'));
-        res.appendChild(el('div', '', '뜻 · ' + it.opts[it.ans] + (it.note ? ' · ' + it.note : '')));
-        res.appendChild(el('div', '', '어원 · ' + it.h));
-        if (it.ex) res.appendChild(el('div', '', '예문 · ' + it.ex));
-        card.appendChild(res);
-      }
-      box.appendChild(card);
-    });
-    updatePqProg();
-  }
-
-  function tryScore() {
-    var s = 0;
-    TRY_QUIZ.forEach(function (it, qi) { if (TRY_STATE.answered[qi] === it.ans) s++; });
-    return s;
-  }
-
-  function updatePqProg() {
-    var n = Object.keys(TRY_STATE.answered).length;
-    $('pqProg').textContent = TRY_STATE.graded
-      ? ('채점 완료 · ' + tryScore() + ' / ' + TRY_QUIZ.length + ' 정답')
-      : (n + ' / ' + TRY_QUIZ.length + ' 선택');
-    setBar('pqBarFill', TRY_STATE.graded ? 100 : Math.round((n / TRY_QUIZ.length) * 100));
-    var btn = $('pqGradeBtn');
-    btn.disabled = TRY_STATE.graded || n < TRY_QUIZ.length;
-    btn.textContent = TRY_STATE.graded ? '채점 완료' : '채점하기';
-  }
-
-  function gradeTryVocab() {
-    if (Object.keys(TRY_STATE.answered).length < TRY_QUIZ.length) { toast('5문항 모두 답을 골라 주세요.'); return; }
-    TRY_STATE.graded = true;
-    drawTryVocab();
-    var s = tryScore();
-    var sum = $('pqSum');
-    sum.innerHTML = '';
-    var box = el('div', 'pq-sum');
-    box.appendChild(el('b', '', TRY_QUIZ.length + '문항 중 ' + s + '문항 정답'));
-    box.appendChild(el('div', '', s === TRY_QUIZ.length
-      ? '전부 맞혔습니다. 실제 어휘 테스트는 주차마다 20문항입니다.'
-      : '틀린 문항의 한자 어원과 예문을 다시 읽어 보세요. 실제 어휘 테스트는 주차마다 20문항입니다.'));
-    box.appendChild(el('div', '', '여기서 푼 기록은 저장되지 않습니다. 로그인하면 내 주차 어휘와 오답 재시험이 열립니다.'));
-    sum.appendChild(box);
-    if (s >= TRY_QUIZ.length - 1) fireConfetti();
-  }
-
-  function resetTryVocab() {
-    TRY_STATE.answered = {};
-    TRY_STATE.graded = false;
-    $('pqSum').innerHTML = '';
-    drawTryVocab();
-  }
-
   /* ---------- 구글 로그인 ---------- */
   function initGsi() {
     if (!(window.google && google.accounts && google.accounts.id)) {
@@ -1827,7 +1621,7 @@
     requestRoom(resp.credential);
   }
 
-  /* ---------- 학부모 로그인 (학생 이름 + PIN 4자리) ---------- */
+  /* ---------- 학부모님 로그인 (학생 이름 + PIN 4자리) ---------- */
   function saveParentToken(t) {
     STATE.parentToken = t || '';
     try { sessionStorage.setItem('sdl_parent_token', t); } catch (e) {}
@@ -1864,7 +1658,6 @@
     if (ev && ev.preventDefault) ev.preventDefault();
     var name = String(($('pName') || {}).value || '').trim();
     var pin = String(($('pPin') || {}).value || '').replace(/\D/g, '');
-    var cls = String(($('pCls') || {}).value || '').trim();
     var err = $('pErr');
     if (!name) { if (err) err.textContent = '학생 이름을 입력해 주세요.'; return false; }
     if (!/^\d{4}$/.test(pin)) { if (err) err.textContent = 'PIN은 숫자 4자리입니다.'; return false; }
@@ -1873,18 +1666,11 @@
     var btn = $('pSubmit');
     if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
     if (err) err.textContent = '';
-    callApi({ action: 'parentLogin', name: name, pin: pin, cls: cls }, function (data) {
+    callApi({ action: 'parentLogin', name: name, pin: pin }, function (data) {
       STATE.parentLogging = false;
-      if (btn) { btn.disabled = false; btn.textContent = '학부모 로그인'; }
+      if (btn) { btn.disabled = false; btn.textContent = '학부모님 로그인'; }
       if (!data) { if (err) err.textContent = '서버 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
       if (!data.ok) {
-        if (data.code === 'AMBIGUOUS_NAME' && data.candidates && data.candidates.length) {
-          var sel = $('pCls');
-          if (sel) {
-            var first = String(data.candidates[0].cls || '');
-            if (first) sel.value = first;
-          }
-        }
         if (err) err.textContent = data.message || '이름 또는 PIN이 일치하지 않습니다.';
         return;
       }
@@ -1908,7 +1694,7 @@
         STATE.parentSession = false;
         showLogin();
         setLoginMode('parent');
-        if (quiet) toast((data && data.message) || '학부모 로그인이 만료되었습니다. 다시 로그인해 주세요.');
+        if (quiet) toast((data && data.message) || '학부모님 로그인이 만료되었습니다. 다시 로그인해 주세요.');
         else if ($('pErr')) $('pErr').textContent = (data && data.message) || '로그인 정보를 확인하지 못했습니다. 다시 로그인해 주세요.';
         return;
       }
@@ -1973,7 +1759,6 @@
   }
 
   function showLoading() {
-    stopTryAudio();
     $('logoutBtn').classList.remove('show');
     document.body.classList.remove('is-opening');
     $('loginBox').style.display = 'none';
@@ -1991,6 +1776,8 @@
     STATE.canPreview = false;
     STATE.previewPick = null;
     STATE.qFilter = 'all';
+    STATE.qCatFilter = 'all';
+    STATE.gradeFilter = 'all';
     document.documentElement.style.removeProperty('--notice-h');
     document.body.classList.remove('student-preview', 'parent-mode');
     $('previewBtn').classList.remove('show', 'on');
@@ -2134,7 +1921,6 @@
 
   /* ---------- 화면 그리기 ---------- */
   function renderRoom(data) {
-    stopTryAudio();
     STATE.data = data;
     STATE.vocabWrongReview = false;
     STATE.vocabReviewMiss = {};
@@ -2155,7 +1941,7 @@
     if ($('parentPreviewBtn')) {
       $('parentPreviewBtn').classList.toggle('show', !!STATE.canPreview);
       $('parentPreviewBtn').classList.toggle('on', !!STATE.studentView && !!STATE.parentPreview);
-      $('parentPreviewBtn').textContent = (STATE.studentView && STATE.parentPreview) ? '↩ 관리자로 복귀' : '👪 학부모 화면 보기';
+      $('parentPreviewBtn').textContent = (STATE.studentView && STATE.parentPreview) ? '↩ 관리자로 복귀' : '👪 학부모님 화면 보기';
     }
     if ($('pinBtn')) $('pinBtn').classList.toggle('show', isParentView);
     $('loading').style.display = 'none';
@@ -2171,25 +1957,31 @@
     if (isAdmin) {
       $('pill').textContent = narrow ? ((st.name || '관리자') + ' 선생님') : ((st.name || '관리자') + ' · 전체 열람');
     } else if (isParentView) {
-      $('pill').textContent = narrow ? ((st.name || '학생') + ' 학부모') : ((st.name || '학생') + ' 학부모 · ' + (st.cls || ''));
+      $('pill').textContent = narrow ? ((st.name || '학생') + ' 학부모님') : ((st.name || '학생') + ' 학부모님 · ' + (st.cls || ''));
     } else {
       $('pill').textContent = narrow ? ((st.name || '수강생') + ' 학생') : ((st.name || '수강생') + ' · ' + (st.cls || ''));
     }
     $('pill').classList.remove('ghost');
     $('logoutBtn').classList.toggle('show', !STATE.studentView);
     $('stuName').textContent = isAdmin ? ((st.name || '관리자') + ' 선생님') : ((st.name || '수강생') + (isParentView ? ' 학부모님' : ' 학생'));
+    var sdKey = (!isAdmin && st) ? studentStartDate_(st) : '';
+    var notStarted = !isAdmin && !!sdKey && sdKey > seoulTodayKey_();
     var scope;
     if (isAdmin) {
       scope = '관리자 전체 열람 · 모든 반 · 모든 주차 · 성적 · OX · 어휘 · 학생 질문 · 마일리지';
     } else if (isParentView) {
-      scope = (st.cls || '') + ' · 학부모 화면 · 성적 · 과제 · 주간 학습 요약';
+      scope = (st.cls || '') + ' · 학부모님 화면 · 성적 · 과제 · 주간 학습 요약';
+    } else if (notStarted) {
+      scope = (st.cls || '') + ' · 등원일(' + sdKey + ')부터 이용 가능';
     } else {
       scope = (st.cls || '') + ' · ' + (st.startWeek || 1) + '주차부터 수강';
       if (st.reviewWeeks && st.reviewWeeks.length) scope += ' · 복습 허용 ' + st.reviewWeeks.join(', ') + '주차';
     }
     $('stuMeta').textContent = scope;
     if ($('pageFoot')) $('pageFoot').textContent = isParentView ? '신동호국어 학부모님께만 열린 화면입니다.' : '신동호국어 수강생만 볼 수 있습니다.';
-    $('audioNote').textContent = isAdmin ? '전체 반 · 주차 제한 없음' : '내 등원 주차부터 노출';
+    if (isAdmin) $('audioNote').textContent = '전체 반 · 주차 제한 없음';
+    else if (notStarted) $('audioNote').textContent = '등원일(' + sdKey + ')부터 이용 가능합니다.';
+    else $('audioNote').textContent = '내 등원 주차부터 노출';
     $('qTitle').textContent = isAdmin ? '전체 학생 질문 (답변 대기 먼저)' : '내가 보낸 질문';
     $('qHint').textContent = isAdmin ? '관리자 화면입니다. 카드에서 바로 답변을 저장하거나 시트 질문답변 탭에서 달 수 있습니다.' : '질문과 답변은 나만 볼 수 있습니다. 선생님이 확인한 뒤 답변을 달면 이 화면에 바로 표시됩니다.';
     if (data.books && data.books.length) STATE.books = data.books;
@@ -2202,6 +1994,7 @@
     renderGrades(data.grades || []);
     renderMileage(data.mileage || null);
     renderBooks();
+    renderCatChips();
     renderBlocks();
     renderQuestions(data.questions || []);
     renderVocab(data.vocab || []);
@@ -2217,6 +2010,37 @@
   /* ---------- 소속 반 · 등원(시작)주차 이중 방어 필터 ---------- */
   function isRealAdmin() { return !!(STATE.isAdmin && !STATE.studentView); }
   function normCls(v) { return String(v === undefined || v === null ? '' : v).trim(); }
+
+  /* 오늘 날짜(Asia/Seoul, YYYY-MM-DD) — 등원 예정생(미래 등원일) 차단에 쓴다 */
+  function seoulTodayKey_() {
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch (e) {}
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    var m = d.getUTCMonth() + 1;
+    var day = d.getUTCDate();
+    return d.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  function normDateKey_(v) {
+    var s = String(v === undefined || v === null ? '' : v).trim();
+    if (!s) return '';
+    var m = s.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/);
+    if (!m) return '';
+    return m[1] + '-' + (Number(m[2]) < 10 ? '0' : '') + Number(m[2]) + '-' + (Number(m[3]) < 10 ? '0' : '') + Number(m[3]);
+  }
+
+  function studentStartDate_(st) {
+    if (!st) return '';
+    return normDateKey_(st.startDate) || normDateKey_(st['등원일']) || normDateKey_(st.enterDate) || '';
+  }
+
+  function studentNotStartedYet_(st) {
+    var d = studentStartDate_(st);
+    if (!d) return false;
+    return d > seoulTodayKey_();
+  }
 
   function weekAllowedForStudent(week, st) {
     if (week === undefined || week === null || week === '') return true;
@@ -2242,12 +2066,21 @@
   function applyStudentScope(data, isParentView) {
     if (!data || isRealAdmin()) return;
     if (isParentView) {
-      // 학부모 화면: 수업 영상·오디오·OX·어휘·질문 등 학생 학습 데이터는 받지도 그리지도 않는다.
+      // 학부모님 화면: 수업 영상·오디오·OX·어휘·질문 등 학생 학습 데이터는 받지도 그리지도 않는다.
       data.videos = [];
       data.audios = [];
       data.ox = [];
       data.vocab = [];
       data.questions = [];
+      return;
+    }
+    // 등원일이 오늘(Asia/Seoul)보다 미래인 학생은 아직 등원 전이므로 영상·오디오·OX·어휘를 모두 비운다
+    var st0 = data.student || (STATE.data && STATE.data.student) || {};
+    if (studentNotStartedYet_(st0)) {
+      data.videos = [];
+      data.audios = [];
+      data.ox = [];
+      data.vocab = [];
       return;
     }
     data.videos = filterMediaForStudent_(data.videos || []);
@@ -2281,7 +2114,7 @@
       STATE.testJudge = {};
       STATE.retryOnly = null;
       renderRoom(mock);
-      toast('학부모 화면 미리보기입니다. 화면만 보는 모드입니다.');
+      toast('학부모님 화면 미리보기입니다. 화면만 보는 모드입니다.');
     }
   }
 
@@ -2358,7 +2191,7 @@
 
   function renderPreviewBar() {
     if (!STATE.studentView) { syncPreviewNoticeHeight(); return; }
-    if ($('pvModeLabel')) $('pvModeLabel').textContent = STATE.parentPreview ? '학부모 화면 미리보기' : '학생 시점 미리보기';
+    if ($('pvModeLabel')) $('pvModeLabel').textContent = STATE.parentPreview ? '학부모님 화면 미리보기' : '학생 시점 미리보기';
     var roster = ensurePreviewPick();
     var sels = $('pvSels'), cs = $('pvClsSel'), ss = $('pvStuSel');
     if (sels && cs && ss) {
@@ -2574,6 +2407,67 @@
   var AUDIO_DONE_PCT = 0.9;  // 오디오 길이의 90% 이상 들으면 완주
   var AUDIO_JUMP_MAX = 3;    // timeupdate에서 한 번에 3초 이상 뛴 비정상 점프는 무시
   var AUDIO_SEEK_TOL = 2;    // maxHeard + 2초를 넘어서는 앞으로 건너뛰기는 차단
+  var AUDIO_POS_KEY = 'sdl_audio_pos_v1';   // 이어듣기: 마지막 재생 위치(초) 저장
+  var AUDIO_RATE_KEY = 'sdl_audio_rate_v1'; // 선택한 배속 저장
+
+  function audioResumeKey(a) {
+    var who = audioWho() || 'guest';
+    return who + '|' + String((a && a.week) || '') + '|' + String((a && (a.url || a.title)) || '');
+  }
+  function loadAudioPosMap() {
+    try {
+      var v = JSON.parse(localStorage.getItem(AUDIO_POS_KEY) || '{}');
+      if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    } catch (e) {}
+    return {};
+  }
+  function saveAudioPosMap(map) {
+    try { localStorage.setItem(AUDIO_POS_KEY, JSON.stringify(map || {})); } catch (e) {}
+  }
+  function savedAudioPos(a) {
+    if (!a) return 0;
+    var v = Number(loadAudioPosMap()[audioResumeKey(a)]);
+    return (isFinite(v) && v > 0) ? v : 0;
+  }
+  function saveAudioPos(a, t) {
+    if (!a || !isFinite(t)) return;
+    var map = loadAudioPosMap();
+    var k = audioResumeKey(a);
+    var v = Math.round(Number(t) * 10) / 10;
+    if (v <= 0.5) {
+      if (Object.prototype.hasOwnProperty.call(map, k)) { delete map[k]; saveAudioPosMap(map); }
+      return;
+    }
+    if (map[k] === v) return;
+    map[k] = v;
+    saveAudioPosMap(map);
+  }
+  function clearAudioPos(a) {
+    if (!a) return;
+    var map = loadAudioPosMap();
+    var k = audioResumeKey(a);
+    if (Object.prototype.hasOwnProperty.call(map, k)) { delete map[k]; saveAudioPosMap(map); }
+  }
+  function clearAudioPosForWeek(week) {
+    var map = loadAudioPosMap();
+    var prefix = (audioWho() || 'guest') + '|' + String(week || '') + '|';
+    var changed = false;
+    Object.keys(map).forEach(function (k) {
+      if (k.indexOf(prefix) === 0) { delete map[k]; changed = true; }
+    });
+    if (changed) saveAudioPosMap(map);
+  }
+  function hideAudioResumeBadges(week) {
+    document.querySelectorAll('.resume-badge').forEach(function (b) {
+      if (String(b.getAttribute('data-week')) === String(week)) b.style.display = 'none';
+    });
+  }
+  function fmtClock(sec) {
+    var s = Math.max(0, Math.floor(Number(sec) || 0));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
 
   function audioWho() {
     var st = (STATE.data && STATE.data.student) || {};
@@ -2679,6 +2573,8 @@
     var m = (typeof maxH === 'number' && isFinite(maxH)) ? maxH : (isFinite(prev.max) ? Number(prev.max) : 0);
     var d = (typeof dur === 'number' && isFinite(dur) && dur > 0) ? dur : (isFinite(prev.dur) ? Number(prev.dur) : 0);
     saveAudioProgress(week, m, d, true);
+    clearAudioPosForWeek(week);   // 완주 시 이어듣기 위치를 0으로 초기하
+    hideAudioResumeBadges(week);
     refreshAudioProgressUI(week, 100, true);
     syncAudioDoneItems(week);
     var cur = currentOxGroup();
@@ -2686,9 +2582,82 @@
     toast('오디오 리뷰를 다 들었습니다. 아래 OX 5문항을 풀고 마일리지를 받으세요!');
   }
 
-  function wireAudioTracking(au, week) {
+  /* 이어듣기: 마지막 재생 위치(sdl_audio_pos_v1) 저장·복원 + 안내 배지
+     - 완주(90% · ended) 시 위치를 0으로 되돌린다.
+     - 빨리감기 차단(wireAudioTracking)보다 먼저 붙여, 복원된 지점을 들은 지점으로 인정하게 한다. */
+  function wireAudioResume(au, a, badge, isDoneFn) {
+    var durRef = 0;
+    var lastSaveAt = 0;
+    var lastSavedT = -1;
+    var restored = false;
+
+    function curDur() {
+      if (isFinite(au.duration) && au.duration > 0) return au.duration;
+      return durRef;
+    }
+    function isDone() { return !!(isDoneFn && isDoneFn()); }
+    function showBadge(t) {
+      if (!badge) return;
+      badge.textContent = '이어듣기 · ' + fmtClock(t) + '부터';
+      badge.style.display = '';
+    }
+    function hideBadge() { if (badge) badge.style.display = 'none'; }
+    function persist(force) {
+      if (isDone() || au.ended) return;
+      var t = au.currentTime;
+      if (!isFinite(t)) return;
+      if (t <= 0.5) {
+        if (force) { clearAudioPos(a); lastSavedT = t; }
+        return;
+      }
+      var now = Date.now();
+      if (!force) {
+        if (now - lastSaveAt < 900) return;
+        if (Math.abs(t - lastSavedT) < 0.5) return;
+      }
+      lastSaveAt = now;
+      lastSavedT = t;
+      saveAudioPos(a, t);
+    }
+    function restore() {
+      var d = curDur();
+      if (!d) return;
+      durRef = d;
+      if (restored || isDone()) return;
+      if (au.currentTime >= 1) { restored = true; return; }
+      var pos = savedAudioPos(a);
+      if (pos > 1 && pos < d * AUDIO_DONE_PCT && (d - pos) > 1) {
+        try { au.currentTime = pos; } catch (e) {}
+        restored = true;
+        showBadge(pos);
+      } else if (pos >= d * AUDIO_DONE_PCT) {
+        clearAudioPos(a);   // 이미 완주 구간에 들어선 위치는 되살리지 않는다
+      }
+    }
+
+    au.addEventListener('loadedmetadata', restore);
+    au.addEventListener('durationchange', restore);
+    au.addEventListener('timeupdate', function () { persist(false); });
+    au.addEventListener('pause', function () { persist(true); });
+    au.addEventListener('seeked', function () { persist(true); });
+    au.addEventListener('ended', function () { clearAudioPos(a); hideBadge(); });
+    // 페이지를 닫거나 다른 화면으로 갈 때 마지막 위치를 확실히 저장
+    var flush = function () {
+      if (!au || au.isConnected === false) return;
+      if (isDone() || au.ended) return;
+      if (au.currentTime > 0.5) saveAudioPos(a, au.currentTime);
+    };
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
+
+    if (au.readyState >= 1) restore();
+  }
+
+  function wireAudioTracking(au, week, a) {
     var prog = savedAudioProg(week) || {};
     var maxHeard = isFinite(prog.max) ? Math.max(0, Number(prog.max)) : 0;
+    var sp0 = savedAudioPos(a);
+    if (sp0 > maxHeard) maxHeard = sp0;   // 이어듣기로 복원할 지점을 이미 들은 것으로 인정
     var durRef = 0;
     var lastT = 0;
     var lastSave = 0;
@@ -2723,9 +2692,18 @@
       if (!dur) return;
       durRef = dur;
       if (maxHeard > dur) maxHeard = dur;
-      // 새로고침해도 들은 지점 다음부터 이어 듣는다
-      if (!isAudioDone(week) && maxHeard > 1 && maxHeard < dur * AUDIO_DONE_PCT && au.currentTime < 1) {
-        try { au.currentTime = maxHeard; lastT = maxHeard; } catch (e) {}
+      var ct = au.currentTime;
+      // 이어듣기로 복원된 위치(또는 기존에 들은 지점)는 이미 들은 것으로 인정해 빨리감기 차단에 걸리지 않게 한다
+      if (!isAudioDone(week) && ct > maxHeard) maxHeard = Math.min(ct, dur);
+      if (!isAudioDone(week) && ct < 1) {
+        var sp = savedAudioPos(a);
+        var resumeAt = (sp > 1 && sp < dur * AUDIO_DONE_PCT) ? sp : ((maxHeard > 1 && maxHeard < dur * AUDIO_DONE_PCT) ? maxHeard : 0);
+        if (resumeAt > 1) {
+          if (resumeAt > maxHeard) maxHeard = resumeAt;
+          try { au.currentTime = resumeAt; lastT = resumeAt; } catch (e) {}
+        }
+      } else {
+        lastT = ct;
       }
       refreshAudioProgressUI(week, pctNow(), isAudioDone(week));
     }
@@ -2975,6 +2953,10 @@
       var head = el('div', 'ah');
       if (a.week) head.appendChild(el('span', 'wk', a.week + '주차'));
       head.appendChild(el('span', 'at', (STATE.isAdmin && a.cls ? a.cls + ' · ' : '') + (a.title || '오디오 리뷰')));
+      var resumeBadge = el('span', 'resume-badge');
+      resumeBadge.style.display = 'none';
+      if (a.week) resumeBadge.setAttribute('data-week', a.week);
+      head.appendChild(resumeBadge);
       d.appendChild(head);
       if (a.desc) d.appendChild(el('div', 'ad', a.desc));
       var au = document.createElement('audio');
@@ -2986,6 +2968,8 @@
       var tracked = isTrackedStudent();
       var og = (tracked && a.week) ? oxForWeek(a.week) : null;
       var showProg = !!(tracked && og && !og.done);
+      // 이어듣기 복원·저장은 모든 오디오 카드에 적용, 추적(빨리감기 차단·90% 완주)보다 먼저 연결
+      wireAudioResume(au, a, resumeBadge, showProg ? (function (wk) { return function () { return isAudioDone(wk); }; })(a.week) : null);
       if (showProg) {
         var done0 = isAudioDone(a.week);
         var pct0 = audioPct(a.week);
@@ -3002,7 +2986,7 @@
         prow.appendChild(el('span', 'ap-pct', done0 ? '완주 100%' : pct0 + '%'));
         progBox.appendChild(prow);
         d.appendChild(progBox);
-        wireAudioTracking(au, a.week);
+        wireAudioTracking(au, a.week, a);
       }
 
       d.appendChild(buildSpeedRow(au));
@@ -3021,15 +3005,19 @@
   var SPEEDS = [0.8, 1.0, 1.25, 1.5, 2.0];
 
   function savedSpeed() {
-    var v = 1;
-    try { v = parseFloat(localStorage.getItem('sdl_speed') || '1'); } catch (e) {}
+    var v = NaN;
+    try { v = parseFloat(localStorage.getItem(AUDIO_RATE_KEY) || ''); } catch (e) {}
+    if (SPEEDS.indexOf(v) < 0) {
+      try { v = parseFloat(localStorage.getItem('sdl_speed') || '1'); } catch (e2) {}
+    }
     if (SPEEDS.indexOf(v) < 0) v = 1;
     return v;
   }
 
   function setSpeed(audio, rate) {
     try { audio.playbackRate = rate; } catch (e) {}
-    try { localStorage.setItem('sdl_speed', String(rate)); } catch (e) {}
+    try { localStorage.setItem(AUDIO_RATE_KEY, String(rate)); } catch (e) {}
+    try { localStorage.setItem('sdl_speed', String(rate)); } catch (e2) {}
     return rate;
   }
 
@@ -3052,8 +3040,15 @@
       row.appendChild(b);
     });
     au.addEventListener('ratechange', function () { applyRowOnly(row, au, au.playbackRate); });
-    applyRowOnly(row, au, savedSpeed());
-    try { au.playbackRate = savedSpeed(); } catch (e) {}
+    // 모바일 브라우저가 메타데이터 로드 후 배속을 되돌리는 경우가 있어 다시 적용
+    au.addEventListener('loadedmetadata', function () {
+      var r0 = savedSpeed();
+      try { au.defaultPlaybackRate = r0; au.playbackRate = r0; } catch (e) {}
+      applyRowOnly(row, au, r0);
+    });
+    var savedR = savedSpeed();
+    try { au.defaultPlaybackRate = savedR; au.playbackRate = savedR; } catch (e) {}
+    applyRowOnly(row, au, savedR);
     return row;
   }
 
@@ -4002,6 +3997,7 @@
     box.innerHTML = '';
     if (STATE.isAdmin) return;
 
+    var isParent = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
     var rows = list || [];
     var lit = sortByWeekAsc_(rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; }));
     var tasks = sortByWeekAsc_(rows.filter(function (r) { return String(r.kind || '').indexOf('과제') >= 0; }));
@@ -4023,112 +4019,239 @@
 
     if (!last && !task && !myOx && !vItems.length && !hasWeak) return;
 
-    var sec = el('section', 'week-sum');
-    var head = el('div', 'ws-head');
-    var left = el('div', '');
-    left.appendChild(el('span', 'ws-kicker', '이번 주 학습 요약'));
-    left.appendChild(el('h3', 'ws-title', last && last.exam ? last.exam : '최근 학습 현황'));
-    head.appendChild(left);
-    head.appendChild(el('span', 'ws-cap', '최근 등록 회차 기준'));
-    sec.appendChild(head);
+    // 최신 주차 번호 — 카드 제목용
+    var latestWeek = 0;
+    if (last) { var lw = gradeWeekNum_(last); if (isFinite(lw)) latestWeek = Math.max(latestWeek, lw); }
+    if (task) { var tw = gradeWeekNum_(task); if (isFinite(tw)) latestWeek = Math.max(latestWeek, tw); }
+    if (!latestWeek && last && last.week) latestWeek = Number(last.week) || 0;
+    if (!latestWeek && task && task.week) latestWeek = Number(task.week) || 0;
+    var weekSuffix = latestWeek ? (' · ' + latestWeek + '주차') : '';
 
-    var grid = el('div', 'ws-grid');
-
-    // 1) 최근 리트머스 점수
-    var c1 = el('div', 'ws-cell');
-    c1.appendChild(el('div', 'lbl', '최근 리트머스'));
-    var n1 = el('div', 'num');
+    // 리트머스 점수·차이 계산
     var sVal = '—';
     if (last) {
       if (last.scoreNum !== null && last.scoreNum !== undefined && !isNaN(Number(last.scoreNum))) sVal = String(Number(last.scoreNum));
       else if (last.score !== undefined && last.score !== null && last.score !== '') sVal = String(last.score);
     }
-    n1.appendChild(document.createTextNode(sVal));
-    if (sVal !== '—' && /^[0-9.]+$/.test(sVal)) n1.appendChild(el('small', '', '점'));
-    c1.appendChild(n1);
-    var sub1 = '기록 없음';
-    if (last) {
-      if (last.grade) {
-        if (STATE.isAdmin) sub1 = '석차 ' + last.grade;
-        else {
-          var gTxt1 = studentGradeText(last.grade);
-          sub1 = gTxt1 || (last.week ? last.week + '주차' : (last.exam || ''));
-        }
-      }
-      else if (last.week) sub1 = last.week + '주차';
-      else sub1 = last.exam || '';
-    }
-    c1.appendChild(el('div', 'sub', sub1));
-    grid.appendChild(c1);
-
-    // 2) 반 평균 (+ 내 점수와 차이)
-    var c2 = el('div', 'ws-cell');
-    c2.appendChild(el('div', 'lbl', '반 평균'));
-    var n2 = el('div', 'num');
-    if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
-      n2.appendChild(document.createTextNode(String(last.avg)));
-      n2.appendChild(el('small', '', '점'));
-    } else {
-      n2.appendChild(document.createTextNode('—'));
-    }
-    c2.appendChild(n2);
-    var sub2 = el('div', 'sub');
+    var diffAvg = null;
     if (last && last.avgNum !== null && last.avgNum !== undefined && last.scoreNum !== null && last.scoreNum !== undefined) {
-      var diff = Number(last.scoreNum) - Number(last.avgNum);
-      sub2.appendChild(document.createTextNode('내 점수 대비 '));
-      sub2.appendChild(el('b', diff < 0 ? 'down' : '', fmtSigned(diff) + '점'));
-    } else {
-      sub2.textContent = last ? '반 평균 없음' : '기록 없음';
+      diffAvg = Number(last.scoreNum) - Number(last.avgNum);
     }
-    c2.appendChild(sub2);
-    grid.appendChild(c2);
+    var prevLit = null;
+    for (var li = lit.length - 2; li >= 0; li--) {
+      if (lit[li].scoreNum !== null && lit[li].scoreNum !== undefined && !isNaN(Number(lit[li].scoreNum))) { prevLit = lit[li]; break; }
+    }
+    var diffPrev = (last && prevLit && last.scoreNum !== null && last.scoreNum !== undefined) ? (Number(last.scoreNum) - Number(prevLit.scoreNum)) : null;
+    var fmtPt = function (v) {
+      var n = Math.round(Number(v) * 10) / 10;
+      if (!isFinite(n)) return '';
+      if (n === 0) return '±0';
+      return (n > 0 ? '+' : '−') + Math.abs(n);
+    };
 
-    // 3) 최근 과제
-    var c3 = el('div', 'ws-cell');
-    c3.appendChild(el('div', 'lbl', '최근 과제'));
-    var n3 = el('div', 'num');
-    var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
-    n3.appendChild(document.createTextNode(tVal));
-    if (task && /^[0-9.]+$/.test(tVal)) n3.appendChild(el('small', '', '점'));
-    c3.appendChild(n3);
-    c3.appendChild(el('div', 'sub', task ? (task.exam || '') : '과제 기록 없음'));
-    grid.appendChild(c3);
+    // 최신 코멘트 행: 주차가 더 최신인 쪽(같으면 과제) → 없으면 다른 행
+    var cRow = null;
+    if (last && task) cRow = (gradeWeekNum_(task) >= gradeWeekNum_(last)) ? task : last;
+    else cRow = task || last;
+    var comment = String((cRow && cRow.comment) || '').trim();
+    if (!comment) {
+      var otherRow = (cRow === task) ? last : task;
+      comment = String((otherRow && otherRow.comment) || '').trim();
+    }
 
-    // 4) 오답 문항 (SIMUL X 오답선지 판정)
-    var c4 = el('div', 'ws-cell');
-    c4.appendChild(el('div', 'lbl', '오답 문항'));
-    var n4 = el('div', 'num');
-    if (hasWeak) {
-      n4.appendChild(document.createTextNode(String(wrongN)));
+    // 출결 신호 (코멘트에서 읽음)
+    var allCmt = [last && last.comment, task && task.comment].filter(function (x) { return !!x; }).join(' ');
+    var attend = { text: '출석 정보 없음', tone: 'muted' };
+    if (/결석/.test(allCmt)) attend = { text: '결석', tone: 'warn' };
+    else if (/수강\s*출석/.test(allCmt)) attend = { text: '수강 출석', tone: 'good' };
+    else if (/출석/.test(allCmt)) attend = { text: '출석', tone: 'good' };
+
+    // 과제 신호
+    var taskCmt = String((task && task.comment) || '');
+    var litCmt = String((last && last.comment) || '');
+    var medal = task ? String(task.grade || '').trim() : '';
+    if (medal === '—' || medal === '-' || medal === '없음') medal = '';
+    var taskSignal = { text: '과제 기록 없음', tone: 'muted' };
+    if (task && !/미제출/.test(taskCmt)) {
+      taskSignal = { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
+    } else if (/미제출/.test(taskCmt) || (!task && /미제출/.test(litCmt))) {
+      taskSignal = { text: '과제 미제출 주의', tone: 'warn' };
+    } else if (/과제\s*완료/.test(litCmt)) {
+      taskSignal = { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
+    }
+
+    var sec = el('section', 'week-sum' + (isParent ? ' is-parent' : ' is-student'));
+    var head = el('div', 'ws-head');
+    var left = el('div', '');
+    left.appendChild(el('span', 'ws-kicker', isParent ? '주간 학습 리포트' : '주간 학습 요약'));
+    left.appendChild(el('h3', 'ws-title', (isParent ? '이번 주 학습 리포트' : '이번 주 내 학습 요약') + weekSuffix));
+    head.appendChild(left);
+    head.appendChild(el('span', 'ws-cap', '최근 등록 회차 기준'));
+    sec.appendChild(head);
+
+    if (isParent) {
+      // 최상단 핵심 배지 줄: 출결 + 과제 상태
+      var badges = el('div', 'ws-badges');
+      badges.appendChild(el('span', 'ws-signal ' + attend.tone, '출결 · ' + attend.text));
+      badges.appendChild(el('span', 'ws-signal ' + taskSignal.tone, taskSignal.text));
+      sec.appendChild(badges);
+    }
+
+    var grid = el('div', 'ws-grid' + (isParent ? ' three' : ''));
+
+    if (isParent) {
+      // ① 내 아이 리트머스 점수
+      var p1 = el('div', 'ws-cell');
+      p1.appendChild(el('div', 'lbl', '내 아이 리트머스 점수'));
+      var pn1 = el('div', 'num');
+      pn1.appendChild(document.createTextNode(sVal));
+      if (sVal !== '—' && /^[0-9.]+$/.test(sVal)) pn1.appendChild(el('small', '', '점'));
+      p1.appendChild(pn1);
+      var ps1 = el('div', 'sub');
+      if (diffAvg !== null) {
+        ps1.appendChild(document.createTextNode('반 평균 대비 '));
+        ps1.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
+      } else {
+        ps1.textContent = last ? (last.exam || '기록 없음') : '기록 없음';
+      }
+      p1.appendChild(ps1);
+      grid.appendChild(p1);
+
+      // ② 반 평균
+      var p2 = el('div', 'ws-cell');
+      p2.appendChild(el('div', 'lbl', '반 평균'));
+      var pn2 = el('div', 'num');
+      if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
+        pn2.appendChild(document.createTextNode(String(last.avg)));
+        pn2.appendChild(el('small', '', '점'));
+      } else {
+        pn2.appendChild(document.createTextNode('—'));
+      }
+      p2.appendChild(pn2);
+      p2.appendChild(el('div', 'sub', (last && last.exam) ? last.exam : '기록 없음'));
+      grid.appendChild(p2);
+
+      // ③ 최근 과제 정답률 (+ 과제 메달)
+      var p3 = el('div', 'ws-cell');
+      p3.appendChild(el('div', 'lbl', '최근 과제 정답률'));
+      var pn3 = el('div', 'num');
+      var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
+      pn3.appendChild(document.createTextNode(tVal));
+      if (task && /^[0-9.]+$/.test(tVal)) pn3.appendChild(el('small', '', '점'));
+      p3.appendChild(pn3);
+      var ps3 = el('div', 'sub');
+      if (task) {
+        ps3.appendChild(document.createTextNode(task.exam || '최근 과제'));
+        if (medal) ps3.appendChild(el('span', 'grade-pill', medal));
+      } else {
+        ps3.textContent = '과제 기록 없음';
+      }
+      p3.appendChild(ps3);
+      grid.appendChild(p3);
+    } else {
+      // ① 최근 리트머스 + 직전 주차 대비 증감
+      var c1 = el('div', 'ws-cell');
+      c1.appendChild(el('div', 'lbl', '최근 리트머스'));
+      var n1 = el('div', 'num');
+      n1.appendChild(document.createTextNode(sVal));
+      if (sVal !== '—' && /^[0-9.]+$/.test(sVal)) n1.appendChild(el('small', '', '점'));
+      c1.appendChild(n1);
+      var sub1 = el('div', 'sub');
+      if (last) {
+        if (last.week) sub1.appendChild(document.createTextNode(last.week + '주차 '));
+        else if (last.exam) sub1.appendChild(document.createTextNode(last.exam + ' '));
+        if (diffPrev !== null) {
+          sub1.appendChild(document.createTextNode('직전 대비 '));
+          sub1.appendChild(el('span', 'delta ' + (diffPrev < 0 ? 'down' : 'up'), fmtPt(diffPrev) + '점'));
+        } else if (last.grade) {
+          var gTxt1 = studentGradeText(last.grade);
+          if (gTxt1) sub1.appendChild(document.createTextNode(gTxt1));
+        }
+      } else {
+        sub1.textContent = '기록 없음';
+      }
+      c1.appendChild(sub1);
+      grid.appendChild(c1);
+
+      // ② 백분위 / 반 평균
+      var c2 = el('div', 'ws-cell');
+      c2.appendChild(el('div', 'lbl', '백분위 / 반 평균'));
+      var n2 = el('div', 'num');
+      var pctTxt = (last && last.grade) ? studentGradeText(last.grade) : '';
+      n2.appendChild(document.createTextNode(pctTxt || '—'));
+      c2.appendChild(n2);
+      var sub2 = el('div', 'sub');
+      if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
+        sub2.textContent = '반 평균 ' + last.avg + '점';
+      } else {
+        sub2.textContent = '반 평균 없음';
+      }
+      c2.appendChild(sub2);
+      grid.appendChild(c2);
+
+      // ③ 최근 과제 정답률
+      var c3 = el('div', 'ws-cell');
+      c3.appendChild(el('div', 'lbl', '최근 과제 정답률'));
+      var n3 = el('div', 'num');
+      var tVal3 = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
+      n3.appendChild(document.createTextNode(tVal3));
+      if (task && /^[0-9.]+$/.test(tVal3)) n3.appendChild(el('small', '', '점'));
+      c3.appendChild(n3);
+      var sub3 = el('div', 'sub');
+      if (task) {
+        sub3.appendChild(document.createTextNode(task.exam || '최근 과제'));
+        if (medal) sub3.appendChild(el('span', 'grade-pill', medal));
+      } else {
+        sub3.textContent = '과제 기록 없음';
+      }
+      c3.appendChild(sub3);
+      grid.appendChild(c3);
+
+      // ④ 오답 노트 잔여 (SIMUL X + 어휘 + OX 오답)
+      var wrongVocabN = scopedWrong_(WRONG_VOCAB_KEY).length;
+      var wrongOxN = scopedWrong_(WRONG_OX_KEY).length;
+      var wrongTotal = wrongN + wrongVocabN + wrongOxN;
+      var c4 = el('div', 'ws-cell');
+      c4.appendChild(el('div', 'lbl', '오답 노트 잔여'));
+      var n4 = el('div', 'num');
+      n4.appendChild(document.createTextNode(String(wrongTotal)));
       n4.appendChild(el('small', '', '개'));
-    } else {
-      n4.appendChild(document.createTextNode('—'));
+      c4.appendChild(n4);
+      c4.appendChild(el('div', 'sub', wrongTotal ? ('시험 ' + wrongN + ' · 어휘 ' + wrongVocabN + ' · OX ' + wrongOxN) : '복습할 오답 없음'));
+      grid.appendChild(c4);
     }
-    c4.appendChild(n4);
-    c4.appendChild(el('div', 'sub', hasWeak ? (wrongN ? 'SIMUL X 다시 볼 문항' : '틀린 문항 없음') : '분석 자료 없음'));
-    grid.appendChild(c4);
 
     sec.appendChild(grid);
 
-    // 하단 한 줄: OX · 어휘
-    var foot = el('div', 'ws-foot');
-    var fx = el('div', 'ws-chip');
-    fx.appendChild(el('span', '', '🎧 OX' + (myOx ? ' ' + myOx.week + '주차' : '')));
-    var fxB = el('b', '');
-    if (myOx) {
-      fxB.textContent = myOx.done
-        ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || (myOx.items ? myOx.items.length : 0)) + ' 정답')
-        : '아직 미응시';
+    if (isParent) {
+      // 선생님 한줄 코멘트 — 표를 뒤지지 않아도 바로 읽을 수 있게 카드 하단에 크게
+      if (comment) {
+        var cb = el('div', 'ws-comment');
+        cb.appendChild(el('div', 'lbl', '선생님 한줄 코멘트'));
+        cb.appendChild(el('div', 'txt', comment));
+        sec.appendChild(cb);
+      }
     } else {
-      fxB.textContent = '등록된 퀴즈 없음';
+      // 하단 복습 상태 칩: 학생 모드에서만 표시
+      var foot = el('div', 'ws-foot');
+      var fx = el('div', 'ws-chip');
+      fx.appendChild(el('span', '', '🎧 OX' + (myOx ? ' ' + myOx.week + '주차' : '')));
+      var fxB = el('b', '');
+      if (myOx) {
+        fxB.textContent = myOx.done
+          ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || (myOx.items ? myOx.items.length : 0)) + ' 정답')
+          : '아직 미응시';
+      } else {
+        fxB.textContent = '등록된 퀴즈 없음';
+      }
+      fx.appendChild(fxB);
+      foot.appendChild(fx);
+      var fv = el('div', 'ws-chip');
+      fv.appendChild(el('span', '', '📖 어휘' + (vWeek !== null ? ' ' + vWeek + '주차' : '')));
+      fv.appendChild(el('b', '', vItems.length ? (vKnown + ' / ' + vItems.length + ' 외움') : '등록된 어휘 없음'));
+      foot.appendChild(fv);
+      sec.appendChild(foot);
     }
-    fx.appendChild(fxB);
-    foot.appendChild(fx);
-    var fv = el('div', 'ws-chip');
-    fv.appendChild(el('span', '', '📖 어휘' + (vWeek !== null ? ' ' + vWeek + '주차' : '')));
-    fv.appendChild(el('b', '', vItems.length ? (vKnown + ' / ' + vItems.length + ' 외움') : '등록된 어휘 없음'));
-    foot.appendChild(fv);
-    sec.appendChild(foot);
 
     box.appendChild(sec);
   }
@@ -4169,6 +4292,31 @@
     var em = normCls(g.email).toLowerCase();
     if (em) return 'e:' + em + '|' + normCls(g.cls);
     return 'n:' + normCls(g.cls) + '|' + normCls(g.who || g.name);
+  }
+
+  /* 주차별 성적표 상단 구분 필터: 전체 | 리트머스 | 과제 */
+  function buildGradeFilterBar_(gf) {
+    var bar = el('div', 'qfilter show');
+    bar.id = 'gradeFilterBar';
+    [['all', '전체'], ['lit', '리트머스'], ['task', '과제']].forEach(function (f) {
+      var b = el('button', 'chip small' + (gf === f[0] ? ' active' : ''), f[1]);
+      b.type = 'button';
+      b.setAttribute('data-grade-filter', f[0]);
+      b.setAttribute('aria-pressed', gf === f[0] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        STATE.gradeFilter = f[0];
+        renderGrades((STATE.data && STATE.data.grades) || []);
+      });
+      bar.appendChild(b);
+    });
+    return bar;
+  }
+
+  function gradeMatchesFilter_(kind, gf) {
+    var k = String(kind || '');
+    if (gf === 'lit') return k.indexOf('리트머스') >= 0;
+    if (gf === 'task') return k.indexOf('과제') >= 0;
+    return true;
   }
 
   function renderGrades(list) {
@@ -4253,7 +4401,18 @@
       }
     }
 
+    var gf = STATE.gradeFilter || 'all';
+    if (['all', 'lit', 'task'].indexOf(gf) < 0) gf = 'all';
+    body.appendChild(buildGradeFilterBar_(gf));
+
+    var shownGroups = 0;
     students.forEach(function (stu) {
+      var rows = stu.rows.filter(function (r) {
+        if (!STATE.isAdmin && isOverallRow(r.kind)) return false;   // 종합 스코어는 위 카드에서 보여 준다
+        return gradeMatchesFilter_(r.kind, gf);
+      });
+      if (!rows.length) return;
+      shownGroups++;
       var wrap = el('div', 'grade-group');
       if (STATE.isAdmin) {
         var h = el('h4', '', (stu.who || stu.email) + ' ');
@@ -4271,8 +4430,7 @@
       thead.appendChild(tr);
       tbl.appendChild(thead);
       var tb = document.createElement('tbody');
-      stu.rows.forEach(function (r) {
-        if (!STATE.isAdmin && isOverallRow(r.kind)) return;   // 종합 스코어는 위 카드에서 보여 준다
+      rows.forEach(function (r) {
         var note = String(r.comment || '').trim();
         var row = document.createElement('tr');
         if (note) row.className = 'has-comment';
@@ -4301,6 +4459,9 @@
       wrap.appendChild(tblScroll);
       body.appendChild(wrap);
     });
+    if (!shownGroups) {
+      body.appendChild(el('div', 'empty', '해당 구분의 성적 기록이 없습니다.'));
+    }
   }
 
   /* ---------- 마일리지 ---------- */
@@ -4381,6 +4542,49 @@
       });
       box.appendChild(c);
     });
+  }
+
+  /* 질문 카테고리 칩 (작성 폼) — 전송 시 본문 앞에 [카테고리] 태그로 붙는다 */
+  function renderCatChips() {
+    var box = $('catChips');
+    if (!box) return;
+    box.innerHTML = '';
+    if (Q_CATS.indexOf(STATE.qCat) < 0) STATE.qCat = Q_CATS[0];
+    Q_CATS.forEach(function (c) {
+      var b = el('button', 'chip small' + (STATE.qCat === c ? ' active' : ''), c);
+      b.type = 'button';
+      b.setAttribute('data-cat', c);
+      b.setAttribute('aria-pressed', STATE.qCat === c ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        STATE.qCat = c;
+        renderCatChips();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* 질문 본문 앞 [태그]로 저장된 카테고리를 읽는다 (기존 질문도 이 방식으로 걸러 본다) */
+  function qCatsOf(q) {
+    var s = String((q && (q.question || q.title || q.text)) || '');
+    var out = [];
+    var re = /\[([^\[\]]{1,20})\]/g;
+    var m;
+    while ((m = re.exec(s))) {
+      var c = String(m[1] || '').trim();
+      if (Q_CATS.indexOf(c) >= 0 && out.indexOf(c) < 0) out.push(c);
+    }
+    return out;
+  }
+
+  function qDisplayText(q) {
+    var s = String((q && q.question) || '');
+    var pre = /^\s*\[([^\[\]]{1,20})\]\s*/;
+    var rest = s;
+    var m;
+    while ((m = rest.match(pre)) && Q_CATS.indexOf(m[1].trim()) >= 0) {
+      rest = rest.slice(m[0].length);
+    }
+    return rest;
   }
 
   function newBlock() {
@@ -4527,6 +4731,8 @@
     var blocks = STATE.blocks.filter(function (b) { return (b.text || '').trim().length > 0 || (b.no || '').trim().length > 0; });
     if (!blocks.length) { toast('질문 내용을 5자 이상 적어 주세요.'); return; }
     var items = [];
+    var catName = Q_CATS.indexOf(STATE.qCat) >= 0 ? STATE.qCat : Q_CATS[0];
+    var catTag = '[' + catName + '] ';
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
       if ((b.text || '').trim().length < 5) { toast((i + 1) + '번째 질문 내용을 5자 이상 적어 주세요.'); return; }
@@ -4536,7 +4742,7 @@
         page: (b.page || '').trim(),
         no: (b.no || '').trim(),
         picks: b.picks || [],
-        text: (b.text || '').trim()
+        text: catTag + (b.text || '').trim()
       });
     }
     var cid = newCid();
@@ -4758,16 +4964,42 @@
     box.innerHTML = '';
     var isAdminView = STATE.isAdmin && !STATE.studentView;
     var filterBar = $('qFilterBar');
+    var catBar = $('qCatBar');
     var shown = list;
+
+    // 질문 카테고리 필터 (학생·학부모님·관리자 공통)
+    var catFilter = STATE.qCatFilter || 'all';
+    if (catFilter !== 'all' && Q_CATS.indexOf(catFilter) < 0) { catFilter = 'all'; STATE.qCatFilter = 'all'; }
+    if (catBar) {
+      catBar.innerHTML = '';
+      if (list.length) {
+        [{ k: 'all', label: '전체' }].concat(Q_CATS.map(function (c) { return { k: c, label: c }; })).forEach(function (f) {
+          var cb = el('button', 'chip small' + (catFilter === f.k ? ' active' : ''), f.label);
+          cb.type = 'button';
+          cb.setAttribute('data-cat-filter', f.k);
+          cb.setAttribute('aria-pressed', catFilter === f.k ? 'true' : 'false');
+          cb.addEventListener('click', function () {
+            STATE.qCatFilter = f.k;
+            renderQuestions((STATE.data && STATE.data.questions) || []);
+          });
+          catBar.appendChild(cb);
+        });
+        catBar.classList.add('show');
+      } else {
+        catBar.classList.remove('show');
+      }
+    }
+    var base = list;
+    if (catFilter !== 'all') base = list.filter(function (q) { return qCatsOf(q).indexOf(catFilter) >= 0; });
 
     if (isAdminView) {
       var answered = 0;
-      list.forEach(function (q) { if (qnaHasAnswer(q) || q.status === '답변완료') answered++; });
-      var waiting = list.length - answered;
+      base.forEach(function (q) { if (qnaHasAnswer(q) || q.status === '답변완료') answered++; });
+      var waiting = base.length - answered;
       if (STATE.qFilter !== 'wait' && STATE.qFilter !== 'done') STATE.qFilter = 'all';
       filterBar.innerHTML = '';
       [
-        { k: 'all', label: '전체 (' + list.length + ')' },
+        { k: 'all', label: '전체 (' + base.length + ')' },
         { k: 'wait', label: '답변 대기 (' + waiting + ')' },
         { k: 'done', label: '답변 완료 (' + answered + ')' }
       ].forEach(function (f) {
@@ -4780,18 +5012,20 @@
         filterBar.appendChild(b);
       });
       filterBar.classList.add('show');
-      if (STATE.qFilter === 'wait') shown = list.filter(function (q) { return !(qnaHasAnswer(q) || q.status === '답변완료'); });
-      else if (STATE.qFilter === 'done') shown = list.filter(function (q) { return qnaHasAnswer(q) || q.status === '답변완료'; });
+      if (STATE.qFilter === 'wait') shown = base.filter(function (q) { return !(qnaHasAnswer(q) || q.status === '답변완료'); });
+      else if (STATE.qFilter === 'done') shown = base.filter(function (q) { return qnaHasAnswer(q) || q.status === '답변완료'; });
+      else shown = base;
     } else {
       filterBar.classList.remove('show');
       filterBar.innerHTML = '';
+      shown = base;
     }
 
     $('qCount').textContent = shown.length === list.length ? (list.length + '개') : (shown.length + ' / ' + list.length + '개');
     $('qEmpty').style.display = shown.length ? 'none' : 'block';
     $('qEmpty').textContent = shown.length ? '' : (list.length ? '조건에 맞는 질문이 없습니다.' : (isAdminView ? '아직 등록된 학생 질문이 없습니다.' : '아직 보낸 질문이 없습니다.'));
 
-    // 학생/학부모: 아직 확인하지 않은 선생님 답변을 NEW로 표시
+    // 학생/학부모님: 아직 확인하지 않은 선생님 답변을 NEW로 표시
     var seen = qnaSeenMap();
     var unreadKeys = {};
     if (!isAdminView) {
@@ -4814,10 +5048,11 @@
         d.classList.add('is-new');
         right.appendChild(el('span', 'badge new', 'NEW'));
       }
+      qCatsOf(q).forEach(function (c) { right.appendChild(el('span', 'badge cat', c)); });
       right.appendChild(el('span', 'badge ' + (q.status === '답변완료' ? 'done' : 'wait'), q.status || '답변대기'));
       head.appendChild(right);
       d.appendChild(head);
-      d.appendChild(el('div', 'qtext', q.question || ''));
+      d.appendChild(el('div', 'qtext', qDisplayText(q)));
       if (q.answer) {
         var a = el('div', 'answer');
         a.appendChild(el('b', '', '선생님 답변' + (q.answerDate ? ' · ' + q.answerDate : '')));
