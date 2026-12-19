@@ -4653,9 +4653,12 @@
     adminPinMsg_('info', name + ' 학생의 학부모님 PIN을 초기화하는 중입니다…');
     callApi(payload, function (data) {
       btn.disabled = false;
-      if (data && data.ok) {
+      if (data && data.ok && (data.unlocked === true || data.pinReset === true)) {
         adminPinMsg_('ok', (name ? name + ' · ' : '') + (data.message || '학부모님 PIN을 초기화했습니다.'));
         toast((name ? name + ' ' : '') + '학부모님 PIN 초기화 완료');
+      } else if (data && data.ok) {
+        /* 구버전 백엔드(v6)는 모르는 action을 대시보드 응답으로 돌려준다 — 성공으로 오인하지 않는다 */
+        adminPinMsg_('err', '서버가 PIN 초기화 요청을 처리하지 않았습니다. Apps Script에 최신 Code_v7.gs를 배포한 뒤 다시 시도해 주세요.');
       } else {
         var msg = (data && data.message) ? data.message : 'PIN 초기화에 실패했습니다. 잠시 후 다시 시도해 주세요.';
         if (data && data.code === 'FORBIDDEN') msg = '관리자만 사용할 수 있는 기능입니다. (최신 서버 배포가 필요할 수 있습니다)';
