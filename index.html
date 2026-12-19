@@ -1046,7 +1046,7 @@
       </article>
       <article class="feat">
         <div class="f-ico">📊</div>
-        <div><h4>리트머스·과제 성적</h4><p>주차별 점수와 반 평균·석차 추이 누적 확인</p></div>
+        <div><h4>리트머스·과제 성적</h4><p>주차별 점수와 반 평균·백분위 추이 누적 확인</p></div>
       </article>
       <article class="feat">
         <div class="f-ico">📖</div>
@@ -1774,31 +1774,67 @@
 
   /* ---------- 서버 호출 ---------- */
   var cbSeq = 0;
-  function callApi(params, done) {
-    var name = '__sdl_cb_' + (++cbSeq) + '_' + Math.floor(Math.random() * 1e6);
-    var finished = false;
-    window[name] = function (data) {
-      finished = true;
-      try { delete window[name]; } catch (e) { window[name] = undefined; }
-      done(data);
-    };
+  function apiUrl(params, callbackName) {
     var qs = [];
+    if (callbackName) qs.push('callback=' + callbackName);
     Object.keys(params).forEach(function (k) {
       qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
     });
-    var s = document.createElement('script');
-    s.src = API_URL + '?callback=' + name + '&' + qs.join('&') + '&t=' + Date.now();
-    s.onerror = function () {
+    qs.push('t=' + Date.now());
+    return API_URL + '?' + qs.join('&');
+  }
+  function callApi(params, done) {
+    var finished = false;
+    var timer = null;
+    function finish(data) {
       if (finished) return;
       finished = true;
-      done({ ok: false, code: 'NETWORK', message: '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.' });
-    };
-    document.body.appendChild(s);
-    setTimeout(function () {
-      if (finished) return;
-      finished = true;
-      done({ ok: false, code: 'TIMEOUT', message: '서버 응답이 없습니다. 잠시 후 다시 시도해 주세요.' });
+      if (timer) clearTimeout(timer);
+      done(data);
+    }
+    timer = setTimeout(function () {
+      finish({ ok: false, code: 'TIMEOUT', message: '서버 응답이 없습니다. 잠시 후 다시 시도해 주세요.' });
     }, 25000);
+
+    // 예전 방식: <script src=...callback=...>. 외부 스크립트 차단(광고차단·ITP·구글 다중 계정 쿠키 충돌)에 걸리면 onerror로 끝난다.
+    function jsonpFallback() {
+      if (finished) return;
+      var name = '__sdl_cb_' + (++cbSeq) + '_' + Math.floor(Math.random() * 1e6);
+      var got = false;
+      window[name] = function (data) {
+        got = true;
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        finish(data);
+      };
+      var s = document.createElement('script');
+      s.src = apiUrl(params, name);
+      s.onerror = function () {
+        if (got) return;
+        try { if (s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        finish({ ok: false, code: 'NETWORK', message: '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.' });
+      };
+      document.body.appendChild(s);
+    }
+
+    // 1순위: callback 없는 주소를 fetch로 읽는다. 서버는 순수 JSON으로 답하고 CORS(*)를 열어 주며,
+    // credentials:'omit'이라 구글 로그인 쿠키를 보내지 않아 쿠키 충돌·차단의 영향을 받지 않는다.
+    if (typeof window.fetch === 'function') {
+      fetch(apiUrl(params, ''), { method: 'GET', credentials: 'omit', cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          if (!data || typeof data !== 'object') throw new Error('bad payload');
+          finish(data);
+        })
+        .catch(function () {
+          jsonpFallback();
+        });
+    } else {
+      jsonpFallback();
+    }
   }
 
   function requestRoom(token, quiet) {
@@ -2958,6 +2994,38 @@
 
   function isOverallRow(kind) { return String(kind || '').indexOf('종합') >= 0; }
 
+  /* 학생 화면용 석차 표기 — 전체 인원(분모)은 절대 보여 주지 않고 백분위(상위 XX%)만 보여 준다.
+     예) "3위/23명", "6 / 25", "23명 중 3위" → "상위 13%"
+     분모가 없는 단문(등급 B 등)은 그대로 두고, 인원수가 섞였는데 분모를 알 수 없는 값은 숨긴다. */
+  function studentGradeText(g) {
+    var s = String(g === null || g === undefined ? '' : g).trim();
+    if (!s) return '';
+    var rank = 0, total = 0, m;
+    m = s.match(/^(\d[\d,]*)\s*(?:위|등)?\s*[\/／]\s*(\d[\d,]*)\s*(?:명|인)?$/);
+    if (m) { rank = parseInt(m[1].replace(/,/g, ''), 10); total = parseInt(m[2].replace(/,/g, ''), 10); }
+    if (!m) {
+      m = s.match(/^(\d[\d,]*)\s*명\s*(?:중|中)\s*(\d+)\s*(?:위|등)$/);
+      if (m) { total = parseInt(m[1].replace(/,/g, ''), 10); rank = parseInt(m[2], 10); }
+    }
+    if (!m) {
+      var mr = s.match(/(\d+)\s*(?:위|등)/);
+      var mt = s.match(/(\d[\d,]*)\s*명/);
+      if (mr && mt) { rank = parseInt(mr[1], 10); total = parseInt(mt[1].replace(/,/g, ''), 10); }
+      else {
+        var ms = s.match(/(\d+)\s*[\/／]\s*(\d+)/);
+        if (ms) { rank = parseInt(ms[1], 10); total = parseInt(ms[2], 10); }
+      }
+    }
+    if (rank > 0 && total > 0 && rank <= total) {
+      return '상위 ' + Math.min(100, Math.max(1, Math.round((rank / total) * 100))) + '%';
+    }
+    // 분모 없이 석차만 적힌 값(예: "3위", "6")이나 인원수가 섞인 값은 백분위를 못 구하므로 숨긴다.
+    // "1등급" 같은 등급 표기는 그대로 둔다.
+    if (/^\d+$/.test(s) || /\d+\s*(?:위|등)(?!급)/.test(s)) return '';
+    if (/명|인원|등수|석차/.test(s)) return '';
+    return s;
+  }
+
   /* 종합 스코어 표기 — 이 스코어는 소수 첫째 자리까지 쓰는 값이라 78 → 78.0 으로 맞춘다 */
   function fmtScore(v) {
     if (v === null || v === undefined || v === '' || isNaN(Number(v))) return '—';
@@ -3199,7 +3267,13 @@
     c1.appendChild(n1);
     var sub1 = '기록 없음';
     if (last) {
-      if (last.grade) sub1 = '석차 ' + last.grade;
+      if (last.grade) {
+        if (STATE.isAdmin) sub1 = '석차 ' + last.grade;
+        else {
+          var gTxt1 = studentGradeText(last.grade);
+          sub1 = gTxt1 || (last.week ? last.week + '주차' : (last.exam || ''));
+        }
+      }
       else if (last.week) sub1 = last.week + '주차';
       else sub1 = last.exam || '';
     }
@@ -3326,8 +3400,9 @@
       cards.appendChild(c2);
 
       var c3 = el('div', 'score-card');
-      c3.appendChild(el('div', 'k', '석차'));
-      c3.appendChild(el('div', 'v', last && last.grade ? last.grade : '—'));
+      c3.appendChild(el('div', 'k', STATE.isAdmin ? '석차' : '백분위'));
+      var c3txt = last && last.grade ? (STATE.isAdmin ? last.grade : studentGradeText(last.grade)) : '';
+      c3.appendChild(el('div', 'v', c3txt || '—'));
       var rankCls = (mine && mine.cls) || (STATE.data && STATE.data.student && STATE.data.student.cls) || '';
       c3.appendChild(el('div', 's', rankCls ? rankCls + ' 응시생 기준' : '반 응시생 기준'));
       cards.appendChild(c3);
@@ -3378,7 +3453,7 @@
       var tbl = el('table', 'gtable');
       var thead = document.createElement('thead');
       var tr = document.createElement('tr');
-      ['구분', '주차·시험', '점수', '석차', '반 평균'].forEach(function (t) { tr.appendChild(el('th', '', t)); });
+      ['구분', '주차·시험', '점수', STATE.isAdmin ? '석차' : '백분위', '반 평균'].forEach(function (t) { tr.appendChild(el('th', '', t)); });
       thead.appendChild(tr);
       tbl.appendChild(thead);
       var tb = document.createElement('tbody');
@@ -3392,7 +3467,7 @@
         row.appendChild(td0);
         row.appendChild(el('td', '', r.exam));
         row.appendChild(el('td', 'num', r.score));
-        row.appendChild(el('td', 'num', r.grade || '—'));
+        row.appendChild(el('td', 'num', STATE.isAdmin ? (r.grade || '—') : (studentGradeText(r.grade) || '—')));
         row.appendChild(el('td', 'num', r.avg || '—'));
         tb.appendChild(row);
         if (note) {
@@ -3431,7 +3506,8 @@
       v.appendChild(document.createTextNode(String(m.total || 0)));
       v.appendChild(el('small', '', '점'));
       c.appendChild(v);
-      c.appendChild(el('div', 's', (m.rankNo ? m.rankNo + '위' : '') + (mile.count ? ' / ' + mile.count + '명' : '')));
+      // 전체 인원 수는 학생 화면에 보여 주지 않는다 (석차만 표시)
+      c.appendChild(el('div', 's', m.rankNo ? m.rankNo + '위' : '순위 집계 전'));
       box.appendChild(c);
       var c2 = el('div', 'score-card');
       c2.appendChild(el('div', 'k', 'OX 완료'));
