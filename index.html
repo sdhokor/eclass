@@ -957,11 +957,11 @@
   <div class="opening-inner">
     <section class="hero">
       <div class="hero-lockup"><img src="assets/logo.png" alt="신동호국어연구소" /></div>
-      <span class="eyebrow"><i></i>대일외고 국어 · 신동호국어연구소</span>
+      <span class="eyebrow"><i></i>신동호국어연구소 · e클래스</span>
       <h1>학생의 시선이<br /><span class="hl">출제자의 눈</span>이 될 때까지</h1>
       <p class="lead"><b>수업이 끝난 뒤에도 이어지는</b><span>나만의 국어 학습 공간, 신동호국어 e클래스</span></p>
       <p class="sub">매주 오디오 리뷰부터 리트머스 성적 추이, 모바일 어휘 테스트, 1:1 질의응답까지 한곳에서 이어집니다.</p>
-      <div class="hero-meta"><span>대일외고 42·43·44기</span><span>매주 업데이트</span><span>휴대폰에서 바로 복습</span></div>
+      <div class="hero-meta"><span>전 수강생</span><span>매주 업데이트</span><span>휴대폰에서 바로 복습</span></div>
     </section>
 
     <section class="login-card" id="loginBox">
@@ -991,7 +991,7 @@
           <span class="try-title">오디오 리뷰 맛보기</span>
           <span class="try-badge">전체 듣기</span>
         </div>
-        <p>43기 윈터 OT 샘플을 로그인 없이 끝까지 바로 들어 봅니다.</p>
+        <p>윈터 OT 샘플을 로그인 없이 끝까지 바로 들어 봅니다.</p>
         <button class="try-btn" id="tryAudioBtn" type="button" onclick="toggleTryAudio()">전체 들어보기</button>
       </article>
       <article class="try-card">
@@ -1006,12 +1006,12 @@
     </div>
 
     <div class="try-panel" id="tryAudioPanel">
-      <h5>오디오 리뷰 맛보기 · 43기 윈터 OT 샘플</h5>
-      <p class="pd">43기 윈터 OT 샘플입니다.</p>
+      <h5>오디오 리뷰 맛보기 · 윈터 OT 샘플</h5>
+      <p class="pd">윈터 OT 샘플입니다.</p>
       <div class="pv-audio" id="tryAudioBody"></div>
       <div class="pv-cut" id="tryCut">
         <b>수강생 로그인 후 지난 주차 오디오를 들을 수 있습니다</b>
-        <span id="tryCutMsg">43기 윈터 OT 샘플 재생이 끝났습니다. 로그인하면 매주 새 오디오 리뷰와 지난 주차 오디오가 열립니다.</span>
+        <span id="tryCutMsg">윈터 OT 샘플 재생이 끝났습니다. 로그인하면 매주 새 오디오 리뷰와 지난 주차 오디오가 열립니다.</span>
         <button type="button" onclick="scrollToLogin()">수강생 로그인</button>
       </div>
     </div>
@@ -1559,7 +1559,7 @@
       if (!isFinite(d) || d <= 0) return;
       var pd = document.querySelector('#tryAudioPanel .pd');
       if (!pd) return;
-      pd.textContent = '43기 윈터 OT 샘플 전체(약 ' + fmtDur(d) + ')를 끝까지 바로 들을 수 있습니다.';
+      pd.textContent = '윈터 OT 샘플 전체(약 ' + fmtDur(d) + ')를 끝까지 바로 들을 수 있습니다.';
     });
     au.addEventListener('ended', function () {
       showTryCut();
@@ -1574,7 +1574,7 @@
   function showTryCut() {
     var msg = $('tryCutMsg');
     if (msg) {
-      msg.textContent = '43기 윈터 OT 샘플 재생이 끝났습니다. 로그인하면 매주 새 오디오 리뷰와 지난 주차 오디오가 열립니다.';
+      msg.textContent = '윈터 OT 샘플 재생이 끝났습니다. 로그인하면 매주 새 오디오 리뷰와 지난 주차 오디오가 열립니다.';
     }
     $('tryCut').classList.add('on');
   }
