@@ -1149,6 +1149,155 @@
     .ab-kakao-list { max-height: 480px; }
     .study-check .sc-list { grid-template-columns: minmax(0, 1fr); }
   }
+
+  /* ===================== e클래스 v10: PIN 변경 UX · 주간 리포트 인쇄/PDF · 차트 툴팁 (2026-12-21) ===================== */
+  /* PIN 버튼 초기 PIN 표시 점 */
+  .pin-btn { position: relative; }
+  .pin-btn.initial::after { content: ""; position: absolute; top: 3px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--terra); box-shadow: 0 0 0 1.5px #FFF8EC; }
+  .pin-btn.preview-mode { opacity: .55; }
+
+  /* PIN 모달 확장 */
+  .pin-head .pin-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .4px; color: #A66E00; margin-bottom: 1px; }
+  .pin-acct { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 11px; padding: 9px 11px; margin-bottom: 8px; font-size: 12px; color: var(--sub); line-height: 1.45; }
+  .pin-acct b { color: var(--ink); font-size: 13px; font-weight: 800; }
+  .pin-acct .pin-acct-cls { font-size: 11px; font-weight: 700; color: #8A5620; background: #FFF5E1; border-radius: 999px; padding: 2px 8px; }
+  .pin-status { border-radius: 10px; padding: 8px 11px; margin-bottom: 8px; font-size: 11.5px; line-height: 1.5; border: 1px solid transparent; }
+  .pin-status.initial { background: #FFF6EA; border-color: #F0D9A8; color: #8A4A12; }
+  .pin-status.changed { background: #EAF6F0; border-color: #BFE3D2; color: #1F7A57; }
+  .pin-status.preview { background: var(--soft); color: var(--sub); border-color: var(--line); }
+  .pin-status b { font-weight: 800; }
+  .pin-status .pin-date { display: block; font-size: 10.5px; opacity: .85; margin-top: 1px; }
+  .pin-step { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: #8A5620; margin: 10px 0 0; letter-spacing: -0.1px; }
+  .pin-step span { width: 18px; height: 18px; border-radius: 50%; background: #FFF5E1; border: 1px solid #F0D9A8; display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; color: #A66E00; }
+  .pin-step + .pf-label { margin-top: 5px; }
+  .pin-note { font-size: 10.5px; color: var(--sub); line-height: 1.55; margin-top: 8px; background: var(--soft); border-radius: 8px; padding: 7px 9px; }
+  .pin-box .pf-input.pin-digit { font-size: 20px; font-weight: 800; letter-spacing: 8px; text-align: center; padding: 9px 10px; }
+  .pin-box .pf-input.pin-digit::placeholder { font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: #B4AB9D; }
+  .pin-box .pf-submit:disabled { opacity: .45; cursor: default; }
+  .pin-box .pf-err { margin-top: 5px; }
+
+  /* 학부모님 화면 초기 PIN 안내 배너 */
+  .pin-notice { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #FFF6EA; border: 1px solid #F0D9A8; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; }
+  .pin-notice .pn-txt { min-width: 0; flex: 1 1 170px; font-size: 12px; color: #8A4A12; line-height: 1.55; }
+  .pin-notice .pn-txt b { display: block; font-size: 12.5px; font-weight: 800; color: #6E3A0C; }
+  .pin-notice button { border: 0; border-radius: 9px; background: var(--terra); color: #fff; font-size: 12px; font-weight: 800; padding: 9px 13px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .pin-notice button:active { transform: scale(0.97); }
+
+  /* 주간 리포트 인쇄 버튼 */
+  .report-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .report-print-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 11px; border: 1px solid #EBDCC6; background: #FFF8EC; color: #8A5620; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .report-print-btn:hover { background: #FFF2DE; border-color: #DFC7A3; }
+  .report-print-btn:active { transform: scale(0.97); }
+  .report-bar .rb-hint { font-size: 11.5px; color: var(--sub); line-height: 1.5; flex: 1 1 200px; text-align: right; }
+
+  /* 추이 차트 툴팁 · 라벨 가독성 */
+  .trend-chart { position: relative; }
+  .trend-chart .tc-hit { cursor: pointer; fill: transparent; pointer-events: all; outline: none; }
+  .trend-chart .tc-hit:focus-visible { fill: rgba(232,176,74,0.10); }
+  .trend-chart .tc-guide { opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+  .trend-chart.tc-active .tc-guide { opacity: 1; }
+  .tc-tip { position: absolute; z-index: 5; min-width: 150px; max-width: 230px; transform: translateY(calc(-100% - 12px)); background: rgba(29,29,31,0.95); color: #FFF8EC; border-radius: 11px; padding: 9px 11px; font-size: 11.5px; line-height: 1.5; box-shadow: 0 10px 26px rgba(0,0,0,0.24); pointer-events: none; opacity: 0; transition: opacity .12s ease; }
+  .tc-tip.below { transform: translateY(14px); }
+  .tc-tip.show { opacity: 1; }
+  .tc-tip b { display: block; font-size: 12px; font-weight: 800; margin-bottom: 3px; color: #FFE9C4; }
+  .tc-tip .tc-row { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
+  .tc-tip .tc-row span { color: #D9D2C6; }
+  .tc-tip .tc-row strong { font-weight: 800; }
+  .tc-tip .tc-diff { margin-top: 2px; font-weight: 800; color: #FFD08A; }
+  .tc-tip .tc-diff.down { color: #FFB39B; }
+  .tc-tip .tc-empty { color: #B9B1A4; font-size: 10.5px; }
+  .lg-hint { margin-left: auto; font-size: 11px; color: #8A8277; }
+
+  /* 화면 읽기용(인쇄 전용 리포트는 화면에서 숨김) */
+  .report-print-host { display: none; }
+
+  /* 모바일 여백 미세 조정 (v10) */
+  @media (max-width: 640px) {
+    .report-bar { gap: 6px; margin-bottom: 10px; }
+    .report-print-btn { width: 100%; min-height: 44px; justify-content: center; font-size: 13px; }
+    .report-bar .rb-hint { flex: 1 1 100%; text-align: left; font-size: 11px; }
+    .pin-notice { padding: 9px 11px; margin-bottom: 10px; }
+    .pin-notice button { width: 100%; min-height: 42px; font-size: 13px; }
+    .pin-box { padding: 14px 14px 16px; border-radius: 15px; }
+    .pin-box .pf-input { font-size: 16px; }
+    .pin-box .pf-input.pin-digit { font-size: 22px; }
+    .trend { padding: 13px 11px 8px; }
+    .trend .cap { margin-bottom: 8px; font-size: 12px; }
+    .trend-chart { margin: 0 -4px; }
+    .legend { gap: 10px; font-size: 11px; }
+    .lg-hint { flex: 1 1 100%; margin-left: 0; }
+    .score-cards { gap: 8px; margin-bottom: 12px; }
+    .grade-group { margin-bottom: 14px; }
+    .qfilter .chip { padding: 6px 10px; font-size: 11.5px; }
+    .week-sum { margin-bottom: 12px; }
+    .study-check { margin-bottom: 12px; padding: 14px 13px 13px; }
+    .study-check::before { left: 13px; right: 13px; }
+    .pin-btn { padding: 5px 8px; font-size: 11px; }
+    .user-pill { max-width: 112px; padding: 4px 9px; font-size: 11.5px; }
+    .logout-btn { padding: 5px 8px; font-size: 11.5px; }
+    .head-right { gap: 4px; }
+  }
+  @media (max-width: 380px) {
+    .container { padding-left: 12px; padding-right: 12px; }
+    .brand-logo { height: 22px; }
+    .user-pill { max-width: 92px; }
+    .pin-btn { font-size: 10.5px; padding: 5px 7px; }
+  }
+
+  /* ===================== 인쇄 / PDF 저장 (A4 1장) ===================== */
+  @media print {
+    @page { size: A4 portrait; margin: 9mm 10mm 8mm; }
+    html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.printing-report > * { display: none !important; }
+    body.printing-report > .report-print-host { display: block !important; }
+    .report-print-host .rp-wrap { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1D1D1F; }
+    .report-print-host .rp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; border-bottom: 2.2pt solid #D9622B; padding-bottom: 2.2mm; margin-bottom: 2.8mm; }
+    .report-print-host .rp-kicker { font-size: 7.3pt; font-weight: 800; letter-spacing: .5pt; color: #A66E00; }
+    .report-print-host .rp-head h1 { font-size: 17pt; font-weight: 800; letter-spacing: -0.6pt; line-height: 1.15; margin-top: .8mm; }
+    .report-print-host .rp-meta { text-align: right; font-size: 8.2pt; color: #5E5A54; line-height: 1.5; }
+    .report-print-host .rp-meta b { font-size: 10.2pt; color: #1D1D1F; font-weight: 800; }
+    .report-print-host .rp-tag { display: inline-block; margin-top: .8mm; padding: .5mm 2.2mm; border: .6pt solid #E0CDB2; border-radius: 10pt; font-size: 7.1pt; font-weight: 800; color: #8A5620; background: #FFF8EC; }
+    .report-print-host section { page-break-inside: avoid; break-inside: avoid; margin-bottom: 2.4mm; }
+    .report-print-host h2 { display: flex; align-items: center; gap: 1.8mm; font-size: 9.6pt; font-weight: 800; letter-spacing: -0.2pt; color: #1D1D1F; margin-bottom: 1.2mm; }
+    .report-print-host h2::before { content: ""; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #E8B04A; display: inline-block; }
+    .report-print-host .rp-badges { display: flex; flex-wrap: wrap; gap: 1.3mm; margin-bottom: 1.7mm; }
+    .report-print-host .rp-badge { font-size: 7.4pt; font-weight: 800; padding: .7mm 2.4mm; border-radius: 20pt; border: .6pt solid #E7DFD2; background: #F4EEE4; color: #5E5A54; }
+    .report-print-host .rp-badge.good { background: #EAF6F0; border-color: #BFE3D2; color: #1F7A57; }
+    .report-print-host .rp-badge.warn { background: #FFF3EE; border-color: #F3C9B8; color: #B23A18; }
+    .report-print-host .rp-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2mm; }
+    .report-print-host .rp-kpi { border: .6pt solid #E7DFD2; border-radius: 2.2mm; background: #FDFAF4; padding: 2mm 2.5mm; min-width: 0; }
+    .report-print-host .rp-kpi .k { font-size: 6.9pt; font-weight: 800; color: #5E5A54; letter-spacing: -0.1pt; }
+    .report-print-host .rp-kpi .v { font-size: 14.5pt; font-weight: 800; letter-spacing: -0.4pt; line-height: 1.22; color: #1D1D1F; }
+    .report-print-host .rp-kpi .v small { font-size: 7.6pt; font-weight: 700; color: #5E5A54; margin-left: .5mm; }
+    .report-print-host .rp-kpi .s { font-size: 6.9pt; color: #7A7368; line-height: 1.38; margin-top: .2mm; overflow-wrap: anywhere; }
+    .report-print-host .rp-comment { margin-top: 1.8mm; border: .6pt solid #F0E0C4; border-left: 1.5mm solid #E8B04A; background: #FFF8EC; border-radius: 1.8mm; padding: 1.8mm 2.6mm; font-size: 8.1pt; font-weight: 600; color: #1D1D1F; line-height: 1.45; }
+    .report-print-host .rp-comment b { display: block; font-size: 6.7pt; font-weight: 800; color: #A66E00; margin-bottom: .4mm; }
+    .report-print-host .rp-chart-wrap { border: .6pt solid #E7DFD2; border-radius: 2.4mm; padding: 1.6mm 2.6mm 1mm; background: #fff; }
+    .report-print-host .rp-chart-wrap .trend-chart { position: static; margin: 0; }
+    .report-print-host .rp-chart-wrap svg { display: block; width: 100%; height: auto; }
+    .report-print-host .rp-legend { display: flex; gap: 5mm; align-items: center; font-size: 7.2pt; color: #5E5A54; margin-top: .6mm; }
+    .report-print-host .rp-legend .lg-line { display: inline-block; width: 6mm; height: 0; border-top: 1.2pt solid #D97724; margin-right: 1mm; vertical-align: 1.2mm; }
+    .report-print-host .rp-legend .lg-line.avg { border-top: 1pt dashed #9A9184; }
+    .report-print-host .rp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+    .report-print-host .rp-box { border: .6pt solid #E7DFD2; border-radius: 2.2mm; padding: 1.6mm 2.4mm; background: #FDFAF4; }
+    .report-print-host .rp-sub { font-size: 7.4pt; font-weight: 800; color: #8A5620; margin: 1mm 0 .3mm; }
+    .report-print-host .rp-sub:first-child { margin-top: 0; }
+    .report-print-host .rp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 3mm; font-size: 7.8pt; line-height: 1.42; border-top: .4pt dashed #E7DFD2; padding: .5mm 0; }
+    .report-print-host .rp-row:first-of-type { border-top: 0; }
+    .report-print-host .rp-row .rk { color: #5E5A54; font-weight: 700; white-space: nowrap; }
+    .report-print-host .rp-row .rv { font-weight: 800; color: #1D1D1F; text-align: right; overflow-wrap: anywhere; }
+    .report-print-host .rp-row .rv.soft { font-weight: 600; color: #5E5A54; }
+    .report-print-host table.rp-table { width: 100%; border-collapse: collapse; font-size: 7.5pt; border: .6pt solid #E7DFD2; }
+    .report-print-host table.rp-table th { background: #F4EEE4; color: #5E5A54; font-size: 6.8pt; font-weight: 800; text-align: left; padding: 1.3mm 1.8mm; border-bottom: .6pt solid #E7DFD2; }
+    .report-print-host table.rp-table td { padding: 1mm 1.7mm; border-top: .4pt solid #EFE7DA; vertical-align: top; line-height: 1.35; }
+    .report-print-host table.rp-table td.num { text-align: right; white-space: nowrap; font-weight: 700; }
+    .report-print-host table.rp-table .rp-kind { display: inline-block; font-size: 6.4pt; font-weight: 800; padding: .3mm 1.3mm; border-radius: 1mm; background: #F4EEE4; color: #5E5A54; white-space: nowrap; }
+    .report-print-host table.rp-table .rp-kind.lit { background: #FFF5E1; color: #A66E00; }
+    .report-print-host table.rp-table .rp-kind.task { background: #EFF4FA; color: #2F5D8A; }
+    .report-print-host table.rp-table .rp-kind.naesin { background: #FBEDE6; color: #A0501F; }
+    .report-print-host .rp-foot { border-top: .6pt solid #E7DFD2; padding-top: 1.2mm; margin-top: .6mm; display: flex; justify-content: space-between; gap: 5mm; font-size: 6.8pt; color: #8A8277; }
+    .report-print-host .rp-empty { font-size: 7.8pt; color: #7A7368; padding: 1.4mm 0; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -1161,7 +1310,7 @@
   <div class="head-right">
     <button class="preview-btn" id="previewBtn" type="button" onclick="toggleStudentView()">👁️ 학생 시점 보기</button>
     <button class="preview-btn" id="parentPreviewBtn" type="button" onclick="toggleParentView()">👪 학부모님 화면 보기</button>
-    <button class="pin-btn" id="pinBtn" type="button" onclick="openPinModal()">🔑 PIN 변경</button>
+    <button class="pin-btn" id="pinBtn" type="button" onclick="openPinModal()" title="학부모님 PIN을 새 4자리 숫자로 바꿉니다">🔑 PIN 변경</button>
     <div class="user-pill ghost" id="pill">수강생 인증 필요</div>
     <button class="logout-btn" id="logoutBtn" type="button" onclick="resetRoom()">로그아웃</button>
   </div>
@@ -1342,6 +1491,11 @@
   </section>
 
   <section class="pane" id="pane-grade">
+    <div class="report-bar" id="reportBar">
+      <button class="report-print-btn" id="reportPrintBtn" type="button" onclick="printWeekReport()">🖨️ 리포트 인쇄 · PDF 저장</button>
+      <span class="rb-hint">이번 주 요약 · 성적 추이 · 과제/어휘 현황을 A4 1장으로 인쇄하거나 PDF로 저장합니다.</span>
+    </div>
+    <div id="pinNotice"></div>
     <div id="learningChecklist"></div>
     <div id="weekSummary"></div>
     <div id="weakReport"></div>
@@ -1436,24 +1590,34 @@
 <div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
   <div class="pin-box">
     <div class="pin-head">
-      <div class="pt" id="pinModalTitle">PIN 변경</div>
+      <div>
+        <div class="pin-kicker">학부모님 PIN 관리</div>
+        <div class="pt" id="pinModalTitle">PIN 변경</div>
+      </div>
       <button class="px" type="button" onclick="closePinModal()">닫기 ✕</button>
     </div>
+    <div class="pin-acct" id="pinAcct"></div>
+    <div class="pin-status" id="pinStatus" role="status" aria-live="polite"></div>
     <form id="pinForm" onsubmit="return submitChangePin(event)" novalidate>
+      <div class="pin-step"><span>1</span>현재 PIN으로 본인 확인</div>
       <label class="pf-label" for="cPinNow">현재 PIN</label>
-      <input class="pf-input" id="cPinNow" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="현재 PIN 4자리" required />
+      <input class="pf-input pin-digit" id="cPinNow" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="현재 PIN 4자리" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required />
+      <div class="pin-step"><span>2</span>새 PIN 입력</div>
       <label class="pf-label" for="cPinNew">새 PIN 4자리</label>
-      <input class="pf-input" id="cPinNew" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="새 PIN 4자리" required />
+      <input class="pf-input pin-digit" id="cPinNew" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="새 PIN 4자리" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required />
       <label class="pf-label" for="cPinNew2">새 PIN 확인</label>
-      <input class="pf-input" id="cPinNew2" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="새 PIN 한 번 더" required />
+      <input class="pf-input pin-digit" id="cPinNew2" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="새 PIN 한 번 더" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required />
       <div class="pf-err" id="cPinErr" role="alert" aria-live="polite"></div>
       <button class="pf-submit" id="cPinSubmit" type="submit">PIN 변경하기</button>
       <button class="pf-cancel" type="button" onclick="closePinModal()">취소</button>
+      <div class="pin-note">처음 PIN은 학원에 등록한 <b>학부모님 연락처 끝 4자리</b>입니다. 새 PIN은 숫자 4자리로 정할 수 있으며, 5회 잘못 입력하면 10분간 잠깁니다.</div>
     </form>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
+
+<div id="reportPrintHost" class="report-print-host" aria-hidden="true"></div>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -1873,19 +2037,102 @@
     });
   }
 
+  function pinInitialFlag_() { return !!(STATE.data && STATE.data.pinInitial); }
+  function pinChangedAtText_() {
+    var v = STATE.data && STATE.data.pinChangedAt;
+    return (v === null || v === undefined) ? '' : String(v).trim();
+  }
+
+  /* 상단 PIN 변경 버튼 상태 — 학부모님 화면에서만 보이고, 초기 PIN이면 점 표시 */
+  function updatePinBtn_() {
+    var b = $('pinBtn');
+    if (!b) return;
+    var parentView = !!STATE.isParentView;
+    b.classList.toggle('show', parentView);
+    b.classList.toggle('initial', parentView && pinInitialFlag_());
+    b.classList.toggle('preview-mode', parentView && !!STATE.studentView);
+    b.textContent = (parentView && STATE.studentView) ? '🔑 PIN 변경 · 미리보기' : '🔑 PIN 변경';
+    b.title = parentView ? '학부모님 PIN을 새 4자리 숫자로 바꿉니다' : '';
+  }
+
+  /* 학부모님 화면 상단: 아직 초기 PIN이면 바꾸도록 조용히 안내 */
+  function renderPinNotice_() {
+    var box = $('pinNotice');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!STATE.isParentView) return;
+    if (STATE.studentView || STATE.isAdmin) return;
+    if (!pinInitialFlag_()) return;
+    var wrap = el('div', 'pin-notice');
+    wrap.id = 'pinNoticeBox';
+    var tx = el('div', 'pn-txt');
+    tx.appendChild(el('b', '', '🔑 아직 초기 PIN(학부모님 연락처 뒷자리)을 사용 중입니다.'));
+    tx.appendChild(document.createTextNode('학부모님이 원하시면 지금 새 4자리 PIN으로 바꿀 수 있습니다.'));
+    wrap.appendChild(tx);
+    var btn = el('button', '', '새 PIN으로 바꾸기');
+    btn.type = 'button';
+    btn.id = 'pinNoticeBtn';
+    btn.addEventListener('click', openPinModal);
+    wrap.appendChild(btn);
+    box.appendChild(wrap);
+  }
+
   function openPinModal() {
     if (!STATE.isParentView) return;
-    if ($('cPinErr')) $('cPinErr').textContent = '';
+    var st = (STATE.data && STATE.data.student) || {};
+    var acct = $('pinAcct');
+    if (acct) {
+      acct.innerHTML = '';
+      acct.appendChild(el('b', '', (st.name || '학생') + ' 학부모님'));
+      if (st.cls) acct.appendChild(el('span', 'pin-acct-cls', st.cls));
+      acct.appendChild(el('span', '', '학부모님 전용 PIN'));
+    }
+    var stat = $('pinStatus');
+    if (stat) {
+      stat.className = 'pin-status';
+      stat.innerHTML = '';
+      if (STATE.studentView) {
+        stat.classList.add('preview');
+        stat.textContent = '관리자 미리보기 화면입니다. 여기서는 PIN을 바꿀 수 없습니다.';
+      } else if (pinInitialFlag_()) {
+        stat.classList.add('initial');
+        stat.appendChild(el('b', '', '초기 PIN 사용 중'));
+        stat.appendChild(document.createTextNode(' — 처음 PIN은 학원에 등록한 학부모님 연락처 끝 4자리입니다.'));
+      } else {
+        stat.classList.add('changed');
+        stat.appendChild(el('b', '', 'PIN 변경 완료'));
+        stat.appendChild(document.createTextNode(' — 새 PIN으로 로그인하고 있습니다.'));
+        var ch = pinChangedAtText_();
+        if (ch) stat.appendChild(el('span', 'pin-date', '최근 변경 ' + ch));
+      }
+    }
     ['cPinNow', 'cPinNew', 'cPinNew2'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+    if ($('cPinErr')) $('cPinErr').textContent = '';
+    var sub = $('cPinSubmit');
+    if (sub) {
+      sub.disabled = !!STATE.studentView;
+      sub.textContent = 'PIN 변경하기';
+      sub.style.display = STATE.studentView ? 'none' : '';
+    }
     $('pinModal').classList.add('open');
     document.body.style.overflow = 'hidden';
-    setTimeout(function () { try { $('cPinNow').focus(); } catch (e) {} }, 30);
+    if (!STATE.studentView) setTimeout(function () { try { $('cPinNow').focus(); } catch (e) {} }, 30);
   }
 
   function closePinModal() {
     var m = $('pinModal');
     if (m) m.classList.remove('open');
     document.body.style.overflow = '';
+  }
+
+  function pinErrText_(data) {
+    var code = (data && data.code) || '';
+    if (code === 'PIN_MISMATCH') return (data && data.message) || '현재 PIN이 일치하지 않습니다. 다시 확인해 주세요.';
+    if (code === 'PIN_LOCKED') return (data && data.message) || 'PIN을 여러 번 잘못 입력해 잠겼습니다. 잠시 후 다시 시도해 주세요.';
+    if (code === 'PIN_SAME') return '현재 PIN과 다른 새 PIN을 입력해 주세요.';
+    if (code === 'BAD_PIN') return '새 PIN은 숫자 4자리로 입력해 주세요.';
+    if (code === 'NO_TOKEN') return '서버가 PIN 변경 기능을 아직 지원하지 않습니다. 잠시 후 다시 시도하거나 학원에 문의해 주세요.';
+    return (data && data.message) || 'PIN을 바꾸지 못했습니다. 다시 시도해 주세요.';
   }
 
   function submitChangePin(ev) {
@@ -1904,7 +2151,8 @@
     var btn = $('cPinSubmit');
     if (btn) { btn.disabled = true; btn.textContent = '변경 중…'; }
     if (err) err.textContent = '';
-    callApi({ action: 'changePin', parentToken: STATE.parentToken || '', currentPin: now, newPin: n1 }, function (data) {
+
+    function done(data) {
       STATE.pinSaving = false;
       if (btn) { btn.disabled = false; btn.textContent = 'PIN 변경하기'; }
       if (!data || !data.ok) {
@@ -1917,11 +2165,28 @@
           if ($('pErr')) $('pErr').textContent = '로그인이 만료되었습니다. 다시 로그인해 주세요.';
           return;
         }
-        if (err) err.textContent = (data && data.message) || 'PIN을 바꾸지 못했습니다. 다시 시도해 주세요.';
+        if (err) err.textContent = pinErrText_(data);
         return;
       }
+      /* 성공 — 화면의 PIN 상태를 바로 갱신한다 */
+      if (STATE.data) {
+        STATE.data.pinInitial = false;
+        STATE.data.pinChangedAt = data.changedAt || data.pinChangedAt || '';
+      }
       closePinModal();
-      toast('PIN이 변경되었습니다.');
+      renderPinNotice_();
+      updatePinBtn_();
+      var when = data.changedAt || data.pinChangedAt || '';
+      toast('PIN이 변경되었습니다.' + (when ? ' (' + when + ')' : '') + ' 다음 로그인부터 새 PIN을 입력해 주세요.');
+    }
+
+    /* v10 백엔드의 changeParentPin을 먼저 호출하고, 구버전(v7.1)이 NO_TOKEN으로 답하면 기존 changePin으로 재시도 */
+    callApi({ action: 'changeParentPin', parentToken: STATE.parentToken || '', currentPin: now, newPin: n1 }, function (data) {
+      if (data && !data.ok && data.code === 'NO_TOKEN') {
+        callApi({ action: 'changePin', parentToken: STATE.parentToken || '', currentPin: now, newPin: n1 }, done);
+        return;
+      }
+      done(data);
     });
     return false;
   }
@@ -1947,7 +2212,7 @@
     STATE.qCatFilter = 'all';
     STATE.gradeFilter = 'all';
     document.documentElement.style.removeProperty('--notice-h');
-    document.body.classList.remove('student-preview', 'parent-mode');
+    document.body.classList.remove('student-preview', 'parent-mode', 'printing-report');
     $('previewBtn').classList.remove('show', 'on');
     if ($('parentPreviewBtn')) $('parentPreviewBtn').classList.remove('show', 'on');
     if ($('pinBtn')) $('pinBtn').classList.remove('show');
@@ -2111,7 +2376,7 @@
       $('parentPreviewBtn').classList.toggle('on', !!STATE.studentView && !!STATE.parentPreview);
       $('parentPreviewBtn').textContent = (STATE.studentView && STATE.parentPreview) ? '↩ 관리자로 복귀' : '👪 학부모님 화면 보기';
     }
-    if ($('pinBtn')) $('pinBtn').classList.toggle('show', isParentView);
+    updatePinBtn_();
     $('loading').style.display = 'none';
     $('loginBox').style.display = 'none';
     $('errorBox').style.display = 'none';
@@ -3768,21 +4033,35 @@
     });
   }
 
-  /* 리트머스 주차별 성적 추이 SVG 라인 차트 (내 점수 vs 반 평균) */
-  function buildTrendChart_(rows) {
+  /* 리트머스 주차별 성적 추이 SVG 라인 차트 (내 점수 vs 반 평균)
+     - opts.print=true: A4 인쇄용 넓은 캔버스(큰 글씨, 툴팁 없음)
+     - 화면용: 점·주차 칸에 마우스를 올리거나 눌러 상세 툴팁을 띄운다 (v10) */
+  function buildTrendChart_(rows, opts) {
+    opts = opts || {};
+    var isPrint = !!opts.print;
     var SVGNS = 'http://www.w3.org/2000/svg';
-    var W = 400, H = 248;
-    var padL = 30, padR = 14, padT = 28, padB = 34;
+    var W = isPrint ? 720 : 420, H = isPrint ? 244 : 256;
+    var padL = isPrint ? 42 : 34, padR = isPrint ? 18 : 16, padT = isPrint ? 30 : 30, padB = isPrint ? 36 : 40;
     var plotW = W - padL - padR, plotH = H - padT - padB;
     var baseY = padT + plotH;
     function yOf(v) { return padT + plotH * (1 - Math.max(0, Math.min(100, Number(v))) / 100); }
     var n = rows.length;
-    function xOf(i) { return n === 1 ? padL + plotW / 2 : padL + (plotW * i) / (n - 1); }
+    var xPad = isPrint ? 16 : 12;
+    function xOf(i) { return n === 1 ? padL + plotW / 2 : padL + xPad + ((plotW - xPad * 2) * i) / (n - 1); }
+    var fs = { axis: isPrint ? 13 : 11, avg: isPrint ? 14 : 11.5, mine: isPrint ? 17 : 13.5, x: isPrint ? 15 : 12 };
+    var col = { axis: '#8F8678', avg: '#5E5A54', mine: '#A3480A', x: '#4F4A44' };
 
     function sv(tag, attrs, text) {
       var node = document.createElementNS(SVGNS, tag);
       if (attrs) { for (var k in attrs) { if (attrs.hasOwnProperty(k)) node.setAttribute(k, attrs[k]); } }
       if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+    function halo(node) {
+      node.setAttribute('paint-order', 'stroke');
+      node.setAttribute('stroke', '#FFFFFF');
+      node.setAttribute('stroke-width', isPrint ? '3.5' : '3');
+      node.setAttribute('stroke-linejoin', 'round');
       return node;
     }
 
@@ -3805,10 +4084,13 @@
     [20, 40, 60, 80, 100].forEach(function (v) {
       var y = yOf(v);
       svg.appendChild(sv('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: '#EFE5D4', 'stroke-width': 1 }));
-      svg.appendChild(sv('text', { x: padL - 6, y: y + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: '#A69C8C' }, String(v)));
+      svg.appendChild(sv('text', { x: padL - 7, y: y + 4, 'text-anchor': 'end', 'font-size': fs.axis, 'font-weight': 600, fill: col.axis }, String(v)));
     });
-    svg.appendChild(sv('line', { x1: padL, y1: baseY, x2: W - padR, y2: baseY, stroke: '#E2D6C3', 'stroke-width': 1 }));
-    svg.appendChild(sv('text', { x: padL - 6, y: baseY + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: '#A69C8C' }, '0'));
+    svg.appendChild(sv('line', { x1: padL, y1: baseY, x2: W - padR, y2: baseY, stroke: '#D8CBB8', 'stroke-width': 1 }));
+    svg.appendChild(sv('text', { x: padL - 7, y: baseY + 4, 'text-anchor': 'end', 'font-size': fs.axis, 'font-weight': 600, fill: col.axis }, '0'));
+
+    var guide = sv('line', { x1: 0, y1: padT, x2: 0, y2: baseY, stroke: '#C5B49A', 'stroke-width': 1.4, 'stroke-dasharray': '4 4', 'class': 'tc-guide' });
+    if (!isPrint) svg.appendChild(guide);
 
     // 포인트 수집 (내 점수 · 반 평균)
     var myPts = [], avgPts = [];
@@ -3881,35 +4163,119 @@
 
     // 반 평균 포인트 + 수치 라벨
     avgPts.forEach(function (p) {
-      svg.appendChild(sv('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 3, fill: '#FFFFFF', stroke: '#9A9184', 'stroke-width': 1.8 }));
+      svg.appendChild(sv('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: isPrint ? 4.2 : 3.4, fill: '#FFFFFF', stroke: '#8F8678', 'stroke-width': 2 }));
       var mine = sameI_(myPts, p.i);
-      var ly = p.y + 15;
-      if (mine && mine.y > p.y && mine.y - p.y < 24) ly = p.y - 9;
-      if (ly > baseY - 4) ly = p.y - 9;
-      svg.appendChild(sv('text', { x: p.x.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600, fill: '#7A7368' }, String(p.v)));
+      var ly = p.y + (isPrint ? 19 : 16);
+      if (mine && mine.y > p.y && mine.y - p.y < 26) ly = p.y - 10;
+      if (ly > baseY - 4) ly = p.y - 10;
+      svg.appendChild(halo(sv('text', { x: p.x.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle', 'font-size': fs.avg, 'font-weight': 700, fill: col.avg }, String(p.v))));
     });
 
     // 내 점수 포인트 + 점수 라벨
     myPts.forEach(function (p) {
-      svg.appendChild(sv('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 4.6, fill: '#D97724', stroke: '#FFFFFF', 'stroke-width': 2 }));
+      svg.appendChild(sv('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: isPrint ? 6 : 4.8, fill: '#D97724', stroke: '#FFFFFF', 'stroke-width': 2.2 }));
       var av = sameI_(avgPts, p.i);
-      var ly = p.y - 11;
-      if (ly < 13) ly = p.y + 17;
-      if (av && av.y < p.y && p.y - av.y < 24) ly = p.y + 17;
-      if (ly > baseY - 2) ly = p.y - 11;
-      svg.appendChild(sv('text', { x: p.x.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: '#B45309' }, String(p.v)));
+      var ly = p.y - (isPrint ? 14 : 12);
+      if (ly < 14) ly = p.y + (isPrint ? 24 : 19);
+      if (av && av.y < p.y && p.y - av.y < 26) ly = p.y + (isPrint ? 24 : 19);
+      if (ly > baseY - 2) ly = p.y - (isPrint ? 14 : 12);
+      svg.appendChild(halo(sv('text', { x: p.x.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle', 'font-size': fs.mine, 'font-weight': 800, fill: col.mine }, String(p.v))));
     });
 
-    // 가로축 주차 라벨 (과거 → 최신)
+    // 가로축 주차 라벨 (과거 → 최신). 주차가 많으면 화면용은 '51주'로 짧게.
+    var shortX = !isPrint && n >= 6;
     rows.forEach(function (r, i) {
       var wv = gradeWeekNum_(r);
-      var label = isFinite(wv) ? (wv + '주차') : '';
+      var label = isFinite(wv) ? (shortX ? (wv + '주') : (wv + '주차')) : '';
       var x = xOf(i);
-      svg.appendChild(sv('line', { x1: x.toFixed(1), y1: baseY, x2: x.toFixed(1), y2: baseY + 4, stroke: '#D8CBB8', 'stroke-width': 1 }));
-      if (label) svg.appendChild(sv('text', { x: x.toFixed(1), y: H - 9, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#5E5A54' }, label));
+      svg.appendChild(sv('line', { x1: x.toFixed(1), y1: baseY, x2: x.toFixed(1), y2: baseY + 5, stroke: '#C9B9A2', 'stroke-width': 1.2 }));
+      if (label) svg.appendChild(sv('text', { x: x.toFixed(1), y: H - 10, 'text-anchor': 'middle', 'font-size': fs.x, 'font-weight': 800, fill: col.x }, label));
     });
 
     wrap.appendChild(svg);
+
+    if (!isPrint) {
+      var tip = el('div', 'tc-tip');
+      tip.setAttribute('role', 'status');
+      wrap.appendChild(tip);
+      var hideTimer = null;
+      var holdUntil = 0;
+
+      function hideTip() {
+        tip.classList.remove('show', 'below');
+        wrap.classList.remove('tc-active');
+      }
+      function showTip(i) {
+        var r = rows[i] || {};
+        var wv = gradeWeekNum_(r);
+        var sc = (r.scoreNum !== null && r.scoreNum !== undefined && isFinite(Number(r.scoreNum))) ? Number(r.scoreNum) : null;
+        var av = (r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) ? Number(r.avgNum) : null;
+        var ex = String(r.exam || '').trim();
+        var title = ex;
+        if (isFinite(wv)) {
+          var hasWk = ex && new RegExp('^' + wv + '\\s*주차').test(ex);
+          if (hasWk) title = ex;
+          else title = ex ? (wv + '주차 · ' + ex) : (wv + '주차');
+        }
+        tip.innerHTML = '';
+        tip.appendChild(el('b', '', title || '성적 기록'));
+        var row1 = el('div', 'tc-row'); row1.appendChild(el('span', '', '내 점수')); row1.appendChild(el('strong', '', sc === null ? '—' : (sc + '점'))); tip.appendChild(row1);
+        var row2 = el('div', 'tc-row'); row2.appendChild(el('span', '', '반 평균')); row2.appendChild(el('strong', '', av === null ? '—' : (av + '점'))); tip.appendChild(row2);
+        if (sc !== null && av !== null) {
+          var d = Math.round((sc - av) * 10) / 10;
+          tip.appendChild(el('div', 'tc-diff' + (d < 0 ? ' down' : ''), '반 평균 대비 ' + (d === 0 ? '±0' : ((d > 0 ? '+' : '−') + Math.abs(d))) + '점'));
+        } else if (sc === null && av === null) {
+          tip.appendChild(el('div', 'tc-empty', '이 주차에는 점수 기록이 없습니다.'));
+        }
+        var svgRect = svg.getBoundingClientRect();
+        var wrapRect = wrap.getBoundingClientRect();
+        var scale = svgRect.width / W;
+        var xPx = svgRect.left - wrapRect.left + xOf(i) * scale;
+        var yBase = sc !== null ? yOf(sc) : (av !== null ? yOf(av) : padT + plotH / 2);
+        var yPx = svgRect.top - wrapRect.top + yBase * scale;
+        tip.classList.remove('below');
+        tip.classList.add('show');
+        var tw = tip.offsetWidth || 170;
+        tip.style.left = Math.max(2, Math.min((wrap.clientWidth || svgRect.width) - tw - 2, xPx - tw / 2)) + 'px';
+        tip.style.top = yPx + 'px';
+        if (yPx < 105) tip.classList.add('below');
+        wrap.classList.add('tc-active');
+        guide.setAttribute('x1', xOf(i).toFixed(1));
+        guide.setAttribute('x2', xOf(i).toFixed(1));
+      }
+
+      var colW = n === 1 ? plotW : plotW / (n - 1);
+      rows.forEach(function (r, i) {
+        var x = xOf(i);
+        var rx = (n === 1) ? padL : Math.max(padL - 4, x - colW / 2);
+        var rw = (n === 1) ? plotW : Math.min(W - padR + 4, x + colW / 2) - rx;
+        var hit = sv('rect', { x: rx.toFixed(1), y: (padT - 6), width: Math.max(10, rw).toFixed(1), height: (plotH + 18), 'class': 'tc-hit', tabindex: '0', role: 'button' });
+        var wv = gradeWeekNum_(r);
+        hit.setAttribute('aria-label', ((isFinite(wv) ? wv + '주차 ' : '') + (r.exam || '') + ' 성적 상세').trim());
+        hit.addEventListener('mouseenter', function () {
+          if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+          holdUntil = 0;
+          showTip(i);
+        });
+        hit.addEventListener('mouseleave', function () {
+          if (holdUntil && Date.now() < holdUntil) return;
+          hideTip();
+        });
+        hit.addEventListener('click', function () {
+          showTip(i);
+          holdUntil = Date.now() + 3500;
+          if (hideTimer) clearTimeout(hideTimer);
+          hideTimer = setTimeout(function () { hideTimer = null; holdUntil = 0; hideTip(); }, 3500);
+        });
+        hit.addEventListener('focus', function () { showTip(i); });
+        hit.addEventListener('blur', hideTip);
+        hit.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showTip(i); }
+          if (ev.key === 'Escape') hideTip();
+        });
+        svg.appendChild(hit);
+      });
+    }
     return wrap;
   }
 
@@ -4728,6 +5094,10 @@
     var gg = $('gradeGrid');
     var isAdminView = isRealAdmin();
     if (gg) gg.classList.toggle('solo', isAdminView);
+    var rb = $('reportBar');
+    if (rb) rb.style.display = isAdminView ? 'none' : '';
+    updatePinBtn_();
+    renderPinNotice_();
     head.innerHTML = '';
     body.innerHTML = '';
     var st = (STATE.data && STATE.data.student) || {};
@@ -4800,6 +5170,7 @@
         var l1 = el('span', ''); l1.innerHTML = '<i class="lg-line"></i>내 점수';
         var l2 = el('span', ''); l2.innerHTML = '<i class="lg-line avg"></i>반 평균';
         legend.appendChild(l1); legend.appendChild(l2);
+        legend.appendChild(el('span', 'lg-hint', '점·주차를 눌러 상세 보기'));
         trend.appendChild(legend);
         head.appendChild(trend);
       }
@@ -4867,6 +5238,307 @@
       body.appendChild(el('div', 'empty', '해당 구분의 성적 기록이 없습니다.'));
     }
   }
+
+  /* ---------- 주간 학습 리포트 인쇄 · PDF 저장 (v10, A4 1장) ---------- */
+  function rpSigned_(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '';
+    if (Math.abs(n) < 0.05) return '±0';
+    return (n > 0 ? '+' : '−') + Math.abs(Math.round(n * 10) / 10);
+  }
+  function rpVal_(r) {
+    if (!r) return '—';
+    if (r.scoreNum !== null && r.scoreNum !== undefined && !isNaN(Number(r.scoreNum))) return String(Number(r.scoreNum));
+    if (r.score !== undefined && r.score !== null && r.score !== '') return String(r.score);
+    return '—';
+  }
+  function rpKindCls_(kind) {
+    var k = String(kind || '');
+    if (k.indexOf('리트머스') >= 0) return 'lit';
+    if (k.indexOf('과제') >= 0) return 'task';
+    if (k.indexOf('내신') >= 0) return 'naesin';
+    return '';
+  }
+
+  function isReportAvailable_() {
+    return !isRealAdmin() && !!(STATE.data && STATE.data.student);
+  }
+
+  function buildPrintReport_() {
+    var host = $('reportPrintHost');
+    if (!host) return;
+    host.innerHTML = '';
+    var data = STATE.data || {};
+    var st = data.student || {};
+    var isParent = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+    var rows = (data.grades || []).map(normalizeGradeRow_).filter(function (g) {
+      if (!g) return false;
+      var act = (g.active === undefined || g.active === null) ? 'TRUE' : String(g.active).toUpperCase();
+      return act !== 'FALSE' && sameStudentGrade_(g, st);
+    });
+    var lit = sortByWeekAsc_(rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; }));
+    var tasks = sortByWeekAsc_(rows.filter(function (r) { return String(r.kind || '').indexOf('과제') >= 0; }));
+    var naesin = sortByWeekAsc_(rows.filter(function (r) { return String(r.kind || '').indexOf('내신') >= 0; }));
+    var last = lit.length ? lit[lit.length - 1] : null;
+    var task = tasks.length ? tasks[tasks.length - 1] : null;
+    var prevLit = null;
+    for (var i = lit.length - 2; i >= 0; i--) {
+      if (lit[i].scoreNum !== null && lit[i].scoreNum !== undefined && !isNaN(Number(lit[i].scoreNum))) { prevLit = lit[i]; break; }
+    }
+    var diffAvg = (last && last.avgNum !== null && last.avgNum !== undefined && last.scoreNum !== null && last.scoreNum !== undefined) ? Number(last.scoreNum) - Number(last.avgNum) : null;
+    var diffPrev = (last && prevLit && last.scoreNum !== null && last.scoreNum !== undefined) ? (Number(last.scoreNum) - Number(prevLit.scoreNum)) : null;
+    var chartRows = lit.filter(function (r) { return r.scoreNum !== null || r.avgNum !== null; });
+    var latestWeek = 0;
+    if (last) { var lw = gradeWeekNum_(last); if (isFinite(lw)) latestWeek = Math.max(latestWeek, lw); }
+    if (task) { var tw = gradeWeekNum_(task); if (isFinite(tw)) latestWeek = Math.max(latestWeek, tw); }
+
+    var myOx = latestOxGroup();
+    var vocabList = data.vocab || [];
+    var vocabWk = vocabWeeks(vocabList);
+    var vWeek = vocabWk.length ? vocabWk[vocabWk.length - 1] : null;
+    var vItems = vWeek === null ? [] : vocabList.filter(function (v) { return Number(v.week) === Number(vWeek); });
+    var vEmail = st.email || '';
+    var vKnown = 0;
+    vItems.forEach(function (v) { if (isKnown(vEmail, v.week, v.no)) vKnown++; });
+    var chk = checklistData_();
+
+    var allCmt = [last && last.comment, task && task.comment].filter(function (x) { return !!x; }).join(' ');
+    var attend = { text: '출석 정보 없음', tone: '' };
+    if (/결석/.test(allCmt)) attend = { text: '결석', tone: 'warn' };
+    else if (/수강\s*출석/.test(allCmt)) attend = { text: '수강 출석', tone: 'good' };
+    else if (/출석/.test(allCmt)) attend = { text: '출석', tone: 'good' };
+    var taskCmt = String((task && task.comment) || '');
+    var litCmt = String((last && last.comment) || '');
+    var medal = task ? String(task.grade || '').trim() : '';
+    if (medal === '—' || medal === '-' || medal === '없음') medal = '';
+    var taskSignal = { text: '과제 기록 없음', tone: '' };
+    if (task && !/미제출/.test(taskCmt)) taskSignal = { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
+    else if (/미제출/.test(taskCmt) || (!task && /미제출/.test(litCmt))) taskSignal = { text: '과제 미제출 주의', tone: 'warn' };
+    else if (/과제\s*완료/.test(litCmt)) taskSignal = { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
+
+    var commentRow = null;
+    if (last && task) commentRow = (gradeWeekNum_(task) >= gradeWeekNum_(last)) ? task : last;
+    else commentRow = task || last;
+    var comment = String((commentRow && commentRow.comment) || '').trim();
+    if (!comment) {
+      var otherRow = (commentRow === task) ? last : task;
+      comment = String((otherRow && otherRow.comment) || '').trim();
+    }
+
+    var wrap = el('div', 'rp-wrap');
+    var head = el('div', 'rp-head');
+    var hl = el('div', '');
+    hl.appendChild(el('div', 'rp-kicker', '신동호국어연구소 · e클래스'));
+    hl.appendChild(el('h1', '', '주간 학습 리포트'));
+    head.appendChild(hl);
+    var hm = el('div', 'rp-meta');
+    var nm = el('div', '');
+    nm.appendChild(el('b', '', (st.name || '수강생') + (isParent ? ' 학부모님' : ' 학생')));
+    hm.appendChild(nm);
+    hm.appendChild(el('div', '', [st.cls || '', seoulTodayKey_() + ' 기준', latestWeek ? (latestWeek + '주차') : ''].filter(Boolean).join(' · ')));
+    hm.appendChild(el('span', 'rp-tag', isParent ? '학부모님용 리포트' : '학생용 리포트'));
+    head.appendChild(hm);
+    wrap.appendChild(head);
+
+    // 1) 이번 주 요약
+    var secSum = el('section', '');
+    secSum.appendChild(el('h2', '', '이번 주 학습 요약' + (latestWeek ? ' · ' + latestWeek + '주차' : '')));
+    var badges = el('div', 'rp-badges');
+    badges.appendChild(el('span', 'rp-badge ' + attend.tone, '출결 · ' + attend.text));
+    badges.appendChild(el('span', 'rp-badge ' + taskSignal.tone, taskSignal.text));
+    if (chk) badges.appendChild(el('span', 'rp-badge' + (chk.allDone ? ' good' : ''), '이번 주 체크리스트 ' + chk.done + ' / ' + chk.applicable));
+    secSum.appendChild(badges);
+
+    function kpi(k, v, unit, s) {
+      var c = el('div', 'rp-kpi');
+      c.appendChild(el('div', 'k', k));
+      var vv = el('div', 'v', v);
+      if (unit) vv.appendChild(el('small', '', unit));
+      c.appendChild(vv);
+      c.appendChild(el('div', 's', s || ''));
+      return c;
+    }
+    var kpis = el('div', 'rp-kpis');
+    var sVal = rpVal_(last);
+    var sub1 = '기록 없음';
+    if (last) {
+      if (diffAvg !== null) sub1 = '반 평균 대비 ' + rpSigned_(diffAvg) + '점';
+      else sub1 = last.exam || '기록 없음';
+      if (diffPrev !== null) sub1 += ' · 직전 대비 ' + rpSigned_(diffPrev) + '점';
+    }
+    kpis.appendChild(kpi('최근 리트머스', sVal, (sVal !== '—' && /^[0-9.]+$/.test(sVal)) ? '점' : '', sub1));
+    var avTxt = (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') ? String(last.avg) : '—';
+    kpis.appendChild(kpi('반 평균', avTxt, avTxt !== '—' ? '점' : '', last ? (last.exam || '') : '기록 없음'));
+    var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
+    var sub3 = task ? ((task.exam || '최근 과제') + (medal ? ' · ' + medal : '')) : '과제 기록 없음';
+    kpis.appendChild(kpi('최근 과제 정답률', tVal, (tVal !== '—' && /^[0-9.]+$/.test(tVal)) ? '점' : '', sub3));
+    if (!isParent) {
+      var vkTxt = vItems.length ? (vKnown + ' / ' + vItems.length) : '—';
+      var oxTxt = myOx ? (myOx.done ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || 0)) : '미응시') : '—';
+      kpis.appendChild(kpi('어휘 · OX', vkTxt, vItems.length ? '외움' : '', (vWeek !== null ? '어휘 ' + vWeek + '주차' : '어휘 기록 없음') + ' · OX ' + oxTxt));
+    } else {
+      var nlast = naesin.length ? naesin[naesin.length - 1] : null;
+      var nVal = nlast ? String(nlast.score === undefined || nlast.score === null || nlast.score === '' ? '—' : nlast.score) : '—';
+      var nSub = nlast ? ((nlast.exam || '내신 기록') + (nlast.grade ? ' · ' + studentGradeText(nlast.grade) : '')) : '내신 기록 없음';
+      kpis.appendChild(kpi('최근 내신', nVal, (nVal !== '—' && /^[0-9.]+$/.test(nVal)) ? '점' : '', nSub));
+    }
+    secSum.appendChild(kpis);
+    if (comment) {
+      var cb = el('div', 'rp-comment');
+      cb.appendChild(el('b', '', '선생님 한줄 코멘트'));
+      cb.appendChild(document.createTextNode(comment));
+      secSum.appendChild(cb);
+    }
+    wrap.appendChild(secSum);
+
+    // 2) 성적 추이 차트
+    var secChart = el('section', '');
+    secChart.appendChild(el('h2', '', '리트머스 복테 성적 추이'));
+    if (chartRows.length) {
+      var cw = el('div', 'rp-chart-wrap');
+      cw.appendChild(buildTrendChart_(chartRows, { print: true }));
+      var lg = el('div', 'rp-legend');
+      var li1 = el('span', ''); li1.innerHTML = '<i class="lg-line"></i>내 점수';
+      var li2 = el('span', ''); li2.innerHTML = '<i class="lg-line avg"></i>반 평균';
+      lg.appendChild(li1); lg.appendChild(li2);
+      cw.appendChild(lg);
+      secChart.appendChild(cw);
+    } else {
+      secChart.appendChild(el('div', 'rp-empty', '리트머스 복테 기록이 아직 없습니다.'));
+    }
+    wrap.appendChild(secChart);
+
+    // 3) 과제 · 어휘 현황
+    var secDetail = el('section', '');
+    secDetail.appendChild(el('h2', '', '과제 · 어휘 현황'));
+    var two = el('div', 'rp-two');
+    function row(k, v, soft) {
+      var r = el('div', 'rp-row');
+      r.appendChild(el('span', 'rk', k));
+      r.appendChild(el('span', 'rv' + (soft ? ' soft' : ''), v));
+      return r;
+    }
+    var bTask = el('div', 'rp-box');
+    bTask.appendChild(el('div', 'rp-sub', '과제 현황'));
+    if (task) {
+      bTask.appendChild(row('최근 과제', task.exam || '—'));
+      bTask.appendChild(row('정답률', (task.score === undefined || task.score === null || task.score === '' ? '—' : String(task.score)) + (medal ? ' · ' + medal : '')));
+      var tc = String(task.comment || '').trim();
+      if (tc) bTask.appendChild(row('코멘트', tc, true));
+    } else {
+      bTask.appendChild(el('div', 'rp-empty', '등록된 과제 기록이 없습니다.'));
+    }
+    var taskHist = tasks.slice(-3).reverse();
+    if (taskHist.length) {
+      bTask.appendChild(el('div', 'rp-sub', '과제 이력'));
+      taskHist.forEach(function (t) {
+        bTask.appendChild(row((gradeWeekNum_(t) ? gradeWeekNum_(t) + '주차' : '과제'), rpVal_(t) + (t.grade ? ' · ' + t.grade : ''), true));
+      });
+    }
+    two.appendChild(bTask);
+
+    var bVoc = el('div', 'rp-box');
+    bVoc.appendChild(el('div', 'rp-sub', '어휘 · 복습 OX'));
+    if (!isParent) {
+      bVoc.appendChild(row('어휘', vItems.length ? (vWeek + '주차 · ' + vKnown + ' / ' + vItems.length + ' 외움') : '등록된 어휘 없음'));
+      bVoc.appendChild(row('복습 OX', myOx ? (myOx.week + '주차 · ' + (myOx.done ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || 0) + ' 정답') : '아직 미응시')) : '등록된 퀴즈 없음'));
+      if (vItems.length) bVoc.appendChild(row('기준', '어휘 외움 표시는 이 기기에 저장된 기록 기준입니다.', true));
+      if (chk) {
+        bVoc.appendChild(el('div', 'rp-sub', '이번 주 학습 체크리스트 (' + chk.done + ' / ' + chk.applicable + ')'));
+        chk.items.forEach(function (it) {
+          bVoc.appendChild(row((it.na ? '– ' : (it.done ? '✓ ' : '□ ')) + it.label, it.detail, !it.done));
+        });
+      }
+    } else {
+      bVoc.appendChild(row('어휘 · OX 학습 기록', '학생 화면에서 확인할 수 있습니다.', true));
+      bVoc.appendChild(row('주간 체크리스트', '학생 화면 전용 항목입니다.', true));
+      if (naesin.length) {
+        bVoc.appendChild(el('div', 'rp-sub', '내신 성적 (성적DB)'));
+        naesin.slice(-2).reverse().forEach(function (n) {
+          bVoc.appendChild(row('내신', (n.exam || '내신') + ' · ' + rpVal_(n) + (n.grade ? ' (' + studentGradeText(n.grade) + ')' : ''), true));
+        });
+      }
+    }
+    two.appendChild(bVoc);
+    secDetail.appendChild(two);
+    wrap.appendChild(secDetail);
+
+    // 4) 최근 성적 기록 테이블 (최근 리트머스·과제 4건 + 최신 내신 1건 — 설문·성적DB 내신 포함)
+    var recBase = rows.filter(function (r) { return !isOverallRow(r.kind) && String(r.kind || '').indexOf('내신') < 0; }).slice().sort(function (a, b) {
+      var wa = gradeWeekNum_(a), wb = gradeWeekNum_(b);
+      if (isFinite(wa) && isFinite(wb) && wa !== wb) return wb - wa;
+      if (isFinite(wa) !== isFinite(wb)) return isFinite(wa) ? -1 : 1;
+      return 0;
+    }).slice(0, 4);
+    var recs = recBase.concat(naesin.length ? [naesin[naesin.length - 1]] : []);
+    if (recs.length) {
+      var secTbl = el('section', '');
+      secTbl.appendChild(el('h2', '', '최근 성적 기록'));
+      var tbl = document.createElement('table');
+      tbl.className = 'rp-table';
+      var thead = document.createElement('thead');
+      var trh = document.createElement('tr');
+      ['구분', '주차 · 시험', '점수', '백분위', '반 평균', '코멘트'].forEach(function (t) { trh.appendChild(el('th', '', t)); });
+      thead.appendChild(trh);
+      tbl.appendChild(thead);
+      var tbody = document.createElement('tbody');
+      recs.forEach(function (r) {
+        var tr = document.createElement('tr');
+        var td0 = document.createElement('td');
+        td0.appendChild(el('span', 'rp-kind ' + rpKindCls_(r.kind), r.kind || '—'));
+        tr.appendChild(td0);
+        tr.appendChild(el('td', '', r.exam || '—'));
+        tr.appendChild(el('td', 'num', (r.score === undefined || r.score === null || r.score === '') ? '—' : String(r.score)));
+        var pct = r.grade ? studentGradeText(r.grade) : '';
+        tr.appendChild(el('td', 'num', pct || '—'));
+        tr.appendChild(el('td', 'num', (r.avg === undefined || r.avg === null || r.avg === '') ? '—' : String(r.avg)));
+        tr.appendChild(el('td', '', r.comment ? String(r.comment).trim() : ''));
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      secTbl.appendChild(tbl);
+      wrap.appendChild(secTbl);
+    }
+
+    var foot = el('div', 'rp-foot');
+    foot.appendChild(el('span', '', '신동호국어연구소 · e클래스 주간 학습 리포트'));
+    foot.appendChild(el('span', '', seoulTodayKey_() + ' 기준 · https://sdhokor.github.io/eclass/'));
+    wrap.appendChild(foot);
+    host.appendChild(wrap);
+  }
+
+  var _reportPrevTitle = '';
+  function startPrintReport_() {
+    if (!isReportAvailable_()) return false;
+    buildPrintReport_();
+    document.body.classList.add('printing-report');
+    var host = $('reportPrintHost');
+    if (host) host.setAttribute('aria-hidden', 'false');
+    try {
+      var nm = (STATE.data && STATE.data.student && STATE.data.student.name) || '학생';
+      if (!_reportPrevTitle) _reportPrevTitle = document.title;
+      document.title = 'eclass_주간학습리포트_' + String(nm).replace(/\s+/g, '') + '_' + seoulTodayKey_();
+    } catch (e) {}
+    return true;
+  }
+  function endPrintReport_() {
+    document.body.classList.remove('printing-report');
+    var host = $('reportPrintHost');
+    if (host) host.setAttribute('aria-hidden', 'true');
+    if (_reportPrevTitle) { document.title = _reportPrevTitle; _reportPrevTitle = ''; }
+  }
+  function printWeekReport() {
+    if (!isReportAvailable_()) { toast('관리자 전체 화면은 인쇄용 리포트를 지원하지 않습니다.'); return; }
+    if (!startPrintReport_()) return;
+    setTimeout(function () { try { window.print(); } catch (e) {} }, 30);
+  }
+  window.addEventListener('beforeprint', function () {
+    if (document.body.classList.contains('printing-report')) return;
+    if (!isReportAvailable_()) return;
+    var pane = $('pane-grade');
+    if (pane && pane.classList.contains('on')) startPrintReport_();
+  });
+  window.addEventListener('afterprint', endPrintReport_);
 
   /* ---------- 관리자 반별 현황 요약 · 학부모님 PIN 초기화 (v8) ---------- */
   var ADMIN_CLASS_ORDER = ['대일외고 43기', '대일외고 42기', '학공 예비고1'];

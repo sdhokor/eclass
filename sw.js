@@ -2,7 +2,7 @@
  * - 앱 쉘(index.html·manifest·아이콘 등 같은 출처 정적 파일): Network-First (항상 최신 우선, 오프라인 시 캐시 fallback)
  * - script.google.com API, Google 로그인, 유튜브 등 다른 출처 요청과 .mp3 오디오 스트리밍은 가로채지 않고 그대로 통과
  */
-var CACHE_NAME = 'eclass-shell-v9';
+var CACHE_NAME = 'eclass-shell-v10';
 var SHELL_PATHS = [
   './',
   './index.html',
