@@ -1298,6 +1298,109 @@
     .report-print-host .rp-foot { border-top: .6pt solid #E7DFD2; padding-top: 1.2mm; margin-top: .6mm; display: flex; justify-content: space-between; gap: 5mm; font-size: 6.8pt; color: #8A8277; }
     .report-print-host .rp-empty { font-size: 7.8pt; color: #7A7368; padding: 1.4mm 0; }
   }
+
+  /* ===================== e클래스 v11: OMR 실전(뜻 써 보기) · 문항 영역 라벨 · 새 주차 NEW · 관리자 반별 구분 (2026-12-21) ===================== */
+  .vbar-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ghost-btn.omr-btn.on { background: var(--terra); border-color: var(--terra); color: #fff; }
+
+  /* 반별 보기 (관리자) */
+  .vclsbar { align-items: center; gap: 6px; margin-bottom: 10px; }
+  .vclsbar .vcls-lbl { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: #8A5620; margin-right: 2px; white-space: nowrap; }
+  .vclsbar .vcls-chip { flex: 0 0 auto; }
+
+  /* 문항 영역 라벨 */
+  .vocab-area-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
+  .vocab-area-legend:empty { display: none; }
+  .vocab-area-legend .val-lbl { font-size: 11px; font-weight: 800; color: var(--sub); margin-right: 2px; }
+  .vocab-area-legend .val-item { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; border: 1px solid transparent; }
+  .vocab-area-legend .val-item b { font-weight: 800; }
+  .vocab-area-legend .val-item span { font-weight: 600; opacity: .8; font-size: 10.5px; }
+
+  .flash-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin-bottom: 6px; }
+  .flash-tags .flash-no { margin-bottom: 0; }
+  .flash-area { font-size: 10.5px; font-weight: 800; border-radius: 6px; padding: 2px 7px; display: inline-block; white-space: nowrap; border: 1px solid transparent; }
+  .flash-cls { font-size: 10.5px; font-weight: 800; border-radius: 6px; padding: 2px 7px; display: inline-block; white-space: nowrap; background: #F4EEE4; color: #5E5A54; border: 1px solid #E7DFD2; }
+
+  .area-classic { background: #FFF5E1; color: #A66E00; border-color: #F0D9A8; }
+  .area-hanja { background: #EAF1FB; color: #2E5C9A; border-color: #C9DBF2; }
+  .area-seong { background: #F0EDFB; color: #5A48A8; border-color: #D8D0F2; }
+  .area-reading { background: #EAF6F0; color: #1F7A57; border-color: #BFE3D2; }
+
+  .vocab-area-head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 2px -2px; padding: 0 2px 6px; border-bottom: 1px dashed var(--line); }
+  .vocab-area-head b { font-size: 12.5px; font-weight: 800; }
+  .vocab-area-head span { font-size: 11px; color: var(--sub); font-weight: 600; }
+  .vocab-area-head.area-classic b { color: #A66E00; }
+  .vocab-area-head.area-hanja b { color: #2E5C9A; }
+  .vocab-area-head.area-seong b { color: #5A48A8; }
+  .vocab-area-head.area-reading b { color: #1F7A57; }
+
+  /* 새 주차 NEW 배지 */
+  .chip .new-badge { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 999px; background: var(--terra); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .3px; vertical-align: 1px; }
+  .chip.active .new-badge { background: #fff; color: var(--ink); }
+
+  /* OMR 실전 */
+  #omrSummary:empty { display: none; }
+  #omrSummary { margin-bottom: 12px; }
+  .omr-result { background: #FFF8EC; border-color: #EBD9BC; }
+  .omr-result.perfect { background: #F3FBF7; border-color: #BFE3D2; }
+  .omr-result-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .omr-result-k { font-size: 12px; font-weight: 800; color: #8A5620; }
+  .omr-result .omr-score { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: var(--ink); }
+  .omr-result-sub { margin-top: 4px; font-size: 12.5px; color: var(--sub); }
+  .omr-retry-box { background: #FFF3EE; border-color: #F3D2C6; }
+
+  .flash.omr { cursor: default; }
+  .flash.omr .flash-word { font-size: 20px; }
+  .omr-question { margin: 8px 0 10px; }
+  .omr-ask { font-size: 12px; font-weight: 700; color: var(--sub); margin-bottom: 5px; }
+  .omr-sentence { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; font-size: 14px; font-weight: 600; line-height: 1.6; }
+  .omr-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 10px; }
+  .omr-choice { display: flex; align-items: flex-start; gap: 8px; text-align: left; width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.55; color: var(--ink); cursor: pointer; font-family: inherit; }
+  .omr-choice:hover:not(:disabled) { border-color: var(--sand); }
+  .omr-choice .omr-choice-no { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: var(--soft); display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--sub); }
+  .omr-choice.sel { border-color: var(--ink); background: #FFFDF8; box-shadow: 0 0 0 1px var(--ink) inset; }
+  .omr-choice.sel .omr-choice-no { background: var(--ink); color: #fff; }
+  .omr-choice.correct { border-color: #7CC4A0; background: #F1FBF5; box-shadow: none; }
+  .omr-choice.correct .omr-choice-no { background: var(--green); color: #fff; }
+  .omr-choice.wrong { border-color: #E8A88F; background: #FFF3EE; box-shadow: none; }
+  .omr-choice.wrong .omr-choice-no { background: var(--terra); color: #fff; }
+  .omr-choice:disabled { cursor: default; opacity: 1; }
+
+  .omr-write { display: flex; gap: 6px; align-items: stretch; margin: 8px 0 6px; }
+  .omr-input { flex: 1 1 auto; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14.5px; font-weight: 600; background: #fff; color: var(--ink); outline: none; font-family: inherit; }
+  .omr-input:focus { border-color: var(--sand); box-shadow: 0 0 0 2px rgba(212,181,138,0.25); }
+  .omr-input:disabled { background: var(--soft); color: var(--ink); opacity: .85; }
+  .omr-check { flex: 0 0 auto; border: 0; border-radius: 10px; padding: 10px 13px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: inherit; }
+  .omr-check:active { transform: scale(0.97); }
+  .omr-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .omr-tip { font-size: 11px; color: var(--sub); }
+
+  .omr-verdict { display: flex; flex-direction: column; gap: 2px; border-radius: 10px; padding: 9px 11px; margin-top: 8px; font-size: 12px; line-height: 1.55; }
+  .omr-verdict b { font-size: 13.5px; font-weight: 800; }
+  .omr-verdict.ok { background: #EAF6F0; border: 1px solid #BFE3D2; color: #1F7A57; }
+  .omr-verdict.no { background: #FFF3EE; border: 1px solid #F3D2C6; color: #A3401C; }
+  .omr-verdict span { color: var(--sub); font-size: 11.5px; }
+  .omr-answer { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 9px; }
+  .omr-answer-lbl { font-size: 10.5px; font-weight: 800; color: #8A5620; letter-spacing: .2px; margin-bottom: 3px; }
+  .omr-answer-mean { font-size: 14.5px; font-weight: 800; line-height: 1.55; }
+  .omr-answer-hanja { font-size: 12.5px; color: var(--sub); margin-top: 3px; font-weight: 600; }
+  .omr-answer-ex { font-size: 12.5px; color: var(--sub); line-height: 1.7; margin-top: 5px; }
+  .omr-override { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+  .omr-ov-lbl { font-size: 10.5px; color: var(--sub); font-weight: 700; margin-right: 1px; }
+  .omr-ov { border: 1px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .omr-ov.y { border-color: #BFE3D2; color: var(--green); }
+  .omr-ov.y.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .omr-ov.n { border-color: #F3C9B8; color: var(--terra); }
+  .omr-ov.n.on { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .omr-redo { padding: 5px 10px; font-size: 11.5px; border-radius: 999px; }
+
+  @media (max-width: 640px) {
+    .vbar-btns { width: 100%; }
+    .vbar-btns .ghost-btn { flex: 1 1 auto; min-height: 42px; padding: 8px 10px; font-size: 12px; }
+    .omr-write { flex-wrap: wrap; }
+    .omr-input { flex: 1 1 100%; font-size: 16px; }
+    .omr-check { width: 100%; min-height: 44px; font-size: 13.5px; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -1516,15 +1619,19 @@
       <div class="vtp-keys" id="vocabKeys"><span><kbd>Space</kbd> 뜻 보기</span><span><kbd>1</kbd> 알아요</span><span><kbd>2</kbd> 몰라요</span></div>
     </div>
     <div class="wkbar" id="weekBar"></div>
+    <div class="wkbar vclsbar" id="vocabClassBar" style="display:none;"></div>
+    <div class="vocab-area-legend" id="vocabAreaLegend"></div>
     <div class="study-bar" id="vocabStudyBar">
       <span class="progress" id="vocabProgress">0 / 0 외움</span>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <div class="vbar-btns">
         <button class="ghost-btn" id="testBtn" onclick="toggleTest()">자가 테스트</button>
+        <button class="ghost-btn omr-btn" id="omrBtn" onclick="toggleOmr()">OMR 실전(뜻 써 보기)</button>
         <button class="ghost-btn" id="revealAllBtn" onclick="toggleRevealAll()">전체 뜻 보기</button>
       </div>
     </div>
     <div class="pbar sm" aria-hidden="true"><i id="vocabBarFill"></i></div>
     <div id="retryBox"></div>
+    <div id="omrSummary"></div>
     <div id="vocabList"></div>
     <div class="empty" id="vocabEmpty" style="display:none;">이 주차에는 등록된 어휘가 아직 없습니다.</div>
     <p class="hint" id="vocabHint">카드를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다. (PC: Space 뜻 보기 · 1 알아요 · 2 몰라요)</p>
@@ -1647,6 +1754,17 @@
     vocabWeekItems: [],
     vocabListRef: null,
     testDone: {},
+    omr: false,
+    omrAns: {},
+    omrRetry: null,
+    omrChoice: {},
+    omrFocusNo: null,
+    omrCelebrated: false,
+    omrToastKey: '',
+    roomKey: '',
+    adminVocabCls: '',
+    weekUserPicked: false,
+    vocabLatestSeen: null,
     oxWrongReview: false,
     oxReviewAns: {},
     submitting: false,
@@ -2363,6 +2481,30 @@
     var st = data.student || {};
     var isAdmin = !!(data.admin || st.admin);
     STATE.isAdmin = isAdmin;
+    /* v11: 다른 학생/관리자 화면으로 넘어오면 주차 선택을 새로 연다 → 최신 주차가 자동 선택된다 (같은 화면 갱신에서는 유지) */
+    var roomKey = (isAdmin ? 'admin' : 'stu') + '|' + String(st.email || st.name || '') + '|' + String(st.cls || '').trim();
+    if (STATE.roomKey !== roomKey) {
+      STATE.roomKey = roomKey;
+      STATE.week = null;
+      STATE.omr = false;
+      STATE.omrAns = {};
+      STATE.omrRetry = null;
+      STATE.omrChoice = {};
+      STATE.omrFocusNo = null;
+      STATE.omrCelebrated = false;
+      STATE.omrToastKey = '';
+      STATE.adminVocabCls = '';
+      STATE.weekUserPicked = false;
+      STATE.vocabLatestSeen = null;
+      STATE.test = false;
+      STATE.testJudge = {};
+      STATE.testDone = {};
+      STATE.testCelebrated = false;
+      STATE.retryOnly = null;
+      STATE.revealAll = false;
+      STATE.vocabCur = null;
+      STATE.vocabOpenNos = {};
+    }
     var isParentView = !isAdmin && (data.mode === 'parent' || !!(STATE.parentPreview && STATE.studentView));
     STATE.isParentView = isParentView;
     document.body.classList.remove('is-opening');
@@ -6787,36 +6929,62 @@
       drawVocabWrongReview_(wrongVocab);
       return;
     }
+    /* v11: 관리자 전체 열람에서는 반 필터를 먼저 적용해 같은 주차의 여러 반이 섞이지 않게 한다 */
+    var list0 = isRealAdmin() ? vocabAdminScope_(list) : list;
     var vtp0 = $('vocabTopProg'); if (vtp0) vtp0.classList.remove('hide');
     var vk0 = $('vocabKeys'); if (vk0) vk0.classList.remove('hide');
     var sb = $('vocabStudyBar'); if (sb) sb.style.display = '';
-    var weeks = vocabWeeks(list);
+    renderVocabClassBar_(list);
+    var weeks = vocabWeeks(list0);
     var bar = $('weekBar');
     bar.style.display = '';
     bar.innerHTML = '';
     if (!weeks.length) {
+      STATE.omr = false; STATE.test = false;
+      $('testBtn').classList.remove('on'); $('testBtn').textContent = '자가 테스트';
+      if ($('omrBtn')) { $('omrBtn').classList.remove('on'); $('omrBtn').textContent = 'OMR 실전(뜻 써 보기)'; }
+      if ($('revealAllBtn')) $('revealAllBtn').style.display = '';
       $('vocabList').innerHTML = '';
       $('vocabEmpty').style.display = 'block';
       $('vocabProgress').textContent = '0 / 0 외움';
       setBar('vocabBarFill', 0);
       STATE.vocabCur = null; STATE.vocabWeekItems = []; STATE.vocabViewNos = []; STATE.vocabListRef = list;
+      $('retryBox').innerHTML = '';
+      if ($('omrSummary')) $('omrSummary').innerHTML = '';
+      if ($('vocabAreaLegend')) $('vocabAreaLegend').innerHTML = '';
       vocabSetTopBar_(0, '0 / 0개');
       return;
     }
     $('vocabEmpty').style.display = 'none';
-    if (STATE.week === null || weeks.indexOf(STATE.week) < 0) STATE.week = weeks[weeks.length - 1];
+    /* v11: 최신 주차 자동 선택 — 주차 선택이 없거나, 새 주차가 열렸거나, 이 반에 없는 주차면 최신 주차로 연다 */
+    var latestWeek = weeks[weeks.length - 1];
+    if (STATE.vocabLatestSeen === null || STATE.vocabLatestSeen === undefined) STATE.vocabLatestSeen = latestWeek;
+    else if (latestWeek > STATE.vocabLatestSeen) { STATE.vocabLatestSeen = latestWeek; STATE.weekUserPicked = false; }
+    if (STATE.week === null || weeks.indexOf(STATE.week) < 0 || (!STATE.weekUserPicked && STATE.week !== latestWeek)) STATE.week = latestWeek;
     weeks.forEach(function (w) {
-      var c = el('button', 'chip' + (w === STATE.week ? ' active' : ''), w + '주차');
+      var isNew = (w === latestWeek) && vocabIsNewWeek_(w, list0);
+      var c = el('button', 'chip' + (w === STATE.week ? ' active' : '') + (isNew ? ' is-new' : ''), w + '주차');
       c.type = 'button';
+      c.setAttribute('data-week', String(w));
+      if (isNew) {
+        c.appendChild(el('span', 'new-badge', 'NEW'));
+        c.setAttribute('aria-label', w + '주차 · 새 주차');
+      }
       c.addEventListener('click', function () {
         STATE.week = w;
+        STATE.weekUserPicked = true;
         STATE.revealAll = false;
         STATE.testJudge = {};
         STATE.testDone = {};
         STATE.testCelebrated = false;
         STATE.retryOnly = null;
+        STATE.omrRetry = null;
+        STATE.omrChoice = {};
+        STATE.omrFocusNo = null;
+        STATE.omrCelebrated = false;
         STATE.vocabCur = null;
         STATE.vocabOpenNos = {};
+        if (STATE.omr) loadOmrRecord_();
         $('revealAllBtn').textContent = '전체 뜻 보기';
         renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
       });
@@ -6824,15 +6992,31 @@
     });
     $('testBtn').classList.toggle('on', STATE.test);
     $('testBtn').textContent = STATE.test ? '자가 테스트 중' : '자가 테스트';
-    $('vocabHint').textContent = STATE.test
-      ? '표제어만 보고 «알아요 / 몰라요»로 넘깁니다. 몰라요로 표시한 단어는 마지막에 다시 냅니다. 카드를 누르거나 Space로 뜻을 펼쳐 볼 수 있습니다. (PC: 1 알아요 · 2 몰라요)'
-      : '카드를 누르거나 Space를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다. (PC: 1 알아요 · 2 몰라요)';
-    drawCards(list);
+    if ($('omrBtn')) {
+      $('omrBtn').classList.toggle('on', STATE.omr);
+      $('omrBtn').textContent = STATE.omr ? 'OMR 실전 중 · 끄기' : 'OMR 실전(뜻 써 보기)';
+    }
+    if ($('revealAllBtn')) $('revealAllBtn').style.display = STATE.omr ? 'none' : '';
+    if (vk0) vk0.classList.toggle('hide', !!STATE.omr);
+    if (STATE.omr) {
+      $('vocabHint').textContent = 'OMR 실전(뜻 써 보기) — 표제어만 보고 뜻을 직접 쓴 뒤 «정답 확인»을 누릅니다. 자동 채점 결과(맞았어요 / 아쉽지만 틀렸어요)는 직접 고칠 수 있고, 틀린 문항은 오답 노트에 남습니다. (PC: Enter 정답 확인)';
+    } else if (STATE.test) {
+      $('vocabHint').textContent = '표제어만 보고 «알아요 / 몰라요»로 넘깁니다. 몰라요로 표시한 단어는 마지막에 다시 냅니다. 카드를 누르거나 Space로 뜻을 펼쳐 볼 수 있습니다. (PC: 1 알아요 · 2 몰라요)';
+    } else {
+      $('vocabHint').textContent = '카드를 누르거나 Space를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다. (PC: 1 알아요 · 2 몰라요)';
+    }
+    var wItems = list0.filter(function (v) { return Number(v.week) === Number(STATE.week); });
+    renderVocabAreaLegend_(wItems);
+    if (STATE.omr) drawOmrCards_(list0);
+    else drawCards(list0);
   }
 
   /* 오답만 5분 복습 — 저장된 오답 단어만 모아 다시 냅니다. «알아요»를 누르면 오답 노트에서 졸업(제거). */
   function drawVocabWrongReview_(wrong) {
     var bar = $('weekBar'); if (bar) { bar.innerHTML = ''; bar.style.display = 'none'; }
+    var cbar0 = $('vocabClassBar'); if (cbar0) { cbar0.innerHTML = ''; cbar0.style.display = 'none'; }
+    var leg0 = $('vocabAreaLegend'); if (leg0) leg0.innerHTML = '';
+    var sum0 = $('omrSummary'); if (sum0) sum0.innerHTML = '';
     var sb = $('vocabStudyBar'); if (sb) sb.style.display = 'none';
     $('vocabEmpty').style.display = 'none';
     $('vocabHint').textContent = '오답만 5분 복습 · «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 남습니다.';
@@ -6869,7 +7053,12 @@
       var card = el('div', 'flash' + (miss ? ' miss open' : ''));
       var top = el('div', 'flash-top');
       var left = el('div', '');
-      left.appendChild(el('div', 'flash-no', (STATE.isAdmin && w.cls ? w.cls + ' · ' : '') + (w.week ? w.week + '주차 · ' : '') + w.no + '번'));
+      var wTags = el('div', 'flash-tags');
+      wTags.appendChild(el('span', 'flash-no', (w.week ? w.week + '주차 · ' : '') + w.no + '번'));
+      var wArea = vocabAreaInfo_(w);
+      wTags.appendChild(el('span', 'flash-area area-' + wArea.key, wArea.full));
+      if (STATE.isAdmin && w.cls) wTags.appendChild(el('span', 'flash-cls', w.cls));
+      left.appendChild(wTags);
       left.appendChild(el('div', 'flash-word', w.word || ''));
       if (w.hanja) left.appendChild(el('div', 'flash-hanja', w.hanja));
       top.appendChild(left);
@@ -6976,6 +7165,7 @@
     STATE.testJudge[v.no] = mark;
     STATE.testDone = STATE.testDone || {};
     STATE.testDone[v.no] = mark;
+    markVocabWeekStudied_(v.week);
     var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
     setKnown(email, v.week, v.no, mark === 'o');
     if (mark === 'o') removeWrongVocab_(v); else addWrongVocab_(v);
@@ -6990,7 +7180,7 @@
     }
     STATE.vocabCur = (nextNo !== null) ? nextNo : v.no;
     STATE.vocabScrollNext = (nextNo !== null);
-    drawCards(list);
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
     checkTestDone(vocabViewItems_());
     updateChecklist_();
   }
@@ -7001,6 +7191,7 @@
     var list = STATE.vocabListRef || ((STATE.data && STATE.data.vocab) || []);
     var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
     setKnown(email, v.week, v.no, !!knowOn);
+    markVocabWeekStudied_(v.week);
     if (knowOn) removeWrongVocab_(v); else addWrongVocab_(v);
     refreshWrongBanners_();
     if (knowOn) {
@@ -7012,7 +7203,7 @@
       STATE.vocabOpenNos = STATE.vocabOpenNos || {};
       STATE.vocabOpenNos[v.no] = true;
     }
-    drawCards(list);
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
     updateChecklist_();
   }
 
@@ -7027,6 +7218,7 @@
     if ($('modal') && $('modal').classList.contains('open')) return;
     if ($('pinModal') && $('pinModal').classList.contains('open')) return;
     if (STATE.vocabWrongReview) return;
+    if (STATE.omr) return;
     var key = e.key;
     if (key === ' ' || key === 'Spacebar' || e.code === 'Space') {
       var v = vocabCurItem_();
@@ -7050,6 +7242,7 @@
 
   function toggleTest() {
     STATE.test = !STATE.test;
+    if (STATE.test) { STATE.omr = false; STATE.omrRetry = null; STATE.omrChoice = {}; STATE.omrFocusNo = null; }
     STATE.testJudge = {};
     STATE.testDone = {};
     STATE.testCelebrated = false;
@@ -7105,15 +7298,21 @@
     STATE.vocabCur = curNo;
     STATE.vocabOpenNos = STATE.vocabOpenNos || {};
 
+    var areaCounts = {};
+    view.forEach(function (v) { var ak = vocabAreaInfo_(v).key; areaCounts[ak] = (areaCounts[ak] || 0) + 1; });
+    var lastAreaKey = '';
+
     view.forEach(function (v) {
       var known = isKnown(email, v.week, v.no);
       var judged = STATE.testJudge[v.no];
       var cardOpen = (STATE.revealAll && !STATE.test) || !!STATE.vocabOpenNos[v.no];
+      var aInfo = vocabAreaInfo_(v);
+      if (aInfo.key !== lastAreaKey) { box.appendChild(vocabAreaHead_(aInfo, areaCounts[aInfo.key])); lastAreaKey = aInfo.key; }
       var card = el('div', 'flash' + (known ? ' known' : '') + (judged === 'x' ? ' miss' : '') + (cardOpen ? ' open' : '') + (v.no === STATE.vocabCur ? ' cur' : ''));
       card.setAttribute('data-no', String(v.no));
       var top = el('div', 'flash-top');
       var left = el('div', '');
-      left.appendChild(el('div', 'flash-no', (STATE.isAdmin && v.cls ? v.cls + ' · ' : '') + v.no + '번'));
+      left.appendChild(vocabTagsEl_(v));
       left.appendChild(el('div', 'flash-word', v.word || ''));
       if (v.hanja && !STATE.test) left.appendChild(el('div', 'flash-hanja', v.hanja));
       top.appendChild(left);
@@ -7210,9 +7409,643 @@
   }
 
   function toggleRevealAll() {
+    if (STATE.omr) return;
     STATE.revealAll = !STATE.revealAll;
     $('revealAllBtn').textContent = STATE.revealAll ? '전체 뜻 가리기' : '전체 뜻 보기';
-    drawCards(STATE.data ? (STATE.data.vocab || []) : []);
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  /* ===================== e클래스 v11: OMR 실전 연습 · 문항 영역 라벨 · 새 주차 NEW · 관리자 반별 구분 ===================== */
+  var VOCAB_OMR_KEY = 'sdl_vocab_omr_v1_';
+  var VOCAB_STUDIED_KEY = 'sdl_vocab_studied_v1_';
+
+  function vocabOmrRecordKey_(week) { return VOCAB_OMR_KEY + audioWho() + '_' + week; }
+  function vocabStudiedKey_(week) { return VOCAB_STUDIED_KEY + audioWho() + '_' + week; }
+  function markVocabWeekStudied_(week) {
+    if (week === null || week === undefined || week === '') return;
+    try { localStorage.setItem(vocabStudiedKey_(week), '1'); } catch (e) {}
+  }
+  function isVocabWeekStudied_(week) {
+    if (week === null || week === undefined || week === '') return false;
+    try { if (localStorage.getItem(vocabStudiedKey_(week)) === '1') return true; } catch (e) {}
+    return false;
+  }
+
+  /* 문항 영역(OMR 지면 구성) 판별
+     대일외고: 1~10 고전어휘 / 11~20 한자
+     학공 예비고1: 1~8 고전어휘 / 9~14 한자성어 / 15~20 독서어휘 */
+  function vocabAreaInfo_(v) {
+    var cls = normCls(v && v.cls);
+    var no = Number(v && v.no) || 0;
+    var mean = String((v && v.mean) || '');
+    var ex = String((v && v.ex) || '');
+    var isChoice = /의\s*뜻\s*:/.test(ex) && /[12]\s*번/.test(ex) && /^\s*1\./.test(mean) && mean.indexOf('2.') > 0;
+    var hak = /학공/.test(cls) || isChoice;
+    if (hak) {
+      if (isChoice || no >= 15) return { key: 'reading', label: '독서어휘', full: '15~20 독서어휘' };
+      if (no >= 9) return { key: 'seong', label: '한자성어', full: '9~14 한자성어' };
+      return { key: 'classic', label: '고전어휘', full: '1~8 고전어휘' };
+    }
+    if (no >= 11) return { key: 'hanja', label: '한자', full: '11~20 한자' };
+    return { key: 'classic', label: '고전어휘', full: '1~10 고전어휘' };
+  }
+
+  function vocabTagsEl_(v) {
+    var area = vocabAreaInfo_(v);
+    var tags = el('div', 'flash-tags');
+    tags.appendChild(el('span', 'flash-no', (v && v.no !== undefined ? v.no + '번' : '')));
+    tags.appendChild(el('span', 'flash-area area-' + area.key, area.full));
+    if (STATE.isAdmin && v && v.cls) tags.appendChild(el('span', 'flash-cls', v.cls));
+    return tags;
+  }
+
+  function vocabAreaHead_(area, cnt) {
+    var h = el('div', 'vocab-area-head area-' + area.key);
+    h.appendChild(el('b', '', area.full));
+    h.appendChild(el('span', '', (cnt ? cnt + '문항' : '') + ' · OMR 순서'));
+    return h;
+  }
+
+  function renderVocabAreaLegend_(items) {
+    var box = $('vocabAreaLegend');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!items || !items.length) return;
+    var seen = {}, order = [];
+    items.forEach(function (v) {
+      var a = vocabAreaInfo_(v);
+      if (!seen[a.key]) { seen[a.key] = { area: a, count: 0 }; order.push(seen[a.key]); }
+      seen[a.key].count++;
+    });
+    box.appendChild(el('span', 'val-lbl', '문항 영역'));
+    order.forEach(function (o) {
+      var chip = el('span', 'val-item area-' + o.area.key);
+      chip.appendChild(el('b', '', o.area.full));
+      chip.appendChild(el('span', '', o.count + '문항'));
+      box.appendChild(chip);
+    });
+  }
+
+  /* ---------- 관리자 전체 열람: 반별 필터 ---------- */
+  function vocabAdminClasses_(list) {
+    var out = [];
+    (list || []).forEach(function (v) {
+      var c = normCls(v && v.cls) || '공통';
+      if (out.indexOf(c) < 0) out.push(c);
+    });
+    out.sort(function (a, b) {
+      var ha = /학공/.test(a) ? 1 : 0, hb = /학공/.test(b) ? 1 : 0;
+      if (ha !== hb) return ha - hb;
+      var na = Number((a.match(/(\d+)\s*기/) || [])[1] || 0);
+      var nb = Number((b.match(/(\d+)\s*기/) || [])[1] || 0);
+      if (na !== nb) return nb - na;
+      return String(a).localeCompare(String(b), 'ko');
+    });
+    return out;
+  }
+
+  function vocabAdminScope_(list) {
+    var classes = vocabAdminClasses_(list);
+    if (!classes.length) { STATE.adminVocabCls = ''; return []; }
+    if (!STATE.adminVocabCls || classes.indexOf(STATE.adminVocabCls) < 0) STATE.adminVocabCls = classes[0];
+    return (list || []).filter(function (v) { return (normCls(v && v.cls) || '공통') === STATE.adminVocabCls; });
+  }
+
+  function renderVocabClassBar_(all) {
+    var bar = $('vocabClassBar');
+    if (!bar) return;
+    bar.innerHTML = '';
+    if (!isRealAdmin()) { bar.style.display = 'none'; return; }
+    var classes = vocabAdminClasses_(all);
+    if (classes.length < 2) { bar.style.display = 'none'; return; }
+    bar.style.display = 'flex';
+    bar.appendChild(el('span', 'vcls-lbl', '반별 보기'));
+    var counts = {};
+    (all || []).forEach(function (v) { var c = normCls(v && v.cls) || '공통'; counts[c] = (counts[c] || 0) + 1; });
+    classes.forEach(function (c) {
+      var chip = el('button', 'chip small vcls-chip' + (c === STATE.adminVocabCls ? ' active' : ''), c + ' · ' + (counts[c] || 0) + '문항');
+      chip.type = 'button';
+      chip.setAttribute('data-cls', c);
+      chip.addEventListener('click', function () {
+        STATE.adminVocabCls = c;
+        STATE.week = null;
+        STATE.weekUserPicked = false;
+        STATE.vocabCur = null;
+        STATE.vocabOpenNos = {};
+        STATE.testJudge = {};
+        STATE.testDone = {};
+        STATE.retryOnly = null;
+        STATE.omrAns = {};
+        STATE.omrRetry = null;
+        STATE.omrChoice = {};
+        STATE.omrCelebrated = false;
+        if (STATE.omr) loadOmrRecord_();
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      });
+      bar.appendChild(chip);
+    });
+  }
+
+  /* ---------- 새 주차 NEW 배지 ---------- */
+  function vocabWeekHasProgress_(week, items) {
+    if (isVocabTestDone_(week) || isVocabWeekStudied_(week)) return true;
+    try { if (localStorage.getItem(vocabOmrRecordKey_(week))) return true; } catch (e) {}
+    var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
+    for (var i = 0; i < (items || []).length; i++) {
+      if (isKnown(email, items[i].week, items[i].no)) return true;
+    }
+    return false;
+  }
+
+  function vocabIsNewWeek_(week, list) {
+    if (isRealAdmin()) return false;
+    var wItems = (list || []).filter(function (v) { return Number(v.week) === Number(week); });
+    if (!wItems.length) return false;
+    return !vocabWeekHasProgress_(week, wItems);
+  }
+
+  /* ---------- OMR 실전: 모드 전환 · 기록 저장 ---------- */
+  function toggleOmr() {
+    STATE.omr = !STATE.omr;
+    if (STATE.omr) { STATE.test = false; STATE.revealAll = false; $('revealAllBtn').textContent = '전체 뜻 보기'; }
+    STATE.testJudge = {};
+    STATE.testDone = {};
+    STATE.testCelebrated = false;
+    STATE.retryOnly = null;
+    STATE.omrRetry = null;
+    STATE.omrChoice = {};
+    STATE.omrFocusNo = null;
+    STATE.omrCelebrated = false;
+    STATE.vocabCur = null;
+    STATE.vocabOpenNos = {};
+    loadOmrRecord_();
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  function loadOmrRecord_() {
+    STATE.omrAns = {};
+    STATE.omrChoice = {};
+    if (STATE.week === null || STATE.week === undefined) return;
+    try {
+      var o = JSON.parse(localStorage.getItem(vocabOmrRecordKey_(STATE.week)) || 'null');
+      if (o && o.ans && typeof o.ans === 'object') {
+        Object.keys(o.ans).forEach(function (k) {
+          var a = o.ans[k];
+          if (a && (a.verdict === 'o' || a.verdict === 'x')) STATE.omrAns[k] = a;
+        });
+      }
+    } catch (e) {}
+  }
+
+  function saveOmrRecord_() {
+    if (STATE.week === null || STATE.week === undefined) return;
+    var ans = STATE.omrAns || {};
+    var keys = Object.keys(ans);
+    try {
+      if (!keys.length) localStorage.removeItem(vocabOmrRecordKey_(STATE.week));
+      else localStorage.setItem(vocabOmrRecordKey_(STATE.week), JSON.stringify({ at: Date.now(), ans: ans }));
+    } catch (e) {}
+    if (keys.length) markVocabWeekStudied_(STATE.week);
+  }
+
+  /* ---------- OMR 실전: 자동/반자동 채점 ---------- */
+  function vocabOmrKind_(v) {
+    var mean = String((v && v.mean) || '');
+    var ex = String((v && v.ex) || '');
+    if (/^\s*1\.\s*\S/.test(mean) && mean.indexOf('2.') > 0 && /의\s*뜻\s*:/.test(ex) && /[12]\s*번/.test(ex)) return 'choice';
+    return 'write';
+  }
+
+  function vocabOmrChoiceInfo_(v) {
+    var mean = String((v && v.mean) || '');
+    var ex = String((v && v.ex) || '');
+    var m = mean.match(/^\s*1\.\s*([\s\S]+?)\s*\/\s*2\.\s*([\s\S]+?)\s*$/);
+    var choices = m ? [m[1].trim(), m[2].trim()] : [];
+    var sm = ex.match(/^\s*‘([^’]+)’/);
+    var sentence = sm ? sm[1] : String(ex.split('—')[0] || '').trim();
+    var am = ex.match(/—\s*‘([^’]+)’\s*의\s*뜻\s*:?\s*([12])\s*번/);
+    if (!am) am = ex.match(/‘([^’]+)’\s*의\s*뜻\s*:?\s*([12])\s*번/);
+    return { choices: choices, sentence: sentence, wordForm: am ? am[1] : '', ansNo: am ? Number(am[2]) : 0 };
+  }
+
+  function omrClean_(s) {
+    return String(s === undefined || s === null ? '' : s).toLowerCase()
+      .replace(/[\(\[（【][^\)\]）】]*[\)\]）】]/g, ' ')
+      .replace(/[·•.,;:!?~'"“”‘’()\[\]{}<>\/\\|\-–—…*①-⑳「」『』《》〈〉]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function omrFlat_(s) { return omrClean_(s).replace(/\s+/g, ''); }
+  function omrTokens_(s) { var c = omrClean_(s); return c ? c.split(' ').filter(Boolean) : []; }
+
+  /* 한자(대일 11~20) 정답 키: '해 년', '따 지 (땅 지)', '낯 면 / 쪽 면' → 토큰 묶음 목록 */
+  function vocabOmrHanjaKeys_(mean) {
+    var opts = [];
+    String(mean || '').split('/').forEach(function (part) {
+      part = String(part || '').trim();
+      if (!part) return;
+      var re = /\(([^)]*)\)/g, m, alts = [];
+      while ((m = re.exec(part))) {
+        var inner = String(m[1] || '').trim();
+        if (/^[가-힣]\s+[가-힣]$/.test(inner)) alts.push(inner.split(/\s+/));
+      }
+      var main = part.replace(/\([^)]*\)/g, ' ').trim();
+      var toks = omrTokens_(main);
+      if (toks.length) opts.push(toks);
+      alts.forEach(function (t) { opts.push(t); });
+    });
+    return opts;
+  }
+
+  /* 고전어휘·한자성어 정답 후보: '뜻 · 보조설명' → 핵심 뜻, ' / '·','·'① ②' 로 나눈 동의어 */
+  function vocabOmrWriteAlts_(mean) {
+    var out = [];
+    String(mean || '').split(/\s*\/\s*/).forEach(function (seg) {
+      seg = String(seg || '').trim();
+      if (!seg) return;
+      var parts = [];
+      if (/[①②③④]/.test(seg)) {
+        seg.split(/\s*(?=[①②③④])/).forEach(function (x) { if (String(x).trim()) parts.push(String(x).trim()); });
+      } else {
+        var segs = seg.split(/\s*·\s*/);
+        parts.push(segs[0]);
+        if (segs.length > 1) parts.push(seg);
+      }
+      parts.forEach(function (p) {
+        String(p).split(/\s*,\s*/).forEach(function (x) {
+          x = String(x).replace(/^[①②③④~]\s*/, '').trim();
+          if (x) out.push(x);
+        });
+      });
+    });
+    return out;
+  }
+
+  function omrAltMatches_(alt, uFlat, uToks) {
+    var aFlat = omrFlat_(alt);
+    if (!aFlat || !uFlat) return false;
+    if (aFlat === uFlat) return true;
+    if (aFlat.length >= 2 && uFlat.length >= 2 && (uFlat.indexOf(aFlat) >= 0 || aFlat.indexOf(uFlat) >= 0)) return true;
+    var aClean = omrClean_(alt);
+    if (!aClean) return false;
+    if (uToks && uToks.length) {
+      var matched = 0, used = 0;
+      uToks.forEach(function (t) {
+        if (t.length < 2) return;
+        used++;
+        if (aClean.indexOf(t) >= 0 || aFlat.indexOf(t) >= 0) { matched++; return; }
+        if (t.length >= 3) {
+          var stem = t.replace(/(으로|로|을|를|이|가|은|는|의|에|와|과|도|만|다|음|함|기)$/g, '');
+          if (stem.length >= 2 && (aFlat.indexOf(stem) >= 0 || aClean.indexOf(stem) >= 0)) matched++;
+        }
+      });
+      if (used && matched / used >= 0.5) return true;
+    }
+    return false;
+  }
+
+  /* 주관식 뜻 쓰기 자동 채점 — 반자동: 학생이 «맞았어요 / 아쉽지만 틀렸어요»로 고칠 수 있다. */
+  function vocabOmrGradeWrite_(v, input) {
+    var uFlat = omrFlat_(input);
+    if (!uFlat) return false;
+    var area = vocabAreaInfo_(v);
+    if (area.key === 'hanja') {
+      var opts = vocabOmrHanjaKeys_(v.mean);
+      for (var i = 0; i < opts.length; i++) {
+        var toks = opts[i];
+        if (!toks.length) continue;
+        var all = true;
+        for (var j = 0; j < toks.length; j++) {
+          var tk = omrFlat_(toks[j]);
+          if (!tk) continue;
+          if (uFlat.indexOf(tk) < 0) { all = false; break; }
+        }
+        if (all) return true;
+      }
+      return false;
+    }
+    var alts = vocabOmrWriteAlts_(v.mean);
+    var uToks = omrTokens_(input);
+    for (var k = 0; k < alts.length; k++) {
+      if (omrAltMatches_(alts[k], uFlat, uToks)) return true;
+    }
+    return false;
+  }
+
+  function vocabOmrApplyVerdict_(v, verdict) {
+    var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
+    setKnown(email, v.week, v.no, verdict === 'o');
+    if (verdict === 'o') removeWrongVocab_(v); else addWrongVocab_(v);
+    refreshWrongBanners_();
+    markVocabWeekStudied_(v.week);
+  }
+
+  function vocabOmrCheckWrite_(v, raw) {
+    var input = String(raw === undefined || raw === null ? '' : raw).trim();
+    if (!input) { toast('뜻을 먼저 써 주세요.'); return; }
+    var ok = vocabOmrGradeWrite_(v, input);
+    STATE.omrAns[v.no] = { kind: 'write', input: input, auto: ok ? 'o' : 'x', verdict: ok ? 'o' : 'x', at: Date.now() };
+    vocabOmrApplyVerdict_(v, ok ? 'o' : 'x');
+    saveOmrRecord_();
+    STATE.omrFocusNo = v.no;
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  function vocabOmrCheckChoice_(v) {
+    var info = vocabOmrChoiceInfo_(v);
+    var pick = (STATE.omrChoice || {})[v.no];
+    if (pick !== 1 && pick !== 2) { toast('1번 또는 2번 중 고른 뒤 정답 확인을 눌러 주세요.'); return; }
+    var ok = Number(pick) === Number(info.ansNo);
+    STATE.omrAns[v.no] = { kind: 'choice', input: String(pick) + '번', choice: Number(pick), auto: ok ? 'o' : 'x', verdict: ok ? 'o' : 'x', at: Date.now() };
+    vocabOmrApplyVerdict_(v, ok ? 'o' : 'x');
+    saveOmrRecord_();
+    STATE.omrFocusNo = v.no;
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  function vocabOmrSetVerdict_(v, verdict) {
+    var a = STATE.omrAns[v.no] || {};
+    if (!a.kind) a.kind = vocabOmrKind_(v);
+    if (a.verdict === verdict) return;
+    a.verdict = verdict;
+    a.override = true;
+    STATE.omrAns[v.no] = a;
+    vocabOmrApplyVerdict_(v, verdict);
+    saveOmrRecord_();
+    STATE.omrFocusNo = v.no;
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  function vocabOmrRedo_(v) {
+    delete STATE.omrAns[v.no];
+    if (STATE.omrChoice) delete STATE.omrChoice[v.no];
+    saveOmrRecord_();
+    STATE.omrFocusNo = v.no;
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  function vocabOmrRetryWrong_(nos) {
+    STATE.omrRetry = (nos || []).slice();
+    (nos || []).forEach(function (no) { delete STATE.omrAns[no]; if (STATE.omrChoice) delete STATE.omrChoice[no]; });
+    STATE.omrCelebrated = false;
+    STATE.omrFocusNo = null;
+    saveOmrRecord_();
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+    toast('틀린 문항 ' + (nos || []).length + '개만 다시 풉니다.');
+  }
+
+  function vocabOmrResetRound_() {
+    STATE.omrAns = {};
+    STATE.omrRetry = null;
+    STATE.omrChoice = {};
+    STATE.omrCelebrated = false;
+    STATE.omrFocusNo = null;
+    saveOmrRecord_();
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  /* ---------- OMR 실전: 카드 그리기 ---------- */
+  function omrVerdictEl_(v, a) {
+    var ok = a.verdict === 'o';
+    var box = el('div', 'omr-verdict ' + (ok ? 'ok' : 'no'));
+    box.appendChild(el('b', '', ok ? '⭕ 맞았어요' : '❌ 아쉽지만 틀렸어요'));
+    var note;
+    if (a.override) {
+      note = '직접 고친 채점 결과입니다. 입력한 답: ' + (a.input || '') + ' · 아래 버튼으로 다시 고칠 수 있어요.';
+    } else if (a.kind === 'choice') {
+      var info = vocabOmrChoiceInfo_(v);
+      note = ok ? '고른 번호가 정답입니다.' : ('정답은 ' + (info.ansNo || '-') + '번입니다.');
+    } else if (ok) {
+      note = '자동 채점 결과입니다. 정답이면 그대로, 다르면 아래 «아쉽지만 틀렸어요»를 눌러 고쳐 주세요.';
+    } else {
+      note = '입력한 답: ' + (a.input || '') + ' · 내 뜻이 맞다고 생각되면 아래 «맞았어요»를 눌러 고쳐 주세요.';
+    }
+    box.appendChild(el('span', '', note));
+    return box;
+  }
+
+  function omrAnswerRevealEl_(v) {
+    var box = el('div', 'omr-answer');
+    box.appendChild(el('div', 'omr-answer-lbl', '정답'));
+    if (v.mean) box.appendChild(el('div', 'omr-answer-mean', String(v.mean)));
+    if (v.hanja) box.appendChild(el('div', 'omr-answer-hanja', '한자 어원 · ' + v.hanja));
+    if (v.ex) box.appendChild(el('div', 'omr-answer-ex', v.ex));
+    return box;
+  }
+
+  function omrOverrideEl_(v, a) {
+    var wrap = el('div', 'omr-override');
+    wrap.appendChild(el('span', 'omr-ov-lbl', '채점 고치기'));
+    var y = el('button', 'omr-ov y' + (a.verdict === 'o' ? ' on' : ''), '맞았어요');
+    var n = el('button', 'omr-ov n' + (a.verdict === 'x' ? ' on' : ''), '아쉽지만 틀렸어요');
+    y.type = 'button';
+    n.type = 'button';
+    y.addEventListener('click', function (ev) { ev.stopPropagation(); vocabOmrSetVerdict_(v, 'o'); });
+    n.addEventListener('click', function (ev) { ev.stopPropagation(); vocabOmrSetVerdict_(v, 'x'); });
+    wrap.appendChild(y);
+    wrap.appendChild(n);
+    var redo = el('button', 'ghost-btn omr-redo', '다시 쓰기');
+    redo.type = 'button';
+    redo.addEventListener('click', function (ev) { ev.stopPropagation(); vocabOmrRedo_(v); });
+    wrap.appendChild(redo);
+    return wrap;
+  }
+
+  function buildOmrCard_(v, email) {
+    var a = STATE.omrAns[v.no] || null;
+    var graded = !!(a && a.verdict);
+    var area = vocabAreaInfo_(v);
+    var kind = vocabOmrKind_(v);
+    var card = el('div', 'flash omr' + (graded ? (a.verdict === 'o' ? ' known' : ' miss') + ' graded' : ''));
+    card.setAttribute('data-no', String(v.no));
+    var top = el('div', 'flash-top');
+    var left = el('div', '');
+    left.appendChild(vocabTagsEl_(v));
+    left.appendChild(el('div', 'flash-word', v.word || ''));
+    top.appendChild(left);
+    card.appendChild(top);
+
+    if (kind === 'choice') {
+      var info = vocabOmrChoiceInfo_(v);
+      var q = el('div', 'omr-question');
+      if (info.wordForm) q.appendChild(el('div', 'omr-ask', '‘' + info.wordForm + '’의 뜻으로 알맞은 번호를 고르세요.'));
+      if (info.sentence) q.appendChild(el('div', 'omr-sentence', '‘' + info.sentence + '’'));
+      card.appendChild(q);
+      var choices = el('div', 'omr-choices');
+      var picked = graded ? Number(a.choice) : Number((STATE.omrChoice || {})[v.no] || 0);
+      info.choices.forEach(function (txt, idx) {
+        var n = idx + 1;
+        var cls = 'omr-choice' + (picked === n ? ' sel' : '');
+        if (graded) {
+          if (n === info.ansNo) cls += ' correct';
+          else if (picked === n) cls += ' wrong';
+        }
+        var b = el('button', cls);
+        b.type = 'button';
+        b.setAttribute('data-choice', String(n));
+        b.appendChild(el('span', 'omr-choice-no', String(n)));
+        b.appendChild(el('span', 'omr-choice-txt', txt));
+        if (graded) b.disabled = true;
+        b.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          if (graded) return;
+          STATE.omrChoice = STATE.omrChoice || {};
+          STATE.omrChoice[v.no] = n;
+          var allBtns = card.querySelectorAll('.omr-choice');
+          for (var i = 0; i < allBtns.length; i++) allBtns[i].classList.toggle('sel', allBtns[i].getAttribute('data-choice') === String(n));
+        });
+        choices.appendChild(b);
+      });
+      card.appendChild(choices);
+      if (!graded) {
+        var crow = el('div', 'omr-actions');
+        var cb = el('button', 'omr-check', '정답 확인');
+        cb.type = 'button';
+        cb.addEventListener('click', function (ev) { ev.stopPropagation(); vocabOmrCheckChoice_(v); });
+        crow.appendChild(cb);
+        crow.appendChild(el('span', 'omr-tip', '번호를 고른 뒤 정답 확인'));
+        card.appendChild(crow);
+      } else {
+        card.appendChild(omrVerdictEl_(v, a));
+        card.appendChild(omrAnswerRevealEl_(v));
+        card.appendChild(omrOverrideEl_(v, a));
+      }
+      return card;
+    }
+
+    /* 주관식 뜻 쓰기 */
+    var inputRow = el('div', 'omr-write');
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'omr-input';
+    inp.id = 'omrInput' + v.no;
+    inp.setAttribute('autocomplete', 'off');
+    inp.setAttribute('autocapitalize', 'off');
+    inp.setAttribute('spellcheck', 'false');
+    inp.placeholder = area.key === 'hanja' ? '훈과 음을 쓰세요 (예: 해 년)' : (area.key === 'seong' ? '성어의 뜻을 쓰세요' : '뜻을 쓰세요');
+    if (graded) { inp.value = (a.input || ''); inp.disabled = true; }
+    inp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); if (!graded) vocabOmrCheckWrite_(v, inp.value); }
+    });
+    inp.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    inputRow.appendChild(inp);
+    if (!graded) {
+      var cbw = el('button', 'omr-check', '정답 확인');
+      cbw.type = 'button';
+      cbw.addEventListener('click', function (ev) { ev.stopPropagation(); vocabOmrCheckWrite_(v, inp.value); });
+      inputRow.appendChild(cbw);
+    }
+    card.appendChild(inputRow);
+    if (!graded) {
+      var wrow = el('div', 'omr-actions');
+      wrow.appendChild(el('span', 'omr-tip', area.key === 'hanja' ? '한자의 훈(뜻)과 음(소리)을 써 보세요.' : '뜻을 직접 쓴 뒤 «정답 확인»을 누르세요. (PC: Enter)'));
+      card.appendChild(wrow);
+    } else {
+      card.appendChild(omrVerdictEl_(v, a));
+      card.appendChild(omrAnswerRevealEl_(v));
+      card.appendChild(omrOverrideEl_(v, a));
+    }
+    return card;
+  }
+
+  function drawOmrCards_(list) {
+    var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
+    STATE.vocabListRef = list;
+    var items = list.filter(function (v) { return Number(v.week) === Number(STATE.week); });
+    items.sort(function (a, b) { return Number(a.no) - Number(b.no); });
+    STATE.vocabWeekItems = items;
+    var box = $('vocabList'); box.innerHTML = '';
+    var rb0 = $('retryBox'); if (rb0) rb0.innerHTML = '';
+    var sum = $('omrSummary'); if (sum) sum.innerHTML = '';
+
+    var doneN = 0, rightN = 0, wrongNos = [];
+    items.forEach(function (v) {
+      var a = STATE.omrAns[v.no];
+      if (a && a.verdict) { doneN++; if (a.verdict === 'o') rightN++; else wrongNos.push(v.no); }
+    });
+
+    if (STATE.omrRetry && STATE.omrRetry.length) {
+      var leftN = STATE.omrRetry.filter(function (no) { return !(STATE.omrAns[no] && STATE.omrAns[no].verdict); });
+      if (!leftN.length) STATE.omrRetry = null;
+    }
+    var retrying = !!(STATE.omrRetry && STATE.omrRetry.length);
+    var view = items;
+    if (retrying) {
+      view = items.filter(function (v) { return STATE.omrRetry.indexOf(v.no) >= 0; });
+      if (rb0) {
+        var rbox = el('div', 'retry-box omr-retry-box');
+        rbox.appendChild(el('b', '', '틀린 문항 ' + view.length + '개만 다시 풀기'));
+        rbox.appendChild(el('div', '', '틀린 문항의 답을 지웠습니다. 다시 쓰고 «정답 확인»을 누르면 전체 ' + items.length + '문항 점수에 다시 반영됩니다.'));
+        var rrow = el('div', 'row');
+        var back = el('button', 'ghost-btn', '전체 문항 보기로 돌아가기');
+        back.type = 'button';
+        back.addEventListener('click', function () { STATE.omrRetry = null; renderVocab(STATE.data ? (STATE.data.vocab || []) : []); });
+        rrow.appendChild(back);
+        rbox.appendChild(rrow);
+        rb0.appendChild(rbox);
+      }
+    }
+    STATE.vocabViewNos = view.map(function (v) { return v.no; });
+
+    var allDone = items.length > 0 && doneN === items.length && !retrying;
+    if (allDone) {
+      try { localStorage.setItem(vocabTestDoneKey_(STATE.week), '1'); } catch (e) {}
+      markVocabWeekStudied_(STATE.week);
+      updateChecklist_();
+      if (rightN / items.length >= 0.8 && !STATE.omrCelebrated) { STATE.omrCelebrated = true; fireConfetti(); }
+      if (sum) {
+        var card = el('div', 'retry-box omr-result' + (wrongNos.length ? '' : ' perfect'));
+        var head = el('div', 'omr-result-head');
+        head.appendChild(el('span', 'omr-result-k', 'OMR 실전 결과'));
+        head.appendChild(el('b', 'omr-score', rightN + ' / ' + items.length));
+        card.appendChild(head);
+        var sub = wrongNos.length
+          ? ('틀린 문항 ' + wrongNos.length + '개 · ' + wrongNos.map(function (n) { return n + '번'; }).join(', '))
+          : '전부 맞혔습니다. 만점입니다.';
+        card.appendChild(el('div', 'omr-result-sub', sub));
+        var srow = el('div', 'row');
+        if (wrongNos.length) {
+          var rbBtn = el('button', 'ghost-btn on', '틀린 문항 ' + wrongNos.length + '개 다시 풀기');
+          rbBtn.type = 'button';
+          rbBtn.addEventListener('click', function () { vocabOmrRetryWrong_(wrongNos.slice()); });
+          srow.appendChild(rbBtn);
+        }
+        var again = el('button', 'ghost-btn', '전체 새로 풀기');
+        again.type = 'button';
+        again.addEventListener('click', function () { vocabOmrResetRound_(); });
+        srow.appendChild(again);
+        card.appendChild(srow);
+        sum.appendChild(card);
+      }
+      var toastKey = audioWho() + '|' + STATE.week + '|' + rightN + '|' + wrongNos.length;
+      if (STATE.omrFocusNo !== null && STATE.omrFocusNo !== undefined && STATE.omrToastKey !== toastKey) {
+        STATE.omrToastKey = toastKey;
+        toast('OMR 실전 완료 · ' + rightN + ' / ' + items.length + '문항');
+      }
+    }
+
+    var lastAreaKey = '', areaCounts = {};
+    view.forEach(function (v) { var ak = vocabAreaInfo_(v).key; areaCounts[ak] = (areaCounts[ak] || 0) + 1; });
+    view.forEach(function (v) {
+      var area = vocabAreaInfo_(v);
+      if (area.key !== lastAreaKey) { box.appendChild(vocabAreaHead_(area, areaCounts[area.key])); lastAreaKey = area.key; }
+      box.appendChild(buildOmrCard_(v, email));
+    });
+
+    $('vocabProgress').textContent = 'OMR 채점 ' + doneN + ' / ' + items.length + (doneN ? (' · 맞음 ' + rightN) : '');
+    setBar('vocabBarFill', items.length ? Math.round((doneN / items.length) * 100) : 0);
+    vocabSetTopBar_(items.length ? Math.round((doneN / items.length) * 100) : 0, 'OMR ' + doneN + ' / ' + items.length + ' 채점' + (doneN >= items.length && items.length ? ' · ' + rightN + '점' : ''));
+
+    if (STATE.omrFocusNo !== null && STATE.omrFocusNo !== undefined) {
+      var focusNo = STATE.omrFocusNo;
+      STATE.omrFocusNo = null;
+      var target = box.querySelector('.flash[data-no="' + focusNo + '"]');
+      if (target) {
+        try { target.scrollIntoView({ block: 'nearest', behavior: prefersReduced() ? 'auto' : 'smooth' }); }
+        catch (e) { try { target.scrollIntoView(false); } catch (e2) {} }
+        var tinp = target.querySelector('.omr-input');
+        if (tinp && !target.classList.contains('graded')) { try { tinp.focus(); } catch (e3) {} }
+      }
+    }
   }
 
   /* ---------- 시작 ---------- */
