@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v20 (2026-12-22): 강의 탭 간단히 보기·시청 현황/다음에 볼 강의 · A4 리포트 취약 영역 변화 한 줄 · 검색 지우기/초기화 -->
+<!-- eclass v21 (2026-12-22): 플레이어 모달 원탭 시청 완료·다음 미시청 강의 · 주차별 묶음 머리글/미시청만 칩 · 체크리스트 이동 · 모바일 터치 타깃 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -1762,6 +1762,46 @@
     .report-print-host section { margin-bottom: 1.15mm; }
     .report-print-host .rp-head { padding-bottom: 1.2mm; margin-bottom: 1.6mm; }
   }
+
+  /* ===================== e클래스 v21: 플레이어 모달 원탭 완료·다음 미시청 강의 · 주차별 묶음 머리글 · 체크리스트 점프 · 모바일 터치 타깃 (2026-12-22) ===================== */
+  /* 플레이어 모달 — 상태 배지 · «시청 완료 표시» · «다음 미시청 강의 ▶» */
+  .player:focus { outline: none; }
+  .player-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 10px 14px 2px; background: #16130F; }
+  .player-actions .pa-status { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 9px; white-space: nowrap; border: 1px solid transparent; flex: 0 0 auto; }
+  .player-actions .pa-status.is-done { color: #B7E9CF; background: rgba(46,125,91,0.32); border-color: rgba(122,200,165,0.55); }
+  .player-actions .pa-status.is-none { color: #FFE3A6; background: rgba(232,176,74,0.18); border-color: rgba(232,176,74,0.5); }
+  .player-actions .pa-btn { flex: 1 1 auto; min-height: 40px; padding: 8px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .player-actions .pa-done { border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); color: #F6F1E8; }
+  .player-actions .pa-done.on { border-color: #6FC49F; background: #2E7D5B; color: #fff; }
+  .player-actions .pa-next { border: 0; background: var(--amber); color: #2A1F0E; }
+  .player-actions .pa-next.is-off, .player-actions .pa-next:disabled { background: rgba(255,255,255,0.10); color: #A79E90; cursor: default; }
+
+  /* 강의 목록 — 주차별 묶음 머리글 (카드형 그리드에서는 한 줄 전체 차지) */
+  #videoGrid .video-week-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 6px 2px -5px; padding: 0; min-width: 0; }
+  #videoGrid .video-week-head:first-child { margin-top: 0; }
+  .video-week-head .vwh-wk { font-size: 14px; font-weight: 800; letter-spacing: -0.3px; color: var(--ink); white-space: nowrap; flex: 0 0 auto; }
+  .video-week-head .vwh-sub { font-size: 11.5px; font-weight: 700; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .video-week-head .vwh-line { flex: 1 1 auto; height: 1px; background: var(--line); min-width: 12px; }
+  #videoGrid.is-list .video-week-head { margin: 8px 2px -1px; }
+  #videoGrid.is-list .video-week-head:first-child { margin-top: 0; }
+
+  @media (max-width: 640px) {
+    /* v21: 플레이어 모달 버튼 — 한 손으로 누르기 쉽게 44px 높이 */
+    .player-actions { padding: 10px 12px 2px; gap: 6px; }
+    .player-actions .pa-btn { min-height: 44px; font-size: 13px; padding: 8px 10px; }
+    .video-week-head .vwh-wk { font-size: 13.5px; }
+    .video-week-head .vwh-sub { font-size: 11px; }
+    /* v21 UX ②: 모바일 터치 타깃(44px 권장) — 배속 버튼·«외움»·헤더 버튼·설치 안내·작은 칩 */
+    .speed-row { gap: 7px; }
+    .speed-btn { min-height: 40px; min-width: 46px; padding: 6px 10px; font-size: 12.5px; }
+    .speed-row .speed-remain { flex: 1 1 100%; margin-left: 0; text-align: right; }
+    .know-btn { min-height: 40px; min-width: 56px; padding: 7px 12px; font-size: 12.5px; }
+    header .logout-btn, header .pin-btn, header .preview-btn { min-height: 40px; padding-top: 7px; padding-bottom: 7px; }
+    .install-bar .ib-btn, .install-box .ib-btn { min-height: 40px; padding: 9px 14px; }
+    .install-bar .ib-close, .install-box .ib-close { width: 40px; height: 40px; font-size: 16px; }
+    .install-box .ib-close { top: 0; right: 0; }
+    .chip.small { min-height: 40px; padding: 7px 12px; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -2081,13 +2121,18 @@
   <footer id="pageFoot">신동호국어 수강생만 볼 수 있습니다.</footer>
 </div>
 
-<div class="modal" id="modal">
-  <div class="player">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+  <div class="player" id="playerBox" tabindex="-1">
     <div class="player-head">
       <div class="pt" id="playerTitle">영상</div>
-      <button class="px" onclick="closePlayer()">닫기 ✕</button>
+      <button class="px" type="button" onclick="closePlayer()">닫기 ✕</button>
     </div>
     <div class="frame" id="frameBox"></div>
+    <div class="player-actions" id="playerActions" role="group" aria-label="강의 시청 완료와 다음 강의">
+      <span class="pa-status is-none" id="playerStatus" data-status="none">미시청</span>
+      <button type="button" class="pa-btn pa-done" id="playerDoneBtn" aria-pressed="false">시청 완료 표시</button>
+      <button type="button" class="pa-btn pa-next" id="playerNextBtn">다음 미시청 강의 ▶</button>
+    </div>
     <div class="player-foot">
       <span>재생이 안 되면 유튜브에서 열어 주세요.</span>
       <a id="ytLink" href="#" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
@@ -2194,6 +2239,7 @@
     videoQuery: '',
     videoFilter: 'all',
     videoView: '',
+    playerVideo: null,
     audioQuery: '',
     audioFilter: 'all',
     vDone: null,
@@ -4199,6 +4245,110 @@
     saveVideoView_(STATE.videoView);
     applyVideoView_();
   }
+  /* ---------- v21: 플레이어 모달 원탭 «시청 완료» 토글 · «다음 미시청 강의» ---------- */
+  function playerNextTarget_(cur) {
+    var list = VIDEO_CARDS || [];
+    if (!list.length) return null;
+    var c0 = cur || STATE.playerVideo;
+    var curId = c0 ? videoDoneId(c0) : '';
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) { if (videoDoneId(list[i].v) === curId) { idx = i; break; } }
+    var n = list.length;
+    for (var k = 1; k < n; k++) {
+      var j = (idx + k + n) % n;
+      if (!isVideoDone(list[j].v)) return list[j];
+    }
+    return null;
+  }
+  function updatePlayerActions_() {
+    var v = STATE.playerVideo;
+    if (!v) return;
+    var done = isVideoDone(v);
+    var st = $('playerStatus');
+    if (st) {
+      st.className = 'pa-status is-' + (done ? 'done' : 'none');
+      st.textContent = done ? '시청 완료' : '미시청';
+      st.setAttribute('data-status', done ? 'done' : 'none');
+    }
+    var db = $('playerDoneBtn');
+    if (db) {
+      db.classList.toggle('on', done);
+      db.textContent = done ? '✓ 시청 완료' : '시청 완료 표시';
+      db.setAttribute('aria-pressed', done ? 'true' : 'false');
+    }
+    var nb = $('playerNextBtn');
+    if (nb) {
+      var nx = playerNextTarget_(v);
+      if (nx) {
+        nb.disabled = false;
+        nb.classList.remove('is-off');
+        nb.textContent = '다음 미시청 강의 ▶' + (nx.v && nx.v.week ? ' (' + nx.v.week + '주차)' : '');
+        nb.setAttribute('data-week', String((nx.v && nx.v.week) || ''));
+        nb.setAttribute('data-target-id', videoDoneId(nx.v));
+        nb.setAttribute('aria-label', ((nx.v && nx.v.week) ? nx.v.week + '주차 ' : '') + '다음 미시청 강의 바로 보기');
+      } else {
+        nb.disabled = true;
+        nb.classList.add('is-off');
+        nb.textContent = '다음 미시청 강의 없음';
+        nb.setAttribute('data-week', '');
+        nb.setAttribute('data-target-id', '');
+        nb.setAttribute('aria-label', '다음 미시청 강의 없음');
+      }
+    }
+  }
+  function playerDoneGo_() {
+    var v = STATE.playerVideo;
+    if (!v) return;
+    toggleVideoDone(v);
+    updatePlayerActions_();
+    toast(isVideoDone(v) ? '시청 완료로 표시했습니다.' : '시청 완료 표시를 해제했습니다.');
+  }
+  function playerNextGo_() {
+    var nx = playerNextTarget_(STATE.playerVideo);
+    if (!nx) return;
+    openPlayer(nx.v);
+  }
+
+  /* ---------- v21: 강의 목록 주차별 묶음 머리글(.video-week-head) ---------- */
+  var VIDEO_WEEK_HEADS = [];
+  function buildVideoWeekHeads_(grid) {
+    VIDEO_WEEK_HEADS = [];
+    var cards = VIDEO_CARDS || [];
+    var seen = {}, distinct = 0;
+    cards.forEach(function (c) { var k = String(c.v.week || ''); if (!seen[k]) { seen[k] = 1; distinct++; } });
+    if (distinct < 2) return;
+    var curKey = null, grp = null;
+    cards.forEach(function (c) {
+      var k = String(c.v.week || '');
+      if (!grp || k !== curKey) {
+        curKey = k;
+        var head = el('div', 'video-week-head');
+        head.setAttribute('data-week', k);
+        head.setAttribute('role', 'heading');
+        head.setAttribute('aria-level', '3');
+        head.appendChild(el('b', 'vwh-wk', c.v.week ? (c.v.week + '주차') : '주차 미지정'));
+        var sub = el('span', 'vwh-sub', '');
+        head.appendChild(sub);
+        head.appendChild(el('span', 'vwh-line'));
+        grid.insertBefore(head, c.el);
+        grp = { el: head, sub: sub, week: k, cards: [] };
+        VIDEO_WEEK_HEADS.push(grp);
+      }
+      grp.cards.push(c);
+    });
+  }
+  function renderVideoWeekHeads_() {
+    (VIDEO_WEEK_HEADS || []).forEach(function (g) {
+      var shown = 0, done = 0;
+      g.cards.forEach(function (c) {
+        if (c.el.style.display === 'none') return;
+        shown++;
+        if (isVideoDone(c.v)) done++;
+      });
+      g.el.style.display = shown ? '' : 'none';
+      if (g.sub) g.sub.textContent = shown + '강 · 시청 완료 ' + done + ' / ' + shown;
+    });
+  }
   function updateVideoCard(c) {
     var on = isVideoDone(c.v);
     c.el.classList.toggle('is-done', on);
@@ -4357,6 +4507,7 @@
     document.querySelectorAll('#videoChips .chip').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-filter') === f);
     });
+    renderVideoWeekHeads_();
     renderVideoSummary_();
   }
 
@@ -4392,7 +4543,7 @@
       var box = $(t.chips);
       if (!box) return;
       box.innerHTML = '';
-      [['all', '전체'], ['todo', '미완료'], ['done', '완료']].forEach(function (f) {
+      [['all', '전체'], ['todo', t.kind === 'video' ? '미시청만' : '미완료'], ['done', '완료']].forEach(function (f) {
         var cur = t.kind === 'video' ? STATE.videoFilter : STATE.audioFilter;
         var b = el('button', 'chip small' + (cur === f[0] ? ' active' : ''), f[1]);
         b.type = 'button';
@@ -4450,6 +4601,13 @@
         else { STATE.audioQuery = ''; STATE.audioFilter = 'all'; applyAudioFilter(); }
       });
     });
+    /* v21: 플레이어 모달 원탭 «시청 완료» · «다음 미시청 강의» · 바깥(어두운 배경) 클릭 닫기 */
+    var pdb = $('playerDoneBtn');
+    if (pdb) pdb.addEventListener('click', function () { playerDoneGo_(); });
+    var pnb = $('playerNextBtn');
+    if (pnb) pnb.addEventListener('click', function () { playerNextGo_(); });
+    var mdl = $('modal');
+    if (mdl) mdl.addEventListener('click', function (e) { if (e.target === mdl) closePlayer(); });
   }
 
   function renderAudios(list) {
@@ -4623,6 +4781,7 @@
     var grid = $('videoGrid');
     grid.innerHTML = '';
     VIDEO_CARDS = [];
+    VIDEO_WEEK_HEADS = [];
     var adminView = isRealAdmin();
     var st = (STATE.data && STATE.data.student) || {};
     var vn = $('videoNote');
@@ -4694,11 +4853,13 @@
       VIDEO_CARDS.push({ el: card, v: v, btn: doneBtn, playBtn: playBtn, statusEl: statusEl });
       grid.appendChild(card);
     });
+    buildVideoWeekHeads_(grid);
     applyVideoView_();
     applyVideoFilter();
   }
 
   function openPlayer(v) {
+    STATE.playerVideo = v;
     $('playerTitle').textContent = v.week + '주차 · ' + (v.title || '영상');
     var box = $('frameBox');
     box.innerHTML = '';
@@ -4717,12 +4878,29 @@
     }
     $('modal').classList.add('open');
     document.body.style.overflow = 'hidden';
+    try { $('modal').scrollTop = 0; } catch (e) {}
+    updatePlayerActions_();
+    /* v21: 모달이 열리면 포커스를 모달 안으로 옮긴다 */
+    var pb = $('playerBox') || $('playerDoneBtn');
+    if (pb) { try { pb.focus({ preventScroll: true }); } catch (e2) {} }
   }
 
   function closePlayer() {
+    var wasOpen = $('modal').classList.contains('open');
     $('modal').classList.remove('open');
     $('frameBox').innerHTML = '';
     document.body.style.overflow = '';
+    var cur = STATE.playerVideo;
+    STATE.playerVideo = null;
+    /* v21: 모달을 닫으면 마지막으로 본 강의 카드의 «시청» 버튼으로 포커스를 돌린다 */
+    if (wasOpen && cur) {
+      var back = null;
+      (VIDEO_CARDS || []).forEach(function (c) { if (videoDoneId(c.v) === videoDoneId(cur)) back = c; });
+      if (back && back.el && back.el.style.display !== 'none') {
+        var fb = back.playBtn || back.el.querySelector('.vbtn');
+        if (fb) { try { fb.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }
   }
 
   document.addEventListener('keydown', function (e) {
@@ -5811,6 +5989,27 @@
 
   function updateChecklist_() { renderLearningChecklist(); }
 
+  /* ---------- v21: 체크리스트 항목 → 해당 섹션으로 바로 이동 (고정 헤더·탭 보정) ---------- */
+  function stickyTopOffset_() {
+    var h = 0;
+    try { h = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 0; } catch (e) {}
+    if (!h) { var hd = document.querySelector('header'); h = hd ? hd.offsetHeight : 0; }
+    var tb = $('tabBar'); var th = tb ? tb.offsetHeight : 0;
+    var pn = document.querySelector('.preview-notice');
+    var nh = (pn && getComputedStyle(pn).display !== 'none') ? pn.offsetHeight : 0;
+    return h + th + nh + 8;
+  }
+  function checklistJumpAfterPane_(sel, delay) {
+    setTimeout(function () {
+      var t = document.querySelector(sel);
+      if (!t) return;
+      var y = t.getBoundingClientRect().top + window.scrollY - stickyTopOffset_();
+      if (y < 0) y = 0;
+      try { window.scrollTo({ top: y, behavior: prefersReduced() ? 'auto' : 'smooth' }); }
+      catch (e) { window.scrollTo(0, y); }
+    }, delay || 60);
+  }
+
   function renderLearningChecklist() {
     var box = $('learningChecklist');
     if (!box) return;
@@ -5873,17 +6072,20 @@
       b.appendChild(el('span', 'sc-state', it.na ? '등록 전' : (it.done ? '완료 ✓' : '남음')));
       if (!it.na) {
         b.addEventListener('click', function () {
-          if (it.key === 'audio' || it.key === 'ox') showPane('review');
-          else if (it.key === 'vocab') showPane('vocab');
+          /* v21: 항목별로 실제 섹션 위치까지 이동(고정 헤더·탭 아래로 숨지 않게 보정) */
+          if (it.key === 'audio') { showPane('review'); checklistJumpAfterPane_('.review-audio'); }
+          else if (it.key === 'ox') { showPane('review'); checklistJumpAfterPane_('.review-ox'); }
+          else if (it.key === 'vocab') { showPane('vocab'); checklistJumpAfterPane_('#vocabAreaLegend'); }
           else if (it.key === 'wrong') {
             if (it.wrongExam) {
               showPane('grade');
-              setTimeout(function () {
-                var wr = $('weakReport');
-                if (wr) { try { wr.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
-              }, 120);
+              checklistJumpAfterPane_('#weakReport', 120);
+            } else if (it.wrongVocab) {
+              showPane('vocab');
+              checklistJumpAfterPane_('#vocabWrongBanner', 90);
             } else {
-              showPane(it.wrongVocab ? 'vocab' : 'review');
+              showPane('review');
+              checklistJumpAfterPane_('.review-ox');
             }
           }
         });
