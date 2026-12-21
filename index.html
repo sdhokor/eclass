@@ -192,6 +192,12 @@
   }
   body.student-preview .preview-notice { display: flex; }
   .preview-notice b { color: var(--amber); font-weight: 700; }
+  /* v13: 선택 학생 요약 칩(결석 주차 · 최근 리트머스) */
+  .preview-notice .pv-main { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
+  .preview-notice .pv-chips { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; }
+  .preview-notice .pv-chip { display: inline-flex; align-items: center; gap: 3px; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; line-height: 1.5; white-space: nowrap; background: rgba(255,255,255,0.14); color: #F3EBDD; border: 1px solid rgba(255,255,255,0.18); }
+  .preview-notice .pv-chip.warn { background: rgba(232,176,74,0.22); border-color: rgba(232,176,74,0.55); color: #FFE3A6; }
+  .preview-notice .pv-chip.ok { background: rgba(46,125,91,0.32); border-color: rgba(122,200,165,0.55); color: #CDEEDD; }
   .preview-notice button {
     border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.10); color: #fff;
     border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
@@ -880,8 +886,28 @@
 
   .preview-notice .pv-sels { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
   .preview-notice .pv-sels.hide { display: none; }
-  .preview-notice select { border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.12); color: #fff; border-radius: 8px; padding: 3px 6px; font-size: 11.5px; font-weight: 700; max-width: 190px; outline: none; }
+  /* v13: 미리보기 셀렉트 터치 영역 확대 · 키보드 포커스 표시 */
+  .preview-notice select { border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.12); color: #fff; border-radius: 8px; padding: 5px 8px; font-size: 12.5px; font-weight: 700; line-height: 1.35; min-height: 30px; max-width: 220px; outline: none; cursor: pointer; }
+  .preview-notice select:focus-visible { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(232,176,74,0.35); }
   .preview-notice select option { color: var(--ink); background: #fff; }
+  @media (max-width: 899px) {
+    body.student-preview #pill { display: none; }  /* v13: 좁은 화면 헤더 넘침 방지 — 미리보기 바가 선택 학생을 보여 준다 */
+    .preview-notice { padding: 8px 10px; gap: 6px; }
+    .preview-notice .pv-sels { width: 100%; flex-wrap: nowrap; gap: 6px; }
+    .preview-notice select { flex: 1 1 0; min-width: 0; max-width: none; min-height: 38px; font-size: 13.5px; padding: 6px 8px; }
+    .preview-notice .pv-exit { min-height: 32px; padding: 5px 12px; font-size: 11.5px; }
+  }
+  /* v13: 좁은 화면(휴대폰) 헤더 — 버튼 라벨 축약과 맞물려 헤더 넘침(가로 스크롤)을 없앤다 */
+  @media (max-width: 599px) {
+    header { padding: 8px 8px; gap: 4px; }
+    .brand-logo { height: 21px; }
+    .head-right { gap: 4px; }
+    .preview-btn { padding: 6px 8px; font-size: 11px; }
+    .logout-btn { padding: 5px 9px; font-size: 11.5px; }
+    body.admin-mode .user-pill, body.student-preview .user-pill { display: none; }  /* 이름은 본문 배너·미리보기 바가 보여 준다 */
+    .pin-btn.preview-mode { display: none; }  /* 미리보기 중 PIN 버튼은 좁은 화면에서 숨김 */
+    .preview-notice .pv-exit { display: none; }  /* v13: 헤더의 '↩ 관리자로 복귀'와 중복 — 좁은 화면에서는 미리보기 바를 한 줄 낮춘다 */
+  }
 
   /* 이번 주 학습 요약 카드 */
   .week-sum { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px 14px; margin-bottom: 14px; position: relative; overflow: hidden; }
@@ -1437,12 +1463,15 @@
 </header>
 
 <div class="preview-notice" id="previewNotice">
-  <span><span id="pvModeLabel">학생 시점 미리보기</span> <b>(<span id="pvWho">김대일</span> · <span id="pvCls">대일외고 43기</span>)</b></span>
+  <span class="pv-main">
+    <span><span id="pvModeLabel">학생 시점 미리보기</span> <b>(<span id="pvWho">학생 선택</span> · <span id="pvCls">반 선택</span>)</b></span>
+    <span class="pv-chips" id="pvChips" aria-live="polite"></span>
+  </span>
   <span class="pv-sels hide" id="pvSels">
     <select id="pvClsSel" aria-label="미리보기 반 선택"></select>
     <select id="pvStuSel" aria-label="미리보기 학생 선택"></select>
   </span>
-  <button type="button" onclick="exitPreviewToAdmin()">관리자 화면으로 복귀</button>
+  <button type="button" class="pv-exit" onclick="exitPreviewToAdmin()">관리자 화면으로 복귀</button>
 </div>
 
 <main class="opening" id="loginScreen">
@@ -2488,6 +2517,14 @@
     });
   }
 
+  /* v13: 좁은 화면(600px 미만)에서는 헤더 버튼 라벨을 줄여 가로 넘침을 막는다 */
+  function updatePreviewBtnLabels_() {
+    var narrow = window.innerWidth < 600;
+    var b1 = $('previewBtn'), b2 = $('parentPreviewBtn');
+    if (b1) b1.textContent = (STATE.studentView && !STATE.parentPreview) ? '↩ 관리자로 복귀' : (narrow ? '👁️ 학생 시점' : '👁️ 학생 시점 보기');
+    if (b2) b2.textContent = (STATE.studentView && STATE.parentPreview) ? '↩ 관리자로 복귀' : (narrow ? '👪 학부모님' : '👪 학부모님 화면 보기');
+  }
+
   /* ---------- 화면 그리기 ---------- */
   function renderRoom(data) {
     STATE.data = data;
@@ -2528,14 +2565,14 @@
     document.body.classList.remove('is-opening');
     document.body.classList.toggle('student-preview', !!STATE.studentView);
     document.body.classList.toggle('parent-mode', isParentView);
+    document.body.classList.toggle('admin-mode', isAdmin);   // v13: 좁은 화면 관리자 헤더 다이어트
     $('previewBtn').classList.toggle('show', !!STATE.canPreview);
     $('previewBtn').classList.toggle('on', !!STATE.studentView && !STATE.parentPreview);
-    $('previewBtn').textContent = (STATE.studentView && !STATE.parentPreview) ? '↩ 관리자로 복귀' : '👁️ 학생 시점 보기';
     if ($('parentPreviewBtn')) {
       $('parentPreviewBtn').classList.toggle('show', !!STATE.canPreview);
       $('parentPreviewBtn').classList.toggle('on', !!STATE.studentView && !!STATE.parentPreview);
-      $('parentPreviewBtn').textContent = (STATE.studentView && STATE.parentPreview) ? '↩ 관리자로 복귀' : '👪 학부모님 화면 보기';
     }
+    updatePreviewBtnLabels_();
     updatePinBtn_();
     $('loading').style.display = 'none';
     $('loginBox').style.display = 'none';
@@ -2730,7 +2767,7 @@
   }
 
   /* ---------- 학생 시점 미리보기 (관리자 전용) ---------- */
-  var PREVIEW = { email: 'preview@example.invalid', who: '김대일', cls: '대일외고 43기' };
+  var PREVIEW = { email: 'preview@example.invalid', who: '학생 선택', cls: '반 선택' };
 
   function toggleStudentView() {
     if (!STATE.canPreview) return;
@@ -2758,33 +2795,60 @@
     }
   }
 
-  /* 관리자 스냅숏의 grades · questions · mileage.rank에서 반/학생 명단을 동적으로 추출 */
+  /* v13: 관리자 스냅숏의 현재 재원생 명단(roster — 학부모명단 기준)을 우선 사용하고,
+     성적·마일리지·질문에서 학생 이메일을 보강한다.
+     - 결석 기록만 있는 학생, 아직 성적이 없는 재원생도 빠지지 않는다.
+     - 이미 수강하지 않는 학생(성적에만 남은 이름)과 이름 없는 유령 행(이메일만 있는 마일리지 행)은 넣지 않는다.
+     - 반 순서는 학부모명단 순서(대일외고 43기 → 42기 → 학공 예비고1)를 그대로 살린다.
+     - roster가 없는 구버전 응답이면 성적·질문·마일리지에서 예전처럼 추출한다. */
   function previewRoster(src) {
+    src = src || {};
+    var emailByKey = {};
+    function learn(cls, email, who) {
+      var c = String(cls || '').trim() || '공통반';
+      var e = String(email || '').trim().toLowerCase();
+      var wt = String(who || '').trim();
+      if (!e || !wt) return;
+      var k = c + '|' + wt;
+      if (!emailByKey[k]) emailByKey[k] = e;
+    }
+    (src.grades || []).forEach(function (g) { learn(g.cls, g.email, g.who); });
+    ((src.mileage && src.mileage.rank) || []).forEach(function (r) { learn(r.cls, r.email, r.who); });
+
     var map = {}, order = [];
     function add(cls, email, who) {
       cls = String(cls || '').trim() || '공통반';
       email = String(email || '').trim().toLowerCase();
       who = String(who || '').trim();
-      if (!email && !who) return;
+      if (!who) return;
       var c = map[cls];
       if (!c) { c = { cls: cls, students: [] }; map[cls] = c; order.push(c); }
       var found = null;
       for (var i = 0; i < c.students.length; i++) {
         var s = c.students[i];
-        if (email && s.email && s.email === email) { found = s; break; }
-        if (who && s.who && s.who === who) { found = s; break; }
+        if ((email && s.email && s.email === email) || s.who === who) { found = s; break; }
       }
-      if (!found) { c.students.push({ email: email, who: who || email, cls: cls }); return; }
+      if (!found) { c.students.push({ email: email, who: who, cls: cls }); return; }
       if (email && !found.email) found.email = email;
-      if (who && !found.who) found.who = who;
     }
-    (src.grades || []).forEach(function (g) { add(g.cls, g.email, g.who); });
-    ((src.mileage && src.mileage.rank) || []).forEach(function (r) { add(r.cls, r.email, r.who); });
-    (src.questions || []).forEach(function (q) { add(q.cls, '', q.who); });
+
+    var roster = src.roster || [];
+    if (roster.length) {
+      roster.forEach(function (r) {
+        var cls = String(r.cls || '').trim() || '공통반';
+        var who = String(r.name || r.who || '').trim();
+        if (!who) return;
+        if (/휴원|퇴원/.test(String(r.status || ''))) return;
+        add(cls, emailByKey[cls + '|' + who] || '', who);
+      });
+    } else {
+      (src.grades || []).forEach(function (g) { add(g.cls, g.email, g.who); });
+      ((src.mileage && src.mileage.rank) || []).forEach(function (r) { add(r.cls, r.email, r.who); });
+      (src.questions || []).forEach(function (q) { add(q.cls, '', q.who); });
+    }
     order.forEach(function (c) {
       c.students.sort(function (a, b) { return String(a.who).localeCompare(String(b.who), 'ko'); });
     });
-    order.sort(function (a, b) { return String(a.cls).localeCompare(String(b.cls), 'ko'); });
     return order;
   }
 
@@ -2829,6 +2893,52 @@
     }
   }
 
+  /* v13: 선택 학생 요약 — 결석 주차(영상이 열리는 주차)와 최근 리트머스 점수 */
+  function previewPickInfo_(pick) {
+    var src = STATE.adminSnapshot || {};
+    var out = { absent: [], videoN: 0, lit: null };
+    if (!pick) return out;
+    var email = String(pick.email || '').trim().toLowerCase();
+    var who = String(pick.who || '').trim();
+    var cls = String(pick.cls || '').trim();
+    var mine = (src.grades || []).filter(function (g) {
+      if (String(g.cls || '') !== cls) return false;
+      var ge = String(g.email || '').trim().toLowerCase();
+      if (email && ge) return ge === email;
+      return String(g.who || '').trim() === who;
+    });
+    var seen = {};
+    mine.forEach(function (g) {
+      if (!gradeAbsentGrant_(g)) return;
+      var w = Number(g.week);
+      if (!(isFinite(w) && w > 0)) {
+        var m = String(g.exam || '').match(/(\d+)\s*주차/);
+        w = m ? Number(m[1]) : 0;
+      }
+      if (w > 0 && !seen[w]) { seen[w] = 1; out.absent.push(w); }
+    });
+    out.absent.sort(function (a, b) { return a - b; });
+    if (out.absent.length) {
+      out.videoN = (src.videos || []).filter(function (v) {
+        return String(v.cls || '') === cls && out.absent.indexOf(Number(v.week)) >= 0;
+      }).length;
+    }
+    var lits = mine.filter(function (g) {
+      return String(g.kind || '').indexOf('리트머스') >= 0 && g.scoreNum !== null && g.scoreNum !== undefined && isFinite(Number(g.scoreNum));
+    });
+    lits.sort(function (a, b) { return (Number(a.week) || 0) - (Number(b.week) || 0); });
+    if (lits.length) out.lit = lits[lits.length - 1];
+    return out;
+  }
+
+  /* v13: 반/학생 선택 확정 → 즉시 전환 + "OOO 학생 화면으로 전환했습니다" 토스트 */
+  function selectPreviewStudent_(cls, s, announce) {
+    if (!s || !cls) return;
+    STATE.previewPick = { cls: cls, email: s.email || '', who: s.who || '' };
+    applyStudentPreview();
+    if (announce) toast((s.who || '선택한') + ' 학생 화면으로 전환했습니다');
+  }
+
   function renderPreviewBar() {
     if (!STATE.studentView) { syncPreviewNoticeHeight(); return; }
     if ($('pvModeLabel')) $('pvModeLabel').textContent = STATE.parentPreview ? '학부모님 화면 미리보기' : '학생 시점 미리보기';
@@ -2839,6 +2949,7 @@
         sels.classList.add('hide');
       } else {
         sels.classList.remove('hide');
+        var prevFocus = (document.activeElement === cs) ? 'pvClsSel' : ((document.activeElement === ss) ? 'pvStuSel' : '');
         var curCls = STATE.previewPick ? STATE.previewPick.cls : roster[0].cls;
         cs.innerHTML = '';
         roster.forEach(function (c) {
@@ -2855,28 +2966,30 @@
           cur.students.forEach(function (s) {
             var o = document.createElement('option');
             o.value = previewStudentKey(s);
-            o.textContent = s.who + (s.email && s.email !== s.who ? ' · ' + s.email : '');
+            o.textContent = s.who;
             if (STATE.previewPick && previewSameStudent(s, STATE.previewPick)) o.selected = true;
             ss.appendChild(o);
           });
         }
+        /* v13: 렌더 시점 curCls 클로저에 기대지 않고, 바뀐 순간의 명단을 다시 읽어 선택값으로 학생을 찾는다.
+           반을 고르는 순간 상태가 어긋나도 항상 올바른 학생이 잡히고, 명단에서 사라진 값이면 아무 일도 하지 않는다. */
         cs.onchange = function () {
+          var r2 = previewRoster(STATE.adminSnapshot || {});
           var c = null;
-          roster.forEach(function (x) { if (x.cls === cs.value) c = x; });
+          r2.forEach(function (x) { if (x.cls === cs.value) c = x; });
           if (!c || !c.students.length) return;
-          STATE.previewPick = { cls: c.cls, email: c.students[0].email || '', who: c.students[0].who || '' };
-          applyStudentPreview();
+          selectPreviewStudent_(c.cls, c.students[0], true);
         };
         ss.onchange = function () {
-          var c = null;
-          roster.forEach(function (x) { if (x.cls === curCls) c = x; });
-          if (!c) return;
-          var s = null;
-          c.students.forEach(function (x) { if (previewStudentKey(x) === ss.value) s = x; });
-          if (!s) return;
-          STATE.previewPick = { cls: c.cls, email: s.email || '', who: s.who || '' };
-          applyStudentPreview();
+          var r2 = previewRoster(STATE.adminSnapshot || {});
+          var val = ss.value, hit = null;
+          r2.forEach(function (x) {
+            x.students.forEach(function (s) { if (previewStudentKey(s) === val) hit = { cls: x.cls, s: s }; });
+          });
+          if (!hit) return;
+          selectPreviewStudent_(hit.cls, hit.s, true);
         };
+        if (prevFocus && $(prevFocus)) { try { $(prevFocus).focus(); } catch (e) {} }
       }
     }
     syncPreviewNoticeHeight();
@@ -2999,6 +3112,26 @@
 
     $('pvWho').textContent = who;
     $('pvCls').textContent = cls;
+    /* v13: 미리보기 바 요약 칩 — 결석 주차(영상이 열리는 주차)와 최근 리트머스 */
+    var chipBox = $('pvChips');
+    if (chipBox) {
+      chipBox.innerHTML = '';
+      var info = picked ? previewPickInfo_(pick) : null;
+      if (info) {
+        var ch1 = document.createElement('span');
+        ch1.className = 'pv-chip' + (info.absent.length ? ' warn' : '');
+        ch1.textContent = info.absent.length
+          ? ('결석 ' + info.absent.join('·') + '주차 · 영상 ' + (info.videoN ? info.videoN + '강' : '없음'))
+          : '결석 기록 없음';
+        chipBox.appendChild(ch1);
+        if (info.lit) {
+          var ch2 = document.createElement('span');
+          ch2.className = 'pv-chip ok';
+          ch2.textContent = '최근 리트머스 ' + (Number(info.lit.week) > 0 ? info.lit.week + '주차 ' : '') + info.lit.score + '점';
+          chipBox.appendChild(ch2);
+        }
+      }
+    }
 
     return {
       ok: true,
@@ -3899,6 +4032,7 @@
 
   window.addEventListener('resize', function () {
     if (STATE.studentView) syncPreviewNoticeHeight();
+    updatePreviewBtnLabels_();   // v13: 화면 폭이 바뀌면 헤더 라벨도 다시 고른다
   });
 
   /* ---------- 오답 노트 (오답만 5분 복습) ---------- */
@@ -5924,7 +6058,7 @@
     var ss = $('pinStuSel');
     if (!ss) return;
     var roster = adminRosterList_();
-    var list = roster.filter(function (r) { return r.cls === cls && r.name && r.name !== '김대일'; });
+    var list = roster.filter(function (r) { return r.cls === cls && r.name; });
     list.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ko'); });
     ss.innerHTML = '';
     list.forEach(function (r) {
@@ -5986,7 +6120,7 @@
     roster.forEach(function (r) {
       if (r.cls !== cls) return;
       var name = String(r.name || '').trim();
-      if (!name || name === '김대일') return;
+      if (!name) return;
       if (/휴원|퇴원/.test(String(r.status || ''))) return;
       if (seen[name]) return;
       seen[name] = true;
@@ -6360,7 +6494,7 @@
 
     var grid = el('div', 'ab-grid');
     classes.forEach(function (cls) {
-      var stuCount = roster.filter(function (r) { return r.cls === cls && r.name !== '김대일'; }).length;
+      var stuCount = roster.filter(function (r) { return r.cls === cls && r.name; }).length;
       var litAvg = adminLatestLitAvg_(cls);
       var waitQ = questions.filter(function (q) {
         return String(q.cls || '') === cls && !qnaHasAnswer(q) && String(q.status || '') !== '답변완료';
@@ -6514,7 +6648,9 @@
       mini.appendChild(el('p', 'hint', 'OX 완료 주차 10점 + 정답 1개 2점 + 질문 1건 5점. 연말 시상에 쓰고, 잠금 해제에는 쓰지 않습니다.'));
     }
 
-    if (STATE.isAdmin && mile.rank && mile.rank.length) {
+    /* v13: 이름이 없는 행(재원생 명단에 없는 이메일만 남은 응답 행)은 관리자 표에서 숨긴다 */
+    var rankRows = (STATE.isAdmin && mile.rank) ? mile.rank.filter(function (r) { return String((r && r.who) || '').trim(); }) : [];
+    if (STATE.isAdmin && rankRows.length) {
       var t = el('table', 'mile-table');
       var thead = document.createElement('thead');
       var tr = document.createElement('tr');
@@ -6522,7 +6658,7 @@
       thead.appendChild(tr);
       t.appendChild(thead);
       var tb = document.createElement('tbody');
-      mile.rank.forEach(function (r, i) {
+      rankRows.forEach(function (r, i) {
         var row = document.createElement('tr');
         var td0 = document.createElement('td');
         td0.appendChild(el('span', 'rank-no', String(i + 1)));
