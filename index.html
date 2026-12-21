@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v16 (2026-12-21): 5분 복습 뜻 쓰기 모드 · OMR 주차별 기록/초기화 · 인쇄 표 줄바꿈 보정 · OMR 다음 문항 이동 -->
+<!-- eclass v17 (2026-12-22): OMR 영역별 분석 · A4 리포트 최근 OMR · 관리자 반별 OMR 키 분리 · OMR 완료 시 결과 카드 이동 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -1517,6 +1517,28 @@
     #weekBar { flex-wrap: wrap; overflow-x: visible; }  /* v16 UX: 기록 배지가 붙어도 주차 칩이 잘리지 않게 줄바꿈 */
   }
 
+  /* ===================== e클래스 v17: OMR 영역별 분석 · 반별 기록 키 분리 · 결과 자동 이동 (2026-12-22) ===================== */
+  /* OMR 영역별 맞음/전체 (결과 카드 · 최근 기록 바 공용) */
+  .omr-areas { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; font-size: 11px; line-height: 1.4; }
+  .omr-areas .oma-lbl { font-size: 10.5px; font-weight: 800; color: #8A5620; white-space: nowrap; }
+  .omr-areas .omr-area-stat { display: inline-flex; align-items: baseline; gap: 3px; padding: 2px 8px; border-radius: 999px; border-width: 1px; border-style: solid; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .omr-areas .omr-area-stat b { font-weight: 800; }
+  .omr-areas .omr-area-stat.is-idle { opacity: .55; }
+  .omr-areas .omr-sep { color: #C4B9A8; font-weight: 800; }
+  .omr-result .omr-areas { margin-top: 9px; padding-top: 8px; border-top: 1px dashed #EBD9BC; }
+  .omr-record-bar .orb-areas { flex: 1 1 100%; margin-top: 2px; padding-top: 6px; border-top: 1px dashed #EFE0C8; }
+  .week-sum .ws-chip.ws-chip-omr { background: #FFF8EC; border: 1px solid #EFE0C4; }
+  @media (max-width: 640px) {
+    .vocab-top-prog .vtp-keys { display: none; }  /* v17: 휴대폰에서는 PC 키보드 단축키 안내 줄을 숨긴다 */
+    .omr-areas { gap: 4px 5px; }
+    .omr-areas .omr-area-stat { padding: 2px 7px; }
+  }
+  @media print {
+    /* v17: 인쇄 행 여백을 살짝 줄여 최근 OMR 한 줄이 들어가도 A4 1장을 유지한다 */
+    .report-print-host .rp-row { padding: .3mm 0; line-height: 1.32; }
+    .report-print-host .rp-row.rp-omr { font-size: 7.4pt; padding: .25mm 0; }
+  }
+
   @media (max-width: 640px) {
     .vbar-btns { width: 100%; }
     .vbar-btns .ghost-btn { flex: 1 1 auto; min-height: 42px; padding: 8px 10px; font-size: 12px; }
@@ -1894,6 +1916,8 @@
     omrFocusCenter: false,
     omrCelebrated: false,
     omrToastKey: '',
+    omrScrollResult: false,
+    omrLoadedKey: '',
     roomKey: '',
     adminVocabCls: '',
     weekUserPicked: false,
@@ -2638,6 +2662,8 @@
       STATE.omrFocusNo = null;
       STATE.omrCelebrated = false;
       STATE.omrToastKey = '';
+      STATE.omrScrollResult = false;
+      STATE.omrLoadedKey = '';
       STATE.adminVocabCls = '';
       STATE.weekUserPicked = false;
       STATE.vocabLatestSeen = null;
@@ -5181,7 +5207,7 @@
   var CHECKLIST_DONE_KEY = 'sdl_checklist_done_v1_';
   var VOCAB_TEST_DONE_KEY = 'sdl_vocab_test_done_v1_';
 
-  function vocabTestDoneKey_(week) { return VOCAB_TEST_DONE_KEY + audioWho() + '_' + week; }
+  function vocabTestDoneKey_(week) { return VOCAB_TEST_DONE_KEY + vocabStoreScope_() + '_' + week; }
   function isVocabTestDone_(week) {
     if (week === null || week === undefined || week === '') return false;
     try { return localStorage.getItem(vocabTestDoneKey_(week)) === '1'; } catch (e) { return false; }
@@ -5738,10 +5764,33 @@
       fv.appendChild(el('span', '', '📖 어휘' + (vWeek !== null ? ' ' + vWeek + '주차' : '')));
       fv.appendChild(el('b', '', vItems.length ? (vKnown + ' / ' + vItems.length + ' 외움') : '등록된 어휘 없음'));
       foot.appendChild(fv);
+      /* v17: 최근 OMR 채점 기록이 있으면 주간 요약에 함께 보여 준다 */
+      var omrRecW = vocabOmrLatestRecord_(vocabList);
+      if (omrRecW) {
+        var fo = el('div', 'ws-chip ws-chip-omr');
+        fo.appendChild(el('span', '', '📝 OMR' + (omrRecW.week ? ' ' + omrRecW.week + '주차' : '')));
+        var foTxt = omrRecW.done < omrRecW.total
+          ? (omrRecW.right + ' / ' + omrRecW.total + ' · 채점 중')
+          : (omrRecW.right + ' / ' + omrRecW.total + (omrRecW.wrong ? ' · 오답 ' + omrRecW.wrong : ' · 만점'));
+        fo.appendChild(el('b', '', foTxt));
+        foot.appendChild(fo);
+      }
       sec.appendChild(foot);
     }
 
     box.appendChild(sec);
+  }
+
+  /* v17: OMR 기록이 바뀔 때 성적 탭의 이번 주 학습 요약만 다시 그린다(관리자 전체 화면은 대상 아님) */
+  function refreshWeekSummary_() {
+    if (!STATE.data || isRealAdmin()) return;
+    var st = STATE.data.student || {};
+    var list = (STATE.data.grades || []).map(normalizeGradeRow_).filter(function (g) {
+      if (!g) return false;
+      var act = (g.active === undefined || g.active === null) ? 'TRUE' : String(g.active).toUpperCase();
+      return act !== 'FALSE' && sameStudentGrade_(g, st);
+    });
+    renderWeekSummary(list);
   }
 
   /* 성적 행 정규화 · 본인 행 매칭 (이메일이 없으면 이름+반으로 매칭) */
@@ -6218,6 +6267,16 @@
     if (!isParent) {
       bVoc.appendChild(row('어휘', vItems.length ? (vWeek + '주차 · ' + vKnown + ' / ' + vItems.length + ' 외움') : '등록된 어휘 없음'));
       bVoc.appendChild(row('복습 OX', myOx ? (myOx.week + '주차 · ' + (myOx.done ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || 0) + ' 정답') : '아직 미응시')) : '등록된 퀴즈 없음'));
+      /* v17: 최근 OMR 채점 기록 — 주차 · 맞음/전체 · 오답 수 · 취약 영역을 한 줄로 */
+      var omrRecP = vocabOmrLatestRecord_(vocabList);
+      if (omrRecP) {
+        var omrTxtP = omrRecP.week + '주차 · ' + omrRecP.right + ' / ' + omrRecP.total + (omrRecP.wrong ? ' · 오답 ' + omrRecP.wrong + '문항' : ' · 오답 없음');
+        if (omrRecP.done < omrRecP.total) omrTxtP += ' (채점 ' + omrRecP.done + '/' + omrRecP.total + ')';
+        omrTxtP += ' · ' + omrWeakAreaLine_(omrRecP);
+        var omrRowP = row('최근 OMR', omrTxtP);
+        omrRowP.className += ' rp-omr';
+        bVoc.appendChild(omrRowP);
+      }
       if (vItems.length) bVoc.appendChild(row('기준', '어휘 외움 표시는 이 기기에 저장된 기록 기준입니다.', true));
       if (chk) {
         bVoc.appendChild(el('div', 'rp-sub', '이번 주 학습 체크리스트 (' + chk.done + ' / ' + chk.applicable + ')'));
@@ -7723,6 +7782,8 @@
     if (STATE.vocabLatestSeen === null || STATE.vocabLatestSeen === undefined) STATE.vocabLatestSeen = latestWeek;
     else if (latestWeek > STATE.vocabLatestSeen) { STATE.vocabLatestSeen = latestWeek; STATE.weekUserPicked = false; }
     if (STATE.week === null || weeks.indexOf(STATE.week) < 0 || (!STATE.weekUserPicked && STATE.week !== latestWeek)) STATE.week = latestWeek;
+    /* v17: 관리자 반 전환 등으로 주차가 자동 선택됐을 때 그 주차(·그 반)의 OMR 기록을 다시 읽는다 */
+    if (STATE.omr && STATE.omrLoadedKey !== vocabOmrRecordKey_(STATE.week)) loadOmrRecord_();
     weeks.forEach(function (w) {
       var isNew = (w === latestWeek) && vocabIsNewWeek_(w, list0);
       var rec = omrRecordSummary_(w, list0);
@@ -8380,8 +8441,23 @@
   var VOCAB_OMR_KEY = 'sdl_vocab_omr_v1_';
   var VOCAB_STUDIED_KEY = 'sdl_vocab_studied_v1_';
 
-  function vocabOmrRecordKey_(week) { return VOCAB_OMR_KEY + audioWho() + '_' + week; }
-  function vocabStudiedKey_(week) { return VOCAB_STUDIED_KEY + audioWho() + '_' + week; }
+  /* v17: OMR·학습 기록 저장 키의 범위(scope).
+     학생 화면(STATE.isAdmin·STATE.studentView 모두 거짓)은 기존 키(sdl_vocab_omr_v1_{audioWho}_{week})를 그대로 써서
+     이 기기에 저장된 기존 기록과 호환한다. 관리자 전체 열람은 반별 보기에서 고른 반, 학생 시점 미리보기는 반+학생 단위로
+     키를 나눠 같은 주차라도 다른 반의 기록이 섞이지 않게 한다. */
+  function vocabStoreScope_() {
+    if (!STATE.isAdmin && !STATE.studentView) return audioWho();
+    var st = (STATE.data && STATE.data.student) || {};
+    var cls = normCls(st.cls) || '공통';
+    if (STATE.studentView) {
+      var em = String(st.email || '').toLowerCase();
+      var who = String(st.name || '');
+      return 'pv_' + cls + '_' + (em && em !== PREVIEW.email ? em : who);
+    }
+    return 'admin_' + (normCls(STATE.adminVocabCls) || cls || '전체');
+  }
+  function vocabOmrRecordKey_(week) { return VOCAB_OMR_KEY + vocabStoreScope_() + '_' + week; }
+  function vocabStudiedKey_(week) { return VOCAB_STUDIED_KEY + vocabStoreScope_() + '_' + week; }
   function markVocabWeekStudied_(week) {
     if (week === null || week === undefined || week === '') return;
     try { localStorage.setItem(vocabStudiedKey_(week), '1'); } catch (e) {}
@@ -8537,6 +8613,7 @@
     STATE.omrChoice = {};
     STATE.omrFocusNo = null;
     STATE.omrCelebrated = false;
+    STATE.omrScrollResult = false;
     STATE.vocabCur = null;
     STATE.vocabOpenNos = {};
     loadOmrRecord_();
@@ -8546,9 +8623,11 @@
   function loadOmrRecord_() {
     STATE.omrAns = {};
     STATE.omrChoice = {};
+    STATE.omrLoadedKey = '';
     if (STATE.week === null || STATE.week === undefined) return;
+    STATE.omrLoadedKey = vocabOmrRecordKey_(STATE.week);
     try {
-      var o = JSON.parse(localStorage.getItem(vocabOmrRecordKey_(STATE.week)) || 'null');
+      var o = JSON.parse(localStorage.getItem(STATE.omrLoadedKey) || 'null');
       if (o && o.ans && typeof o.ans === 'object') {
         Object.keys(o.ans).forEach(function (k) {
           var a = o.ans[k];
@@ -8567,6 +8646,7 @@
       else localStorage.setItem(vocabOmrRecordKey_(STATE.week), JSON.stringify({ at: Date.now(), ans: ans }));
     } catch (e) {}
     if (keys.length) markVocabWeekStudied_(STATE.week);
+    refreshWeekSummary_();   /* v17: 성적 탭 이번 주 학습 요약에 최근 OMR 기록을 바로 반영 */
   }
 
   /* ---------- v16: OMR 주차별 최근 채점 기록 요약 · 상단 기록 바 · 기록 지우기 ---------- */
@@ -8593,7 +8673,89 @@
     });
     if (!done) return null;
     var total = Math.max(wItems.length, right + wrong);
-    return { done: done, right: right, wrong: wrong, total: total, at: Number(rec.at) || 0 };
+    return { week: Number(week), done: done, right: right, wrong: wrong, total: total, at: Number(rec.at) || 0, ans: ans, areas: omrAreaBreakdown_(wItems, ans) };
+  }
+
+  /* ---------- v17: OMR 영역별 분석(고전어휘 · 한자 · 한자성어 · 독서어휘) ---------- */
+  var OMR_AREA_ORDER = ['classic', 'hanja', 'seong', 'reading'];
+  function omrAreaBreakdown_(items, ans) {
+    var map = {}, order = [];
+    (items || []).forEach(function (v) {
+      var a = vocabAreaInfo_(v);
+      if (!map[a.key]) { map[a.key] = { key: a.key, label: a.label, right: 0, wrong: 0, done: 0, total: 0 }; order.push(map[a.key]); }
+      map[a.key].total++;
+      var r = (ans || {})[v.no];
+      if (r && (r.verdict === 'o' || r.verdict === 'x')) {
+        map[a.key].done++;
+        if (r.verdict === 'o') map[a.key].right++; else map[a.key].wrong++;
+      }
+    });
+    order.sort(function (x, y) { return OMR_AREA_ORDER.indexOf(x.key) - OMR_AREA_ORDER.indexOf(y.key); });
+    return order;
+  }
+
+  /* 영역별 맞음/전체 칩 줄 — 예: 영역별 고전어휘 9/10 · 한자 9/10 */
+  function omrAreaBreakdownEl_(areas, opts) {
+    opts = opts || {};
+    var box = el('div', 'omr-areas' + (opts.cls ? ' ' + opts.cls : ''));
+    box.appendChild(el('span', 'oma-lbl', opts.label || '영역별'));
+    (areas || []).forEach(function (a, i) {
+      if (i > 0) box.appendChild(el('span', 'omr-sep', '·'));
+      var chip = el('span', 'omr-area-stat area-' + a.key + (a.done === 0 ? ' is-idle' : ''));
+      chip.setAttribute('data-area', a.key);
+      chip.setAttribute('data-right', String(a.right));
+      chip.setAttribute('data-total', String(a.total));
+      chip.setAttribute('data-wrong', String(a.wrong));
+      chip.appendChild(el('b', '', a.label));
+      chip.appendChild(el('span', '', ' ' + a.right + '/' + a.total));
+      box.appendChild(chip);
+    });
+    return box;
+  }
+
+  /* 가장 최근에 채점한 OMR 기록(주차별 기록 중 at이 가장 큰 것) — 주간 요약·A4 리포트용 */
+  function vocabOmrLatestRecord_(list) {
+    var weeks = vocabWeeks(list || []);
+    var best = null;
+    weeks.forEach(function (w) {
+      var rec = omrRecordSummary_(w, list);
+      if (!rec) return;
+      if (!best || rec.at > best.at || (rec.at === best.at && Number(w) > best.week)) {
+        best = { week: rec.week, done: rec.done, right: rec.right, wrong: rec.wrong, total: rec.total, at: rec.at, areas: rec.areas };
+      }
+    });
+    return best;
+  }
+
+  function omrWeakAreas_(rec) {
+    if (!rec || !rec.areas) return [];
+    return rec.areas.filter(function (a) { return a.wrong > 0; }).sort(function (a, b) {
+      var ra = a.total ? a.right / a.total : 0, rb = b.total ? b.right / b.total : 0;
+      if (ra !== rb) return ra - rb;
+      if (b.wrong !== a.wrong) return b.wrong - a.wrong;
+      return OMR_AREA_ORDER.indexOf(a.key) - OMR_AREA_ORDER.indexOf(b.key);
+    });
+  }
+
+  /* 인쇄 리포트 한 줄용 취약 영역 문구 — 예: 취약 한자 8/10 · 고전어휘 9/10 / 취약 없음 */
+  function omrWeakAreaLine_(rec) {
+    var weak = omrWeakAreas_(rec);
+    if (weak.length) return '취약 ' + weak.map(function (a) { return a.label + ' ' + a.right + '/' + a.total; }).join(' · ');
+    return '취약 없음';
+  }
+
+  /* 마지막 문항을 채점해 OMR 실전을 모두 마쳤으면 결과 카드로 한 번 이동한다 */
+  function omrMarkJustCompleted_() {
+    if (!STATE.omr) return;
+    var list = (STATE.data && STATE.data.vocab) || [];
+    if (isRealAdmin()) list = vocabAdminScope_(list);
+    var items = list.filter(function (v) { return Number(v.week) === Number(STATE.week); });
+    if (!items.length) return;
+    for (var i = 0; i < items.length; i++) {
+      var a = STATE.omrAns[items[i].no];
+      if (!(a && (a.verdict === 'o' || a.verdict === 'x'))) return;
+    }
+    STATE.omrScrollResult = true;
   }
 
   function fmtOmrAt_(ms) {
@@ -8626,6 +8788,8 @@
     reset.setAttribute('aria-label', (STATE.week !== null ? STATE.week + '주차 ' : '') + 'OMR 채점 기록 지우기');
     reset.addEventListener('click', function () { vocabOmrClearRecord_(); });
     b.appendChild(reset);
+    /* v17: 영역별 맞음/전체 */
+    if (rec.areas && rec.areas.length) b.appendChild(omrAreaBreakdownEl_(rec.areas, { cls: 'orb-areas' }));
   }
 
   function vocabOmrClearRecord_() {
@@ -8637,7 +8801,9 @@
     STATE.omrCelebrated = false;
     STATE.omrFocusNo = null;
     STATE.omrToastKey = '';
+    STATE.omrScrollResult = false;
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+    refreshWeekSummary_();
     toast('OMR 채점 기록을 지웠습니다.');
   }
 
@@ -8779,6 +8945,7 @@
     STATE.omrAns[v.no] = { kind: 'write', input: input, auto: ok ? 'o' : 'x', verdict: ok ? 'o' : 'x', at: Date.now() };
     vocabOmrApplyVerdict_(v, ok ? 'o' : 'x');
     saveOmrRecord_();
+    omrMarkJustCompleted_();
     STATE.omrFocusNo = v.no;
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
   }
@@ -8791,6 +8958,7 @@
     STATE.omrAns[v.no] = { kind: 'choice', input: String(pick) + '번', choice: Number(pick), auto: ok ? 'o' : 'x', verdict: ok ? 'o' : 'x', at: Date.now() };
     vocabOmrApplyVerdict_(v, ok ? 'o' : 'x');
     saveOmrRecord_();
+    omrMarkJustCompleted_();
     STATE.omrFocusNo = v.no;
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
   }
@@ -8821,6 +8989,7 @@
     (nos || []).forEach(function (no) { delete STATE.omrAns[no]; if (STATE.omrChoice) delete STATE.omrChoice[no]; });
     STATE.omrCelebrated = false;
     STATE.omrFocusNo = null;
+    STATE.omrScrollResult = false;
     saveOmrRecord_();
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
     toast('틀린 문항 ' + (nos || []).length + '개만 다시 풉니다.');
@@ -8863,6 +9032,7 @@
     STATE.omrChoice = {};
     STATE.omrCelebrated = false;
     STATE.omrFocusNo = null;
+    STATE.omrScrollResult = false;
     saveOmrRecord_();
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
   }
@@ -9066,6 +9236,9 @@
           ? ('틀린 문항 ' + wrongNos.length + '개 · ' + wrongNos.map(function (n) { return n + '번'; }).join(', '))
           : '전부 맞혔습니다. 만점입니다.';
         card.appendChild(el('div', 'omr-result-sub', sub));
+        /* v17: 영역별 맞음/전체 — 예: 영역별 고전어휘 9/10 · 한자 9/10 */
+        var resAreas = omrAreaBreakdown_(items, STATE.omrAns);
+        if (resAreas.length) card.appendChild(omrAreaBreakdownEl_(resAreas, { cls: 'omr-result-areas' }));
         var srow = el('div', 'row');
         if (wrongNos.length) {
           var rbBtn = el('button', 'ghost-btn on', '틀린 문항 ' + wrongNos.length + '개 다시 풀기');
@@ -9151,6 +9324,14 @@
         catch (e) { try { target.scrollIntoView(false); } catch (e2) {} }
         var tinp = target.querySelector('.omr-input');
         if (tinp && !target.classList.contains('graded')) { try { tinp.focus(); } catch (e3) {} }
+      }
+    }
+    /* v17: 마지막 문항을 채점해 OMR 실전을 마쳤으면 결과 카드로 화면을 옮긴다 */
+    if (allDone && STATE.omrScrollResult) {
+      STATE.omrScrollResult = false;
+      if (sum) {
+        try { sum.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' }); }
+        catch (e4) { try { sum.scrollIntoView(); } catch (e5) {} }
       }
     }
   }
