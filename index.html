@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v21 (2026-12-22): 플레이어 모달 원탭 시청 완료·다음 미시청 강의 · 주차별 묶음 머리글/미시청만 칩 · 체크리스트 이동 · 모바일 터치 타깃 -->
+<!-- eclass v22 (2026-12-22): 강의 주차 선택 칩·주차 접기/펼치기(유지·자동 펼침) · 질문 답변 상태 필터/검색 · 질문 입력 숫자 키패드·선택지 칩 40px·포커스 유지 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -1802,6 +1802,34 @@
     .install-box .ib-close { top: 0; right: 0; }
     .chip.small { min-height: 40px; padding: 7px 12px; }
   }
+  /* ===================== e클래스 v22: 강의 주차 선택 칩·주차 접기/펼치기 · 질문 목록 상태 필터/검색 · 질문 입력 모바일 다듬기 (2026-12-22) ===================== */
+  /* 강의 탭 — 주차 선택 칩 줄 + «모두 접기/모두 펼치기» */
+  .vw-row { flex: 1 1 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .vw-row .vw-chips { flex: 1 1 auto; min-width: 0; }
+  .vw-row .vw-collapse-all { flex: 0 0 auto; padding: 6px 11px; font-size: 11.5px; white-space: nowrap; }
+  /* 주차 머리글 — 머리글 전체가 접기/펼치기 버튼 */
+  #videoGrid .video-week-head { padding: 0; }
+  .video-week-head .vwh-btn { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; min-height: 26px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; touch-action: manipulation; }
+  .video-week-head .vwh-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+  .video-week-head .vwh-chev { flex: 0 0 auto; width: 12px; font-size: 11px; line-height: 1; color: var(--sub); text-align: center; }
+  .video-week-head.is-collapsed .vwh-wk { color: var(--sub); }
+  .video-week-head.is-collapsed .vwh-line { background: transparent; border-top: 1px dashed var(--line); height: 0; }
+  .video-week-head.is-collapsed .vwh-sub { color: #8A8378; }
+  /* 질문 탭 — 질문·답변 검색 */
+  .qsearch-row { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+  .qsearch-row .media-search { flex: 1 1 0; min-width: 0; }
+  .qsearch-row .qs-clear { padding: 7px 10px; font-size: 11.5px; min-height: 34px; white-space: nowrap; }
+
+  @media (max-width: 640px) {
+    /* v22: 주차 머리글 버튼 — 손가락으로 누르기 쉽게 44px 높이(목록형 40px) */
+    .video-week-head .vwh-btn { min-height: 44px; }
+    #videoGrid.is-list .video-week-head .vwh-btn { min-height: 40px; }
+    .vw-row .vw-collapse-all { min-height: 40px; }
+    .qsearch-row .qs-clear { min-height: 44px; font-size: 12.5px; }
+    /* v22: 질문 «궁금한 선택지» 1~5 칩 — 40px 이상 너비 */
+    #qBlocks .chips .chip.small { min-width: 40px; }
+  }
+
 </style>
 </head>
 <body class="is-opening">
@@ -1965,6 +1993,10 @@
       </div>
       <div class="media-chips" id="videoChips"></div>
       <span class="media-count" id="videoDoneCount">완료 0 / 전체 0</span>
+      <div class="vw-row" id="videoWeekRow" style="display:none;">
+        <div class="media-chips vw-chips" id="videoWeekChips" role="group" aria-label="주차 선택"></div>
+        <button type="button" class="ghost-btn vw-collapse-all" id="videoCollapseAll">모두 접기</button>
+      </div>
     </div>
     <div class="video-view-bar" id="videoViewBar" role="group" aria-label="강의 보기 방식" style="display:none;">
       <span class="vv-lbl">보기</span>
@@ -2101,6 +2133,10 @@
       <h3 id="qTitle">내가 보낸 질문</h3>
       <span id="qCount">0개</span>
     </div>
+    <div class="qsearch-row" id="qSearchRow" style="display:none;">
+      <input type="text" class="media-search" id="qSearch" placeholder="질문·답변 검색" autocomplete="off" aria-label="질문·답변 검색" />
+      <button type="button" class="ghost-btn qs-clear" id="qSearchClear" aria-label="질문 검색어 지우기" style="display:none;">지우기</button>
+    </div>
     <div class="qfilter" id="qFilterBar"></div>
     <div class="qfilter" id="qCatBar"></div>
     <div id="qList"></div>
@@ -2227,6 +2263,8 @@
     blocks: [],
     previewPick: null,
     qFilter: 'all',
+    qStuFilter: 'all',
+    qQuery: '',
     qCat: '수업 내용',
     qCatFilter: 'all',
     gradeFilter: 'all',
@@ -2238,6 +2276,8 @@
     answerError: {},
     videoQuery: '',
     videoFilter: 'all',
+    videoWeek: 'all',
+    videoCollapsed: null,
     videoView: '',
     playerVideo: null,
     audioQuery: '',
@@ -2785,6 +2825,9 @@
     STATE.canPreview = false;
     STATE.previewPick = null;
     STATE.qFilter = 'all';
+    STATE.qStuFilter = 'all';
+    STATE.qQuery = '';
+    if ($('qSearch')) $('qSearch').value = '';
     STATE.qCatFilter = 'all';
     STATE.gradeFilter = 'all';
     document.documentElement.style.removeProperty('--notice-h');
@@ -4214,7 +4257,10 @@
     if (target.el.style.display === 'none') {
       STATE.videoFilter = 'all';
       STATE.videoQuery = '';
+      STATE.videoWeek = 'all';
       var inp = $('videoSearch'); if (inp) inp.value = '';
+      /* v22: 접혀 있는 주차면 펼쳐서 대상 강의를 보여 준다 */
+      if (isVideoWeekCollapsed_(target.v && target.v.week)) setVideoWeekCollapsed_(target.v.week, false);
       applyVideoFilter();
     }
     try { target.el.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' }); }
@@ -4311,6 +4357,104 @@
 
   /* ---------- v21: 강의 목록 주차별 묶음 머리글(.video-week-head) ---------- */
   var VIDEO_WEEK_HEADS = [];
+  /* ---------- v22: 주차 선택 칩 · 주차 접기/펼치기 (접힘은 기기 저장 · 검색/«다음에 볼 강의» 시 자동 펼침) ---------- */
+  var VIDEO_COLLAPSED_KEY = 'sdl_video_collapsed';
+  function loadVideoCollapsed_() {
+    try {
+      var v = JSON.parse(localStorage.getItem(VIDEO_COLLAPSED_KEY) || '{}');
+      if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    } catch (e) {}
+    return {};
+  }
+  function saveVideoCollapsed_() {
+    try { localStorage.setItem(VIDEO_COLLAPSED_KEY, JSON.stringify(STATE.videoCollapsed || {})); } catch (e) {}
+  }
+  function isVideoWeekCollapsed_(week) {
+    if (week === undefined || week === null || week === '') return false;
+    return !!(STATE.videoCollapsed && STATE.videoCollapsed[String(week)]);
+  }
+  function setVideoWeekCollapsed_(week, on) {
+    if (week === undefined || week === null || week === '') return;
+    if (!STATE.videoCollapsed) STATE.videoCollapsed = {};
+    if (on) STATE.videoCollapsed[String(week)] = 1; else delete STATE.videoCollapsed[String(week)];
+    saveVideoCollapsed_();
+  }
+  function videoWeekOrder_() {
+    var out = [], seen = {};
+    (VIDEO_CARDS || []).forEach(function (c) {
+      var k = String((c.v && c.v.week !== undefined && c.v.week !== null) ? c.v.week : '');
+      if (!seen[k]) { seen[k] = 1; out.push(k); }
+    });
+    return out;
+  }
+  function buildVideoWeekChips_() {
+    var box = $('videoWeekChips'), row = $('videoWeekRow');
+    if (!box || !row) return;
+    box.innerHTML = '';
+    var weeks = videoWeekOrder_();
+    if (weeks.length < 2) { row.style.display = 'none'; return; }
+    row.style.display = '';
+    var cur = String(STATE.videoWeek || 'all');
+    function addChip(key, label) {
+      var b = el('button', 'chip small vw-chip' + (cur === key ? ' active' : ''), label);
+      b.type = 'button';
+      b.setAttribute('data-week', key);
+      b.setAttribute('aria-pressed', cur === key ? 'true' : 'false');
+      b.addEventListener('click', function () { selectVideoWeek_(key); });
+      box.appendChild(b);
+    }
+    addChip('all', '전체 주차');
+    weeks.forEach(function (w) { addChip(w, w === '' ? '주차 미지정' : (w + '주차')); });
+  }
+  function selectVideoWeek_(key) {
+    STATE.videoWeek = key || 'all';
+    /* 주차 칩으로 고른 주차는 접혀 있어도 펼쳐서 보여 준다 */
+    if (STATE.videoWeek !== 'all' && isVideoWeekCollapsed_(STATE.videoWeek)) setVideoWeekCollapsed_(STATE.videoWeek, false);
+    applyVideoFilter();
+  }
+  function syncVideoWeekChips_() {
+    var cur = String(STATE.videoWeek || 'all');
+    document.querySelectorAll('#videoWeekChips .vw-chip').forEach(function (b) {
+      var on = b.getAttribute('data-week') === cur;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function toggleVideoWeek_(week) {
+    if (String(STATE.videoQuery || '').trim()) {
+      /* 검색 중에는 접힘이 풀려 있으므로, 머리글을 누르면 검색을 끝내고 그 주차를 접는다 */
+      STATE.videoQuery = '';
+      var inp = $('videoSearch'); if (inp) inp.value = '';
+      setVideoWeekCollapsed_(week, true);
+    } else {
+      setVideoWeekCollapsed_(week, !isVideoWeekCollapsed_(week));
+    }
+    applyVideoFilter();
+  }
+  function toggleAllVideoWeeks_() {
+    if (String(STATE.videoQuery || '').trim()) {
+      STATE.videoQuery = '';
+      var inp2 = $('videoSearch'); if (inp2) inp2.value = '';
+      applyVideoFilter();
+    }
+    var heads = (VIDEO_WEEK_HEADS || []).filter(function (g) { return g.el.style.display !== 'none'; });
+    if (heads.length < 2) return;
+    var allCollapsed = heads.every(function (g) { return isVideoWeekCollapsed_(g.week); });
+    heads.forEach(function (g) { setVideoWeekCollapsed_(g.week, !allCollapsed); });
+    applyVideoFilter();
+  }
+  function updateCollapseAllBtn_() {
+    var b = $('videoCollapseAll');
+    if (!b) return;
+    var heads = (VIDEO_WEEK_HEADS || []).filter(function (g) { return g.el.style.display !== 'none'; });
+    if (heads.length < 2) { b.style.display = 'none'; return; }
+    b.style.display = '';
+    var searching = !!String(STATE.videoQuery || '').trim();
+    var allCollapsed = !searching && heads.every(function (g) { return isVideoWeekCollapsed_(g.week); });
+    b.textContent = allCollapsed ? '모두 펼치기' : '모두 접기';
+    b.setAttribute('data-state', allCollapsed ? 'collapsed' : 'expanded');
+    b.setAttribute('aria-label', allCollapsed ? '접힌 주차 모두 펼치기' : '펼친 주차 모두 접기');
+  }
   function buildVideoWeekHeads_(grid) {
     VIDEO_WEEK_HEADS = [];
     var cards = VIDEO_CARDS || [];
@@ -4326,28 +4470,46 @@
         head.setAttribute('data-week', k);
         head.setAttribute('role', 'heading');
         head.setAttribute('aria-level', '3');
-        head.appendChild(el('b', 'vwh-wk', c.v.week ? (c.v.week + '주차') : '주차 미지정'));
+        var btn = el('button', 'vwh-btn');
+        btn.type = 'button';
+        btn.setAttribute('data-week', k);
+        btn.setAttribute('aria-expanded', 'true');
+        var chev = el('span', 'vwh-chev', '▾');
+        chev.setAttribute('aria-hidden', 'true');
+        btn.appendChild(chev);
+        btn.appendChild(el('b', 'vwh-wk', c.v.week ? (c.v.week + '주차') : '주차 미지정'));
         var sub = el('span', 'vwh-sub', '');
-        head.appendChild(sub);
-        head.appendChild(el('span', 'vwh-line'));
+        btn.appendChild(sub);
+        btn.appendChild(el('span', 'vwh-line'));
+        btn.addEventListener('click', function () { toggleVideoWeek_(k); });
+        head.appendChild(btn);
         grid.insertBefore(head, c.el);
-        grp = { el: head, sub: sub, week: k, cards: [] };
+        grp = { el: head, btn: btn, chev: chev, sub: sub, week: k, cards: [] };
         VIDEO_WEEK_HEADS.push(grp);
       }
       grp.cards.push(c);
     });
+    VIDEO_WEEK_HEADS.forEach(function (g) {
+      g.btn.setAttribute('aria-controls', g.cards.map(function (c) { return c.el.id; }).filter(Boolean).join(' '));
+    });
   }
   function renderVideoWeekHeads_() {
+    var searching = !!String(STATE.videoQuery || '').trim();
     (VIDEO_WEEK_HEADS || []).forEach(function (g) {
-      var shown = 0, done = 0;
+      var matched = 0, done = 0;
       g.cards.forEach(function (c) {
-        if (c.el.style.display === 'none') return;
-        shown++;
+        if (!c._match) return;
+        matched++;
         if (isVideoDone(c.v)) done++;
       });
-      g.el.style.display = shown ? '' : 'none';
-      if (g.sub) g.sub.textContent = shown + '강 · 시청 완료 ' + done + ' / ' + shown;
+      g.el.style.display = matched ? '' : 'none';
+      if (g.sub) g.sub.textContent = matched + '강 · 시청 완료 ' + done + ' / ' + matched;
+      var collapsed = matched > 0 && !searching && isVideoWeekCollapsed_(g.week);
+      g.el.classList.toggle('is-collapsed', collapsed);
+      if (g.btn) g.btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      if (g.chev) g.chev.textContent = collapsed ? '▸' : '▾';
     });
+    updateCollapseAllBtn_();
   }
   function updateVideoCard(c) {
     var on = isVideoDone(c.v);
@@ -4489,24 +4651,34 @@
   function applyVideoFilter() {
     var q = String(STATE.videoQuery || '').trim().toLowerCase();
     var f = STATE.videoFilter || 'all';
-    var done = 0, shown = 0;
+    var wk = String(STATE.videoWeek || 'all');
+    var searching = !!q;
+    var multi = (VIDEO_WEEK_HEADS || []).length > 0;
+    var done = 0, matched = 0;
     VIDEO_CARDS.forEach(function (c) {
       var isDone = isVideoDone(c.v);
       if (isDone) done++;
-      var ok = (!q || videoHay(c.v).indexOf(q) >= 0) && (f === 'all' || (f === 'done' ? isDone : !isDone));
-      c.el.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+      var wkKey = String((c.v && c.v.week !== undefined && c.v.week !== null) ? c.v.week : '');
+      var ok = (!q || videoHay(c.v).indexOf(q) >= 0)
+        && (f === 'all' || (f === 'done' ? isDone : !isDone))
+        && (wk === 'all' || wkKey === wk);
+      c._match = ok;
+      /* v22: 주차가 접혀 있으면 접힌 주차의 카드는 숨긴다 (검색 중에는 자동으로 펼쳐 보여 준다) */
+      var collapsed = ok && multi && !searching && isVideoWeekCollapsed_(wkKey);
+      c.el.style.display = (ok && !collapsed) ? '' : 'none';
+      if (ok) matched++;
       updateVideoCard(c);
     });
     var dEl = $('videoDoneCount');
     if (dEl) dEl.textContent = '완료 ' + done + ' / 전체 ' + VIDEO_CARDS.length;
     var fEl = $('videoFilterEmpty');
-    if (fEl) fEl.style.display = (VIDEO_CARDS.length && shown === 0) ? 'block' : 'none';
+    if (fEl) fEl.style.display = (VIDEO_CARDS.length && matched === 0) ? 'block' : 'none';
     var qc = $('videoSearchClear');
     if (qc) qc.style.display = String(STATE.videoQuery || '') ? '' : 'none';
     document.querySelectorAll('#videoChips .chip').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-filter') === f);
     });
+    syncVideoWeekChips_();
     renderVideoWeekHeads_();
     renderVideoSummary_();
   }
@@ -4582,6 +4754,9 @@
     STATE.videoView = loadVideoView_();
     var vnb = $('videoNextBtn');
     if (vnb) vnb.addEventListener('click', function () { videoNextGo_(); });
+    /* v22: «모두 접기/모두 펼치기» */
+    var vca = $('videoCollapseAll');
+    if (vca) vca.addEventListener('click', function () { toggleAllVideoWeeks_(); });
     document.querySelectorAll('#videoViewBar .vv-btn').forEach(function (b) {
       b.addEventListener('click', function () { setVideoView_(b.getAttribute('data-view')); });
     });
@@ -4597,7 +4772,7 @@
       if (rb) rb.addEventListener('click', function () {
         var inp2 = $(kind + 'Search');
         if (inp2) inp2.value = '';
-        if (kind === 'video') { STATE.videoQuery = ''; STATE.videoFilter = 'all'; applyVideoFilter(); }
+        if (kind === 'video') { STATE.videoQuery = ''; STATE.videoFilter = 'all'; STATE.videoWeek = 'all'; applyVideoFilter(); }
         else { STATE.audioQuery = ''; STATE.audioFilter = 'all'; applyAudioFilter(); }
       });
     });
@@ -4608,6 +4783,18 @@
     if (pnb) pnb.addEventListener('click', function () { playerNextGo_(); });
     var mdl = $('modal');
     if (mdl) mdl.addEventListener('click', function (e) { if (e.target === mdl) closePlayer(); });
+    /* v22: 질문 목록 검색(질문·답변·교재·주차·쪽·번·선택지) */
+    var qsInp = $('qSearch');
+    if (qsInp) qsInp.addEventListener('input', function () {
+      STATE.qQuery = qsInp.value;
+      renderQuestions((STATE.data && STATE.data.questions) || []);
+    });
+    var qsClr = $('qSearchClear');
+    if (qsClr) qsClr.addEventListener('click', function () {
+      STATE.qQuery = '';
+      if (qsInp) { qsInp.value = ''; try { qsInp.focus(); } catch (e) {} }
+      renderQuestions((STATE.data && STATE.data.questions) || []);
+    });
   }
 
   function renderAudios(list) {
@@ -4782,6 +4969,9 @@
     grid.innerHTML = '';
     VIDEO_CARDS = [];
     VIDEO_WEEK_HEADS = [];
+    /* v22: 주차 칩 선택은 방을 새로 그릴 때 «전체 주차»로, 접힘 상태는 기기 저장값에서 복원 */
+    STATE.videoWeek = 'all';
+    STATE.videoCollapsed = loadVideoCollapsed_();
     var adminView = isRealAdmin();
     var st = (STATE.data && STATE.data.student) || {};
     var vn = $('videoNote');
@@ -4817,11 +5007,15 @@
       $('videoDoneCount').textContent = '완료 0 / 전체 0';
       if (vbar) vbar.style.display = 'none';
       if ($('videoSummary')) $('videoSummary').style.display = 'none';
+      var wrow0 = $('videoWeekRow'); if (wrow0) wrow0.style.display = 'none';
+      var wchips0 = $('videoWeekChips'); if (wchips0) wchips0.innerHTML = '';
       return;
     }
     if (vbar) vbar.style.display = '';
+    var vCardSeq = 0;
     list.forEach(function (v) {
       var card = el('div', 'vcard');
+      card.id = 'vcard-' + (vCardSeq++);
       var badge = adminView ? (v.kind === 'review' ? '복습 승인' : '정규 수강') : '결석 보강';
       var badgeCls = (adminView && v.kind === 'review') ? 'b-review' : 'b-open';
       var badgeText = (STATE.isAdmin && v.cls ? v.cls + ' · ' : '') + badge + ' · ' + v.week + '주차';
@@ -4854,6 +5048,7 @@
       grid.appendChild(card);
     });
     buildVideoWeekHeads_(grid);
+    buildVideoWeekChips_();
     applyVideoView_();
     applyVideoFilter();
   }
@@ -7916,6 +8111,7 @@
       var wIn = document.createElement('input');
       wIn.type = 'number';
       wIn.min = '1';
+      wIn.setAttribute('inputmode', 'numeric');
       wIn.placeholder = '예: 1';
       wIn.value = blk.week || '';
       wIn.addEventListener('input', function () { blk.week = wIn.value; });
@@ -7926,6 +8122,7 @@
       f2.appendChild(el('label', '', '쪽 (선택)'));
       var pIn = document.createElement('input');
       pIn.type = 'text';
+      pIn.setAttribute('inputmode', 'numeric');
       pIn.placeholder = '예: 34';
       pIn.value = blk.page || '';
       pIn.addEventListener('input', function () { blk.page = pIn.value; });
@@ -7938,6 +8135,7 @@
       f3.appendChild(el('label', '', '문항 번호'));
       var nIn = document.createElement('input');
       nIn.type = 'text';
+      nIn.setAttribute('inputmode', 'numeric');
       nIn.placeholder = '예: 2';
       nIn.value = blk.no || '';
       nIn.addEventListener('input', function () { blk.no = nIn.value; });
@@ -7949,13 +8147,18 @@
       f4.appendChild(el('label', '', '궁금한 선택지 (중복 선택 가능)'));
       var chips = el('div', 'chips');
       PICKS.forEach(function (p) {
-        var c = el('button', 'chip small' + (blk.picks.indexOf(p) >= 0 ? ' active' : ''), String(p));
+        var on0 = blk.picks.indexOf(p) >= 0;
+        var c = el('button', 'chip small' + (on0 ? ' active' : ''), String(p));
         c.type = 'button';
+        c.setAttribute('aria-pressed', on0 ? 'true' : 'false');
         c.addEventListener('click', function () {
+          /* v22: 폼 전체를 다시 그리지 않고 이 칩만 토글 → 포커스가 칩에 남는다 */
           var at = blk.picks.indexOf(p);
           if (at >= 0) blk.picks.splice(at, 1); else blk.picks.push(p);
           blk.picks.sort();
-          renderBlocks();
+          var on = blk.picks.indexOf(p) >= 0;
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         chips.appendChild(c);
       });
@@ -8263,6 +8466,15 @@
     });
   }
 
+  /* v22: 질문 검색용 문자열 */
+  function qHay_(q) {
+    return [qDisplayText(q), q && q.question, q && q.answer, q && q.book, q && q.week,
+            (q && q.week) ? (q.week + '주차') : '', q && q.pageItem, q && q.page, q && q.no,
+            q && q.picks, q && q.who, q && q.cls]
+      .filter(function (x) { return x !== undefined && x !== null && String(x).trim() !== ''; })
+      .join(' ').toLowerCase();
+  }
+
   function renderQuestions(list) {
     var box = $('qList');
     box.innerHTML = '';
@@ -8296,34 +8508,46 @@
     var base = list;
     if (catFilter !== 'all') base = list.filter(function (q) { return qCatsOf(q).indexOf(catFilter) >= 0; });
 
-    if (isAdminView) {
-      var answered = 0;
-      base.forEach(function (q) { if (qnaHasAnswer(q) || q.status === '답변완료') answered++; });
-      var waiting = base.length - answered;
-      if (STATE.qFilter !== 'wait' && STATE.qFilter !== 'done') STATE.qFilter = 'all';
-      filterBar.innerHTML = '';
+    /* v22: 답변 상태 필터(전체·답변 대기·답변 완료)를 관리자뿐 아니라 학생도 쓴다 */
+    var filterKey = isAdminView ? 'qFilter' : 'qStuFilter';
+    var curF = STATE[filterKey] || 'all';
+    if (curF !== 'wait' && curF !== 'done') curF = 'all';
+    STATE[filterKey] = curF;
+    var answered = 0;
+    base.forEach(function (q) { if (qnaHasAnswer(q) || q.status === '답변완료') answered++; });
+    var waiting = base.length - answered;
+    filterBar.innerHTML = '';
+    if (list.length) {
       [
         { k: 'all', label: '전체 (' + base.length + ')' },
         { k: 'wait', label: '답변 대기 (' + waiting + ')' },
         { k: 'done', label: '답변 완료 (' + answered + ')' }
       ].forEach(function (f) {
-        var b = el('button', 'chip small' + (STATE.qFilter === f.k ? ' active' : ''), f.label);
+        var b = el('button', 'chip small' + (curF === f.k ? ' active' : ''), f.label);
         b.type = 'button';
+        b.setAttribute('data-q-filter', f.k);
+        b.setAttribute('aria-pressed', curF === f.k ? 'true' : 'false');
         b.addEventListener('click', function () {
-          STATE.qFilter = f.k;
+          STATE[filterKey] = f.k;
           renderQuestions((STATE.data && STATE.data.questions) || []);
         });
         filterBar.appendChild(b);
       });
       filterBar.classList.add('show');
-      if (STATE.qFilter === 'wait') shown = base.filter(function (q) { return !(qnaHasAnswer(q) || q.status === '답변완료'); });
-      else if (STATE.qFilter === 'done') shown = base.filter(function (q) { return qnaHasAnswer(q) || q.status === '답변완료'; });
-      else shown = base;
     } else {
       filterBar.classList.remove('show');
-      filterBar.innerHTML = '';
-      shown = base;
     }
+    if (curF === 'wait') shown = base.filter(function (q) { return !(qnaHasAnswer(q) || q.status === '답변완료'); });
+    else if (curF === 'done') shown = base.filter(function (q) { return qnaHasAnswer(q) || q.status === '답변완료'; });
+    else shown = base;
+
+    /* v22: 질문·답변 검색 (질문 내용·답변·교재·주차·쪽·번·선택지) */
+    var qq = String(STATE.qQuery || '').trim().toLowerCase();
+    var sRow = $('qSearchRow'), sInp = $('qSearch'), sClr = $('qSearchClear');
+    if (sRow) sRow.style.display = list.length ? '' : 'none';
+    if (sInp) { if (document.activeElement !== sInp) sInp.value = STATE.qQuery || ''; }
+    if (sClr) sClr.style.display = qq ? '' : 'none';
+    if (qq) shown = shown.filter(function (q) { return qHay_(q).indexOf(qq) >= 0; });
 
     $('qCount').textContent = shown.length === list.length ? (list.length + '개') : (shown.length + ' / ' + list.length + '개');
     $('qEmpty').style.display = shown.length ? 'none' : 'block';
@@ -8409,7 +8633,15 @@
 
   /* 바로가기 클릭: 첫 새 답변(없으면 질문 목록)으로 이동하고 NEW 표시를 확인 처리한다 */
   function qnaJumpGo_() {
-    var target = document.querySelector('#qList .qitem.is-new') || $('qList');
+    var target = document.querySelector('#qList .qitem.is-new');
+    if (!target && (STATE.qCatFilter !== 'all' || STATE.qStuFilter !== 'all' || String(STATE.qQuery || '').trim())) {
+      /* v22: 필터·검색 때문에 새 답변이 가려져 있으면 조건을 풀고 다시 그린다 */
+      STATE.qCatFilter = 'all'; STATE.qStuFilter = 'all'; STATE.qQuery = '';
+      if ($('qSearch')) $('qSearch').value = '';
+      renderQuestions((STATE.data && STATE.data.questions) || []);
+      target = document.querySelector('#qList .qitem.is-new');
+    }
+    if (!target) target = $('qList');
     if (target && target.scrollIntoView) {
       try { target.scrollIntoView({ block: 'start', behavior: prefersReduced() ? 'auto' : 'smooth' }); }
       catch (e) { try { target.scrollIntoView(); } catch (e2) {} }
