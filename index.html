@@ -238,6 +238,12 @@
   .sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 2px 10px; }
   .sec-title h3 { font-size: 15.5px; letter-spacing: -0.3px; }
   .sec-title span { font-size: 12px; color: var(--sub); }
+  /* v12: 강의 탭 안내 문구 · 결석 영상 빈 상태 카드 */
+  .vnote { margin: -4px 2px 12px; font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+  .vempty-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 30px 22px; background: linear-gradient(180deg, #FFFDF9, #FAF7F2); border: 1px solid var(--line); border-radius: 16px; text-align: center; }
+  .vempty-card .ve-ico { width: 46px; height: 46px; border-radius: 50%; background: #FFF5E1; border: 1px solid #EFDDBD; display: flex; align-items: center; justify-content: center; font-size: 21px; margin-bottom: 3px; }
+  .vempty-card b { font-size: 14.5px; color: var(--ink); font-weight: 800; letter-spacing: -0.2px; }
+  .vempty-card span { font-size: 12.5px; color: var(--sub); line-height: 1.65; }
   .audio {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
   }
@@ -313,6 +319,17 @@
   .flash.open .flash-body { display: block; }
   .flash-mean { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
   .flash-ex { font-size: 13px; color: var(--sub); line-height: 1.7; }
+  /* v12: 어휘 예문 박스 · 현대어 풀이 · 출처 칩 */
+  .ex-box { margin-top: 8px; background: #FAF7F2; border: 1px solid var(--line); border-left: 3px solid var(--sand); border-radius: 10px; padding: 11px 13px; text-align: left; }
+  .ex-item + .ex-item { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .ex-main { font-size: 13px; color: #2E2A25; line-height: 1.75; font-weight: 500; word-break: keep-all; }
+  .ex-trans { margin-top: 6px; font-size: 12px; color: var(--sub); line-height: 1.65; }
+  .ex-trans b { display: inline-block; font-size: 10.5px; font-weight: 800; color: #8A5620; background: #FFF5E1; border: 1px solid #EFDDBD; border-radius: 5px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .ex-choice-meta { margin-top: 6px; font-size: 12px; color: var(--sub); line-height: 1.6; }
+  .ex-choice-meta b { color: #8A5620; }
+  .ex-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .ex-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: #7A5A2E; background: #FFF8EC; border: 1px solid #EBDCC6; border-radius: 999px; padding: 2px 9px; line-height: 1.5; white-space: nowrap; }
+  .ex-chip.code { color: #5E5A54; background: #F4EEE4; border-color: #E7DFD2; }
   .know-btn { border: 1px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .know-btn.on { background: var(--green); border-color: var(--green); color: #fff; }
   .test-btns { display: flex; gap: 6px; flex-shrink: 0; }
@@ -1553,6 +1570,7 @@
       <h3>🎬 보강 · 복습 영상</h3>
       <span id="videoCount">0강</span>
     </div>
+    <p class="vnote" id="videoNote"></p>
     <div class="media-tools" id="videoTools">
       <input type="text" class="media-search" id="videoSearch" placeholder="주차·제목·설명 검색" autocomplete="off" aria-label="영상 검색" />
       <div class="media-chips" id="videoChips"></div>
@@ -2639,6 +2657,52 @@
     });
   }
 
+  /* ---------- v12: 학생 시점 수업 영상은 '결석'(또는 보강·보충) 주차만 노출 ----------
+     - grades 레코드(kind·exam·comment·status 등)에 결석/보강/보충이 있는 주차만 영상 허용.
+       단순 출석('수강 출석') · 지각 · 기록 없음은 허용하지 않는다.
+     - student.reviewWeeks(복습허용주차)는 교사가 수동 허용한 주차로 결석 여부와 무관하게 유지.
+     - 관리자 본인 화면(isRealAdmin)은 기존처럼 전체 영상 노출. */
+  var VIDEO_ABSENT_RE = /결석|보강|보충/;
+  function gradeAbsentGrant_(g) {
+    if (!g) return false;
+    var blob = [g.kind, g.exam, g.comment, g.status, g.note, g.attend, g.attendance, g.result, g.attendNote].map(function (x) {
+      return String(x === undefined || x === null ? '' : x);
+    }).join(' ');
+    return VIDEO_ABSENT_RE.test(blob);
+  }
+  function studentAbsentWeeks_() {
+    var grades = (STATE.data && STATE.data.grades) || [];
+    var out = {};
+    for (var i = 0; i < grades.length; i++) {
+      var g = grades[i];
+      if (!g || !gradeAbsentGrant_(g)) continue;
+      var w = Number(g.week);
+      if (isFinite(w) && w > 0) { out[w] = 1; continue; }
+      var m = String(g.exam || '').match(/(\d+)\s*주차/);
+      if (m) out[Number(m[1])] = 1;
+    }
+    return out;
+  }
+  function studentReviewWeek_(st, week) {
+    var rw = (st && st.reviewWeeks) || [];
+    for (var i = 0; i < rw.length; i++) { if (Number(rw[i]) === Number(week)) return true; }
+    return false;
+  }
+  function videoAllowedForStudent_(v, st) {
+    var cls = normCls(st && st.cls);
+    if (cls && v.cls && normCls(v.cls) !== cls) return false;
+    var w = Number(v.week);
+    if (!isFinite(w) || w <= 0) return false;
+    if (studentReviewWeek_(st, w)) return true;   // 복습허용주차: 수동 허용은 결석 여부와 무관하게 유지
+    if (!weekAllowedForStudent(w, st)) return false;
+    return !!studentAbsentWeeks_()[w];
+  }
+  function filterVideosForStudent_(list) {
+    if (isRealAdmin()) return list || [];
+    var st = (STATE.data && STATE.data.student) || {};
+    return (list || []).filter(function (v) { return videoAllowedForStudent_(v, st); });
+  }
+
   function applyStudentScope(data, isParentView) {
     if (!data || isRealAdmin()) return;
     if (isParentView) {
@@ -2659,7 +2723,7 @@
       data.vocab = [];
       return;
     }
-    data.videos = filterMediaForStudent_(data.videos || []);
+    data.videos = filterVideosForStudent_(data.videos || []);   // v12: 결석 주차 영상만
     data.audios = filterMediaForStudent_(data.audios || []);
     data.vocab = filterMediaForStudent_(data.vocab || []);
     data.ox = filterMediaForStudent_(data.ox || []);
@@ -2982,10 +3046,45 @@
 
   /* ---------- 오디오 리뷰 청취 추적 · 빨리감기 차단 · 완주 ---------- */
   var AUDIO_DONE_PCT = 0.9;  // 오디오 길이의 90% 이상 들으면 완주
-  var AUDIO_JUMP_MAX = 3;    // timeupdate에서 한 번에 3초 이상 뛴 비정상 점프는 무시
-  var AUDIO_SEEK_TOL = 2;    // maxHeard + 2초를 넘어서는 앞으로 건너뛰기는 차단
-  var AUDIO_POS_KEY = 'sdl_audio_pos_v1';   // 이어듣기: 마지막 재생 위치(초) 저장
-  var AUDIO_RATE_KEY = 'sdl_audio_rate_v1'; // 선택한 배속 저장
+  var AUDIO_SEEK_TOL = 0.3;  // v12: maxHeard보다 이보다 더 앞으로 시크하면 즉시 되돌림
+  var AUDIO_STEP_MAX = 1.5;  // v12: timeupdate에서 정상 재생으로 볼 수 있는 최소 증가 폭(초), 배속 보정은 elapsed*rate
+  var AUDIO_POS_KEY = 'sdl_audio_pos_v1';     // 이어듣기: 마지막 재생 위치(초) 저장
+  var AUDIO_HEARD_KEY = 'sdl_audio_heard_v1'; // v12: 트랙별 실제로 재생해 도달한 최대 위치(초) 저장
+  var AUDIO_RATE_KEY = 'sdl_audio_rate_v1';   // 선택한 배속 저장
+  var audioSeekNoticeAt = 0;
+
+  /* v12: 트랙별 maxHeardTime 저장소 — 이어듣기 위치(sdl_audio_pos_v1)와 나란히 기기에 저장한다 */
+  function audioHeardKey(a) {
+    return (audioWho() || 'guest') + '|' + audioDoneId(a);
+  }
+  function loadAudioHeardMap() {
+    try {
+      var v = JSON.parse(localStorage.getItem(AUDIO_HEARD_KEY) || '{}');
+      if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    } catch (e) {}
+    return {};
+  }
+  function saveAudioHeardMap(map) {
+    try { localStorage.setItem(AUDIO_HEARD_KEY, JSON.stringify(map || {})); } catch (e) {}
+  }
+  function savedAudioHeard(a) {
+    if (!a) return 0;
+    var v = Number(loadAudioHeardMap()[audioHeardKey(a)]);
+    return (isFinite(v) && v > 0) ? v : 0;
+  }
+  function saveAudioHeard(a, t) {
+    if (!a || !isFinite(t)) return;
+    var map = loadAudioHeardMap();
+    var k = audioHeardKey(a);
+    var v = Math.round(Number(t) * 10) / 10;
+    if (v <= 0.5) {
+      if (Object.prototype.hasOwnProperty.call(map, k)) { delete map[k]; saveAudioHeardMap(map); }
+      return;
+    }
+    if (map[k] === v) return;
+    map[k] = v;
+    saveAudioHeardMap(map);
+  }
 
   function audioResumeKey(a) {
     var who = audioWho() || 'guest';
@@ -3231,21 +3330,37 @@
     if (au.readyState >= 1) restore();
   }
 
-  function wireAudioTracking(au, week, a) {
-    var prog = savedAudioProg(week) || {};
-    var maxHeard = isFinite(prog.max) ? Math.max(0, Number(prog.max)) : 0;
+  function wireAudioTracking(au, week, a, opts) {
+    var progOn = !!(opts && opts.prog);   // 실제 학생 · OX 미제출 주차: 진행률·90% 완주까지 추적
+    var prog = progOn ? (savedAudioProg(week) || {}) : {};
+    var maxHeard = savedAudioHeard(a);    // v12: 트랙별 실제로 재생해 도달한 최대 위치(초)
+    if (progOn && isFinite(prog.max) && Number(prog.max) > maxHeard) maxHeard = Math.max(0, Number(prog.max));
     var sp0 = savedAudioPos(a);
     if (sp0 > maxHeard) maxHeard = sp0;   // 이어듣기로 복원할 지점을 이미 들은 것으로 인정
     var durRef = 0;
     var lastT = 0;
+    var lastNow = Date.now();
     var lastSave = 0;
     var lastPct = -1;
     var lastSavedMax = -1;
-    var seekNoticeAt = 0;
+    var lastSavedHeard = maxHeard;
 
     function curDur() {
       if (isFinite(au.duration) && au.duration > 0) return au.duration;
       return durRef;
+    }
+    function guardFree() {
+      // 관리자 본인 화면 · 청취 완료 표시(STATE.aDone / 90% 완주) 트랙은 자유 탐색
+      if (isRealAdmin()) return true;
+      if (isAudioDoneItem(a)) return true;
+      if (progOn && isAudioDone(week)) return true;
+      return false;
+    }
+    function limitNow() {
+      var dur = curDur();
+      var lim = maxHeard;
+      if (dur && lim > dur) lim = dur;
+      return Math.max(0, lim);
     }
     function pctNow() {
       if (isAudioDone(week)) return 100;
@@ -3254,7 +3369,7 @@
       return Math.max(0, Math.min(100, Math.floor((maxHeard / dur) * 100)));
     }
     function persist(force) {
-      if (isAudioDone(week)) return;
+      if (!progOn || isAudioDone(week)) return;
       var now = Date.now();
       var pct = pctNow();
       var moved = maxHeard - lastSavedMax >= 1;
@@ -3265,15 +3380,32 @@
       saveAudioProgress(week, maxHeard, curDur(), false);
       refreshAudioProgressUI(week, pct, false);
     }
+    function rememberHeard(force) {
+      if (guardFree()) return;
+      if (!force && Math.abs(maxHeard - lastSavedHeard) < 0.4) return;
+      lastSavedHeard = maxHeard;
+      saveAudioHeard(a, maxHeard);
+    }
+    function blockSeekBack() {
+      var lim = limitNow();
+      try { au.currentTime = lim; } catch (e) {}
+      lastT = lim;
+      lastNow = Date.now();
+      var now = Date.now();
+      if (now - audioSeekNoticeAt > 1200) {
+        audioSeekNoticeAt = now;
+        toast('아직 듣지 않은 구간은 건너뛸 수 없어요');
+      }
+    }
     function initMeta() {
       var dur = curDur();
       if (!dur) return;
       durRef = dur;
       if (maxHeard > dur) maxHeard = dur;
-      var ct = au.currentTime;
-      // 이어듣기로 복원된 위치(또는 기존에 들은 지점)는 이미 들은 것으로 인정해 빨리감기 차단에 걸리지 않게 한다
-      if (!isAudioDone(week) && ct > maxHeard) maxHeard = Math.min(ct, dur);
-      if (!isAudioDone(week) && ct < 1) {
+      var ct = isFinite(au.currentTime) ? au.currentTime : 0;
+      // 이어듣기로 복원된 위치(또는 기존에 들은 지점)는 이미 들은 것으로 인정해 차단에 걸리지 않게 한다
+      if (!guardFree() && ct > maxHeard) maxHeard = Math.min(ct, dur);
+      if (!guardFree() && ct < 1) {
         var sp = savedAudioPos(a);
         var resumeAt = (sp > 1 && sp < dur * AUDIO_DONE_PCT) ? sp : ((maxHeard > 1 && maxHeard < dur * AUDIO_DONE_PCT) ? maxHeard : 0);
         if (resumeAt > 1) {
@@ -3283,71 +3415,100 @@
       } else {
         lastT = ct;
       }
-      refreshAudioProgressUI(week, pctNow(), isAudioDone(week));
+      lastNow = Date.now();
+      if (maxHeard > 0) saveAudioHeard(a, maxHeard);
+      lastSavedHeard = maxHeard;
+      if (progOn) refreshAudioProgressUI(week, pctNow(), isAudioDone(week));
     }
 
     au.addEventListener('loadedmetadata', initMeta);
     au.addEventListener('durationchange', initMeta);
 
-    // 빨리감기 차단: 이미 들은 지점(maxHeard)보다 2초를 넘어 앞으로 건너뛰면 되돌린다. 되감기는 허용.
+    /* v12 앞지르기 차단(학생 시점): 이미 도달한 지점(maxHeard)보다 앞으로 시크하면 즉시 되돌리고 안내한다.
+       - 되감기(뒤로 이동)는 자유롭게 허용.
+       - 관리자 본인 화면 · 청취 완료 표시 트랙은 건드리지 않는다. */
     au.addEventListener('seeking', function () {
-      if (isAudioDone(week)) return;
-      var dur = curDur();
-      if (!dur) return;
+      if (guardFree()) { lastT = au.currentTime; lastNow = Date.now(); return; }
       var t = au.currentTime;
-      if (t > maxHeard + AUDIO_SEEK_TOL) {
-        var back = Math.min(maxHeard, Math.max(0, dur - 0.05));
-        try { au.currentTime = back; } catch (e) {}
-        lastT = back;
-        var now = Date.now();
-        if (now - seekNoticeAt > 700) {
-          seekNoticeAt = now;
-          toast('빨리감기 없이 순서대로 들어 주세요.');
-        }
+      if (!isFinite(t)) return;
+      var lim = limitNow();
+      if (t > lim + AUDIO_SEEK_TOL) {
+        blockSeekBack();
+      } else {
+        lastT = t;
+        lastNow = Date.now();
       }
     });
 
     au.addEventListener('timeupdate', function () {
       var dur = curDur();
       var t = au.currentTime;
-      if (!dur) { lastT = t; return; }
-      if (!au.paused) {
+      var now = Date.now();
+      if (!isFinite(t)) return;
+      if (guardFree()) {
+        lastT = t;
+        lastNow = now;
+      } else if (!au.paused) {
+        var rate = (isFinite(au.playbackRate) && au.playbackRate > 0) ? au.playbackRate : 1;
+        var elapsed = Math.max(0, (now - lastNow) / 1000);
+        var allowed = Math.max(AUDIO_STEP_MAX, elapsed * rate + 0.6) + 0.25;
         var d = t - lastT;
-        if (d > 0 && d <= AUDIO_JUMP_MAX) {
-          if (t > maxHeard) maxHeard = Math.min(t, dur);
+        if (d > allowed) {
+          // 정상 재생 속도로 설명되지 않는 앞쪽 점프 → 되돌림
+          blockSeekBack();
+        } else if (d >= 0) {
+          if (t > maxHeard) maxHeard = dur ? Math.min(t, dur) : t;
           lastT = t;
-        } else if (d > AUDIO_JUMP_MAX) {
-          // 연속 재생으로 보기 어려운 점프는 무시하고 들은 지점으로 되돌린다
-          if (!isAudioDone(week)) {
-            var back = Math.min(maxHeard, Math.max(0, dur - 0.05));
-            try { au.currentTime = back; } catch (e) {}
-            lastT = back;
-          } else {
-            lastT = t;
-          }
+          lastNow = now;
+          rememberHeard(false);
         } else {
+          // 되감기: maxHeard는 줄이지 않는다
           lastT = t;
+          lastNow = now;
         }
       } else {
         lastT = t;
+        lastNow = now;
       }
 
-      if (!isAudioDone(week) && (au.ended || maxHeard >= dur * AUDIO_DONE_PCT)) {
-        markAudioDone(week, maxHeard, dur);
+      if (progOn && !isAudioDone(week) && (au.ended || (curDur() && maxHeard >= curDur() * AUDIO_DONE_PCT))) {
+        markAudioDone(week, maxHeard, curDur());
         return;
       }
       persist(false);
+      rememberHeard(false);
+    });
+
+    au.addEventListener('play', function () { lastT = au.currentTime; lastNow = Date.now(); });
+    au.addEventListener('ratechange', function () { lastT = au.currentTime; lastNow = Date.now(); });
+    au.addEventListener('pause', function () {
+      if (guardFree()) return;
+      rememberHeard(true);
+      persist(true);
+    });
+    au.addEventListener('seeked', function () {
+      if (guardFree()) return;
+      rememberHeard(true);
     });
 
     au.addEventListener('ended', function () {
-      if (isAudioDone(week)) return;
+      if (guardFree()) return;
       var dur = curDur() || au.duration;
       if (isFinite(dur) && dur > 0) maxHeard = dur;
-      markAudioDone(week, maxHeard, dur);
+      saveAudioHeard(a, maxHeard);
+      if (progOn && !isAudioDone(week)) markAudioDone(week, maxHeard, dur);
     });
 
+    var flushHeard = function () {
+      if (!au || au.isConnected === false) return;
+      if (guardFree()) return;
+      rememberHeard(true);
+    };
+    window.addEventListener('pagehide', flushHeard);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) flushHeard(); });
+
     if (au.readyState >= 1) initMeta();
-    refreshAudioProgressUI(week, audioPct(week), isAudioDone(week));
+    if (progOn) refreshAudioProgressUI(week, audioPct(week), isAudioDone(week));
   }
 
   /* ---------- 영상·오디오 완료 체크 · 검색/상태 필터 ---------- */
@@ -3565,8 +3726,10 @@
         prow.appendChild(el('span', 'ap-pct', done0 ? '완주 100%' : pct0 + '%'));
         progBox.appendChild(prow);
         d.appendChild(progBox);
-        wireAudioTracking(au, a.week, a);
       }
+      // v12: 학생 시점(!isRealAdmin)의 모든 오디오 트랙에 maxHeardTime 추적 · 앞지르기 차단 적용
+      // (OX 진행 카드가 없는 주차 · 학생 시점 미리보기에서도 동작, 관리자 본인 화면은 자유 탐색)
+      if (!isRealAdmin()) wireAudioTracking(au, a.week, a, { prog: showProg });
 
       d.appendChild(buildSpeedRow(au));
 
@@ -3638,12 +3801,33 @@
   }
 
   function renderVideos(list) {
-    list = filterMediaForStudent_(list);
+    list = filterVideosForStudent_(list);
     var grid = $('videoGrid');
     grid.innerHTML = '';
     VIDEO_CARDS = [];
+    var adminView = isRealAdmin();
+    var st = (STATE.data && STATE.data.student) || {};
+    var vn = $('videoNote');
+    if (vn) {
+      if (adminView) vn.textContent = '관리자 화면 · 모든 반 · 모든 주차 영상이 보입니다.';
+      else if (studentNotStartedYet_(st)) vn.textContent = '등원일(' + studentStartDate_(st) + ')부터 이용할 수 있습니다.';
+      else vn.textContent = '결석한 수업의 복습 영상만 표시됩니다' + (st.reviewWeeks && st.reviewWeeks.length ? (' · 복습 허용 ' + st.reviewWeeks.join(', ') + '주차 포함') : '');
+    }
     $('videoCount').textContent = list.length + '강';
-    $('videoEmpty').style.display = list.length ? 'none' : 'block';
+    var emptyEl = $('videoEmpty');
+    if (list.length) {
+      emptyEl.style.display = 'none';
+    } else {
+      if (!adminView) {
+        emptyEl.className = 'vempty-card';
+        emptyEl.style.display = 'flex';
+        emptyEl.innerHTML = '<div class="ve-ico" aria-hidden="true">🎬</div><b>결석한 수업이 없습니다</b><span>결석 시 해당 주차 복습 영상이 이곳에 자동으로 열립니다.</span>';
+      } else {
+        emptyEl.className = 'empty';
+        emptyEl.style.display = 'block';
+        emptyEl.textContent = '지금은 열린 영상이 없어요. 오디오 리뷰는 🎧 오디오 리뷰 탭에서 바로 들을 수 있습니다.';
+      }
+    }
     var tools = $('videoTools');
     if (tools) tools.classList.toggle('hide', !list.length);
     if (!list.length) {
@@ -3653,8 +3837,8 @@
     }
     list.forEach(function (v) {
       var card = el('div', 'vcard');
-      var badge = v.kind === 'review' ? '복습 승인' : '정규 수강';
-      var badgeCls = v.kind === 'review' ? 'b-review' : 'b-open';
+      var badge = adminView ? (v.kind === 'review' ? '복습 승인' : '정규 수강') : '결석 보강';
+      var badgeCls = (adminView && v.kind === 'review') ? 'b-review' : 'b-open';
       var badgeText = (STATE.isAdmin && v.cls ? v.cls + ' · ' : '') + badge + ' · ' + v.week + '주차';
       var thumb = v.videoId ? 'https://i.ytimg.com/vi/' + v.videoId + '/hqdefault.jpg' : '';
       card.innerHTML =
@@ -6920,6 +7104,105 @@
     return weeks;
   }
 
+  /* ---------- v12: 어휘 예문 박스 · 출처 표시 정제 ----------
+     예문 데이터 형식(어휘지 '예문'):
+       대일 고전어휘  '본문 — 작품명 (대일1-19-4Q) · 현대어 풀이'
+       학공 고전어휘  '원문 — 현대어 풀이' / '원문 — 풀이 (작품명)' / '원문 — 풀이' (여러 개는 ' / ')
+       학공 한자성어  '예문 문장'
+       학공 독서어휘  '‘시험 문장’ — ‘보고’의 뜻: 1번 · 뜻풀이'
+     출처 코드 '대일1-23-4Q' → '대일외고 1학년 23년 4번'으로 읽기 쉽게 바꾼다. */
+  function vocabExParseOne_(s) {
+    var str = String(s === undefined || s === null ? '' : s).trim();
+    if (!str) return null;
+    var cm = str.match(/^(.*?)\s+—\s+‘([^’]+)’\s*의\s*뜻\s*:?\s*([12])\s*번\s*(?:·\s*(.*))?$/);
+    if (cm) return { kind: 'choice', main: String(cm[1] || '').trim(), word: cm[2], ans: cm[3], trans: String(cm[4] || '').trim(), title: '', code: '' };
+    var idx = str.indexOf(' — ');
+    if (idx < 0) return { kind: 'plain', main: str, trans: '', title: '', code: '' };
+    var head = str.slice(0, idx).trim();
+    var tail = str.slice(idx + 3).trim();
+    var pm = tail.match(/^(.*?)\(([^()]*)\)\s*(?:·\s*([\s\S]*))?$/);
+    if (pm) {
+      var before = String(pm[1] || '').trim();
+      var paren = String(pm[2] || '').trim();
+      var after = String(pm[3] || '').trim();
+      if (after) return { kind: 'classic', main: head, trans: after, title: before, code: paren };
+      if (/^대일\d+-\d+-\d+Q$/.test(paren) || paren === '원문자료집') return { kind: 'classic', main: head, trans: '', title: before, code: paren };
+      return { kind: 'classic', main: head, trans: before, title: '', code: paren };
+    }
+    var dot = tail.indexOf(' · ');
+    if (dot >= 0) return { kind: 'classic', main: head, trans: tail.slice(dot + 3).trim(), title: tail.slice(0, dot).trim(), code: '' };
+    return { kind: 'classic', main: head, trans: tail, title: '', code: '' };
+  }
+
+  function vocabExParse_(ex) {
+    var s = String(ex === undefined || ex === null ? '' : ex).trim();
+    if (!s) return null;
+    var parts = s.split(' / ');
+    if (parts.length > 1) {
+      var allDash = true;
+      for (var i = 0; i < parts.length; i++) { if (parts[i].indexOf(' — ') < 0) { allDash = false; break; } }
+      if (allDash) {
+        var items = parts.map(vocabExParseOne_).filter(function (x) { return !!x; });
+        for (var j = 1; j < items.length; j++) {
+          if (!items[j].code && items[0].code && !/^대일\d+-\d+-\d+Q$/.test(items[0].code) && items[0].code !== '원문자료집') items[j].code = items[0].code;
+        }
+        return { kind: 'multi', items: items };
+      }
+    }
+    return vocabExParseOne_(s);
+  }
+
+  function vocabExChips_(it) {
+    var chips = [];
+    if (it.kind === 'choice') {
+      chips.push({ text: '독서 어휘 · 뜻 고르기', icon: '📖' });
+      return chips;
+    }
+    var t = String(it.title || '').trim();
+    var c = String(it.code || '').trim();
+    if (t) chips.push({ text: t, icon: '📖' });
+    if (c) {
+      var m = c.match(/^대일(\d+)-(\d+)-(\d+)Q$/);
+      if (m) chips.push({ text: '대일외고 ' + Number(m[1]) + '학년 ' + Number(m[2]) + '년 ' + Number(m[3]) + '번', cls: 'code' });
+      else if (c === '원문자료집') chips.push({ text: '원문자료집', cls: 'code' });
+      else chips.push({ text: c, icon: '📖' });
+    }
+    return chips;
+  }
+
+  function vocabExEl_(ex) {
+    var p = vocabExParse_(ex);
+    if (!p) return null;
+    var box = el('div', 'ex-box');
+    var items = p.kind === 'multi' ? p.items : [p];
+    items.forEach(function (it) {
+      var item = el('div', 'ex-item');
+      item.appendChild(el('div', 'ex-main', it.main || ''));
+      if (it.kind === 'choice') {
+        var meta = el('div', 'ex-choice-meta');
+        meta.appendChild(document.createTextNode('‘' + it.word + '’의 뜻 '));
+        meta.appendChild(el('b', '', it.ans + '번'));
+        if (it.trans) meta.appendChild(document.createTextNode(' · ' + it.trans));
+        item.appendChild(meta);
+      } else if (it.trans) {
+        var tr = el('div', 'ex-trans');
+        tr.appendChild(el('b', '', '현대어 풀이'));
+        tr.appendChild(document.createTextNode(it.trans));
+        item.appendChild(tr);
+      }
+      var chips = vocabExChips_(it);
+      if (chips.length) {
+        var cw = el('div', 'ex-chips');
+        chips.forEach(function (c) {
+          cw.appendChild(el('span', 'ex-chip' + (c.cls ? ' ' + c.cls : ''), (c.icon ? c.icon + ' ' : '') + c.text));
+        });
+        item.appendChild(cw);
+      }
+      box.appendChild(item);
+    });
+    return box;
+  }
+
   function renderVocab(list) {
     list = filterMediaForStudent_(list);
     var wrongVocab = scopedWrong_(WRONG_VOCAB_KEY);
@@ -7098,7 +7381,7 @@
 
       var body = el('div', 'flash-body');
       if (w.mean) body.appendChild(el('div', 'flash-mean', w.mean));
-      if (w.ex) body.appendChild(el('div', 'flash-ex', w.ex));
+      if (w.ex) { var exw = vocabExEl_(w.ex); if (exw) body.appendChild(exw); }
       card.appendChild(body);
       box.appendChild(card);
     });
@@ -7339,7 +7622,7 @@
 
       var body = el('div', 'flash-body');
       if (v.mean) body.appendChild(el('div', 'flash-mean', v.mean));
-      if (v.ex) body.appendChild(el('div', 'flash-ex', v.ex));
+      if (v.ex) { var exv = vocabExEl_(v.ex); if (exv) body.appendChild(exv); }
       card.appendChild(body);
       card.addEventListener('click', function () {
         STATE.vocabCur = v.no;
@@ -7828,7 +8111,7 @@
     box.appendChild(el('div', 'omr-answer-lbl', '정답'));
     if (v.mean) box.appendChild(el('div', 'omr-answer-mean', String(v.mean)));
     if (v.hanja) box.appendChild(el('div', 'omr-answer-hanja', '한자 어원 · ' + v.hanja));
-    if (v.ex) box.appendChild(el('div', 'omr-answer-ex', v.ex));
+    if (v.ex) { var exa = vocabExEl_(v.ex); if (exa) box.appendChild(exa); }
     return box;
   }
 
