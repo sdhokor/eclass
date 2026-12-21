@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v17 (2026-12-22): OMR 영역별 분석 · A4 리포트 최근 OMR · 관리자 반별 OMR 키 분리 · OMR 완료 시 결과 카드 이동 -->
+<!-- eclass v18 (2026-12-22): OMR 주차별 점수·영역별 누적 추이 카드/A4 · 어휘 학습 보기 필터 · 질문 새 답변 바로가기 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -1539,6 +1539,110 @@
     .report-print-host .rp-row.rp-omr { font-size: 7.4pt; padding: .25mm 0; }
   }
 
+  /* ===================== e클래스 v18: OMR 주차별 추이 · 어휘 학습 필터 · 질문 새 답변 바로가기 (2026-12-22) ===================== */
+  /* 성적 탭 — 주차별 OMR 점수 · 영역별 누적 정답률 카드 */
+  .omr-trend-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px 13px; margin-bottom: 14px; position: relative; overflow: hidden; }
+  .omr-trend-card::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, #F0D9A8, var(--amber) 52%, #7B69C9); }
+  .omr-trend-card .ot-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .omr-trend-card .ot-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #A66E00; margin-bottom: 2px; }
+  .omr-trend-card .ot-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.4; }
+  .omr-trend-card .ot-cap { font-size: 11px; color: var(--sub); }
+  .omr-trend-card .ot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .omr-trend-card .ot-block { min-width: 0; }
+  .omr-trend-card .ot-block + .ot-block { border-left: 1px solid #EFE5D4; padding-left: 14px; }
+  .omr-trend-card .ot-sub { font-size: 11px; font-weight: 800; color: var(--sub); margin-bottom: 7px; }
+  .omr-trend-card .ot-weeks, .omr-trend-card .ot-areas { display: flex; flex-direction: column; gap: 7px; }
+  .omr-trend-card .ot-week-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 56px 36px 34px; align-items: center; gap: 6px; font-size: 11.5px; }
+  .omr-trend-card .ot-wk { font-weight: 800; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .omr-trend-card .ot-track { display: block; height: 10px; border-radius: 999px; background: #EFE5D4; overflow: hidden; }
+  .omr-trend-card .ot-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #E8A44A, #D9622B); }
+  .omr-trend-card .ot-week-row.is-perfect .ot-track i { background: linear-gradient(90deg, #7CC4A0, #2E8B62); }
+  .omr-trend-card .ot-val { font-size: 12px; font-weight: 800; color: var(--ink); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .omr-trend-card .ot-pct { font-size: 11px; font-weight: 700; color: var(--sub); text-align: right; font-variant-numeric: tabular-nums; }
+  .omr-trend-card .ot-delta { display: inline-block; font-size: 10px; font-weight: 800; text-align: center; border-radius: 999px; padding: 1px 0; background: var(--soft); color: var(--sub); font-variant-numeric: tabular-nums; }
+  .omr-trend-card .ot-delta.mute { background: transparent; }
+  .omr-trend-card .ot-delta.up { background: #EAF6F0; color: #1F7A57; }
+  .omr-trend-card .ot-delta.down { background: #FFF3EE; color: #B23A18; }
+  .omr-trend-card .ot-note { grid-column: 1 / -1; margin-top: -3px; font-size: 10.5px; color: #8A5620; font-weight: 700; }
+  .omr-trend-card .ot-area-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 42px 58px 30px; align-items: center; gap: 6px; font-size: 11.5px; }
+  .omr-trend-card .ot-area-name { font-weight: 800; white-space: nowrap; }
+  .omr-trend-card .ot-area-row[data-area="classic"] .ot-area-name { color: #A66E00; }
+  .omr-trend-card .ot-area-row[data-area="hanja"] .ot-area-name { color: #2E5C9A; }
+  .omr-trend-card .ot-area-row[data-area="seong"] .ot-area-name { color: #5A48A8; }
+  .omr-trend-card .ot-area-row[data-area="reading"] .ot-area-name { color: #1F7A57; }
+  .omr-trend-card .ot-area-row[data-area="classic"] .ot-track i { background: #DFA23B; }
+  .omr-trend-card .ot-area-row[data-area="hanja"] .ot-track i { background: #4F7FC4; }
+  .omr-trend-card .ot-area-row[data-area="seong"] .ot-track i { background: #7B69C9; }
+  .omr-trend-card .ot-area-row[data-area="reading"] .ot-track i { background: #3E9B76; }
+  .omr-trend-card .ot-area-row.is-idle .ot-val, .omr-trend-card .ot-area-row.is-idle .ot-frac { opacity: .5; }
+  .omr-trend-card .ot-area-row.is-weak .ot-track { box-shadow: 0 0 0 1px #E8A88F inset; }
+  .omr-trend-card .ot-frac { font-size: 10.5px; color: var(--sub); font-weight: 700; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .omr-trend-card .ot-weak-tag { display: inline-block; font-size: 9.5px; font-weight: 800; color: #A3401C; background: #FFF3EE; border: 1px solid #F3C9B8; border-radius: 999px; padding: 1px 4px; text-align: center; white-space: nowrap; }
+  .omr-trend-card .ot-weak-tag:empty { visibility: hidden; }
+  .omr-trend-card .ot-foot { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #EFE5D4; font-size: 10.5px; color: #8A8277; line-height: 1.5; }
+
+  /* 어휘 탭 — 일반 학습 보기 필터 (안 외운 단어만 · 영역) */
+  .vocab-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 6px; margin: 0 0 10px; }
+  .vocab-filter:empty { display: none; }
+  .vocab-filter .vf-lbl { font-size: 11px; font-weight: 800; color: var(--sub); margin-right: 1px; white-space: nowrap; }
+  .vocab-filter .vf-chip { padding: 5px 10px; font-size: 11.5px; border-color: #E7DFD2; background: #fff; }
+  .vocab-filter .vf-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .vocab-filter .vf-chip.vf-unknown.active { background: var(--terra); border-color: var(--terra); }
+  .vocab-filter .vf-chip.vf-area { font-weight: 700; }
+  .vocab-filter .vf-chip.vf-area.area-classic { color: #A66E00; }
+  .vocab-filter .vf-chip.vf-area.area-hanja { color: #2E5C9A; }
+  .vocab-filter .vf-chip.vf-area.area-seong { color: #5A48A8; }
+  .vocab-filter .vf-chip.vf-area.area-reading { color: #1F7A57; }
+  .vocab-filter .vf-sep { width: 1px; height: 16px; background: #E7DFD2; margin: 0 2px; }
+  .vocab-filter-empty { grid-column: 1 / -1; background: var(--card); border: 1px dashed #D9CBB6; border-radius: 14px; padding: 22px 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .vocab-filter-empty b { font-size: 14px; font-weight: 800; }
+  .vocab-filter-empty span { font-size: 12px; color: var(--sub); line-height: 1.5; }
+  .vocab-filter-empty .ghost-btn { margin-top: 6px; }
+
+  /* 질문 탭 — 새 답변 바로가기 막대 */
+  .qna-jump { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 11px; margin: 0 0 12px; font-size: 12px; color: var(--sub); line-height: 1.45; }
+  .qna-jump:empty { display: none; }
+  .qna-jump.is-new { background: #FFF8EC; border-color: #EBD9BC; }
+  .qna-jump .qj-msg { font-weight: 700; }
+  .qna-jump.is-new .qj-msg { color: #8A5620; font-weight: 800; }
+  .qna-jump .qj-msg b { font-weight: 800; }
+  .qna-jump.is-new .qj-msg b { color: #A4501C; }
+  .qna-jump .qj-go { margin-left: auto; border: 0; border-radius: 999px; padding: 6px 12px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: inherit; }
+  .qna-jump.is-new .qj-go { background: var(--terra); }
+  .qna-jump .qj-go:active { transform: scale(0.97); }
+
+  @media (max-width: 640px) {
+    .omr-trend-card { padding: 13px 12px 11px; }
+    .omr-trend-card .ot-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .omr-trend-card .ot-block + .ot-block { border-left: 0; padding-left: 0; border-top: 1px dashed #EFE5D4; padding-top: 11px; }
+    .omr-trend-card .ot-week-row { grid-template-columns: 40px minmax(0, 1fr) 52px 32px 30px; gap: 5px; font-size: 11px; }
+    .omr-trend-card .ot-area-row { grid-template-columns: 52px minmax(0, 1fr) 40px 52px 28px; gap: 5px; font-size: 11px; }
+    .omr-trend-card .ot-val { font-size: 11.5px; }
+    .vocab-filter .vf-chip { padding: 5px 9px; font-size: 11px; min-height: 30px; }
+  }
+  @media print {
+    /* v18: 인쇄 리포트 OMR 추이 — 최근 3주차 미니 막대 + 영역 누적 한 줄 + 1페이지 유지용 여백 미세 조정 */
+    .report-print-host .rp-omrtrend { margin-top: .7mm; padding-top: .7mm; border-top: .4pt dashed #E7DFD2; }
+    .report-print-host .rp-omrtrend .rp-sub { margin: .2mm 0 .4mm; font-size: 7pt; }
+    .report-print-host .rpot-row { display: grid; grid-template-columns: 8mm minmax(0, 1fr) 27mm; align-items: center; gap: 1.3mm; font-size: 6.9pt; line-height: 1.25; padding: .12mm 0; }
+    .report-print-host .rpot-wk { font-weight: 800; color: #5E5A54; white-space: nowrap; }
+    .report-print-host .rpot-track { display: block; height: 1.5mm; border-radius: 10pt; background: #EFE5D4; overflow: hidden; }
+    .report-print-host .rpot-track i { display: block; height: 100%; border-radius: 10pt; background: #D9622B; }
+    .report-print-host .rpot-row.is-perfect .rpot-track i { background: #2E8B62; }
+    .report-print-host .rpot-val { font-weight: 800; color: #1D1D1F; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .report-print-host .rpot-area { margin-top: .5mm; font-size: 6.8pt; font-weight: 700; color: #5E5A54; line-height: 1.4; }
+    .report-print-host .rpot-area .is-weak { color: #A3401C; font-weight: 800; }
+    .report-print-host .rpot-area .is-idle { opacity: .55; }
+    .report-print-host .rpot-more { font-size: 6.5pt; color: #8A8277; }
+    .report-print-host section { margin-bottom: 1.5mm; }
+    .report-print-host h2 { margin-bottom: .7mm; }
+    .report-print-host .rp-head { padding-bottom: 1.5mm; margin-bottom: 1.9mm; }
+    .report-print-host .rp-badges { margin-bottom: 1.3mm; }
+    .report-print-host .rp-row { padding: .25mm 0; line-height: 1.28; }
+    .report-print-host table.rp-table td { padding: .65mm 1.7mm; }
+    .report-print-host .rp-foot { padding-top: .9mm; }
+  }
+
   @media (max-width: 640px) {
     .vbar-btns { width: 100%; }
     .vbar-btns .ghost-btn { flex: 1 1 auto; min-height: 42px; padding: 8px 10px; font-size: 12px; }
@@ -1750,6 +1854,7 @@
     <div id="pinNotice"></div>
     <div id="learningChecklist"></div>
     <div id="weekSummary"></div>
+    <div id="omrTrend"></div>
     <div id="weakReport"></div>
     <div class="grade-grid" id="gradeGrid">
       <div class="grade-left" id="gradeHead"></div>
@@ -1770,6 +1875,7 @@
     <div class="wkbar" id="weekBar"></div>
     <div class="wkbar vclsbar" id="vocabClassBar" style="display:none;"></div>
     <div class="vocab-area-legend" id="vocabAreaLegend"></div>
+    <div class="vocab-filter" id="vocabFilterBar" role="group" aria-label="어휘 학습 보기 필터"></div>
     <div class="study-bar" id="vocabStudyBar">
       <span class="progress" id="vocabProgress">0 / 0 외움</span>
       <div class="vbar-btns">
@@ -1788,6 +1894,7 @@
   </section>
 
   <section class="pane" id="pane-qna">
+    <div id="qnaJump"></div>
     <div class="qna-grid">
     <div class="qna-form">
     <div class="form-card">
@@ -1903,6 +2010,8 @@
     reviewChoice: {},
     vocabCur: null,
     vocabOpenNos: {},
+    vocabHideKnown: false,
+    vocabAreaOnly: '',
     vocabScrollNext: false,
     vocabViewNos: [],
     vocabWeekItems: [],
@@ -2675,6 +2784,8 @@
       STATE.revealAll = false;
       STATE.vocabCur = null;
       STATE.vocabOpenNos = {};
+      STATE.vocabHideKnown = false;
+      STATE.vocabAreaOnly = '';
     }
     var isParentView = !isAdmin && (data.mode === 'parent' || !!(STATE.parentPreview && STATE.studentView));
     STATE.isParentView = isParentView;
@@ -3355,7 +3466,7 @@
     document.querySelectorAll('.pane').forEach(function (p) {
       p.classList.toggle('on', p.id === 'pane-' + name);
     });
-    if (name === 'qna') markQnaSeen();
+    if (name === 'qna') { renderQnaJump_(qnaUnreadCount_()); markQnaSeen(); }
     window.scrollTo(0, 0);
   }
 
@@ -4752,7 +4863,7 @@
     opts = opts || {};
     var isPrint = !!opts.print;
     var SVGNS = 'http://www.w3.org/2000/svg';
-    var W = isPrint ? 720 : 420, H = isPrint ? 244 : 256;
+    var W = isPrint ? 720 : 420, H = isPrint ? 190 : 256;   /* v18: 인쇄본 OMR 추이 블록 자리를 만들고도 A4 1장 유지 */
     var padL = isPrint ? 42 : 34, padR = isPrint ? 18 : 16, padT = isPrint ? 30 : 30, padB = isPrint ? 36 : 40;
     var plotW = W - padL - padR, plotH = H - padT - padB;
     var baseY = padT + plotH;
@@ -5791,6 +5902,7 @@
       return act !== 'FALSE' && sameStudentGrade_(g, st);
     });
     renderWeekSummary(list);
+    renderOmrTrendCard_((STATE.data && STATE.data.vocab) || []);
   }
 
   /* 성적 행 정규화 · 본인 행 매칭 (이메일이 없으면 이름+반으로 매칭) */
@@ -5880,6 +5992,7 @@
     if (!isAdminView) list = list.filter(function (g) { return sameStudentGrade_(g, st); });
     renderWeakness(STATE.data ? STATE.data.weakness : null);
     renderWeekSummary(list);
+    renderOmrTrendCard_((STATE.data && STATE.data.vocab) || []);
     renderLearningChecklist();
     if (!list.length) {
       body.innerHTML = '<div class="empty">아직 등록된 성적이 없습니다. 학원에 문의해 주세요.</div>';
@@ -6276,6 +6389,47 @@
         var omrRowP = row('최근 OMR', omrTxtP);
         omrRowP.className += ' rp-omr';
         bVoc.appendChild(omrRowP);
+      }
+      /* v18: 주차별 OMR 점수 미니 막대(최근 3주차) + 영역별 누적 정답률 한 줄 */
+      var omrHistP = vocabOmrHistory_(filterMediaForStudent_(vocabList));
+      if (omrHistP.length) {
+        var tp = el('div', 'rp-omrtrend');
+        tp.appendChild(el('div', 'rp-sub', 'OMR 주차별 점수 · 영역 누적'));
+        var showP = omrHistP.slice(-3);
+        showP.forEach(function (rec) {
+          var pct = omrPctOfWeek_(rec);
+          var perfect = rec.done >= rec.total && rec.wrong === 0;
+          var trp = el('div', 'rpot-row' + (perfect ? ' is-perfect' : ''));
+          trp.setAttribute('data-week', String(rec.week));
+          trp.setAttribute('data-right', String(rec.right));
+          trp.setAttribute('data-total', String(rec.total));
+          trp.setAttribute('data-pct', String(pct));
+          trp.appendChild(el('span', 'rpot-wk', rec.week + '주차'));
+          var rtrack = el('span', 'rpot-track');
+          var rfill = el('i');
+          rfill.style.width = (pct > 0 ? Math.max(4, pct) : 0) + '%';
+          rtrack.appendChild(rfill);
+          trp.appendChild(rtrack);
+          var vt = rec.right + '/' + rec.total + ' ' + pct + '%';
+          if (rec.done < rec.total) vt += ' (채점 ' + rec.done + '/' + rec.total + ')';
+          trp.appendChild(el('b', 'rpot-val', vt));
+          tp.appendChild(trp);
+        });
+        if (omrHistP.length > showP.length) tp.appendChild(el('div', 'rpot-more', '최근 3주차만 표시 · 전체 ' + omrHistP.length + '주차'));
+        var areaCumP = omrAreaCumulative_(omrHistP);
+        if (areaCumP.length) {
+          var weakP = omrWeakestAreaKey_(areaCumP);
+          var al = el('div', 'rpot-area');
+          al.appendChild(document.createTextNode('영역 누적 '));
+          areaCumP.forEach(function (a, i) {
+            if (i > 0) al.appendChild(document.createTextNode(' · '));
+            var txt = a.label + ' ' + (a.pct === null ? '—' : (a.pct + '%'));
+            if (a.key === weakP) txt += ' 약점';
+            al.appendChild(el('span', (a.key === weakP ? 'is-weak' : '') + (a.done === 0 ? ' is-idle' : ''), txt));
+          });
+          tp.appendChild(al);
+        }
+        bVoc.appendChild(tp);
       }
       if (vItems.length) bVoc.appendChild(row('기준', '어휘 외움 표시는 이 기기에 저장된 기록 기준입니다.', true));
       if (chk) {
@@ -7616,6 +7770,61 @@
       box.appendChild(d);
     });
     updateQnaBadge();
+    renderQnaJump_();
+  }
+
+  /* ---------- v18: 질문 탭 새 답변 바로가기 ---------- */
+  function qnaUnreadCount_() {
+    var list = (STATE.data && STATE.data.questions) || [];
+    var seen = qnaSeenMap();
+    var n = 0;
+    list.forEach(function (q) { if (qnaIsUnread(q, seen)) n++; });
+    return n;
+  }
+
+  function renderQnaJump_(unreadN) {
+    var box = $('qnaJump');
+    if (!box) return;
+    box.innerHTML = '';
+    box.className = 'qna-jump';
+    if (isRealAdmin()) return;
+    if (STATE.isParentView) return;
+    var list = (STATE.data && STATE.data.questions) || [];
+    if (!list.length) return;
+    if (unreadN === undefined || unreadN === null) unreadN = qnaUnreadCount_();
+    var answered = 0;
+    list.forEach(function (q) { if (qnaHasAnswer(q)) answered++; });
+    if (unreadN > 0) box.className = 'qna-jump is-new';
+    var msg = el('span', 'qj-msg');
+    if (unreadN > 0) {
+      msg.appendChild(document.createTextNode('🔔 선생님 새 답변 '));
+      msg.appendChild(el('b', '', unreadN + '건'));
+    } else {
+      msg.textContent = '내 질문 ' + list.length + '건' + (answered ? (' · 답변 완료 ' + answered + '건') : ' · 답변 대기 중');
+    }
+    box.appendChild(msg);
+    var go = el('button', 'qj-go', unreadN > 0 ? '새 답변 보기 ↓' : '내 질문 보기 ↓');
+    go.type = 'button';
+    go.setAttribute('data-qj', unreadN > 0 ? 'new' : 'list');
+    go.addEventListener('click', function () { qnaJumpGo_(); });
+    box.appendChild(go);
+  }
+
+  /* 바로가기 클릭: 첫 새 답변(없으면 질문 목록)으로 이동하고 NEW 표시를 확인 처리한다 */
+  function qnaJumpGo_() {
+    var target = document.querySelector('#qList .qitem.is-new') || $('qList');
+    if (target && target.scrollIntoView) {
+      try { target.scrollIntoView({ block: 'start', behavior: prefersReduced() ? 'auto' : 'smooth' }); }
+      catch (e) { try { target.scrollIntoView(); } catch (e2) {} }
+    }
+    markQnaSeen();
+    var marks = document.querySelectorAll('#qList .qitem.is-new');
+    for (var i = 0; i < marks.length; i++) {
+      marks[i].classList.remove('is-new');
+      var nb = marks[i].querySelector('.badge.new');
+      if (nb && nb.parentNode) nb.parentNode.removeChild(nb);
+    }
+    renderQnaJump_(0);
   }
 
   /* ---------- 어휘지 ---------- */
@@ -7773,6 +7982,7 @@
       if ($('omrSummary')) $('omrSummary').innerHTML = '';
       if ($('omrRecordBar')) $('omrRecordBar').innerHTML = '';
       if ($('vocabAreaLegend')) $('vocabAreaLegend').innerHTML = '';
+      if ($('vocabFilterBar')) { $('vocabFilterBar').innerHTML = ''; $('vocabFilterBar').style.display = 'none'; }
       vocabSetTopBar_(0, '0 / 0개');
       return;
     }
@@ -7843,8 +8053,12 @@
     var wItems = list0.filter(function (v) { return Number(v.week) === Number(STATE.week); });
     renderVocabAreaLegend_(wItems);
     renderOmrRecordBar_(list0);
-    if (STATE.omr) drawOmrCards_(list0);
-    else drawCards(list0);
+    if (STATE.omr) {
+      renderVocabFilterBar_();
+      drawOmrCards_(list0);
+    } else {
+      drawCards(list0);
+    }
   }
 
   /* 오답만 5분 복습 — 저장된 오답 단어만 모아 다시 냅니다. «알아요»를 누르면 오답 노트에서 졸업(제거).
@@ -7917,6 +8131,7 @@
 
   function drawVocabWrongReview_(wrong) {
     var bar = $('weekBar'); if (bar) { bar.innerHTML = ''; bar.style.display = 'none'; }
+    if ($('vocabFilterBar')) { $('vocabFilterBar').innerHTML = ''; $('vocabFilterBar').style.display = 'none'; }
     var cbar0 = $('vocabClassBar'); if (cbar0) { cbar0.innerHTML = ''; cbar0.style.display = 'none'; }
     var leg0 = $('vocabAreaLegend'); if (leg0) leg0.innerHTML = '';
     var sum0 = $('omrSummary'); if (sum0) sum0.innerHTML = '';
@@ -8272,8 +8487,75 @@
     STATE.revealAll = false;
     STATE.vocabCur = null;
     STATE.vocabOpenNos = {};
+    STATE.vocabHideKnown = false;
+    STATE.vocabAreaOnly = '';
     $('revealAllBtn').textContent = '전체 뜻 보기';
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  /* ---------- v18: 어휘 일반 학습 보기 필터 (안 외운 단어만 · 영역) ---------- */
+  var VOCAB_AREA_CHIP_ORDER = ['classic', 'hanja', 'seong', 'reading'];
+  var VOCAB_AREA_LABEL = { classic: '고전어휘', hanja: '한자', seong: '한자성어', reading: '독서어휘' };
+
+  function renderVocabFilterBar_(items, knownCount, unknownCount) {
+    var bar = $('vocabFilterBar');
+    if (!bar) return;
+    bar.innerHTML = '';
+    if (!items || !items.length) { bar.style.display = 'none'; return; }
+    bar.style.display = '';
+    var areaCnt = {}, areaOrder = [];
+    items.forEach(function (v) {
+      var k = vocabAreaInfo_(v).key;
+      if (!areaCnt[k]) { areaCnt[k] = 0; areaOrder.push(k); }
+      areaCnt[k]++;
+    });
+    areaOrder.sort(function (a, b) { return VOCAB_AREA_CHIP_ORDER.indexOf(a) - VOCAB_AREA_CHIP_ORDER.indexOf(b); });
+    if (STATE.vocabAreaOnly && !areaCnt[STATE.vocabAreaOnly]) STATE.vocabAreaOnly = '';
+    var areaOn = STATE.vocabAreaOnly || '';
+    var hideOn = !!STATE.vocabHideKnown;
+
+    bar.appendChild(el('span', 'vf-lbl', '보기'));
+    var cAll = el('button', 'chip small vf-chip' + (!hideOn && !areaOn ? ' active' : ''), '전체 ' + items.length);
+    cAll.type = 'button';
+    cAll.setAttribute('data-vf', 'all');
+    cAll.setAttribute('aria-pressed', (!hideOn && !areaOn) ? 'true' : 'false');
+    cAll.addEventListener('click', function () {
+      STATE.vocabHideKnown = false;
+      STATE.vocabAreaOnly = '';
+      STATE.vocabCur = null;
+      STATE.vocabOpenNos = {};
+      renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+    });
+    bar.appendChild(cAll);
+
+    var cUnk = el('button', 'chip small vf-chip vf-unknown' + (hideOn ? ' active' : ''), '안 외운 단어 ' + unknownCount);
+    cUnk.type = 'button';
+    cUnk.setAttribute('data-vf', 'unknown');
+    cUnk.setAttribute('aria-pressed', hideOn ? 'true' : 'false');
+    cUnk.addEventListener('click', function () {
+      STATE.vocabHideKnown = !STATE.vocabHideKnown;
+      STATE.vocabCur = null;
+      STATE.vocabOpenNos = {};
+      renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+    });
+    bar.appendChild(cUnk);
+
+    if (areaOrder.length > 1) {
+      bar.appendChild(el('span', 'vf-sep', ''));
+      areaOrder.forEach(function (k) {
+        var ca = el('button', 'chip small vf-chip vf-area area-' + k + (areaOn === k ? ' active' : ''), (VOCAB_AREA_LABEL[k] || k) + ' ' + areaCnt[k]);
+        ca.type = 'button';
+        ca.setAttribute('data-vf-area', k);
+        ca.setAttribute('aria-pressed', areaOn === k ? 'true' : 'false');
+        ca.addEventListener('click', function () {
+          STATE.vocabAreaOnly = (STATE.vocabAreaOnly === k) ? '' : k;
+          STATE.vocabCur = null;
+          STATE.vocabOpenNos = {};
+          renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+        });
+        bar.appendChild(ca);
+      });
+    }
   }
 
   function drawCards(list) {
@@ -8284,10 +8566,18 @@
     var box = $('vocabList');
     box.innerHTML = '';
     $('retryBox').innerHTML = '';
-    var knownCount = 0;
-    items.forEach(function (v) { if (isKnown(email, v.week, v.no)) knownCount++; });
+    var knownCount = 0, unknownCount = 0;
+    items.forEach(function (v) { if (isKnown(email, v.week, v.no)) knownCount++; else unknownCount++; });
 
     var view = items;
+    /* v18: 일반 학습 보기 필터 — 자가 테스트·OMR 에서는 전체 문항을 낸다 */
+    if (!STATE.test && !STATE.omr) {
+      renderVocabFilterBar_(items, knownCount, unknownCount);
+      if (STATE.vocabHideKnown) view = view.filter(function (v) { return !isKnown(email, v.week, v.no); });
+      if (STATE.vocabAreaOnly) view = view.filter(function (v) { return vocabAreaInfo_(v).key === STATE.vocabAreaOnly; });
+    } else {
+      renderVocabFilterBar_();
+    }
     if (STATE.retryOnly && STATE.retryOnly.length) {
       view = items.filter(function (v) { return STATE.retryOnly.indexOf(v.no) >= 0; });
       var rb = el('div', 'retry-box');
@@ -8373,6 +8663,25 @@
       });
       box.appendChild(card);
     });
+
+    /* v18: 보기 필터로 남는 단어가 없을 때 — 다 외웠다는 안내와 전체 보기 버튼 */
+    if (!view.length && items.length) {
+      var fe = el('div', 'vocab-filter-empty');
+      fe.appendChild(el('b', '', (STATE.vocabAreaOnly ? ((VOCAB_AREA_LABEL[STATE.vocabAreaOnly] || '') + ' 영역 단어를 모두 외웠습니다') : '이 주차 단어를 모두 외웠습니다')));
+      fe.appendChild(el('span', '', '기본 보기로 돌아가면 외운 단어도 다시 볼 수 있습니다.'));
+      var fb = el('button', 'ghost-btn on', '전체 단어 보기');
+      fb.type = 'button';
+      fb.id = 'vfShowAllBtn';
+      fb.addEventListener('click', function () {
+        STATE.vocabHideKnown = false;
+        STATE.vocabAreaOnly = '';
+        STATE.vocabCur = null;
+        STATE.vocabOpenNos = {};
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      });
+      fe.appendChild(fb);
+      box.appendChild(fe);
+    }
 
     var judgedCount = 0;
     view.forEach(function (v) { if (STATE.testJudge[v.no]) judgedCount++; });
@@ -8569,6 +8878,8 @@
         STATE.weekUserPicked = false;
         STATE.vocabCur = null;
         STATE.vocabOpenNos = {};
+        STATE.vocabHideKnown = false;
+        STATE.vocabAreaOnly = '';
         STATE.testJudge = {};
         STATE.testDone = {};
         STATE.retryOnly = null;
@@ -8616,6 +8927,8 @@
     STATE.omrScrollResult = false;
     STATE.vocabCur = null;
     STATE.vocabOpenNos = {};
+    STATE.vocabHideKnown = false;
+    STATE.vocabAreaOnly = '';
     loadOmrRecord_();
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
   }
@@ -8742,6 +9055,153 @@
     var weak = omrWeakAreas_(rec);
     if (weak.length) return '취약 ' + weak.map(function (a) { return a.label + ' ' + a.right + '/' + a.total; }).join(' · ');
     return '취약 없음';
+  }
+
+  /* ---------- v18: 주차별 OMR 점수 · 영역별 누적 정답률 추이 ---------- */
+  function vocabOmrHistory_(list) {
+    var weeks = vocabWeeks(list || []);
+    var out = [];
+    weeks.forEach(function (w) {
+      var rec = omrRecordSummary_(w, list);
+      if (rec) out.push(rec);
+    });
+    out.sort(function (a, b) { return a.week - b.week; });
+    return out;
+  }
+
+  function omrPctOfWeek_(rec) {
+    if (!rec || !rec.total) return 0;
+    return Math.max(0, Math.min(100, Math.round((rec.right / rec.total) * 100)));
+  }
+
+  /* 주차별 기록을 영역별로 누적한다 — 정답률은 채점한 문항(done) 기준 */
+  function omrAreaCumulative_(hist) {
+    var map = {}, order = [];
+    (hist || []).forEach(function (rec) {
+      (rec.areas || []).forEach(function (a) {
+        if (!map[a.key]) {
+          map[a.key] = { key: a.key, label: a.label, right: 0, wrong: 0, done: 0, total: 0, weeks: 0 };
+          order.push(map[a.key]);
+        }
+        var m = map[a.key];
+        m.right += a.right; m.wrong += a.wrong; m.done += a.done; m.total += a.total;
+        if (a.done > 0) m.weeks++;
+      });
+    });
+    order.sort(function (x, y) { return OMR_AREA_ORDER.indexOf(x.key) - OMR_AREA_ORDER.indexOf(y.key); });
+    order.forEach(function (a) {
+      a.pct = a.done ? Math.max(0, Math.min(100, Math.round((a.right / a.done) * 100))) : null;
+    });
+    return order;
+  }
+
+  /* 누적 약점 영역 — 오답이 있는 영역 중 정답률이 가장 낮은 곳(같으면 오답 많은 곳) */
+  function omrWeakestAreaKey_(areas) {
+    var best = null;
+    (areas || []).forEach(function (a) {
+      if (!a.done || a.wrong <= 0) return;
+      if (!best || a.pct < best.pct || (a.pct === best.pct && a.wrong > best.wrong)) best = a;
+    });
+    return best ? best.key : '';
+  }
+
+  function omrWeekDeltaTxt_(d) {
+    if (!d) return '±0';
+    return (d > 0 ? '+' : '−') + Math.abs(d);
+  }
+
+  /* 성적 탭 — 주차별 OMR 점수 막대 + 영역별 누적 정답률 (학생 화면 전용, 기록 0건이면 숨김) */
+  function renderOmrTrendCard_(list) {
+    var box = $('omrTrend');
+    if (!box) return;
+    box.innerHTML = '';
+    if (isRealAdmin()) return;
+    var isParent = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+    if (isParent) return;
+    var vocabList = filterMediaForStudent_(list || ((STATE.data && STATE.data.vocab) || []));
+    var hist = vocabOmrHistory_(vocabList);
+    if (!hist.length) return;
+    var areasCum = omrAreaCumulative_(hist);
+    var weakKey = omrWeakestAreaKey_(areasCum);
+
+    var card = el('section', 'omr-trend-card');
+    card.id = 'omrTrendCard';
+    card.setAttribute('aria-label', 'OMR 주차별 점수와 영역별 누적 정답률');
+    var head = el('div', 'ot-head');
+    var hl = el('div', '');
+    hl.appendChild(el('span', 'ot-kicker', 'OMR 추이'));
+    hl.appendChild(el('h3', 'ot-title', '주차별 OMR 점수 · 영역별 누적 정답률'));
+    head.appendChild(hl);
+    head.appendChild(el('span', 'ot-cap', '채점 기록 ' + hist.length + '개 주차'));
+    card.appendChild(head);
+
+    var grid = el('div', 'ot-grid');
+    var wb = el('div', 'ot-block');
+    wb.appendChild(el('div', 'ot-sub', '주차별 OMR 점수'));
+    var weeksBox = el('div', 'ot-weeks');
+    hist.forEach(function (rec, i) {
+      var pct = omrPctOfWeek_(rec);
+      var perfect = rec.done >= rec.total && rec.wrong === 0;
+      var row = el('div', 'ot-week-row' + (perfect ? ' is-perfect' : ''));
+      row.setAttribute('data-week', String(rec.week));
+      row.setAttribute('data-right', String(rec.right));
+      row.setAttribute('data-total', String(rec.total));
+      row.setAttribute('data-done', String(rec.done));
+      row.setAttribute('data-pct', String(pct));
+      row.setAttribute('aria-label', rec.week + '주차 OMR ' + rec.right + ' / ' + rec.total + ' · ' + pct + '%' + (rec.done < rec.total ? ' · 채점 ' + rec.done + ' / ' + rec.total : (perfect ? ' · 만점' : '')));
+      row.appendChild(el('span', 'ot-wk', rec.week + '주차'));
+      var track = el('span', 'ot-track');
+      var fill = el('i');
+      fill.style.width = (pct > 0 ? Math.max(4, pct) : 0) + '%';
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el('b', 'ot-val', rec.right + ' / ' + rec.total));
+      row.appendChild(el('span', 'ot-pct', pct + '%'));
+      var dCell = el('span', 'ot-delta');
+      if (i > 0) {
+        var d = rec.right - hist[i - 1].right;
+        dCell.className = 'ot-delta' + (d > 0 ? ' up' : (d < 0 ? ' down' : ''));
+        dCell.textContent = omrWeekDeltaTxt_(d);
+        dCell.setAttribute('title', hist[i - 1].week + '주차 대비 ' + (d >= 0 ? '+' : '−') + Math.abs(d) + '문항');
+      } else {
+        dCell.className = 'ot-delta mute';
+        dCell.textContent = '';
+      }
+      row.appendChild(dCell);
+      if (rec.done < rec.total) row.appendChild(el('div', 'ot-note', '아직 채점 전 · 채점 ' + rec.done + ' / ' + rec.total));
+      weeksBox.appendChild(row);
+    });
+    wb.appendChild(weeksBox);
+    grid.appendChild(wb);
+
+    var ab = el('div', 'ot-block');
+    ab.appendChild(el('div', 'ot-sub', '영역별 누적 정답률'));
+    var areaBox = el('div', 'ot-areas');
+    areasCum.forEach(function (a) {
+      var row = el('div', 'ot-area-row' + (a.done === 0 ? ' is-idle' : '') + (a.key === weakKey ? ' is-weak' : ''));
+      row.setAttribute('data-area', a.key);
+      row.setAttribute('data-right', String(a.right));
+      row.setAttribute('data-wrong', String(a.wrong));
+      row.setAttribute('data-done', String(a.done));
+      row.setAttribute('data-pct', a.pct === null ? '' : String(a.pct));
+      row.setAttribute('data-weak', a.key === weakKey ? '1' : '0');
+      row.setAttribute('aria-label', a.label + ' 누적 ' + (a.pct === null ? '채점 전' : a.right + ' / ' + a.done + ' · ' + a.pct + '%') + (a.key === weakKey ? ' · 약점' : ''));
+      row.appendChild(el('span', 'ot-area-name', a.label));
+      var track = el('span', 'ot-track');
+      var fill = el('i');
+      fill.style.width = (a.pct === null ? 0 : Math.max(4, a.pct)) + '%';
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el('b', 'ot-val', a.pct === null ? '—' : (a.pct + '%')));
+      row.appendChild(el('span', 'ot-frac', a.done ? (a.right + ' / ' + a.done) : '채점 전'));
+      row.appendChild(el('span', 'ot-weak-tag', a.key === weakKey ? '약점' : ''));
+      areaBox.appendChild(row);
+    });
+    ab.appendChild(areaBox);
+    grid.appendChild(ab);
+    card.appendChild(grid);
+    card.appendChild(el('div', 'ot-foot', '정답률은 채점한 문항 기준 · OMR 채점 기록은 이 기기에 저장됩니다.'));
+    box.appendChild(card);
   }
 
   /* 마지막 문항을 채점해 OMR 실전을 모두 마쳤으면 결과 카드로 한 번 이동한다 */
