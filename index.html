@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v14 (2026-12-21): 미리보기 수업 범위 · 모바일 탭 바 · 성적 증감 · 오디오 남은 시간 · OMR 오답 재도전 -->
+<!-- eclass v15 (2026-12-21): 인쇄 리포트 증감·비교 막대 · OMR 오답→5분 복습 연결 · 오답 배너 상태 구분 · 질문 글자 수 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -285,6 +285,10 @@
   .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 18px; }
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
+  .q-char { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 11px; color: var(--sub); line-height: 1.4; }
+  .q-char .q-char-n { font-variant-numeric: tabular-nums; }
+  .q-char .q-char-min { color: var(--terra); font-weight: 700; }
+  .q-char .q-char-min:empty { display: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--sub); font-size: 12.5px; font-weight: 600; cursor: pointer; }
   .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -389,6 +393,8 @@
   .wrong-banner button.wb-btn:active { transform: scale(0.97); }
   .wrong-banner.zero { background: #F5FBF3; border-color: #CDE6C6; }
   .wrong-banner.zero b { color: var(--green); }
+  .wrong-banner.neutral { background: var(--soft); border-color: var(--line); }
+  .wrong-banner.neutral b { color: var(--sub); }
   .review-head { background: #FFF6F3; border: 1px solid #F3D2C6; border-radius: 14px; padding: 12px 15px; margin-bottom: 12px; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
   .review-head b { display: block; color: var(--terra); font-size: 14px; margin-bottom: 2px; }
   .review-head .row { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
@@ -1321,14 +1327,14 @@
     body.printing-report > * { display: none !important; }
     body.printing-report > .report-print-host { display: block !important; }
     .report-print-host .rp-wrap { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1D1D1F; }
-    .report-print-host .rp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; border-bottom: 2.2pt solid #D9622B; padding-bottom: 2.2mm; margin-bottom: 2.8mm; }
+    .report-print-host .rp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; border-bottom: 2.2pt solid #D9622B; padding-bottom: 2.0mm; margin-bottom: 2.4mm; }
     .report-print-host .rp-kicker { font-size: 7.3pt; font-weight: 800; letter-spacing: .5pt; color: #A66E00; }
     .report-print-host .rp-head h1 { font-size: 17pt; font-weight: 800; letter-spacing: -0.6pt; line-height: 1.15; margin-top: .8mm; }
     .report-print-host .rp-meta { text-align: right; font-size: 8.2pt; color: #5E5A54; line-height: 1.5; }
     .report-print-host .rp-meta b { font-size: 10.2pt; color: #1D1D1F; font-weight: 800; }
     .report-print-host .rp-tag { display: inline-block; margin-top: .8mm; padding: .5mm 2.2mm; border: .6pt solid #E0CDB2; border-radius: 10pt; font-size: 7.1pt; font-weight: 800; color: #8A5620; background: #FFF8EC; }
-    .report-print-host section { page-break-inside: avoid; break-inside: avoid; margin-bottom: 2.4mm; }
-    .report-print-host h2 { display: flex; align-items: center; gap: 1.8mm; font-size: 9.6pt; font-weight: 800; letter-spacing: -0.2pt; color: #1D1D1F; margin-bottom: 1.2mm; }
+    .report-print-host section { page-break-inside: avoid; break-inside: avoid; margin-bottom: 2.0mm; }
+    .report-print-host h2 { display: flex; align-items: center; gap: 1.8mm; font-size: 9.6pt; font-weight: 800; letter-spacing: -0.2pt; color: #1D1D1F; margin-bottom: 1.0mm; }
     .report-print-host h2::before { content: ""; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #E8B04A; display: inline-block; }
     .report-print-host .rp-badges { display: flex; flex-wrap: wrap; gap: 1.3mm; margin-bottom: 1.7mm; }
     .report-print-host .rp-badge { font-size: 7.4pt; font-weight: 800; padding: .7mm 2.4mm; border-radius: 20pt; border: .6pt solid #E7DFD2; background: #F4EEE4; color: #5E5A54; }
@@ -1339,8 +1345,19 @@
     .report-print-host .rp-kpi .k { font-size: 6.9pt; font-weight: 800; color: #5E5A54; letter-spacing: -0.1pt; }
     .report-print-host .rp-kpi .v { font-size: 14.5pt; font-weight: 800; letter-spacing: -0.4pt; line-height: 1.22; color: #1D1D1F; }
     .report-print-host .rp-kpi .v small { font-size: 7.6pt; font-weight: 700; color: #5E5A54; margin-left: .5mm; }
-    .report-print-host .rp-kpi .s { font-size: 6.9pt; color: #7A7368; line-height: 1.38; margin-top: .2mm; overflow-wrap: anywhere; }
-    .report-print-host .rp-comment { margin-top: 1.8mm; border: .6pt solid #F0E0C4; border-left: 1.5mm solid #E8B04A; background: #FFF8EC; border-radius: 1.8mm; padding: 1.8mm 2.6mm; font-size: 8.1pt; font-weight: 600; color: #1D1D1F; line-height: 1.45; }
+    .report-print-host .rp-kpi .s { font-size: 6.9pt; color: #7A7368; line-height: 1.3; margin-top: .2mm; overflow-wrap: anywhere; }
+    .report-print-host .rp-kpi .s.rp-delta { margin-top: .5mm; }
+    .report-print-host .rp-kpi .s.rp-delta b { font-weight: 800; color: #1F7A57; }
+    .report-print-host .rp-kpi .s.rp-delta b.down { color: #B23A18; }
+    .report-print-host .rp-vs { margin-top: 1.2mm; display: flex; flex-direction: column; gap: .7mm; }
+    .report-print-host .rp-vs .vs-row { display: grid; grid-template-columns: 10mm minmax(0, 1fr) 7.5mm; align-items: center; gap: 1.2mm; }
+    .report-print-host .rp-vs .vs-lbl { font-size: 6.1pt; font-weight: 800; color: #A66E00; white-space: nowrap; }
+    .report-print-host .rp-vs .vs-row.avg .vs-lbl { color: #5E5A54; }
+    .report-print-host .rp-vs .vs-track { height: 1.6mm; border-radius: 10pt; background: #EFE5D4; overflow: hidden; }
+    .report-print-host .rp-vs .vs-track i { display: block; height: 100%; border-radius: 10pt; background: #D9622B; }
+    .report-print-host .rp-vs .vs-row.avg .vs-track i { background: #C9B99F; }
+    .report-print-host .rp-vs .vs-val { font-size: 6.3pt; font-weight: 800; color: #1D1D1F; text-align: right; font-variant-numeric: tabular-nums; }
+    .report-print-host .rp-comment { margin-top: 1.5mm; border: .6pt solid #F0E0C4; border-left: 1.5mm solid #E8B04A; background: #FFF8EC; border-radius: 1.8mm; padding: 1.8mm 2.6mm; font-size: 8.1pt; font-weight: 600; color: #1D1D1F; line-height: 1.45; }
     .report-print-host .rp-comment b { display: block; font-size: 6.7pt; font-weight: 800; color: #A66E00; margin-bottom: .4mm; }
     .report-print-host .rp-chart-wrap { border: .6pt solid #E7DFD2; border-radius: 2.4mm; padding: 1.6mm 2.6mm 1mm; background: #fff; }
     .report-print-host .rp-chart-wrap .trend-chart { position: static; margin: 0; }
@@ -1352,14 +1369,14 @@
     .report-print-host .rp-box { border: .6pt solid #E7DFD2; border-radius: 2.2mm; padding: 1.6mm 2.4mm; background: #FDFAF4; }
     .report-print-host .rp-sub { font-size: 7.4pt; font-weight: 800; color: #8A5620; margin: 1mm 0 .3mm; }
     .report-print-host .rp-sub:first-child { margin-top: 0; }
-    .report-print-host .rp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 3mm; font-size: 7.8pt; line-height: 1.42; border-top: .4pt dashed #E7DFD2; padding: .5mm 0; }
+    .report-print-host .rp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 3mm; font-size: 7.8pt; line-height: 1.36; border-top: .4pt dashed #E7DFD2; padding: .4mm 0; }
     .report-print-host .rp-row:first-of-type { border-top: 0; }
     .report-print-host .rp-row .rk { color: #5E5A54; font-weight: 700; white-space: nowrap; }
     .report-print-host .rp-row .rv { font-weight: 800; color: #1D1D1F; text-align: right; overflow-wrap: anywhere; }
     .report-print-host .rp-row .rv.soft { font-weight: 600; color: #5E5A54; }
     .report-print-host table.rp-table { width: 100%; border-collapse: collapse; font-size: 7.5pt; border: .6pt solid #E7DFD2; }
     .report-print-host table.rp-table th { background: #F4EEE4; color: #5E5A54; font-size: 6.8pt; font-weight: 800; text-align: left; padding: 1.3mm 1.8mm; border-bottom: .6pt solid #E7DFD2; }
-    .report-print-host table.rp-table td { padding: 1mm 1.7mm; border-top: .4pt solid #EFE7DA; vertical-align: top; line-height: 1.35; }
+    .report-print-host table.rp-table td { padding: .9mm 1.7mm; border-top: .4pt solid #EFE7DA; vertical-align: top; line-height: 1.3; }
     .report-print-host table.rp-table td.num { text-align: right; white-space: nowrap; font-weight: 700; }
     .report-print-host table.rp-table .rp-kind { display: inline-block; font-size: 6.4pt; font-weight: 800; padding: .3mm 1.3mm; border-radius: 1mm; background: #F4EEE4; color: #5E5A54; white-space: nowrap; }
     .report-print-host table.rp-table .rp-kind.lit { background: #FFF5E1; color: #A66E00; }
@@ -1823,6 +1840,7 @@
     vocabWrongReview: false,
     vocabReviewMiss: {},
     vocabReviewTotal: 0,
+    vocabReviewFromOmr: false,
     vocabCur: null,
     vocabOpenNos: {},
     vocabScrollNext: false,
@@ -2560,6 +2578,7 @@
     STATE.vocabWrongReview = false;
     STATE.vocabReviewMiss = {};
     STATE.vocabReviewTotal = 0;
+    STATE.vocabReviewFromOmr = false;
     STATE.oxWrongReview = false;
     STATE.oxReviewAns = {};
     var st = data.student || {};
@@ -4257,19 +4276,44 @@
     });
   }
 
+  /* v15: 오답이 0개일 때 '아직 시도 전'과 '시도해서 다 맞힘'을 구분한다 */
+  function wrongAttempted_(kind) {
+    if (isRealAdmin()) return true;
+    if (kind === 'ox') {
+      return oxGroups().some(function (g) { return !!(g && g.done); });
+    }
+    var st = (STATE.data && STATE.data.student) || {};
+    var email = st.email || '';
+    var list = (STATE.data && STATE.data.vocab) || [];
+    if (list.some(function (v) { return isKnown(email, v.week, v.no); })) return true;
+    var wks = vocabWeeks(list);
+    for (var i = 0; i < wks.length; i++) { if (isVocabWeekStudied_(wks[i])) return true; }
+    return false;
+  }
+
   function renderWrongBanner_(boxId, kind, count, active) {
     var box = $(boxId);
     if (!box) return;
     box.innerHTML = '';
     if (!count) {
-      var z = el('div', 'wrong-banner zero');
       var zt = el('div', 'wb-txt');
-      zt.appendChild(el('b', '', '오답 없음 · 완벽해요!'));
-      zt.appendChild(el('span', 'wb-sub', kind === 'vocab'
-        ? '어휘 테스트에서 몰라요로 표시한 단어가 없습니다.'
-        : '복습 OX에서 틀린 문항이 없습니다.'));
-      z.appendChild(zt);
-      box.appendChild(z);
+      if (wrongAttempted_(kind)) {
+        zt.appendChild(el('b', '', '오답 없음 · 완벽해요!'));
+        zt.appendChild(el('span', 'wb-sub', kind === 'vocab'
+          ? '어휘 테스트에서 몰라요로 표시한 단어가 없습니다.'
+          : '복습 OX에서 틀린 문항이 없습니다.'));
+        var z = el('div', 'wrong-banner zero');
+        z.appendChild(zt);
+        box.appendChild(z);
+      } else {
+        zt.appendChild(el('b', '', '아직 오답 기록이 없습니다'));
+        zt.appendChild(el('span', 'wb-sub', kind === 'vocab'
+          ? '어휘 테스트나 OMR 실전에서 틀린 단어가 생기면 여기에 모여 5분 복습으로 다시 볼 수 있습니다.'
+          : '복습 OX에서 틀린 문항이 생기면 여기에 모여 5분 복습으로 다시 풀 수 있습니다.'));
+        var z2 = el('div', 'wrong-banner neutral');
+        z2.appendChild(zt);
+        box.appendChild(z2);
+      }
       return;
     }
     var d = el('div', 'wrong-banner');
@@ -4287,6 +4331,7 @@
         STATE.vocabWrongReview = !STATE.vocabWrongReview;
         STATE.vocabReviewMiss = {};
         STATE.vocabReviewTotal = STATE.vocabWrongReview ? scopedWrong_(WRONG_VOCAB_KEY).length : 0;
+        STATE.vocabReviewFromOmr = STATE.vocabWrongReview && !!STATE.omr;
         renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
       } else {
         STATE.oxWrongReview = !STATE.oxWrongReview;
@@ -6027,9 +6072,33 @@
     if (last) {
       if (diffAvg !== null) sub1 = '반 평균 대비 ' + rpSigned_(diffAvg) + '점';
       else sub1 = last.exam || '기록 없음';
-      if (diffPrev !== null) sub1 += ' · 직전 대비 ' + rpSigned_(diffPrev) + '점';
     }
-    kpis.appendChild(kpi('최근 리트머스', sVal, (sVal !== '—' && /^[0-9.]+$/.test(sVal)) ? '점' : '', sub1));
+    var kpLit = kpi('최근 리트머스', sVal, (sVal !== '—' && /^[0-9.]+$/.test(sVal)) ? '점' : '', sub1);
+    /* v15: 화면 카드(v14)와 같은 '직전 주차 대비' 줄 — 인쇄본에도 그대로 보여 준다 */
+    if (last && diffPrev !== null && prevLit) {
+      var pvWeek = gradeWeekNum_(prevLit);
+      var pvLine = el('div', 's rp-delta');
+      pvLine.appendChild(document.createTextNode('직전 ' + (isFinite(pvWeek) && pvWeek > 0 ? pvWeek + '주차 ' : '') + '리트머스 ' + prevLit.scoreNum + '점 대비 '));
+      pvLine.appendChild(el('b', diffPrev < 0 ? 'down' : 'up', rpSigned_(diffPrev) + '점'));
+      kpLit.appendChild(pvLine);
+    }
+    /* v15: 내 아이 vs 반 평균 비교 막대 — 화면 카드(v14)의 가로 막대를 인쇄본에도 */
+    if (last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum)) && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum))) {
+      var pvs = el('div', 'rp-vs');
+      [[isParent ? '내 아이' : '내 점수', Number(last.scoreNum), ''], ['반 평균', Number(last.avgNum), ' avg']].forEach(function (pair) {
+        var vr = el('div', 'vs-row' + pair[2]);
+        vr.appendChild(el('span', 'vs-lbl', pair[0]));
+        var vt = el('div', 'vs-track');
+        var vf = el('i');
+        vf.style.width = Math.max(2, Math.min(100, pair[1])) + '%';
+        vt.appendChild(vf);
+        vr.appendChild(vt);
+        vr.appendChild(el('b', 'vs-val', String(pair[1])));
+        pvs.appendChild(vr);
+      });
+      kpLit.appendChild(pvs);
+    }
+    kpis.appendChild(kpLit);
     var avTxt = (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') ? String(last.avg) : '—';
     kpis.appendChild(kpi('반 평균', avTxt, avTxt !== '—' ? '점' : '', last ? (last.exam || '') : '기록 없음'));
     var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
@@ -7034,8 +7103,22 @@
       tIn.placeholder = '어디가 어떻게 이해되지 않는지 구체적으로 적어 주세요. (5자 이상)';
       tIn.maxLength = 1000;
       tIn.value = blk.text || '';
-      tIn.addEventListener('input', function () { blk.text = tIn.value; });
+      /* v15: 질문 내용 글자 수와 5자 미만 안내 */
+      var tCount = el('div', 'q-char');
+      var tNum = el('span', 'q-char-n', '');
+      var tMin = el('span', 'q-char-min', '');
+      tCount.appendChild(tNum);
+      tCount.appendChild(tMin);
+      var syncQChar_ = function () {
+        var raw = String(blk.text || '');
+        var tr = raw.trim().length;
+        tNum.textContent = raw.length + ' / 1000자';
+        tMin.textContent = (tr > 0 && tr < 5) ? '5자 이상 적어 주세요' : '';
+      };
+      tIn.addEventListener('input', function () { blk.text = tIn.value; syncQChar_(); });
       f5.appendChild(tIn);
+      f5.appendChild(tCount);
+      syncQChar_();
       card.appendChild(f5);
 
       box.appendChild(card);
@@ -7545,7 +7628,7 @@
   function renderVocab(list) {
     list = filterMediaForStudent_(list);
     var wrongVocab = scopedWrong_(WRONG_VOCAB_KEY);
-    if (STATE.vocabWrongReview && !wrongVocab.length) { STATE.vocabWrongReview = false; STATE.vocabReviewMiss = {}; }
+    if (STATE.vocabWrongReview && !wrongVocab.length) { STATE.vocabWrongReview = false; STATE.vocabReviewMiss = {}; STATE.vocabReviewFromOmr = false; }
     renderWrongBanner_('vocabWrongBanner', 'vocab', wrongVocab.length, !!STATE.vocabWrongReview);
     if (STATE.vocabWrongReview) {
       drawVocabWrongReview_(wrongVocab);
@@ -7653,16 +7736,20 @@
     var vkw = $('vocabKeys'); if (vkw) vkw.classList.add('hide');
     vocabSetTopBar_(STATE.vocabReviewTotal ? Math.round((doneN / STATE.vocabReviewTotal) * 100) : 0, doneN + ' / ' + STATE.vocabReviewTotal + ' 완료');
 
+    var fromOmr = !!STATE.vocabReviewFromOmr;
     var head = el('div', 'review-head');
     head.appendChild(el('b', '', '🔁 오답만 5분 복습 · 어휘 ' + wrong.length + '문항 남음'));
-    head.appendChild(el('div', '', '틀린 단어만 다시 냅니다. 표제어를 보고 «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다.'));
+    head.appendChild(el('div', '', fromOmr
+      ? 'OMR에서 틀린 단어만 모았습니다. «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다. 다 마치면 원래 OMR 화면으로 돌아갑니다.'
+      : '틀린 단어만 다시 냅니다. 표제어를 보고 «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다.'));
     var row = el('div', 'row');
-    var back = el('button', 'ghost-btn', '그만 보기 · 어휘 목록으로');
+    var back = el('button', 'ghost-btn', fromOmr ? 'OMR 화면으로 돌아가기' : '그만 보기 · 어휘 목록으로');
     back.type = 'button';
     back.addEventListener('click', function () {
       STATE.vocabWrongReview = false;
       STATE.vocabReviewMiss = {};
       STATE.vocabReviewTotal = 0;
+      STATE.vocabReviewFromOmr = false;
       renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
     });
     row.appendChild(back);
@@ -7697,10 +7784,12 @@
         if (STATE.vocabReviewMiss) delete STATE.vocabReviewMiss[w.id];
         var leftN = scopedWrong_(WRONG_VOCAB_KEY).length;
         if (!leftN) {
+          var backOmr = !!STATE.vocabReviewFromOmr;
           STATE.vocabWrongReview = false;
           STATE.vocabReviewTotal = 0;
           STATE.vocabReviewMiss = {};
-          toast('오답을 모두 맞혔습니다. 오답 노트가 비었습니다.');
+          STATE.vocabReviewFromOmr = false;
+          toast(backOmr ? '오답을 모두 맞혔습니다. OMR 화면으로 돌아왔습니다.' : '오답을 모두 맞혔습니다. 오답 노트가 비었습니다.');
         } else {
           toast('정답! 오답 노트에서 뺐습니다. 남은 오답 ' + leftN + '문항');
         }
@@ -8415,6 +8504,17 @@
     toast('틀린 문항 ' + (nos || []).length + '개만 다시 풉니다.');
   }
 
+  /* v15: OMR 오답 → 오답만 5분 복습으로 바로 이동(복습을 마치면 OMR 화면으로 돌아온다) */
+  function omrStartVocabReview_() {
+    var wrongN = scopedWrong_(WRONG_VOCAB_KEY).length;
+    if (!wrongN) { toast('복습할 오답 단어가 없습니다.'); return; }
+    STATE.vocabReviewFromOmr = true;
+    STATE.vocabWrongReview = true;
+    STATE.vocabReviewMiss = {};
+    STATE.vocabReviewTotal = wrongN;
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
   function vocabOmrResetRound_() {
     STATE.omrAns = {};
     STATE.omrRetry = null;
@@ -8630,6 +8730,13 @@
           rbBtn.type = 'button';
           rbBtn.addEventListener('click', function () { vocabOmrRetryWrong_(wrongNos.slice()); });
           srow.appendChild(rbBtn);
+          /* v15: 틀린 단어를 오답 노트 5분 복습으로 이어서 */
+          if (scopedWrong_(WRONG_VOCAB_KEY).length) {
+            var rvBtn = el('button', 'ghost-btn omr-review-btn', '틀린 단어만 5분 복습으로');
+            rvBtn.type = 'button';
+            rvBtn.addEventListener('click', function () { omrStartVocabReview_(); });
+            srow.appendChild(rvBtn);
+          }
         }
         var again = el('button', 'ghost-btn', '전체 새로 풀기');
         again.type = 'button';
@@ -8655,6 +8762,13 @@
       wb.type = 'button';
       wb.addEventListener('click', function () { vocabOmrRetryWrong_(wrongNos.slice()); });
       rwRow.appendChild(wb);
+      /* v15: 라운드 도중에도 틀린 단어만 5분 복습으로 넘어갈 수 있게 */
+      if (scopedWrong_(WRONG_VOCAB_KEY).length) {
+        var wrv = el('button', 'ghost-btn omr-review-btn', '틀린 단어만 5분 복습으로');
+        wrv.type = 'button';
+        wrv.addEventListener('click', function () { omrStartVocabReview_(); });
+        rwRow.appendChild(wrv);
+      }
       wbox.appendChild(rwRow);
       rb0.appendChild(wbox);
     }
