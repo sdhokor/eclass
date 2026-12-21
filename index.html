@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v19 (2026-12-22): OMR 추이 주차 클릭 이동·약점 변화 한 줄 · 어휘 전 주차 검색 · 오디오 청취 현황/이어 듣기 -->
+<!-- eclass v20 (2026-12-22): 강의 탭 간단히 보기·시청 현황/다음에 볼 강의 · A4 리포트 취약 영역 변화 한 줄 · 검색 지우기/초기화 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -1696,6 +1696,72 @@
     .omr-input { flex: 1 1 100%; font-size: 16px; }
     .omr-check { width: 100%; min-height: 44px; font-size: 13.5px; }
   }
+
+  /* ===================== e클래스 v20: 강의 탭 간단히 보기(목록형) · 시청 현황/다음에 볼 강의 · 검색 지우기/초기화 · A4 취약 영역 변화 (2026-12-22) ===================== */
+  /* 강의 탭 — 보기 전환(카드형 / 간단히 보기) */
+  .video-view-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+  .video-view-bar .vv-lbl { font-size: 11px; font-weight: 800; color: var(--sub); margin-right: 1px; white-space: nowrap; }
+  .video-view-bar .vv-btn { padding: 5px 11px; font-size: 11.5px; min-height: 32px; border-radius: 999px; }
+  .video-view-bar .vv-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  /* 강의 탭 — 수업 영상 시청 현황 요약 (v19 오디오 요약과 같은 패턴) */
+  .video-summary { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+  .video-summary .as-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
+  .video-summary .as-lbl { font-size: 11.5px; font-weight: 800; color: var(--sub); }
+  .video-summary .as-count { font-size: 12px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .video-summary .as-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .video-summary .as-next { padding: 6px 10px; font-size: 11.5px; min-height: 32px; }
+  /* 강의 카드 — 상태 배지(완료 / 미시청) · 다음 강의 강조 */
+  .vcard .vtop { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+  .vcard .vtop .vbadge { margin-bottom: 0; }
+  .vcard .video-status { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; white-space: nowrap; border: 1px solid transparent; flex: 0 0 auto; }
+  .vcard .video-status.is-done { color: #1F7A57; background: #EAF6F0; border-color: #BFE3D2; }
+  .vcard .video-status.is-none { color: #6B655E; background: #F4EEE4; border-color: #E7DFD2; }
+  .vcard.is-target { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(232,164,74,0.35); }
+  /* 간단히 보기(목록형) — 작은 썸네일 + 주차·제목·상태·«시청»/«완료 표시» */
+  #videoGrid.is-list { display: flex; flex-direction: column; gap: 8px; max-width: 820px; }
+  #videoGrid.is-list > .vcard:only-child { width: 100%; justify-self: stretch; }
+  #videoGrid.is-list .vcard { flex-direction: row; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; }
+  #videoGrid.is-list .thumb { flex: 0 0 84px; width: 84px; aspect-ratio: 16 / 9; border-bottom: 0; border-radius: 8px; overflow: hidden; }
+  #videoGrid.is-list .thumb .play span { width: 24px; height: 24px; }
+  #videoGrid.is-list .thumb .play span::after { margin-left: 2px; border-left-width: 8px; border-top-width: 5px; border-bottom-width: 5px; }
+  #videoGrid.is-list .vbody { flex: 1 1 auto; min-width: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "top play done" "title title title"; align-items: center; gap: 4px 6px; }
+  #videoGrid.is-list .vtop { grid-area: top; margin: 0; justify-content: flex-start; gap: 4px 6px; flex-wrap: wrap; min-width: 0; }
+  #videoGrid.is-list .vbadge { font-size: 10.5px; padding: 2px 6px; margin: 0; }
+  #videoGrid.is-list .vtitle { grid-area: title; margin: 0; font-size: 13.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #videoGrid.is-list .vmeta { display: none; }
+  #videoGrid.is-list .vbtn { grid-area: play; width: auto; padding: 7px 12px; min-height: 36px; font-size: 12.5px; white-space: nowrap; }
+  #videoGrid.is-list .done-toggle { grid-area: done; width: auto; margin: 0; padding: 7px 10px; min-height: 36px; font-size: 12px; white-space: nowrap; }
+  /* v20 UX: 강의·오디오 검색창 지우기 · 결과 없음 조건 초기화 */
+  .media-tools .ms-row { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; min-width: 0; }
+  .media-tools .ms-row .media-search { flex: 1 1 0; min-width: 0; }
+  .media-tools .ms-clear { padding: 7px 10px; font-size: 11.5px; min-height: 34px; white-space: nowrap; }
+  .filter-empty .fe-reset { margin-left: 6px; padding: 4px 10px; font-size: 11.5px; min-height: 30px; vertical-align: middle; }
+  @media (max-width: 640px) {
+    .video-view-bar .vv-btn { min-height: 38px; padding: 6px 12px; font-size: 12px; }
+    .video-summary .as-next { min-height: 40px; font-size: 12px; }
+    #videoGrid.is-list .thumb { flex-basis: 76px; width: 76px; }
+    #videoGrid.is-list .vtitle { font-size: 13px; }
+    #videoGrid.is-list .vbtn { min-height: 40px; }
+    #videoGrid.is-list .done-toggle { min-height: 40px; }
+    .media-tools .ms-row { flex: 1 1 100%; }
+    .media-tools .ms-clear { min-height: 44px; font-size: 12.5px; }
+    .filter-empty .fe-reset { min-height: 38px; }
+  }
+  @media print {
+    /* v20: A4 리포트 취약 영역 변화 한 줄 — 1페이지 유지용 작은 글씨 */
+    .report-print-host .rpot-weakt { margin-top: .35mm; display: flex; align-items: center; gap: 1mm; flex-wrap: wrap; font-size: 6.8pt; font-weight: 700; color: #5E5A54; line-height: 1.35; }
+    .report-print-host .rpot-weakt.is-clear { color: #1F7A57; }
+    .report-print-host .rpotw-lbl { font-size: 6.3pt; font-weight: 800; color: #A66E00; background: #FFEBC8; border-radius: 6pt; padding: 0 1.2mm; white-space: nowrap; }
+    .report-print-host .rpot-weakt.is-clear .rpotw-lbl { color: #1F7A57; background: #DCF0E6; }
+    .report-print-host .rpotw-txt { font-size: 6.8pt; font-weight: 800; color: #1D1D1F; font-variant-numeric: tabular-nums; }
+    .report-print-host .rpotw-delta { font-size: 6.2pt; font-weight: 800; border-radius: 6pt; padding: 0 1mm; }
+    .report-print-host .rpotw-delta.up { color: #1F7A57; background: #EAF6F0; }
+    .report-print-host .rpotw-delta.down { color: #B23A18; background: #FFF3EE; }
+    .report-print-host .rpotw-delta.flat { color: #6B655E; background: #F4EEE4; }
+    /* v20: 새 한 줄이 들어와도 A4 1페이지 여유를 남기도록 섹션 간격 미세 조정 */
+    .report-print-host section { margin-bottom: 1.15mm; }
+    .report-print-host .rp-head { padding-bottom: 1.2mm; margin-bottom: 1.6mm; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -1853,12 +1919,28 @@
     </div>
     <p class="vnote" id="videoNote"></p>
     <div class="media-tools" id="videoTools">
-      <input type="text" class="media-search" id="videoSearch" placeholder="주차·제목·설명 검색" autocomplete="off" aria-label="영상 검색" />
+      <div class="ms-row">
+        <input type="text" class="media-search" id="videoSearch" placeholder="주차·제목·설명 검색" autocomplete="off" aria-label="영상 검색" />
+        <button type="button" class="ghost-btn ms-clear" id="videoSearchClear" aria-label="영상 검색어 지우기" style="display:none;">지우기</button>
+      </div>
       <div class="media-chips" id="videoChips"></div>
       <span class="media-count" id="videoDoneCount">완료 0 / 전체 0</span>
     </div>
+    <div class="video-view-bar" id="videoViewBar" role="group" aria-label="강의 보기 방식" style="display:none;">
+      <span class="vv-lbl">보기</span>
+      <button type="button" class="ghost-btn vv-btn active" data-view="card" aria-pressed="true">카드형</button>
+      <button type="button" class="ghost-btn vv-btn" data-view="list" aria-pressed="false">간단히 보기</button>
+    </div>
+    <div class="video-summary" id="videoSummary" style="display:none;">
+      <div class="as-head">
+        <span class="as-lbl">수업 영상 시청 현황</span>
+        <b class="as-count" id="videoSummaryTxt">시청 완료 0 / 0 · 0%</b>
+      </div>
+      <div class="pbar sm" id="videoSummaryBar" role="progressbar" aria-label="수업 영상 시청 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="videoSummaryFill"></i></div>
+      <div class="as-row"><button type="button" class="ghost-btn as-next" id="videoNextBtn">다음에 볼 강의 ↓</button></div>
+    </div>
     <div class="grid" id="videoGrid"></div>
-    <div class="empty filter-empty" id="videoFilterEmpty" style="display:none;">검색·필터 조건에 맞는 영상이 없습니다.</div>
+    <div class="empty filter-empty" id="videoFilterEmpty" style="display:none;"><span>검색·필터 조건에 맞는 영상이 없습니다.</span> <button type="button" class="ghost-btn fe-reset" id="videoFilterReset">검색·필터 초기화</button></div>
     <div class="empty" id="videoEmpty" style="display:none;">열린 영상이 없습니다. 오디오 리뷰는 오디오 리뷰 탭에서 바로 들을 수 있습니다.</div>
   </section>
 
@@ -1870,7 +1952,10 @@
           <span id="audioNote">내 등원 주차부터 노출</span>
         </div>
         <div class="media-tools" id="audioTools">
-          <input type="text" class="media-search" id="audioSearch" placeholder="주차·제목·설명 검색" autocomplete="off" aria-label="오디오 리뷰 검색" />
+          <div class="ms-row">
+            <input type="text" class="media-search" id="audioSearch" placeholder="주차·제목·설명 검색" autocomplete="off" aria-label="오디오 리뷰 검색" />
+            <button type="button" class="ghost-btn ms-clear" id="audioSearchClear" aria-label="오디오 검색어 지우기" style="display:none;">지우기</button>
+          </div>
           <div class="media-chips" id="audioChips"></div>
           <span class="media-count" id="audioDoneCount">완료 0 / 전체 0</span>
         </div>
@@ -1883,7 +1968,7 @@
           <div class="as-row"><button type="button" class="ghost-btn as-next" id="audioNextBtn">다음 미완료 트랙 보기 ↓</button></div>
         </div>
         <div id="audioList"></div>
-        <div class="empty filter-empty" id="audioFilterEmpty" style="display:none;">검색·필터 조건에 맞는 오디오 리뷰가 없습니다.</div>
+        <div class="empty filter-empty" id="audioFilterEmpty" style="display:none;"><span>검색·필터 조건에 맞는 오디오 리뷰가 없습니다.</span> <button type="button" class="ghost-btn fe-reset" id="audioFilterReset">검색·필터 초기화</button></div>
       </div>
       <div class="review-col review-ox">
         <div class="sec-title">
@@ -2108,6 +2193,7 @@
     answerError: {},
     videoQuery: '',
     videoFilter: 'all',
+    videoView: '',
     audioQuery: '',
     audioFilter: 'all',
     vDone: null,
@@ -4037,12 +4123,94 @@
     return (!STATE.isAdmin && !!(a.week && isAudioDone(a.week)));
   }
 
+  /* ---------- v20: 강의 탭 간단히 보기(목록형) 전환 · 시청 현황 요약 · 다음에 볼 강의 ---------- */
+  var VIDEO_VIEW_KEY = 'sdl_video_view';
+  function loadVideoView_() {
+    try { var v = localStorage.getItem('sdl_video_view'); if (v === 'list' || v === 'card') return v; } catch (e) {}
+    return 'card';
+  }
+  function saveVideoView_(v) {
+    try { localStorage.setItem('sdl_video_view', v); } catch (e) {}
+  }
+  function videoStatus_(v) {
+    return isVideoDone(v) ? { status: 'done', text: '완료' } : { status: 'none', text: '미시청' };
+  }
+  function videoNextTarget_() {
+    var list = VIDEO_CARDS || [];
+    for (var i = 0; i < list.length; i++) { if (!isVideoDone(list[i].v)) return list[i]; }
+    return null;
+  }
+  function renderVideoSummary_() {
+    var box = $('videoSummary');
+    if (!box) return;
+    var list = VIDEO_CARDS || [];
+    if (list.length < 2) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    var done = 0;
+    list.forEach(function (c) { if (isVideoDone(c.v)) done++; });
+    var total = list.length;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    var fill = $('videoSummaryFill'); if (fill) fill.style.width = pct + '%';
+    var bar = $('videoSummaryBar'); if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    var txt = $('videoSummaryTxt'); if (txt) txt.textContent = '시청 완료 ' + done + ' / ' + total + ' · ' + pct + '%';
+    var btn = $('videoNextBtn');
+    if (!btn) return;
+    var target = videoNextTarget_();
+    if (!target) { btn.style.display = 'none'; return; }
+    btn.style.display = '';
+    var wk = (target.v && target.v.week) ? (target.v.week + '주차 ') : '';
+    btn.textContent = wk + '다음에 볼 강의 ↓';
+    btn.setAttribute('data-week', String((target.v && target.v.week) || ''));
+  }
+  function videoNextGo_() {
+    var target = videoNextTarget_();
+    if (!target) return;
+    if (target.el.style.display === 'none') {
+      STATE.videoFilter = 'all';
+      STATE.videoQuery = '';
+      var inp = $('videoSearch'); if (inp) inp.value = '';
+      applyVideoFilter();
+    }
+    try { target.el.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' }); }
+    catch (e) { try { target.el.scrollIntoView(true); } catch (e2) {} }
+    (VIDEO_CARDS || []).forEach(function (c) { c.el.classList.remove('is-target'); });
+    if (window.__videoTargetTimer) clearTimeout(window.__videoTargetTimer);
+    target.el.classList.add('is-target');
+    window.__videoTargetTimer = setTimeout(function () { target.el.classList.remove('is-target'); }, 1800);
+    try { target.el.setAttribute('tabindex', '-1'); target.el.focus({ preventScroll: true }); } catch (e3) {}
+  }
+  function applyVideoView_() {
+    var view = (STATE.videoView === 'list') ? 'list' : 'card';
+    var grid = $('videoGrid');
+    if (grid) grid.classList.toggle('is-list', view === 'list');
+    var pane = $('pane-class');
+    if (pane) pane.classList.toggle('video-list-mode', view === 'list');
+    document.querySelectorAll('#videoViewBar .vv-btn').forEach(function (b) {
+      var on = b.getAttribute('data-view') === view;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    (VIDEO_CARDS || []).forEach(function (c) {
+      if (c.playBtn) c.playBtn.textContent = (view === 'list') ? '시청' : '영상 시청하기';
+    });
+  }
+  function setVideoView_(view) {
+    STATE.videoView = (view === 'list') ? 'list' : 'card';
+    saveVideoView_(STATE.videoView);
+    applyVideoView_();
+  }
   function updateVideoCard(c) {
     var on = isVideoDone(c.v);
     c.el.classList.toggle('is-done', on);
     c.btn.classList.toggle('on', on);
     c.btn.textContent = on ? '✓ 시청 완료' : '완료 표시';
     c.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (c.statusEl) {
+      var st = videoStatus_(c.v);
+      c.statusEl.className = 'video-status is-' + st.status;
+      c.statusEl.textContent = st.text;
+      c.statusEl.setAttribute('data-status', st.status);
+    }
   }
   /* ---------- v19: 오디오 리뷰 청취 현황 요약 · 트랙별 상태 · 다음 미완료 트랙 이동 ---------- */
   function audioTrackStatus_(a) {
@@ -4184,9 +4352,12 @@
     if (dEl) dEl.textContent = '완료 ' + done + ' / 전체 ' + VIDEO_CARDS.length;
     var fEl = $('videoFilterEmpty');
     if (fEl) fEl.style.display = (VIDEO_CARDS.length && shown === 0) ? 'block' : 'none';
+    var qc = $('videoSearchClear');
+    if (qc) qc.style.display = String(STATE.videoQuery || '') ? '' : 'none';
     document.querySelectorAll('#videoChips .chip').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-filter') === f);
     });
+    renderVideoSummary_();
   }
 
   function applyAudioFilter() {
@@ -4205,6 +4376,8 @@
     if (dEl) dEl.textContent = '완료 ' + done + ' / 전체 ' + AUDIO_CARDS.length;
     var fEl = $('audioFilterEmpty');
     if (fEl) fEl.style.display = (AUDIO_CARDS.length && shown === 0) ? 'block' : 'none';
+    var qc = $('audioSearchClear');
+    if (qc) qc.style.display = String(STATE.audioQuery || '') ? '' : 'none';
     document.querySelectorAll('#audioChips .chip').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-filter') === f);
     });
@@ -4254,6 +4427,29 @@
     if (vsc) vsc.addEventListener('click', function () { vocabSearchClear_(); });
     var anb = $('audioNextBtn');
     if (anb) anb.addEventListener('click', function () { audioNextGo_(); });
+    /* v20: 저장된 강의 보기 방식 · 다음에 볼 강의 · 검색 지우기/조건 초기화 */
+    STATE.videoView = loadVideoView_();
+    var vnb = $('videoNextBtn');
+    if (vnb) vnb.addEventListener('click', function () { videoNextGo_(); });
+    document.querySelectorAll('#videoViewBar .vv-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setVideoView_(b.getAttribute('data-view')); });
+    });
+    ['video', 'audio'].forEach(function (kind) {
+      var cb = $(kind + 'SearchClear');
+      if (cb) cb.addEventListener('click', function () {
+        var inp = $(kind + 'Search');
+        if (inp) { inp.value = ''; try { inp.focus(); } catch (e) {} }
+        if (kind === 'video') { STATE.videoQuery = ''; applyVideoFilter(); }
+        else { STATE.audioQuery = ''; applyAudioFilter(); }
+      });
+      var rb = $(kind + 'FilterReset');
+      if (rb) rb.addEventListener('click', function () {
+        var inp2 = $(kind + 'Search');
+        if (inp2) inp2.value = '';
+        if (kind === 'video') { STATE.videoQuery = ''; STATE.videoFilter = 'all'; applyVideoFilter(); }
+        else { STATE.audioQuery = ''; STATE.audioFilter = 'all'; applyAudioFilter(); }
+      });
+    });
   }
 
   function renderAudios(list) {
@@ -4456,11 +4652,15 @@
     }
     var tools = $('videoTools');
     if (tools) tools.classList.toggle('hide', !list.length);
+    var vbar = $('videoViewBar');
     if (!list.length) {
       $('videoFilterEmpty').style.display = 'none';
       $('videoDoneCount').textContent = '완료 0 / 전체 0';
+      if (vbar) vbar.style.display = 'none';
+      if ($('videoSummary')) $('videoSummary').style.display = 'none';
       return;
     }
+    if (vbar) vbar.style.display = '';
     list.forEach(function (v) {
       var card = el('div', 'vcard');
       var badge = adminView ? (v.kind === 'review' ? '복습 승인' : '정규 수강') : '결석 보강';
@@ -4472,7 +4672,10 @@
           '<button class="play" type="button" aria-label="영상 재생"><span></span></button>' +
         '</div>' +
         '<div class="vbody">' +
-          '<span class="vbadge ' + badgeCls + '"></span>' +
+          '<div class="vtop">' +
+            '<span class="vbadge ' + badgeCls + '"></span>' +
+            '<span class="video-status is-none" data-status="none">미시청</span>' +
+          '</div>' +
           '<div class="vtitle"></div>' +
           '<div class="vmeta"></div>' +
           '<button class="vbtn" type="button">영상 시청하기</button>' +
@@ -4483,12 +4686,15 @@
       card.querySelector('.vmeta').textContent = v.desc || '';
       var open = function () { openPlayer(v); };
       card.querySelector('.play').addEventListener('click', open);
-      card.querySelector('.vbtn').addEventListener('click', open);
+      var playBtn = card.querySelector('.vbtn');
+      playBtn.addEventListener('click', open);
       var doneBtn = card.querySelector('.done-toggle');
       doneBtn.addEventListener('click', function () { toggleVideoDone(v); });
-      VIDEO_CARDS.push({ el: card, v: v, btn: doneBtn });
+      var statusEl = card.querySelector('.video-status');
+      VIDEO_CARDS.push({ el: card, v: v, btn: doneBtn, playBtn: playBtn, statusEl: statusEl });
       grid.appendChild(card);
     });
+    applyVideoView_();
     applyVideoFilter();
   }
 
@@ -6586,6 +6792,37 @@
             al.appendChild(el('span', (a.key === weakP ? 'is-weak' : '') + (a.done === 0 ? ' is-idle' : ''), txt));
           });
           tp.appendChild(al);
+        }
+        /* v20: 취약 영역 변화 한 줄 — v19 성적 탭과 같은 계산(첫 주차 → 마지막 주차) */
+        if (areaCumP.length) {
+          var wtP = el('div', 'rpot-weakt');
+          if (weakP) {
+            var wLabelP = '';
+            areaCumP.forEach(function (a) { if (a.key === weakP) wLabelP = a.label; });
+            var seriesP = omrAreaWeekSeries_(omrHistP, weakP);
+            wtP.setAttribute('data-weak-key', weakP);
+            wtP.setAttribute('data-first-week', String(seriesP.length ? seriesP[0].week : ''));
+            wtP.setAttribute('data-last-week', String(seriesP.length ? seriesP[seriesP.length - 1].week : ''));
+            wtP.appendChild(el('span', 'rpotw-lbl', '취약 영역 변화'));
+            if (seriesP.length > 1) {
+              var sfP = seriesP[0], slP = seriesP[seriesP.length - 1];
+              var wdP = slP.right - sfP.right;
+              wtP.setAttribute('data-delta', String(wdP));
+              wtP.appendChild(el('b', 'rpotw-txt', wLabelP + ' ' + sfP.week + '주차 ' + sfP.right + '/' + sfP.done + ' → ' + slP.week + '주차 ' + slP.right + '/' + slP.done));
+              wtP.appendChild(el('span', 'rpotw-delta ' + (wdP > 0 ? 'up' : (wdP < 0 ? 'down' : 'flat')), omrWeekDeltaTxt_(wdP)));
+            } else if (seriesP.length === 1) {
+              wtP.setAttribute('data-delta', '0');
+              wtP.appendChild(el('b', 'rpotw-txt', wLabelP + ' ' + seriesP[0].week + '주차 ' + seriesP[0].right + '/' + seriesP[0].done + ' · 기록 1개 주차'));
+            } else {
+              wtP.setAttribute('data-delta', '0');
+              wtP.appendChild(el('b', 'rpotw-txt', wLabelP + ' · 채점 기록 없음'));
+            }
+          } else {
+            wtP.className = 'rpot-weakt is-clear';
+            wtP.appendChild(el('span', 'rpotw-lbl', '취약 영역 변화'));
+            wtP.appendChild(el('b', 'rpotw-txt', '약점 영역 없음 · 채점한 모든 영역 만점'));
+          }
+          tp.appendChild(wtP);
         }
         bVoc.appendChild(tp);
       }
