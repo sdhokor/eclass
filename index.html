@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v14 (2026-12-21): 미리보기 수업 범위 · 모바일 탭 바 · 성적 증감 · 오디오 남은 시간 · OMR 오답 재도전 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -198,6 +199,7 @@
   .preview-notice .pv-chip { display: inline-flex; align-items: center; gap: 3px; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; line-height: 1.5; white-space: nowrap; background: rgba(255,255,255,0.14); color: #F3EBDD; border: 1px solid rgba(255,255,255,0.18); }
   .preview-notice .pv-chip.warn { background: rgba(232,176,74,0.22); border-color: rgba(232,176,74,0.55); color: #FFE3A6; }
   .preview-notice .pv-chip.ok { background: rgba(46,125,91,0.32); border-color: rgba(122,200,165,0.55); color: #CDEEDD; }
+  .preview-notice .pv-chip.sched { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.36); color: #FFFFFF; }
   .preview-notice button {
     border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.10); color: #fff;
     border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
@@ -215,7 +217,7 @@
     .tabs.on::-webkit-scrollbar { display: none; }
     .tab-btn { padding: 9px 6px; font-size: 12px; }
     .gtable { font-size: 11.5px; }
-    .gtable th { font-size: 10px; padding: 7px 5px; letter-spacing: -0.2px; }
+    .gtable th { font-size: 10px; padding: 7px 5px; letter-spacing: -0.2px; white-space: nowrap; }
     .gtable td { padding: 8px 5px; }
     .gtable td.num { font-size: 11.5px; }
     .gtable .kind { font-size: 9.5px; padding: 2px 5px; }
@@ -233,6 +235,8 @@
   }
   .tab-btn.active { background: var(--terra); border-color: var(--terra); color: #fff; }
   .tab-btn.hide { display: none; }
+  .tab-btn .tb-ico { margin-right: 4px; }
+  .tab-btn .tb-short { display: none; }  /* v14: 좁은 화면 전용 축약 라벨 */
   .pane { display: none; }
   .pane.on { display: block; }
   .banner {
@@ -263,6 +267,7 @@
   .speed-row .lbl { font-size: 11.5px; color: var(--sub); font-weight: 700; margin-right: 2px; }
   .speed-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--sub); font-size: 12px; font-weight: 700; cursor: pointer; }
   .speed-btn.active { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .speed-row .speed-remain { margin-left: auto; font-size: 11px; color: var(--sub); font-weight: 700; white-space: nowrap; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
   .vcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
   .thumb { position: relative; aspect-ratio: 16 / 9; background: var(--soft) center/cover no-repeat; border-bottom: 1px solid var(--line); }
@@ -939,6 +944,16 @@
   .week-sum .ws-cell .delta.up { background: #EAF6F0; color: #1F7A57; }
   .week-sum .ws-cell .delta.down { background: #FFF3EE; color: #B23A18; }
   .week-sum .ws-cell .grade-pill { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #FFF5E1; color: #A66E00; margin-left: 4px; vertical-align: 1px; }
+  /* v14: 학부모님 주간 리포트 — 내 아이 점수 vs 반 평균 비교 막대 · 직전 대비 줄 */
+  .week-sum .ws-cell .sub.g-sub-line { margin-top: 3px; }
+  .week-sum .ws-vs { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .week-sum .ws-vs .vs-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) 34px; align-items: center; gap: 6px; }
+  .week-sum .ws-vs .vs-lbl { font-size: 10.5px; font-weight: 800; color: #A66E00; }
+  .week-sum .ws-vs .vs-row.avg .vs-lbl { color: var(--sub); }
+  .week-sum .ws-vs .vs-track { height: 8px; border-radius: 999px; background: #EFE5D4; overflow: hidden; }
+  .week-sum .ws-vs .vs-track i { display: block; height: 100%; border-radius: 999px; background: var(--terra); }
+  .week-sum .ws-vs .vs-row.avg .vs-track i { background: #C9B99F; }
+  .week-sum .ws-vs .vs-val { font-size: 10.5px; font-weight: 800; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
   .week-sum .ws-comment { margin-top: 10px; background: #FFF8EC; border: 1px solid #F0E0C4; border-left: 4px solid var(--amber); border-radius: 12px; padding: 11px 13px; }
   .week-sum .ws-comment .lbl { font-size: 10.5px; font-weight: 800; color: #A66E00; letter-spacing: 0.2px; margin-bottom: 3px; }
   .week-sum .ws-comment .txt { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -950,6 +965,11 @@
     .week-sum .ws-comment .txt { font-size: 14.5px; }
   }
 
+  /* v14: 주차별 성적표 — 리트머스 행 보조줄(직전 대비 · 반 평균 대비) */
+  .gtable td .g-sub { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; line-height: 1.4; white-space: normal; word-break: keep-all; letter-spacing: -0.2px; }
+  .gtable td .g-sub.down { color: #B23A18; }
+  .gtable td .g-sub.up { color: #1F7A57; }
+  .gtable td .g-sub.mute { color: var(--sub); }
   .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; }
 
   @media (min-width: 900px) {
@@ -967,8 +987,14 @@
   /* ===================== 모바일 가독성 (≤640px, 2026-12-18) ===================== */
   @media (max-width: 640px) {
     .container { padding: 16px 14px 72px; }
-    .tabs.on { gap: 5px; padding: 8px 12px 10px; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scroll-padding-inline: 12px; }
-    .tab-btn { min-height: 42px; padding: 9px 11px; font-size: 12.5px; touch-action: manipulation; scroll-snap-align: start; }
+    /* v14: 5개 탭(질문 포함)이 390px에서도 한 줄에 모두 보이게 같은 폭으로 줄이고 라벨을 축약한다 */
+    .tabs.on { gap: 4px; padding: 8px 10px 10px; scroll-snap-type: none; overscroll-behavior-x: contain; scroll-padding-inline: 10px; }
+    .tab-btn { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 8px 2px; font-size: 11.5px; letter-spacing: -0.3px; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; gap: 2px; overflow: hidden; }
+    .tab-btn .tb-full { display: none; }
+    .tab-btn .tb-short { display: inline; }
+    .tab-btn .tb-ico { margin-right: 0; font-size: 12.5px; line-height: 1; }
+    .tab-btn .tab-badge { margin-left: 1px; min-width: 16px; height: 16px; padding: 0 4px; font-size: 9.5px; }
+    body.admin-mode .tab-btn .tb-ico { display: none; }  /* 관리자는 탭이 6개라 아이콘을 빼고 글자만 */
     .week-sum { padding: 14px 13px 13px; border-radius: 15px; }
     .week-sum::before { left: 13px; right: 13px; }
     .week-sum .ws-cell { padding: 9px 10px; }
@@ -984,7 +1010,8 @@
     .gtable td { padding: 8px 5px; line-height: 1.5; overflow-wrap: anywhere; }
     .gtable td.num { font-size: 12px; padding-left: 4px; padding-right: 4px; }
     .gtable td:nth-child(2) { min-width: 88px; word-break: keep-all; }
-    .gtable .kind { font-size: 9.5px; padding: 2px 5px; white-space: normal; word-break: keep-all; line-height: 1.35; display: inline-block; }
+    .gtable .kind { font-size: 9.5px; padding: 2px 5px; white-space: nowrap; line-height: 1.35; display: inline-block; }
+    .gtable td .g-sub { font-size: 10px; }
     .gtable tr.grade-comment-row td { padding: 0 8px 9px; font-size: 11.5px; }
     .mile-table { font-size: 12px; }
     .mile-table th { padding: 8px 6px; font-size: 10.5px; }
@@ -1391,6 +1418,8 @@
   .omr-result .omr-score { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: var(--ink); }
   .omr-result-sub { margin-top: 4px; font-size: 12.5px; color: var(--sub); }
   .omr-retry-box { background: #FFF3EE; border-color: #F3D2C6; }
+  /* v14: OMR 실전 중 틀린 문항만 다시 풀기 안내 */
+  .retry-box.omr-wrongbar { border-color: #F3C9B8; background: #FFF8F4; }
 
   .flash.omr { cursor: default; }
   .flash.omr .flash-word { font-size: 20px; }
@@ -1578,12 +1607,12 @@
   </div>
 
   <nav class="tabs" id="tabBar">
-    <button class="tab-btn active" data-tab="class">🎬 강의</button>
-    <button class="tab-btn" data-tab="review">🎧 오디오 리뷰</button>
-    <button class="tab-btn" data-tab="grade">📊 성적<span class="tab-badge hide" id="checkBadge">0/4</span></button>
-    <button class="tab-btn" data-tab="vocab">📖 어휘</button>
-    <button class="tab-btn" data-tab="qna">💬 질문<span class="tab-badge hide" id="qnaBadge">0</span></button>
-    <button class="tab-btn hide" data-tab="mileage" id="tabMileage">🏅 마일리지</button>
+    <button class="tab-btn active" data-tab="class"><span class="tb-ico" aria-hidden="true">🎬</span><span class="tb-full">강의</span><span class="tb-short" aria-hidden="true">강의</span></button>
+    <button class="tab-btn" data-tab="review"><span class="tb-ico" aria-hidden="true">🎧</span><span class="tb-full">오디오 리뷰</span><span class="tb-short" aria-hidden="true">오디오</span></button>
+    <button class="tab-btn" data-tab="grade"><span class="tb-ico" aria-hidden="true">📊</span><span class="tb-full">성적</span><span class="tb-short" aria-hidden="true">성적</span><span class="tab-badge hide" id="checkBadge">0/4</span></button>
+    <button class="tab-btn" data-tab="vocab"><span class="tb-ico" aria-hidden="true">📖</span><span class="tb-full">어휘</span><span class="tb-short" aria-hidden="true">어휘</span></button>
+    <button class="tab-btn" data-tab="qna"><span class="tb-ico" aria-hidden="true">💬</span><span class="tb-full">질문</span><span class="tb-short" aria-hidden="true">질문</span><span class="tab-badge hide" id="qnaBadge">0</span></button>
+    <button class="tab-btn hide" data-tab="mileage" id="tabMileage"><span class="tb-ico" aria-hidden="true">🏅</span><span class="tb-full">마일리지</span><span class="tb-short" aria-hidden="true">마일리지</span></button>
   </nav>
 
   <div class="install-bar" id="installMain"></div>
@@ -1607,7 +1636,7 @@
     </div>
     <div class="grid" id="videoGrid"></div>
     <div class="empty filter-empty" id="videoFilterEmpty" style="display:none;">검색·필터 조건에 맞는 영상이 없습니다.</div>
-    <div class="empty" id="videoEmpty" style="display:none;">지금은 열린 영상이 없어요. 오디오 리뷰는 🎧 오디오 리뷰 탭에서 바로 들을 수 있습니다.</div>
+    <div class="empty" id="videoEmpty" style="display:none;">열린 영상이 없습니다. 오디오 리뷰는 오디오 리뷰 탭에서 바로 들을 수 있습니다.</div>
   </section>
 
   <section class="pane" id="pane-review">
@@ -2801,6 +2830,51 @@
      - 이미 수강하지 않는 학생(성적에만 남은 이름)과 이름 없는 유령 행(이메일만 있는 마일리지 행)은 넣지 않는다.
      - 반 순서는 학부모명단 순서(대일외고 43기 → 42기 → 학공 예비고1)를 그대로 살린다.
      - roster가 없는 구버전 응답이면 성적·질문·마일리지에서 예전처럼 추출한다. */
+  /* v14: 관리자 명단(roster) 항목의 수업 범위 — v9 백엔드는 startWeek·reviewWeeks·startDate(등원일)를 내려준다.
+     구버전(v7) 응답에는 이 필드가 없으므로 known:false로 두고 기존 기본값(1주차부터·복습 없음·등원일 없음)으로 그린다. */
+  function previewSchedOf_(r) {
+    if (!r || typeof r !== 'object') return { known: false, startWeek: 1, reviewWeeks: [], startDate: '' };
+    var has = (r.startWeek !== undefined && r.startWeek !== null && r.startWeek !== '') ||
+              (r.reviewWeeks !== undefined && r.reviewWeeks !== null) ||
+              (r.startDate !== undefined && r.startDate !== null) ||
+              (r.joinDate !== undefined && r.joinDate !== null) ||
+              (r['등원일'] !== undefined && r['등원일'] !== null);
+    var sw = Number(r.startWeek);
+    var rwRaw = (r.reviewWeeks !== undefined && r.reviewWeeks !== null) ? r.reviewWeeks : (r.review_weeks !== undefined && r.review_weeks !== null ? r.review_weeks : []);
+    if (typeof rwRaw === 'string') rwRaw = rwRaw.split(/[^0-9]+/);
+    var rw = [];
+    (rwRaw || []).forEach(function (x) { var n = Number(x); if (isFinite(n) && n > 0 && rw.indexOf(Math.floor(n)) < 0) rw.push(Math.floor(n)); });
+    rw.sort(function (a, b) { return a - b; });
+    return {
+      known: !!has,
+      startWeek: (isFinite(sw) && sw > 0) ? Math.floor(sw) : 1,
+      reviewWeeks: rw,
+      startDate: normDateKey_(r.startDate || r.joinDate || r['등원일'] || r.enterDate)
+    };
+  }
+
+  /* v14: 미리보기에서 고른 학생의 수업 범위 — STATE.previewPick 모양은 그대로 두고 roster에서 찾아 온다 */
+  function previewScheduleFor_(pick) {
+    var out = { known: false, startWeek: 1, reviewWeeks: [], startDate: '' };
+    if (!pick) return out;
+    var roster = (STATE.adminSnapshot && STATE.adminSnapshot.roster) || [];
+    var who = String(pick.who || '').trim();
+    var cls = String(pick.cls || '').trim();
+    var email = String(pick.email || '').trim().toLowerCase();
+    var hit = null;
+    for (var i = 0; i < roster.length; i++) {
+      var r = roster[i];
+      if (!r) continue;
+      var rWho = String(r.name || r.who || '').trim();
+      var rCls = String(r.cls || '').trim() || '공통반';
+      var rEmail = String(r.email || '').trim().toLowerCase();
+      if (email && rEmail && email === rEmail && (!cls || rCls === cls)) { hit = r; break; }
+      if (who && rWho === who && (!cls || rCls === cls)) { hit = r; break; }
+    }
+    if (!hit) return out;
+    return previewSchedOf_(hit);
+  }
+
   function previewRoster(src) {
     src = src || {};
     var emailByKey = {};
@@ -2816,7 +2890,7 @@
     ((src.mileage && src.mileage.rank) || []).forEach(function (r) { learn(r.cls, r.email, r.who); });
 
     var map = {}, order = [];
-    function add(cls, email, who) {
+    function add(cls, email, who, sched) {
       cls = String(cls || '').trim() || '공통반';
       email = String(email || '').trim().toLowerCase();
       who = String(who || '').trim();
@@ -2828,8 +2902,9 @@
         var s = c.students[i];
         if ((email && s.email && s.email === email) || s.who === who) { found = s; break; }
       }
-      if (!found) { c.students.push({ email: email, who: who, cls: cls }); return; }
+      if (!found) { c.students.push({ email: email, who: who, cls: cls, sched: sched || null }); return; }
       if (email && !found.email) found.email = email;
+      if (sched && !found.sched) found.sched = sched;
     }
 
     var roster = src.roster || [];
@@ -2839,7 +2914,7 @@
         var who = String(r.name || r.who || '').trim();
         if (!who) return;
         if (/휴원|퇴원/.test(String(r.status || ''))) return;
-        add(cls, emailByKey[cls + '|' + who] || '', who);
+        add(cls, emailByKey[cls + '|' + who] || '', who, previewSchedOf_(r));
       });
     } else {
       (src.grades || []).forEach(function (g) { add(g.cls, g.email, g.who); });
@@ -2893,14 +2968,18 @@
     }
   }
 
-  /* v13: 선택 학생 요약 — 결석 주차(영상이 열리는 주차)와 최근 리트머스 점수 */
+  /* v14: 선택 학생 요약 — 수업 범위(v9 roster) · 결석 주차(영상이 열리는 주차) · 최근 리트머스 점수.
+     영상 수는 실제 학생 화면(videoAllowedForStudent_)과 같은 규칙(복습허용주차 또는 결석 + 주차 허용, 등원 전 제외)으로 센다. */
   function previewPickInfo_(pick) {
     var src = STATE.adminSnapshot || {};
-    var out = { absent: [], videoN: 0, lit: null };
+    var sched = previewScheduleFor_(pick);
+    var out = { absent: [], videoN: 0, lit: null, sched: sched, notStarted: false, startDate: sched.startDate };
     if (!pick) return out;
     var email = String(pick.email || '').trim().toLowerCase();
     var who = String(pick.who || '').trim();
     var cls = String(pick.cls || '').trim();
+    var stMock = { cls: cls, startWeek: sched.startWeek, reviewWeeks: sched.reviewWeeks, startDate: sched.startDate };
+    out.notStarted = studentNotStartedYet_(stMock);
     var mine = (src.grades || []).filter(function (g) {
       if (String(g.cls || '') !== cls) return false;
       var ge = String(g.email || '').trim().toLowerCase();
@@ -2918,9 +2997,14 @@
       if (w > 0 && !seen[w]) { seen[w] = 1; out.absent.push(w); }
     });
     out.absent.sort(function (a, b) { return a - b; });
-    if (out.absent.length) {
+    if (!out.notStarted) {
       out.videoN = (src.videos || []).filter(function (v) {
-        return String(v.cls || '') === cls && out.absent.indexOf(Number(v.week)) >= 0;
+        if (String(v.cls || '') !== cls) return false;
+        var w = Number(v.week);
+        if (!(w > 0)) return false;
+        if (studentReviewWeek_(stMock, w)) return true;
+        if (!weekAllowedForStudent(w, stMock)) return false;
+        return out.absent.indexOf(w) >= 0;
       }).length;
     }
     var lits = mine.filter(function (g) {
@@ -3112,18 +3196,33 @@
 
     $('pvWho').textContent = who;
     $('pvCls').textContent = cls;
-    /* v13: 미리보기 바 요약 칩 — 결석 주차(영상이 열리는 주차)와 최근 리트머스 */
+    /* v14: v9 백엔드 roster가 내려준 수업 범위(시작주차·복습허용주차·등원일)를 실제 학생 응답과 같은 필드로 넣는다 */
+    var sched = picked ? previewScheduleFor_(pick) : { known: false, startWeek: 1, reviewWeeks: [], startDate: '' };
+    /* v14: 미리보기 바 요약 칩 — 수업 범위 · 결석 주차(영상이 열리는 주차) · 최근 리트머스 */
     var chipBox = $('pvChips');
     if (chipBox) {
       chipBox.innerHTML = '';
       var info = picked ? previewPickInfo_(pick) : null;
       if (info) {
-        var ch1 = document.createElement('span');
-        ch1.className = 'pv-chip' + (info.absent.length ? ' warn' : '');
-        ch1.textContent = info.absent.length
-          ? ('결석 ' + info.absent.join('·') + '주차 · 영상 ' + (info.videoN ? info.videoN + '강' : '없음'))
-          : '결석 기록 없음';
-        chipBox.appendChild(ch1);
+        if (info.notStarted) {
+          var ch0 = document.createElement('span');
+          ch0.className = 'pv-chip warn';
+          ch0.textContent = '등원 전 · ' + info.startDate + '부터';
+          chipBox.appendChild(ch0);
+        } else if (sched.known && (sched.startWeek > 1 || sched.reviewWeeks.length)) {
+          var chS = document.createElement('span');
+          chS.className = 'pv-chip sched';
+          chS.textContent = sched.startWeek + '주차부터' + (sched.reviewWeeks.length ? (' · 복습 ' + sched.reviewWeeks.join('·') + '주차') : '');
+          chipBox.appendChild(chS);
+        }
+        if (!info.notStarted) {
+          var ch1 = document.createElement('span');
+          ch1.className = 'pv-chip' + (info.absent.length ? ' warn' : '');
+          ch1.textContent = info.absent.length
+            ? ('결석 ' + info.absent.join('·') + '주차 · 영상 ' + (info.videoN ? info.videoN + '강' : '없음'))
+            : (info.videoN ? ('복습 허용 영상 ' + info.videoN + '강') : '결석 기록 없음');
+          chipBox.appendChild(ch1);
+        }
         if (info.lit) {
           var ch2 = document.createElement('span');
           ch2.className = 'pv-chip ok';
@@ -3136,7 +3235,7 @@
     return {
       ok: true,
       admin: false,
-      student: { name: who, cls: cls, status: '수강중', startWeek: 1, reviewWeeks: [], email: email, admin: false },
+      student: { name: who, cls: cls, status: '수강중', startWeek: sched.startWeek, reviewWeeks: sched.reviewWeeks.slice(), startDate: sched.startDate, email: email, admin: false },
       videos: videos,
       audios: audios,
       vocab: vocab,
@@ -3924,7 +4023,41 @@
     var savedR = savedSpeed();
     try { au.defaultPlaybackRate = savedR; au.playbackRate = savedR; } catch (e) {}
     applyRowOnly(row, au, savedR);
+    /* v14: 배속을 반영한 남은 시간 안내 */
+    var rem = el('span', 'speed-remain');
+    row.appendChild(rem);
+    wireAudioRemain_(au, rem);
     return row;
+  }
+
+  /* v14: 오디오 남은 시간 — 지금 배속으로 끝까지 들을 때 남는 시간을 보여 준다 */
+  function fmtKoreanDur_(sec) {
+    var s = Math.max(0, Math.round(Number(sec) || 0));
+    if (s < 60) return s + '초';
+    var m = Math.floor(s / 60), r = s % 60;
+    if (m >= 60) { var hh = Math.floor(m / 60); m = m % 60; return hh + '시간' + (m ? ' ' + m + '분' : ''); }
+    return m + '분' + (r ? ' ' + r + '초' : '');
+  }
+  function wireAudioRemain_(au, span) {
+    function rateNow() { var r = Number(au.playbackRate); return (isFinite(r) && r > 0) ? r : 1; }
+    function update() {
+      if (!span) return;
+      var d = (isFinite(au.duration) && au.duration > 0) ? au.duration : 0;
+      if (!d) { span.textContent = ''; span.style.display = 'none'; return; }
+      var ct = isFinite(au.currentTime) ? au.currentTime : 0;
+      var r = rateNow();
+      var rem = Math.max(0, d - ct) / r;
+      span.style.display = '';
+      span.textContent = (Math.abs(r - 1) > 0.001)
+        ? ('남은 ' + fmtKoreanDur_(rem) + ' · ' + (r === 2 ? '2.0' : String(r)) + 'x 기준')
+        : ('남은 ' + fmtKoreanDur_(rem));
+    }
+    au.addEventListener('loadedmetadata', update);
+    au.addEventListener('durationchange', update);
+    au.addEventListener('timeupdate', update);
+    au.addEventListener('ratechange', update);
+    au.addEventListener('ended', update);
+    if (au.readyState >= 1) update();
   }
 
   function applyRowOnly(row, au, rate) {
@@ -3954,11 +4087,15 @@
       if (!adminView) {
         emptyEl.className = 'vempty-card';
         emptyEl.style.display = 'flex';
-        emptyEl.innerHTML = '<div class="ve-ico" aria-hidden="true">🎬</div><b>결석한 수업이 없습니다</b><span>결석 시 해당 주차 복습 영상이 이곳에 자동으로 열립니다.</span>';
+        if (studentNotStartedYet_(st)) {
+          emptyEl.innerHTML = '<div class="ve-ico" aria-hidden="true">🎬</div><b>등원일 전입니다</b><span>등원일(' + studentStartDate_(st) + ')부터 수업 영상이 열립니다.</span>';
+        } else {
+          emptyEl.innerHTML = '<div class="ve-ico" aria-hidden="true">🎬</div><b>결석한 수업이 없습니다</b><span>결석 시 해당 주차 복습 영상이 이곳에 자동으로 열립니다.</span>';
+        }
       } else {
         emptyEl.className = 'empty';
         emptyEl.style.display = 'block';
-        emptyEl.textContent = '지금은 열린 영상이 없어요. 오디오 리뷰는 🎧 오디오 리뷰 탭에서 바로 들을 수 있습니다.';
+        emptyEl.textContent = '열린 영상이 없습니다. 오디오 리뷰는 오디오 리뷰 탭에서 바로 들을 수 있습니다.';
       }
     }
     var tools = $('videoTools');
@@ -5182,6 +5319,14 @@
     return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(1);
   }
 
+  /* v14: 점수 차이 표기 — 소수 첫째 자리까지, 0이면 ±0 */
+  function fmtDiffPt_(v) {
+    var n = Math.round(Number(v) * 10) / 10;
+    if (!isFinite(n)) return '';
+    if (Math.abs(n) < 0.05) return '±0';
+    return (n > 0 ? '+' : '−') + Math.abs(n);
+  }
+
   function latestOxGroup() {
     var groups = oxGroups();
     if (!groups.length) return null;
@@ -5341,6 +5486,30 @@
         ps1.textContent = last ? (last.exam || '기록 없음') : '기록 없음';
       }
       p1.appendChild(ps1);
+      /* v14: 직전 리트머스 대비 증감 — 학부모님이 추이를 한 줄로 바로 보도록 */
+      if (diffPrev !== null && prevLit) {
+        var ps1b = el('div', 'sub g-sub-line');
+        var pw = gradeWeekNum_(prevLit);
+        ps1b.appendChild(document.createTextNode('직전 ' + (isFinite(pw) && pw > 0 ? pw + '주차 ' : '') + '리트머스 ' + prevLit.scoreNum + '점 대비 '));
+        ps1b.appendChild(el('b', diffPrev < 0 ? 'down' : '', fmtDiffPt_(diffPrev) + '점'));
+        p1.appendChild(ps1b);
+      }
+      /* v14: 내 아이 점수 · 반 평균 비교 막대 */
+      if (last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum)) && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum))) {
+        var vsBar = el('div', 'ws-vs');
+        [['내 아이', Number(last.scoreNum), ''], ['반 평균', Number(last.avgNum), ' avg']].forEach(function (pair) {
+          var vrow = el('div', 'vs-row' + pair[2]);
+          vrow.appendChild(el('span', 'vs-lbl', pair[0]));
+          var vtrack = el('div', 'vs-track');
+          var vfill = el('i');
+          vfill.style.width = Math.max(2, Math.min(100, pair[1])) + '%';
+          vtrack.appendChild(vfill);
+          vrow.appendChild(vtrack);
+          vrow.appendChild(el('b', 'vs-val', String(pair[1])));
+          vsBar.appendChild(vrow);
+        });
+        p1.appendChild(vsBar);
+      }
       grid.appendChild(p1);
 
       // ② 반 평균
@@ -5408,7 +5577,11 @@
       c2.appendChild(n2);
       var sub2 = el('div', 'sub');
       if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
-        sub2.textContent = '반 평균 ' + last.avg + '점';
+        sub2.appendChild(document.createTextNode('반 평균 ' + last.avg + '점'));
+        if (diffAvg !== null) {
+          sub2.appendChild(document.createTextNode(' · 대비 '));
+          sub2.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
+        }
       } else {
         sub2.textContent = '반 평균 없음';
       }
@@ -5640,6 +5813,16 @@
     if (['all', 'lit', 'task', 'naesin'].indexOf(gf) < 0) gf = 'all';
     body.appendChild(buildGradeFilterBar_(gf));
 
+    /* v14: 비관리자(학생·학부모님) 화면 — 리트머스 행마다 직전 리트머스 대비 증감을 보여 주려고 이전 행을 연결한다 */
+    if (!isAdminView) {
+      students.forEach(function (stu) {
+        var lits = sortByWeekAsc_(stu.rows.filter(function (r) {
+          return String(r.kind || '').indexOf('리트머스') >= 0 && r.scoreNum !== null && r.scoreNum !== undefined && isFinite(Number(r.scoreNum));
+        }));
+        lits.forEach(function (r, idx) { r.__prevLit = idx > 0 ? lits[idx - 1] : null; });
+      });
+    }
+
     var shownGroups = 0;
     students.forEach(function (stu) {
       var rows = stu.rows.filter(function (r) {
@@ -5672,7 +5855,27 @@
         var td0 = document.createElement('td');
         td0.appendChild(el('span', gradeKindCls(r.kind), r.kind || '—'));
         row.appendChild(td0);
-        row.appendChild(el('td', '', r.exam));
+        var tdExam = el('td');
+        tdExam.appendChild(document.createTextNode(r.exam));
+        if (!isAdminView && String(r.kind || '').indexOf('리트머스') >= 0) {
+          var dBits = [];
+          var dTone = 'mute';
+          var dNum = null;
+          var hasMy = r.scoreNum !== null && r.scoreNum !== undefined && isFinite(Number(r.scoreNum));
+          if (r.__prevLit && hasMy) {
+            dNum = Number(r.scoreNum) - Number(r.__prevLit.scoreNum);
+            var pwv = gradeWeekNum_(r.__prevLit);
+            dBits.push('직전' + (isFinite(pwv) && pwv > 0 ? ' ' + pwv + '주차' : '') + ' 대비 ' + fmtDiffPt_(dNum) + '점');
+            dTone = dNum < 0 ? 'down' : (dNum > 0 ? 'up' : 'mute');
+          }
+          if (hasMy && r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) {
+            var dAvg = Number(r.scoreNum) - Number(r.avgNum);
+            dBits.push('반 평균 대비 ' + fmtDiffPt_(dAvg) + '점');
+            if (dNum === null) dTone = dAvg < 0 ? 'down' : (dAvg > 0 ? 'up' : 'mute');
+          }
+          if (dBits.length) tdExam.appendChild(el('span', 'g-sub ' + dTone, dBits.join(' · ')));
+        }
+        row.appendChild(tdExam);
         row.appendChild(el('td', 'num', r.score));
         row.appendChild(el('td', 'num', STATE.isAdmin ? (r.grade || '—') : (studentGradeText(r.grade) || '—')));
         row.appendChild(el('td', 'num', r.avg || '—'));
@@ -8442,6 +8645,20 @@
       }
     }
 
+    /* v14: 전체를 다 풀기 전에도 틀린 문항만 모아 다시 풀 수 있는 버튼 */
+    if (rb0 && !retrying && !allDone && wrongNos.length) {
+      var wbox = el('div', 'retry-box omr-wrongbar');
+      wbox.appendChild(el('b', '', '지금까지 틀린 문항 ' + wrongNos.length + '개'));
+      wbox.appendChild(el('div', '', '틀린 문항만 따로 다시 풀 수 있습니다. 안 푼 문항은 그대로 남습니다.'));
+      var rwRow = el('div', 'row');
+      var wb = el('button', 'ghost-btn on', '틀린 문항 ' + wrongNos.length + '개 다시 풀기');
+      wb.type = 'button';
+      wb.addEventListener('click', function () { vocabOmrRetryWrong_(wrongNos.slice()); });
+      rwRow.appendChild(wb);
+      wbox.appendChild(rwRow);
+      rb0.appendChild(wbox);
+    }
+
     var lastAreaKey = '', areaCounts = {};
     view.forEach(function (v) { var ak = vocabAreaInfo_(v).key; areaCounts[ak] = (areaCounts[ak] || 0) + 1; });
     view.forEach(function (v) {
@@ -8450,7 +8667,7 @@
       box.appendChild(buildOmrCard_(v, email));
     });
 
-    $('vocabProgress').textContent = 'OMR 채점 ' + doneN + ' / ' + items.length + (doneN ? (' · 맞음 ' + rightN) : '');
+    $('vocabProgress').textContent = 'OMR 채점 ' + doneN + ' / ' + items.length + (doneN ? (' · 맞음 ' + rightN + (wrongNos.length ? ' · 틀림 ' + wrongNos.length : '')) : '');
     setBar('vocabBarFill', items.length ? Math.round((doneN / items.length) * 100) : 0);
     vocabSetTopBar_(items.length ? Math.round((doneN / items.length) * 100) : 0, 'OMR ' + doneN + ' / ' + items.length + ' 채점' + (doneN >= items.length && items.length ? ' · ' + rightN + '점' : ''));
 
