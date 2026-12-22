@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v22 (2026-12-22): 강의 주차 선택 칩·주차 접기/펼치기(유지·자동 펼침) · 질문 답변 상태 필터/검색 · 질문 입력 숫자 키패드·선택지 칩 40px·포커스 유지 -->
+<!-- eclass v23 (2026-12-23): 이번 주 할 일 대시보드(강의 탭 상단) · 어휘 별표(★) 모아보기·5분 복습 · 질문 빠른 입력 틀 · 모바일 접근성(질문 바로가기 40px·입력 aria-label) -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -1830,6 +1830,74 @@
     #qBlocks .chips .chip.small { min-width: 40px; }
   }
 
+
+  /* ===================== e클래스 v23: 이번 주 할 일 대시보드 · 어휘 별표(북마크) · 질문 빠른 입력 틀 · 접근성 (2026-12-23) ===================== */
+  /* 이번 주 할 일 대시보드 (학생 강의 탭 상단) */
+  .week-todo { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px 13px; margin: 0 0 6px; position: relative; overflow: hidden; }
+  .week-todo::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--terra), var(--amber) 60%, #9CCFB5); }
+  .week-todo .wt-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .week-todo .wt-kicker { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; color: #B23A18; margin-bottom: 1px; }
+  .week-todo .wt-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.4; }
+  .week-todo .wt-title .wt-week { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: 0; }
+  .week-todo .wt-count { font-size: 12px; color: var(--sub); font-weight: 600; white-space: nowrap; }
+  .week-todo .wt-count b { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+  .week-todo .wt-prog { display: flex; align-items: center; gap: 8px; }
+  .week-todo .wt-pbar { flex: 1 1 auto; height: 8px; margin: 0; }
+  .week-todo .wt-pbar > i { background: linear-gradient(90deg, var(--amber), var(--terra)); }
+  .week-todo.complete .wt-pbar > i { background: linear-gradient(90deg, #58B48B, var(--green)); }
+  .week-todo .wt-pct { font-size: 12px; font-weight: 800; color: var(--ink); min-width: 36px; text-align: right; }
+  .week-todo .wt-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 7px; margin-top: 10px; }
+  .week-todo .wt-item { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; text-align: left; background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 11px; padding: 9px 10px; cursor: pointer; font: inherit; color: var(--ink); -webkit-tap-highlight-color: transparent; transition: border-color .15s ease, background-color .15s ease, transform .12s ease; }
+  .week-todo .wt-item:active { transform: scale(0.985); }
+  .week-todo .wt-item:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .week-todo .wt-item.done { background: #F0F8F4; border-color: #BFE3D2; }
+  .week-todo .wt-item.na { background: #F7F4EF; border-style: dashed; cursor: default; color: #8A8277; }
+  .week-todo .wt-item.is-new { background: #FFF8EC; border-color: #EBD9BC; }
+  .week-todo .wt-ico { flex: 0 0 auto; width: 24px; height: 24px; display: inline-grid; place-items: center; font-size: 15px; }
+  .week-todo .wt-txt { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+  .week-todo .wt-txt b { font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.4; }
+  .week-todo .wt-txt small { font-size: 10.5px; color: var(--sub); line-height: 1.45; overflow-wrap: anywhere; }
+  .week-todo .wt-state { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: #FFF5E1; color: #A66E00; white-space: nowrap; }
+  .week-todo .wt-item.done .wt-state { background: var(--green); color: #fff; }
+  .week-todo .wt-item.na .wt-state { background: var(--soft); color: #8A8277; }
+  .week-todo .wt-item.is-new .wt-state { background: var(--terra); color: #fff; }
+  .week-todo .wt-foot { margin-top: 8px; font-size: 10.5px; color: var(--sub); }
+  @media (min-width: 900px) {
+    .week-todo { padding: 17px 19px 15px; }
+    .week-todo .wt-title { font-size: 17px; }
+  }
+  @media (max-width: 640px) {
+    .week-todo { padding: 14px 13px 12px; margin-bottom: 10px; }
+    .week-todo::before { left: 13px; right: 13px; }
+    .week-todo .wt-list { grid-template-columns: minmax(0, 1fr); }
+    .week-todo .wt-item { min-height: 48px; padding: 10px 11px; }
+  }
+
+  /* 어휘 별표(★) 북마크 */
+  .flash-acts { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .star-btn { flex: 0 0 auto; width: 34px; height: 34px; display: inline-grid; place-items: center; border: 1px solid var(--line); background: #fff; color: #B8AE9E; border-radius: 50%; font-size: 17px; line-height: 1; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+  .star-btn.on { color: #C98A10; border-color: #EBD08F; background: #FFF8E6; }
+  .star-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .star-btn:active { transform: scale(0.94); }
+  .vocab-star-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+  .vocab-star-bar:empty { display: none; }
+  .vocab-star-bar .vstar-chip { flex: 0 0 auto; }
+  .vocab-star-bar .vstar-review { flex: 0 0 auto; }
+  .vocab-star-bar .vsb-hint { font-size: 11px; color: var(--sub); line-height: 1.45; }
+  .flash.star-review { cursor: pointer; }
+
+  /* 질문 빠른 입력 틀 */
+  .qquick-chips { row-gap: 6px; }
+  .qquick-chips .qq-chip { flex: 0 0 auto; }
+
+  @media (max-width: 640px) {
+    /* v23: 별표 버튼 · 별표 바 버튼 · 질문 새 답변 바로가기 — 40px 이상 터치 타깃 */
+    .star-btn { width: 40px; height: 40px; font-size: 19px; }
+    .vocab-star-bar .vstar-chip { min-height: 40px; }
+    .vocab-star-bar .vstar-review { min-height: 40px; }
+    .qna-jump .qj-go { min-height: 40px; padding: 8px 14px; }
+  }
+
 </style>
 </head>
 <body class="is-opening">
@@ -1981,6 +2049,7 @@
       <h2 id="stuName">학생</h2>
       <p id="stuMeta">수강 허용 범위</p>
     </div>
+    <section class="week-todo" id="weekTodo" aria-label="이번 주 할 일 요약" style="display:none;"></section>
     <div class="sec-title">
       <h3>🎬 보강 · 복습 영상</h3>
       <span id="videoCount">0강</span>
@@ -2087,6 +2156,7 @@
     <div class="wkbar vclsbar" id="vocabClassBar" style="display:none;"></div>
     <div class="vocab-area-legend" id="vocabAreaLegend"></div>
     <div class="vocab-filter" id="vocabFilterBar" role="group" aria-label="어휘 학습 보기 필터"></div>
+    <div class="vocab-star-bar" id="vocabStarBar" role="group" aria-label="어휘 별표 모아보기" style="display:none;"></div>
     <div class="vocab-search" id="vocabSearchWrap" style="display:none;">
       <input type="text" class="media-search" id="vocabSearch" placeholder="전 주차 표제어·한자·뜻 검색" autocomplete="off" aria-label="어휘 카드 검색 (전 주차)" />
       <button type="button" class="ghost-btn vs-clear" id="vocabSearchClear" aria-label="검색어 지우기" style="display:none;">지우기</button>
@@ -2121,6 +2191,10 @@
       <div class="field">
         <label>교재</label>
         <div class="chips" id="bookChips"></div>
+      </div>
+      <div class="field">
+        <label>빠른 입력 틀</label>
+        <div class="chips qquick-chips" id="qQuickChips" role="group" aria-label="자주 쓰는 질문 유형 빠른 입력"></div>
       </div>
       <div id="qBlocks"></div>
       <button class="ghost-btn" id="addQBtn" style="width:100%; margin-bottom:10px;" onclick="addQuestionBlock()">+ 문항 추가 (최대 3개)</button>
@@ -2238,6 +2312,10 @@
     vocabHideKnown: false,
     vocabAreaOnly: '',
     vocabQuery: '',
+    vocabStarOnly: false,
+    vocabStarReview: false,
+    starReviewDone: {},
+    starReviewMiss: {},
     vocabScrollNext: false,
     vocabViewNos: [],
     vocabWeekItems: [],
@@ -3022,6 +3100,10 @@
       STATE.vocabHideKnown = false;
       STATE.vocabAreaOnly = '';
       STATE.vocabQuery = '';
+      STATE.vocabStarOnly = false;
+      STATE.vocabStarReview = false;
+      STATE.starReviewDone = {};
+      STATE.starReviewMiss = {};
       if ($('vocabSearch')) $('vocabSearch').value = '';
     }
     var isParentView = !isAdmin && (data.mode === 'parent' || !!(STATE.parentPreview && STATE.studentView));
@@ -3090,8 +3172,10 @@
     renderMileage(data.mileage || null);
     renderBooks();
     renderCatChips();
+    renderQQuickChips();
     renderBlocks();
     renderQuestions(data.questions || []);
+    renderWeekTodo_();
     renderVocab(data.vocab || []);
     showPane(isParentView ? 'grade' : currentTab());
     if (STATE.studentView) renderPreviewBar();
@@ -4609,6 +4693,7 @@
     if (STATE.vDone[id]) delete STATE.vDone[id]; else STATE.vDone[id] = 1;
     saveDoneMap('videos', STATE.vDone);
     applyVideoFilter();
+    updateChecklist_();
   }
   function toggleAudioDone(a) {
     if (!STATE.aDone) STATE.aDone = loadDoneMap('audios');
@@ -6182,7 +6267,7 @@
     };
   }
 
-  function updateChecklist_() { renderLearningChecklist(); }
+  function updateChecklist_() { renderLearningChecklist(); renderWeekTodo_(); }
 
   /* ---------- v21: 체크리스트 항목 → 해당 섹션으로 바로 이동 (고정 헤더·탭 보정) ---------- */
   function stickyTopOffset_() {
@@ -8048,6 +8133,50 @@
     });
   }
 
+
+  /* ---------- v23: 질문 빠른 입력 틀 ---------- */
+  var Q_QUICK = [
+    { k: 'jimun', label: '지문 해석', tpl: '지문 위치(쪽·문단): \n해석이 안 되는 부분: \n헷갈리는 이유: ' },
+    { k: 'seonji', label: '선지 근거', tpl: '문항 번호: \n헷갈리는 선지: \n판단이 안 되는 근거: ' },
+    { k: 'munbeop', label: '문법 개념', tpl: '궁금한 개념: \n예시 문장 또는 교재 위치: ' },
+    { k: 'eohwi', label: '어휘·한자', tpl: '단어·한자: \n궁금한 점: ' },
+    { k: 'gwaje', label: '과제 오답', tpl: '과제 회차·문항: \n틀린 이유 / 다시 풀어도 막히는 부분: ' }
+  ];
+
+  function renderQQuickChips() {
+    var box = $('qQuickChips');
+    if (!box) return;
+    box.innerHTML = '';
+    Q_QUICK.forEach(function (q) {
+      var b = el('button', 'chip small qq-chip', q.label);
+      b.type = 'button';
+      b.setAttribute('data-qtpl', q.k);
+      b.setAttribute('aria-label', q.label + ' 질문 틀 채우기');
+      b.addEventListener('click', function () { applyQQuickTpl_(q); });
+      box.appendChild(b);
+    });
+  }
+
+  function applyQQuickTpl_(q) {
+    if (!STATE.blocks.length) STATE.blocks = [newBlock()];
+    var bi = -1;
+    for (var i = 0; i < STATE.blocks.length; i++) {
+      if (!String(STATE.blocks[i].text || '').trim()) { bi = i; break; }
+    }
+    if (bi < 0) bi = STATE.blocks.length - 1;
+    var blk = STATE.blocks[bi];
+    var cur = String(blk.text || '');
+    blk.text = cur.trim() ? (cur.replace(/\n+$/, '') + '\n' + q.tpl) : q.tpl;
+    var tas = document.querySelectorAll('#qBlocks textarea');
+    var ta = tas[bi];
+    if (ta) {
+      ta.value = blk.text;
+      try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+      try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e2) {}
+    }
+    toast(q.label + ' 틀을 질문 내용에 채웠습니다. 내용을 채워 보내세요.');
+  }
+
   /* 질문 본문 앞 [태그]로 저장된 카테고리를 읽는다 (기존 질문도 이 방식으로 걸러 본다) */
   function qCatsOf(q) {
     var s = String((q && (q.question || q.title || q.text)) || '');
@@ -8113,6 +8242,7 @@
       wIn.min = '1';
       wIn.setAttribute('inputmode', 'numeric');
       wIn.placeholder = '예: 1';
+      wIn.setAttribute('aria-label', '주차 (선택)');
       wIn.value = blk.week || '';
       wIn.addEventListener('input', function () { blk.week = wIn.value; });
       f1.appendChild(wIn);
@@ -8124,6 +8254,7 @@
       pIn.type = 'text';
       pIn.setAttribute('inputmode', 'numeric');
       pIn.placeholder = '예: 34';
+      pIn.setAttribute('aria-label', '쪽 (선택)');
       pIn.value = blk.page || '';
       pIn.addEventListener('input', function () { blk.page = pIn.value; });
       f2.appendChild(pIn);
@@ -8137,6 +8268,7 @@
       nIn.type = 'text';
       nIn.setAttribute('inputmode', 'numeric');
       nIn.placeholder = '예: 2';
+      nIn.setAttribute('aria-label', '문항 번호');
       nIn.value = blk.no || '';
       nIn.addEventListener('input', function () { blk.no = nIn.value; });
       f3.appendChild(nIn);
@@ -8151,6 +8283,7 @@
         var c = el('button', 'chip small' + (on0 ? ' active' : ''), String(p));
         c.type = 'button';
         c.setAttribute('aria-pressed', on0 ? 'true' : 'false');
+        c.setAttribute('aria-label', '궁금한 선택지 ' + p);
         c.addEventListener('click', function () {
           /* v22: 폼 전체를 다시 그리지 않고 이 칩만 토글 → 포커스가 칩에 남는다 */
           var at = blk.picks.indexOf(p);
@@ -8171,6 +8304,7 @@
       var tIn = document.createElement('textarea');
       tIn.placeholder = '어디가 어떻게 이해되지 않는지 구체적으로 적어 주세요. (5자 이상)';
       tIn.maxLength = 1000;
+      tIn.setAttribute('aria-label', '질문 내용' + (idx === 0 ? ' (필수)' : ''));
       tIn.value = blk.text || '';
       /* v15: 질문 내용 글자 수와 5자 미만 안내 */
       var tCount = el('div', 'q-char');
@@ -8332,6 +8466,7 @@
     list.forEach(function (q) { if (qnaIsUnread(q, seen)) n++; });
     badge.textContent = n > 99 ? '99+' : String(n);
     badge.classList.toggle('hide', n <= 0);
+    if (typeof renderWeekTodo_ === 'function') renderWeekTodo_();
   }
   function markQnaSeen() {
     if (STATE.isAdmin) { updateQnaBadge(); return; }
@@ -8778,6 +8913,399 @@
     return box;
   }
 
+
+  /* ---------- v23: 이번 주 할 일 대시보드 (학생 강의 탭 상단) ---------- */
+  function weekTodoData_() {
+    if (!STATE.data) return null;
+    if (STATE.isAdmin || STATE.studentView) return null;
+    if (STATE.isParentView) return null;
+    if (document.body && document.body.classList.contains('parent-mode')) return null;
+    var st = STATE.data.student || {};
+    if (studentNotStartedYet_(st)) return null;
+    var email = st.email || '';
+    var items = [];
+
+    /* ① 오디오 리뷰 */
+    var audios = STATE.data.audios || [];
+    var aWeeks = [];
+    audios.forEach(function (a) {
+      var w = Number(a && a.week);
+      if (isFinite(w) && w > 0 && aWeeks.indexOf(w) < 0) aWeeks.push(w);
+    });
+    aWeeks.sort(function (x, y) { return x - y; });
+    var aWeek = aWeeks.length ? aWeeks[aWeeks.length - 1] : null;
+    if (aWeek !== null) {
+      var wAudios = audios.filter(function (a) { return Number(a.week) === Number(aWeek); });
+      var aDone = wAudios.some(function (a) { return isAudioDoneItem(a); });
+      var pctA = Math.max(aDone ? 100 : 0, audioPct(aWeek));
+      items.push({
+        key: 'audio', ico: '🎧', label: '오디오 리뷰 듣기', done: aDone, na: false, week: aWeek,
+        detail: aWeek + '주차 · ' + (aDone ? '완주 100%' : (pctA > 0 ? '청취 ' + pctA + '%' : '아직 안 들음'))
+      });
+    } else {
+      items.push({ key: 'audio', ico: '🎧', label: '오디오 리뷰 듣기', done: false, na: true, week: null, detail: '등록된 오디오 없음' });
+    }
+
+    /* ② 복습 OX 퀴즈 */
+    var oGroup = null;
+    oxGroups().forEach(function (g) {
+      if (!g || !g.items || !g.items.length) return;
+      var w = Number(g.week);
+      if (!isFinite(w) || w <= 0) return;
+      if (!oGroup || w > Number(oGroup.week)) oGroup = g;
+    });
+    if (oGroup) {
+      var oWeek = Number(oGroup.week);
+      var oDone = !!oGroup.done;
+      var oTotal = Number(oGroup.myTotal || oGroup.total || (oGroup.items ? oGroup.items.length : 0));
+      var oScore = (oGroup.myScore === null || oGroup.myScore === undefined) ? null : Number(oGroup.myScore);
+      items.push({
+        key: 'ox', ico: '🔁', label: '복습 OX 퀴즈 제출', done: oDone, na: false, week: oWeek,
+        detail: oWeek + '주차 · ' + (oDone ? ((oScore === null ? 0 : oScore) + ' / ' + oTotal + ' 정답') : '아직 미제출')
+      });
+    } else {
+      items.push({ key: 'ox', ico: '🔁', label: '복습 OX 퀴즈 제출', done: false, na: true, week: null, detail: '등록된 OX 퀴즈 없음' });
+    }
+
+    /* ③ 어휘 · OMR */
+    var vocabList = STATE.data.vocab || [];
+    var vWeeks = vocabWeeks(vocabList);
+    var vWeek = vWeeks.length ? vWeeks[vWeeks.length - 1] : null;
+    if (vWeek !== null) {
+      var vItems = vocabList.filter(function (v) { return Number(v.week) === Number(vWeek); });
+      var vKnown = 0;
+      vItems.forEach(function (v) { if (isKnown(email, v.week, v.no)) vKnown++; });
+      var vDone = isVocabTestDone_(vWeek) || (vItems.length > 0 && vKnown >= vItems.length);
+      var vDetail = vWeek + '주차 · ' + vKnown + ' / ' + vItems.length + ' 외움';
+      var rec = vocabOmrLatestRecord_(vocabList);
+      if (rec && Number(rec.week) === Number(vWeek)) {
+        vDetail += ' · OMR ' + rec.right + '/' + rec.total + (rec.done < rec.total ? ' (채점 중)' : (rec.wrong ? ' · 오답 ' + rec.wrong : ' · 만점'));
+      }
+      items.push({ key: 'vocab', ico: '📖', label: '어휘 · OMR', done: vDone, na: false, week: vWeek, detail: vDetail });
+    } else {
+      items.push({ key: 'vocab', ico: '📖', label: '어휘 · OMR', done: false, na: true, week: null, detail: '등록된 어휘 없음' });
+    }
+
+    /* ④ 결석 보강 영상 */
+    var vids = STATE.data.videos || [];
+    var vTotal = vids.length;
+    if (vTotal) {
+      var vDoneN = 0, vWkSeen = {}, vWkList = [];
+      vids.forEach(function (v) {
+        if (isVideoDone(v)) vDoneN++;
+        var w = Number(v.week);
+        if (isFinite(w) && w > 0 && !vWkSeen[w]) { vWkSeen[w] = 1; vWkList.push(w); }
+      });
+      vWkList.sort(function (x, y) { return x - y; });
+      var vAll = vDoneN === vTotal;
+      items.push({
+        key: 'video', ico: '🎬', label: '결석 보강 영상', done: vAll, na: false, week: vWkList.length ? vWkList[vWkList.length - 1] : null,
+        detail: (vWkList.length ? vWkList.join('·') + '주차 · ' : '') + (vAll ? ('모두 시청 · ' + vDoneN + ' / ' + vTotal + '강') : ('미시청 ' + (vTotal - vDoneN) + '강 · 전체 ' + vTotal + '강'))
+      });
+    } else {
+      items.push({ key: 'video', ico: '🎬', label: '결석 보강 영상', done: false, na: true, week: null, detail: '열린 보강 영상 없음' });
+    }
+
+    /* ⑤ 질문 */
+    var qs = STATE.data.questions || [];
+    if (qs.length) {
+      var qWaiting = 0, qAnswered = 0;
+      qs.forEach(function (q) {
+        if (qnaHasAnswer(q) || q.status === '답변완료') qAnswered++; else qWaiting++;
+      });
+      var qUnread = qnaUnreadCount_();
+      if (qUnread > 0) {
+        items.push({
+          key: 'qna', ico: '💬', label: '질문 답변 확인', done: false, na: false, isNew: true, week: null,
+          detail: '새 답변 ' + qUnread + '건' + (qWaiting ? ' · 답변 대기 ' + qWaiting + '건' : ''),
+          stateText: '새 답변'
+        });
+      } else if (qWaiting > 0) {
+        items.push({
+          key: 'qna', ico: '💬', label: '질문 답변 확인', done: false, na: false, week: null,
+          detail: '답변 대기 ' + qWaiting + '건' + (qAnswered ? ' · 완료 ' + qAnswered + '건' : '')
+        });
+      } else {
+        items.push({ key: 'qna', ico: '💬', label: '질문 답변 확인', done: true, na: false, week: null, detail: '답변 완료 ' + qAnswered + '건' });
+      }
+    } else {
+      items.push({ key: 'qna', ico: '💬', label: '질문 답변 확인', done: false, na: true, week: null, detail: '보낸 질문 없음' });
+    }
+
+    var applicable = items.filter(function (it) { return !it.na; }).length;
+    var doneN = items.filter(function (it) { return !it.na && it.done; }).length;
+    if (!applicable) return null;
+    var wks = items.filter(function (it) { return !it.na && it.week !== null && it.week !== undefined; }).map(function (it) { return Number(it.week); });
+    var scWeek = wks.length ? Math.max.apply(null, wks) : null;
+    return { week: scWeek, items: items, applicable: applicable, done: doneN, allDone: doneN === applicable, pct: Math.round((doneN / applicable) * 100) };
+  }
+
+  function weekTodoGo_(key) {
+    if (key === 'audio') { showPane('review'); checklistJumpAfterPane_('.review-audio'); }
+    else if (key === 'ox') { showPane('review'); checklistJumpAfterPane_('.review-ox'); }
+    else if (key === 'vocab') { showPane('vocab'); checklistJumpAfterPane_('#vocabAreaLegend'); }
+    else if (key === 'video') { showPane('class'); checklistJumpAfterPane_('#videoGrid'); }
+    else if (key === 'qna') { showPane('qna'); checklistJumpAfterPane_('#qList'); }
+  }
+
+  function renderWeekTodo_() {
+    var box = $('weekTodo');
+    if (!box) return;
+    var d = weekTodoData_();
+    if (!d) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = '';
+    box.classList.toggle('complete', !!d.allDone);
+    box.innerHTML = '';
+    var head = el('div', 'wt-head');
+    var left = el('div', '');
+    left.appendChild(el('span', 'wt-kicker', 'THIS WEEK'));
+    var h3 = el('h3', 'wt-title', '이번 주 할 일');
+    if (d.week) h3.appendChild(el('span', 'wt-week', ' · ' + d.week + '주차'));
+    left.appendChild(h3);
+    head.appendChild(left);
+    var cnt = el('div', 'wt-count');
+    cnt.appendChild(el('b', '', String(d.done)));
+    cnt.appendChild(document.createTextNode(' / ' + d.applicable + ' 완료'));
+    head.appendChild(cnt);
+    box.appendChild(head);
+
+    var prog = el('div', 'wt-prog');
+    var pb = el('div', 'pbar wt-pbar');
+    pb.setAttribute('role', 'progressbar');
+    pb.setAttribute('aria-label', '이번 주 할 일 진행률');
+    pb.setAttribute('aria-valuemin', '0');
+    pb.setAttribute('aria-valuemax', '100');
+    pb.setAttribute('aria-valuenow', String(d.pct));
+    var fill = document.createElement('i');
+    fill.style.width = d.pct + '%';
+    pb.appendChild(fill);
+    prog.appendChild(pb);
+    prog.appendChild(el('span', 'wt-pct', d.pct + '%'));
+    box.appendChild(prog);
+
+    var list = el('div', 'wt-list');
+    d.items.forEach(function (it) {
+      var b = el('button', 'wt-item' + (it.na ? ' na' : (it.done ? ' done' : '')) + (it.isNew ? ' is-new' : ''));
+      b.type = 'button';
+      b.setAttribute('data-wt', it.key);
+      b.setAttribute('data-state', it.na ? 'na' : (it.done ? 'done' : 'todo'));
+      if (it.na) b.disabled = true;
+      var ic = el('span', 'wt-ico', it.ico);
+      ic.setAttribute('aria-hidden', 'true');
+      b.appendChild(ic);
+      var tx = el('span', 'wt-txt');
+      tx.appendChild(el('b', '', it.label));
+      tx.appendChild(el('small', '', it.detail));
+      b.appendChild(tx);
+      b.appendChild(el('span', 'wt-state', it.stateText || (it.na ? '없음' : (it.done ? '완료 ✓' : '남음'))));
+      if (!it.na) b.addEventListener('click', function () { weekTodoGo_(it.key); });
+      list.appendChild(b);
+    });
+    box.appendChild(list);
+    box.appendChild(el('div', 'wt-foot', '항목을 누르면 해당 탭으로 바로 이동합니다.'));
+  }
+
+  /* ---------- v23: 어휘 별표(북마크) — 학생별 localStorage 저장 ---------- */
+  var VOCAB_STAR_KEY = 'sdl_vocab_star_v1_';
+  function vocabStarStoreKey_() { return VOCAB_STAR_KEY + vocabStoreScope_(); }
+  function vocabStarMap_() {
+    try {
+      var v = JSON.parse(localStorage.getItem(vocabStarStoreKey_()) || '{}');
+      if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    } catch (e) {}
+    return {};
+  }
+  function saveVocabStarMap_(m) {
+    try { localStorage.setItem(vocabStarStoreKey_(), JSON.stringify(m || {})); } catch (e) {}
+  }
+  function vocabStarId_(v) {
+    return String(v && v.week !== undefined && v.week !== null ? v.week : '') + '|' + String(v && v.no !== undefined && v.no !== null ? v.no : '');
+  }
+  function isVocabStarred_(v) { return !!vocabStarMap_()[vocabStarId_(v)]; }
+  function toggleVocabStar_(v) {
+    var m = vocabStarMap_();
+    var id = vocabStarId_(v);
+    var on = !m[id];
+    if (on) m[id] = 1; else delete m[id];
+    saveVocabStarMap_(m);
+    return on;
+  }
+  function vocabStarItems_(list) {
+    var m = vocabStarMap_();
+    return (list || []).filter(function (v) { return !!m[vocabStarId_(v)]; }).sort(function (a, b) {
+      return (Number(a.week) - Number(b.week)) || (Number(a.no) - Number(b.no));
+    });
+  }
+  function vocabStarBtnEl_(v, starred) {
+    var sb = el('button', 'star-btn' + (starred ? ' on' : ''), starred ? '★' : '☆');
+    sb.type = 'button';
+    sb.setAttribute('data-star-no', String(v.no));
+    sb.setAttribute('data-star-week', String(v.week));
+    sb.setAttribute('aria-pressed', starred ? 'true' : 'false');
+    sb.setAttribute('aria-label', '어휘 ' + (v.no !== undefined ? v.no + '번 ' : '') + (v.word || '') + ' ' + (starred ? '별표 해제' : '별표 표시'));
+    sb.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var on = toggleVocabStar_(v);
+      toast(on ? '별표한 단어에 담았습니다. ‘★ 별표 모아보기’에서 다시 볼 수 있습니다.' : '별표를 해제했습니다.');
+      renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+    });
+    return sb;
+  }
+
+  function renderVocabStarBar_(list, starN) {
+    var bar = $('vocabStarBar');
+    if (!bar) return;
+    bar.innerHTML = '';
+    if (STATE.test || STATE.omr || STATE.vocabWrongReview || STATE.vocabStarReview) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = '';
+    var chip = el('button', 'chip small vstar-chip' + (STATE.vocabStarOnly ? ' active' : ''), '★ 별표 모아보기 ' + starN);
+    chip.type = 'button';
+    chip.id = 'vocabStarOnlyBtn';
+    chip.setAttribute('data-star', 'only');
+    chip.setAttribute('aria-pressed', STATE.vocabStarOnly ? 'true' : 'false');
+    chip.setAttribute('aria-label', '별표한 단어만 모아 보기 · ' + starN + '개');
+    chip.addEventListener('click', function () {
+      STATE.vocabStarOnly = !STATE.vocabStarOnly;
+      if (STATE.vocabStarOnly) { STATE.vocabHideKnown = false; STATE.vocabAreaOnly = ''; }
+      STATE.vocabCur = null;
+      STATE.vocabOpenNos = {};
+      renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+    });
+    bar.appendChild(chip);
+    if (starN > 0) {
+      var rb = el('button', 'ghost-btn vstar-review', '★ 별표 5분 복습');
+      rb.type = 'button';
+      rb.id = 'vocabStarReviewBtn';
+      rb.setAttribute('data-star', 'review');
+      rb.addEventListener('click', function () {
+        STATE.vocabStarReview = true;
+        STATE.starReviewDone = {};
+        STATE.starReviewMiss = {};
+        STATE.vocabStarOnly = false;
+        STATE.vocabOpenNos = {};
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      });
+      bar.appendChild(rb);
+    } else {
+      bar.appendChild(el('span', 'vsb-hint', '카드의 ☆를 누르면 헷갈리는 단어를 별표해 모아 볼 수 있습니다.'));
+    }
+  }
+
+  function vocabStarReviewExit_() {
+    STATE.vocabStarReview = false;
+    STATE.starReviewDone = {};
+    STATE.starReviewMiss = {};
+    renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+  }
+
+  function drawVocabStarReview_(allStar) {
+    var bar = $('weekBar'); if (bar) { bar.innerHTML = ''; bar.style.display = 'none'; }
+    if ($('vocabFilterBar')) { $('vocabFilterBar').innerHTML = ''; $('vocabFilterBar').style.display = 'none'; }
+    if ($('vocabStarBar')) { $('vocabStarBar').innerHTML = ''; $('vocabStarBar').style.display = 'none'; }
+    var cbar0 = $('vocabClassBar'); if (cbar0) { cbar0.innerHTML = ''; cbar0.style.display = 'none'; }
+    var leg0 = $('vocabAreaLegend'); if (leg0) leg0.innerHTML = '';
+    var sum0 = $('omrSummary'); if (sum0) sum0.innerHTML = '';
+    var orb0 = $('omrRecordBar'); if (orb0) orb0.innerHTML = '';
+    var sb = $('vocabStudyBar'); if (sb) sb.style.display = 'none';
+    if ($('vocabEmpty')) $('vocabEmpty').style.display = 'none';
+    renderVocabSearch_(false);
+    $('vocabHint').textContent = '별표 단어 5분 복습 — 표제어를 보고 «알아요»를 누르면 이번 복습에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다. 별표는 카드의 ★ 버튼으로 해제할 수 있습니다.';
+    var box = $('vocabList'); box.innerHTML = '';
+    var rb = $('retryBox'); rb.innerHTML = '';
+
+    var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
+    var done = STATE.starReviewDone || {};
+    var remain = allStar.filter(function (v) { return !done[vocabStarId_(v)]; });
+    var total = allStar.length;
+    var doneN = total - remain.length;
+    $('vocabProgress').textContent = '별표 복습 ' + doneN + ' / ' + total + ' 완료';
+    setBar('vocabBarFill', total ? Math.round((doneN / total) * 100) : 0);
+    var vtpw = $('vocabTopProg'); if (vtpw) vtpw.classList.remove('hide');
+    var vkw = $('vocabKeys'); if (vkw) vkw.classList.add('hide');
+    vocabSetTopBar_(total ? Math.round((doneN / total) * 100) : 0, doneN + ' / ' + total + ' 완료');
+
+    var head = el('div', 'review-head star-review-head');
+    head.appendChild(el('b', '', '★ 별표 단어 5분 복습 · ' + remain.length + '문항 남음'));
+    head.appendChild(el('div', '', '헷갈려서 별표한 단어만 모았습니다. «알아요»를 누르면 이번 복습에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다.'));
+    var row = el('div', 'row');
+    var back = el('button', 'ghost-btn', '그만 보기 · 어휘 목록으로');
+    back.type = 'button';
+    back.addEventListener('click', function () { vocabStarReviewExit_(); });
+    row.appendChild(back);
+    head.appendChild(row);
+    rb.appendChild(head);
+
+    if (!remain.length) {
+      var fe = el('div', 'vocab-filter-empty');
+      fe.id = 'vocabStarReviewDone';
+      fe.appendChild(el('b', '', '별표 단어를 모두 확인했습니다'));
+      fe.appendChild(el('span', '', '별표를 눌러 담은 단어를 모두 한 번씩 점검했습니다.'));
+      var fb = el('button', 'ghost-btn on', '어휘 목록으로 돌아가기');
+      fb.type = 'button';
+      fb.addEventListener('click', function () { vocabStarReviewExit_(); });
+      fe.appendChild(fb);
+      box.appendChild(fe);
+      return;
+    }
+
+    remain.forEach(function (v) {
+      var sid = vocabStarId_(v);
+      var miss = !!(STATE.starReviewMiss && STATE.starReviewMiss[sid]);
+      var area = vocabAreaInfo_(v);
+      var card = el('div', 'flash star-review' + (miss ? ' miss open' : ''));
+      card.setAttribute('data-no', String(v.no));
+      card.setAttribute('data-week', String(v.week));
+      var top = el('div', 'flash-top');
+      var left = el('div', '');
+      var wTags = el('div', 'flash-tags');
+      wTags.appendChild(el('span', 'flash-no', (v.week ? v.week + '주차 · ' : '') + v.no + '번'));
+      wTags.appendChild(el('span', 'flash-area area-' + area.key, area.full));
+      left.appendChild(wTags);
+      left.appendChild(el('div', 'flash-word', v.word || ''));
+      if (v.hanja) left.appendChild(el('div', 'flash-hanja', v.hanja));
+      top.appendChild(left);
+
+      var acts = el('div', 'flash-acts');
+      var sb2 = vocabStarBtnEl_(v, true);
+      acts.appendChild(sb2);
+      var tb = el('div', 'test-btns');
+      var yb = el('button', 'y', '알아요');
+      var nb = el('button', 'n' + (miss ? ' on' : ''), '몰라요');
+      yb.type = 'button';
+      nb.type = 'button';
+      yb.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        setKnown(email, v.week, v.no, true);
+        STATE.starReviewDone = STATE.starReviewDone || {};
+        STATE.starReviewDone[sid] = 1;
+        if (STATE.starReviewMiss) delete STATE.starReviewMiss[sid];
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+        updateChecklist_();
+      });
+      nb.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        STATE.starReviewMiss = STATE.starReviewMiss || {};
+        STATE.starReviewMiss[sid] = 1;
+        renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      });
+      tb.appendChild(yb);
+      tb.appendChild(nb);
+      acts.appendChild(tb);
+      top.appendChild(acts);
+      card.appendChild(top);
+
+      var body = el('div', 'flash-body');
+      if (v.mean) body.appendChild(el('div', 'flash-mean', v.mean));
+      if (v.ex) { var exv = vocabExEl_(v); if (exv) body.appendChild(exv); }
+      card.appendChild(body);
+      card.addEventListener('click', function () { card.classList.toggle('open'); });
+      box.appendChild(card);
+    });
+  }
+
   function renderVocab(list) {
     list = filterMediaForStudent_(list);
     renderVocabSearch_(false);
@@ -8790,6 +9318,12 @@
     }
     /* v11: 관리자 전체 열람에서는 반 필터를 먼저 적용해 같은 주차의 여러 반이 섞이지 않게 한다 */
     var list0 = isRealAdmin() ? vocabAdminScope_(list) : list;
+    /* v23: 별표 단어 5분 복습 */
+    if (STATE.vocabStarReview) {
+      var starAll0 = vocabStarItems_(list0);
+      if (!starAll0.length) { STATE.vocabStarReview = false; STATE.starReviewDone = {}; STATE.starReviewMiss = {}; }
+      else { drawVocabStarReview_(starAll0); return; }
+    }
     var vtp0 = $('vocabTopProg'); if (vtp0) vtp0.classList.remove('hide');
     var vk0 = $('vocabKeys'); if (vk0) vk0.classList.remove('hide');
     var sb = $('vocabStudyBar'); if (sb) sb.style.display = '';
@@ -8814,6 +9348,7 @@
       if ($('vocabAreaLegend')) $('vocabAreaLegend').innerHTML = '';
       if ($('vocabFilterBar')) { $('vocabFilterBar').innerHTML = ''; $('vocabFilterBar').style.display = 'none'; }
       vocabSetTopBar_(0, '0 / 0개');
+      if ($('vocabStarBar')) { $('vocabStarBar').innerHTML = ''; $('vocabStarBar').style.display = 'none'; }
       return;
     }
     $('vocabEmpty').style.display = 'none';
@@ -8850,6 +9385,7 @@
         STATE.weekUserPicked = true;
         /* v19: 주차 칩을 직접 고르면 검색을 닫고 그 주차 학습 보기로 돌아간다 */
         STATE.vocabQuery = '';
+        STATE.vocabStarOnly = false;
         if ($('vocabSearch')) $('vocabSearch').value = '';
         STATE.revealAll = false;
         STATE.testJudge = {};
@@ -8887,6 +9423,7 @@
     renderVocabAreaLegend_(wItems);
     renderOmrRecordBar_(list0);
     if (STATE.omr) {
+      if ($('vocabStarBar')) { $('vocabStarBar').innerHTML = ''; $('vocabStarBar').style.display = 'none'; }
       renderVocabFilterBar_();
       drawOmrCards_(list0);
     } else {
@@ -8965,6 +9502,7 @@
   function drawVocabWrongReview_(wrong) {
     var bar = $('weekBar'); if (bar) { bar.innerHTML = ''; bar.style.display = 'none'; }
     if ($('vocabFilterBar')) { $('vocabFilterBar').innerHTML = ''; $('vocabFilterBar').style.display = 'none'; }
+    if ($('vocabStarBar')) { $('vocabStarBar').innerHTML = ''; $('vocabStarBar').style.display = 'none'; }
     var cbar0 = $('vocabClassBar'); if (cbar0) { cbar0.innerHTML = ''; cbar0.style.display = 'none'; }
     var leg0 = $('vocabAreaLegend'); if (leg0) leg0.innerHTML = '';
     var sum0 = $('omrSummary'); if (sum0) sum0.innerHTML = '';
@@ -9288,6 +9826,8 @@
     if ($('modal') && $('modal').classList.contains('open')) return;
     if ($('pinModal') && $('pinModal').classList.contains('open')) return;
     if (STATE.vocabWrongReview) return;
+    if (STATE.vocabStarReview) return;
+    if (STATE.vocabStarOnly) return;
     if (STATE.omr) return;
     if ((STATE.vocabQuery || '').trim()) return;
     var key = e.key;
@@ -9324,6 +9864,10 @@
     STATE.vocabHideKnown = false;
     STATE.vocabAreaOnly = '';
     STATE.vocabQuery = '';
+    STATE.vocabStarOnly = false;
+    STATE.vocabStarReview = false;
+    STATE.starReviewDone = {};
+    STATE.starReviewMiss = {};
     if ($('vocabSearch')) $('vocabSearch').value = '';
     $('revealAllBtn').textContent = '전체 뜻 보기';
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
@@ -9405,10 +9949,10 @@
     }).sort(function (a, b) { return (Number(a.week) - Number(b.week)) || (Number(a.no) - Number(b.no)); });
   }
 
-  function vocabSearchWeekHead_(week, cnt) {
+  function vocabSearchWeekHead_(week, cnt, label) {
     var h = el('div', 'vocab-area-head vocab-week-head');
     h.appendChild(el('b', '', week + '주차'));
-    h.appendChild(el('span', '', '검색 결과 ' + cnt + '개'));
+    h.appendChild(el('span', '', (label || '검색 결과 ') + cnt + '개'));
     return h;
   }
 
@@ -9464,15 +10008,23 @@
     var view = items;
     var vquery = (STATE.vocabQuery || '').trim();
     var searchMode = !STATE.test && !STATE.omr && !!vquery;
+    /* v23: 별표 모아보기 — 주차를 가로질러 별표한 단어만 (검색·필터와 조합) */
+    var starMode = !STATE.test && !STATE.omr && !!STATE.vocabStarOnly;
+    var crossMode = searchMode || starMode;
     /* v18: 일반 학습 보기 필터 — 자가 테스트·OMR 에서는 전체 문항을 낸다 */
     /* v19: 검색어가 있으면 주차를 가로질러 전체 어휘에서 찾는다(안 외운 단어·영역 필터와 조합) */
     if (!STATE.test && !STATE.omr) {
+      var starN = vocabStarItems_(list).length;
       renderVocabFilterBar_(items, knownCount, unknownCount);
+      renderVocabStarBar_(list, starN);
       if (searchMode) view = vocabSearchMatches_(list, vquery);
+      else if (starMode) view = vocabStarItems_(list);
+      if (starMode && searchMode) view = view.filter(function (v) { return isVocabStarred_(v); });
       if (STATE.vocabHideKnown) view = view.filter(function (v) { return !isKnown(email, v.week, v.no); });
       if (STATE.vocabAreaOnly) view = view.filter(function (v) { return vocabAreaInfo_(v).key === STATE.vocabAreaOnly; });
-      renderVocabSearch_(true, list.length, searchMode ? view.length : 0);
+      renderVocabSearch_(true, list.length, crossMode ? view.length : 0);
     } else {
+      if ($('vocabStarBar')) { $('vocabStarBar').innerHTML = ''; $('vocabStarBar').style.display = 'none'; }
       renderVocabFilterBar_();
       renderVocabSearch_(false);
     }
@@ -9491,8 +10043,9 @@
       $('retryBox').appendChild(rb);
     }
 
-    if (searchMode) {
+    if (crossMode) {
       /* v19: 검색 모드 — 주차를 가로질러 보여 주고 주차별 머리글로 묶는다(카드 열림 상태도 주차+번호로 분리) */
+      /* v23: 별표 모아보기 — 주차별 머리글로 묶고 카드 열림 상태는 주차+번호로 분리 */
       STATE.vocabViewNos = [];
       STATE.vocabCur = null;
     } else {
@@ -9524,22 +10077,25 @@
     view.forEach(function (v) {
       var known = isKnown(email, v.week, v.no);
       var judged = STATE.testJudge[v.no];
-      var openKey = searchMode ? (v.week + '-' + v.no) : v.no;
+      var openKey = crossMode ? (v.week + '-' + v.no) : v.no;
       var cardOpen = (STATE.revealAll && !STATE.test) || !!STATE.vocabOpenNos[openKey];
       var aInfo = vocabAreaInfo_(v);
-      if (searchMode) {
-        if (String(v.week) !== String(lastWeekKey)) { box.appendChild(vocabSearchWeekHead_(v.week, weekCounts[v.week] || 0)); lastWeekKey = v.week; }
+      if (crossMode) {
+        if (String(v.week) !== String(lastWeekKey)) { box.appendChild(vocabSearchWeekHead_(v.week, weekCounts[v.week] || 0, (starMode && !searchMode) ? '별표 ' : '검색 결과 ')); lastWeekKey = v.week; }
       } else if (aInfo.key !== lastAreaKey) { box.appendChild(vocabAreaHead_(aInfo, areaCounts[aInfo.key])); lastAreaKey = aInfo.key; }
-      var card = el('div', 'flash' + (known ? ' known' : '') + (judged === 'x' ? ' miss' : '') + (cardOpen ? ' open' : '') + (!searchMode && v.no === STATE.vocabCur ? ' cur' : ''));
+      var card = el('div', 'flash' + (known ? ' known' : '') + (judged === 'x' ? ' miss' : '') + (cardOpen ? ' open' : '') + (!crossMode && v.no === STATE.vocabCur ? ' cur' : ''));
       card.setAttribute('data-no', String(v.no));
       card.setAttribute('data-week', String(v.week));
       var top = el('div', 'flash-top');
       var left = el('div', '');
-      left.appendChild(vocabTagsEl_(v, searchMode));
+      left.appendChild(vocabTagsEl_(v, crossMode));
       left.appendChild(el('div', 'flash-word', v.word || ''));
       if (v.hanja && !STATE.test) left.appendChild(el('div', 'flash-hanja', v.hanja));
       top.appendChild(left);
 
+      /* v23: 별표(★) 버튼을 포함한 오른쪽 버튼 묶음 */
+      var acts = el('div', 'flash-acts');
+      if (!STATE.test && !STATE.omr) acts.appendChild(vocabStarBtnEl_(v, isVocabStarred_(v)));
       if (STATE.test) {
         var tb = el('div', 'test-btns');
         var yb = el('button', 'y' + (judged === 'o' ? ' on' : ''), '알아요');
@@ -9550,13 +10106,14 @@
         nb.addEventListener('click', function (ev) { ev.stopPropagation(); vocabJudge_(v, 'x'); });
         tb.appendChild(yb);
         tb.appendChild(nb);
-        top.appendChild(tb);
+        acts.appendChild(tb);
       } else {
         var kb = el('button', 'know-btn' + (known ? ' on' : ''), known ? '외움 ✓' : '외움');
         kb.type = 'button';
         kb.addEventListener('click', function (ev) { ev.stopPropagation(); vocabStudyJudge_(v, !isKnown(email, v.week, v.no)); });
-        top.appendChild(kb);
+        acts.appendChild(kb);
       }
+      top.appendChild(acts);
       card.appendChild(top);
       card.appendChild(el('div', 'flash-tap', '카드를 눌러 뜻 보기 ▾'));
 
@@ -9565,18 +10122,52 @@
       if (v.ex) { var exv = vocabExEl_(v.ex); if (exv) body.appendChild(exv); }
       card.appendChild(body);
       card.addEventListener('click', function () {
-        if (!searchMode) STATE.vocabCur = v.no;
+        if (!crossMode) STATE.vocabCur = v.no;
         var openNow = !card.classList.contains('open');
         card.classList.toggle('open', openNow);
         STATE.vocabOpenNos = STATE.vocabOpenNos || {};
         STATE.vocabOpenNos[openKey] = openNow;
-        if (!searchMode) vocabApplyCurClass_();
+        if (!crossMode) vocabApplyCurClass_();
       });
       box.appendChild(card);
     });
 
+    /* v23: 별표 모아보기 — 별표한 단어가 없거나 필터로 남는 단어가 없을 때 */
+    if (!view.length && starMode && !searchMode) {
+      var starTotalNow = vocabStarItems_(list).length;
+      var fst = el('div', 'vocab-filter-empty');
+      fst.id = 'vocabStarEmpty';
+      if (starTotalNow === 0) {
+        fst.appendChild(el('b', '', '별표한 단어가 없습니다'));
+        fst.appendChild(el('span', '', '카드의 ☆를 누르면 헷갈리는 단어를 별표해 이곳에 모아 볼 수 있습니다.'));
+        var vsb = el('button', 'ghost-btn on', '전체 단어 보기');
+        vsb.type = 'button';
+        vsb.id = 'vocabStarShowAllBtn';
+        vsb.addEventListener('click', function () {
+          STATE.vocabStarOnly = false;
+          STATE.vocabCur = null;
+          STATE.vocabOpenNos = {};
+          renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+        });
+        fst.appendChild(vsb);
+      } else {
+        fst.appendChild(el('b', '', '조건에 맞는 별표 단어가 없습니다'));
+        fst.appendChild(el('span', '', '아래 필터를 초기화하면 별표한 단어를 모두 볼 수 있습니다.'));
+        var vsb2 = el('button', 'ghost-btn on', '별표 필터 초기화');
+        vsb2.type = 'button';
+        vsb2.id = 'vocabStarFilterReset';
+        vsb2.addEventListener('click', function () {
+          STATE.vocabHideKnown = false;
+          STATE.vocabAreaOnly = '';
+          STATE.vocabCur = null;
+          STATE.vocabOpenNos = {};
+          renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+        });
+        fst.appendChild(vsb2);
+      }
+      box.appendChild(fst);
+    } else if (!view.length && items.length && searchMode) {
     /* v18: 보기 필터로 남는 단어가 없을 때 — 다 외웠다는 안내와 전체 보기 버튼 */
-    if (!view.length && items.length && searchMode) {
       /* v19: 검색 결과 없음 안내 */
       var fes = el('div', 'vocab-filter-empty');
       fes.id = 'vocabSearchEmpty';
@@ -9613,6 +10204,10 @@
       setBar('vocabBarFill', view.length ? Math.round((judgedCount / view.length) * 100) : 0);
       var allDone = items.filter(function (v) { return !!(STATE.testDone && STATE.testDone[v.no]); }).length;
       vocabSetTopBar_(items.length ? Math.round((allDone / items.length) * 100) : 0, allDone + ' / ' + items.length + '개 완료');
+    } else if (starMode) {
+      $('vocabProgress').textContent = '별표 ' + view.length + '개 모아보기';
+      setBar('vocabBarFill', items.length ? Math.round((knownCount / items.length) * 100) : 0);
+      vocabSetTopBar_(items.length ? Math.round((knownCount / items.length) * 100) : 0, knownCount + ' / ' + items.length + '개 외움');
     } else {
       $('vocabProgress').textContent = knownCount + ' / ' + items.length + ' 외움';
       setBar('vocabBarFill', items.length ? Math.round((knownCount / items.length) * 100) : 0);
@@ -9856,6 +10451,10 @@
     STATE.vocabHideKnown = false;
     STATE.vocabAreaOnly = '';
     STATE.vocabQuery = '';
+    STATE.vocabStarOnly = false;
+    STATE.vocabStarReview = false;
+    STATE.starReviewDone = {};
+    STATE.starReviewMiss = {};
     if ($('vocabSearch')) $('vocabSearch').value = '';
     loadOmrRecord_();
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
