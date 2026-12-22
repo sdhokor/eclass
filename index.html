@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v24 (2026-12-23): 학습 기록 백업·복원(기기 이동) · 강의 목록형 주차 머리글 고정 · 플레이어 «시청 완료» 안내 명확화 · 성적 탭·학부모님 화면 가독성 · 이번 주 할 일 «어휘·OMR» 완료 기준 명확화 -->
+<!-- eclass v25 (2026-12-22): (사용자 결정) 학생 화면 백업·복원 UI 제거 · 오디오 «이어 듣기» 배너 · 강의 «미시청 강의 바로 보기» 원탭 · 어휘 «틀린 단어 한 번에 별표» · 모바일 터치 타깃 40px -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -1898,30 +1898,7 @@
     .qna-jump .qj-go { min-height: 40px; padding: 8px 14px; }
   }
 
-  /* ===================== e클래스 v24: 학습 기록 백업·복원 · 강의 목록형 주차 머리글 고정 · 플레이어 안내 · 성적 탭 가독성 (2026-12-23) ===================== */
-  /* 1) 학습 기록 백업·복원 (어휘 탭 하단 — 폰↔PC 기기 이동용) */
-  .backup-box { margin: 14px 0 4px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; }
-  .backup-box > summary { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; list-style: none; cursor: pointer; padding: 12px 0; font-size: 13px; font-weight: 800; color: var(--ink); -webkit-tap-highlight-color: transparent; }
-  .backup-box > summary::-webkit-details-marker { display: none; }
-  .backup-box > summary::after { content: "▾"; margin-left: auto; font-size: 12px; color: var(--sub); }
-  .backup-box[open] > summary::after { content: "▴"; }
-  .backup-box > summary .bk-sum { font-size: 11px; font-weight: 700; color: var(--sub); }
-  .backup-box > summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 8px; }
-  .backup-box .bk-body { padding: 0 0 14px; border-top: 1px dashed var(--line); }
-  .backup-box .bk-desc { margin: 10px 0 8px; font-size: 11.5px; line-height: 1.6; color: var(--sub); }
-  .backup-box .bk-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-  .backup-box .bk-btn { flex: 0 0 auto; padding: 7px 12px; font-size: 12px; min-height: 36px; }
-  .backup-box .bk-btn:disabled { opacity: .45; cursor: default; }
-  .backup-box .bk-btn.bk-confirm { background: var(--terra); border-color: var(--terra); color: #fff; }
-  .backup-box .bk-lbl { display: block; font-size: 11px; font-weight: 800; color: var(--sub); margin: 8px 0 4px; }
-  .backup-box .bk-code { width: 100%; min-height: 62px; font-size: 11.5px; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 10px; padding: 8px 10px; resize: vertical; word-break: break-all; }
-  .backup-box .bk-sep { height: 1px; background: var(--line); margin: 12px 0 2px; }
-  .backup-box .bk-msg { margin-top: 6px; font-size: 11.5px; line-height: 1.55; color: var(--sub); white-space: pre-line; }
-  .backup-box .bk-msg.ok { color: #1F7A57; }
-  .backup-box .bk-msg.err { color: #B23A18; }
-  .backup-box .bk-msg b { font-weight: 800; }
-  .backup-box .bk-note { margin: 8px 0 0; font-size: 10.5px; color: #8A8277; line-height: 1.5; }
-
+  /* ===================== e클래스 v24: 강의 목록형 주차 머리글 고정 · 플레이어 안내 · 성적 탭 가독성 (2026-12-23) ===================== */
   /* 2) 강의 간단히 보기(목록형) — 스크롤 중 현재 주차 머리글만 탭 바로 아래에 고정 (JS가 활성 머리글 하나에만 .is-stuck) */
   #videoGrid.is-list .video-week-head.is-stuck { position: sticky; top: var(--video-sticky-top, 118px); z-index: 12; }
   #videoGrid.is-list .video-week-head.is-stuck::before { content: ""; position: absolute; left: -4px; right: -4px; top: -12px; bottom: -6px; background: var(--bg); z-index: -1; }
@@ -1953,10 +1930,52 @@
   .vocab-star-bar { margin: 4px 0 10px; }
   .vocab-star-bar .vsb-hint { line-height: 1.5; }
   @media (max-width: 640px) {
-    .backup-box .bk-btn { min-height: 40px; }
-    .backup-box .bk-code { font-size: 12px; }
     .vocab-star-bar { padding-top: 8px; border-top: 1px dashed var(--line); }
     .vocab-star-bar .vsb-hint { flex: 1 1 100%; margin-top: 1px; }
+  }
+
+  /* ===================== e클래스 v25: 오디오 «이어 듣기» 배너 · 강의 원탭 · 어휘 별표 한 번에 · 모바일 터치 타깃 (2026-12-22) ===================== */
+  /* 1) 오디오 리뷰 «이어 듣기» 배너 — 마지막 들은 트랙·위치로 원탭 */
+  .audio-resume-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #F4FAF7; border: 1px solid #BFE3D2; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+  .audio-resume-banner .arb-info { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 170px; }
+  .audio-resume-banner .arb-ico { font-size: 17px; line-height: 1; }
+  .audio-resume-banner .arb-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .audio-resume-banner .arb-txt b { font-size: 12px; font-weight: 800; color: #1F5E47; line-height: 1.4; overflow-wrap: anywhere; }
+  .audio-resume-banner .arb-txt span { font-size: 11px; color: #4E6A5E; line-height: 1.45; }
+  .audio-resume-banner .arb-btn { padding: 6px 12px; font-size: 11.5px; min-height: 32px; border-color: #9CCFB8; color: #1F7A57; background: #fff; font-weight: 800; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .audio-resume-banner { padding: 10px 11px; }
+    .audio-resume-banner .arb-btn { min-height: 40px; font-size: 12px; flex: 1 1 100%; }
+  }
+
+  /* 3) 강의 «첫 미시청 강의 바로 보기» 원탭 버튼 · 모든 완료 안내 */
+  .video-summary .as-open { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 800; }
+  .video-summary .as-done, .audio-summary .as-done { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #1F7A57; line-height: 1.5; }
+
+  /* 4) 어휘 «틀린 단어 한 번에 별표 찍기/해제» — OMR 결과 · 자가 테스트 마무리 · 별표 5분 복습 완료 */
+  .omr-star-bar { margin: -4px 0 12px; }
+  .omr-star-bar .retry-box { margin: 0; }
+  .omr-star-bar .osb-txt { margin-bottom: 6px; }
+  .vocab-star-all-btn { padding: 6px 11px; font-size: 11.5px; min-height: 34px; }
+  #vocabStarReviewDone .vsr-note { display: block; margin: 2px 0 4px; font-size: 11.5px; color: var(--sub); line-height: 1.55; }
+  #vocabStarReviewDone .vsr-acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+  #vocabStarReviewDone .vsr-acts .ghost-btn { min-height: 38px; }
+  @media (max-width: 640px) {
+    .vocab-star-all-btn { min-height: 40px; padding: 8px 12px; font-size: 12px; }
+    #vocabStarReviewDone .vsr-acts .ghost-btn { min-height: 40px; }
+  }
+
+  /* 5) v25 자체 점검: 모바일 터치 타깃 40px — OMR 채점 고치기·기록 지우기·오답 배너·보기 전환·주차 칩·다음 문항 */
+  @media (max-width: 640px) {
+    .omr-ov { min-height: 40px; padding: 8px 12px; }
+    .omr-input { min-height: 40px; }
+    .omr-record-bar .orb-reset { min-height: 40px; padding: 8px 12px; }
+    .wrong-banner button.wb-btn { min-height: 40px; padding: 10px 14px; }
+    .video-view-bar .vv-btn { min-height: 40px; }
+    .vbtn { min-height: 40px; }
+    .wkbar .chip { min-height: 40px; }
+    .filter-empty .fe-reset { min-height: 40px; }
+    .omr-next { min-height: 40px; padding: 8px 12px; }
   }
 
 </style>
@@ -2139,7 +2158,11 @@
         <b class="as-count" id="videoSummaryTxt">시청 완료 0 / 0 · 0%</b>
       </div>
       <div class="pbar sm" id="videoSummaryBar" role="progressbar" aria-label="수업 영상 시청 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="videoSummaryFill"></i></div>
-      <div class="as-row"><button type="button" class="ghost-btn as-next" id="videoNextBtn">다음에 볼 강의 ↓</button></div>
+      <div class="as-row">
+        <button type="button" class="ghost-btn as-next as-open" id="videoOpenFirstBtn">▶ 미시청 강의 바로 보기</button>
+        <button type="button" class="ghost-btn as-next" id="videoNextBtn">다음에 볼 강의 ↓</button>
+      </div>
+      <div class="as-done" id="videoAllDoneNote" style="display:none;">모든 강의를 다 봤습니다. 다시 볼 강의를 눌러 복습할 수 있습니다.</div>
     </div>
     <div class="grid" id="videoGrid"></div>
     <div class="empty filter-empty" id="videoFilterEmpty" style="display:none;"><span>검색·필터 조건에 맞는 영상이 없습니다.</span> <button type="button" class="ghost-btn fe-reset" id="videoFilterReset">검색·필터 초기화</button></div>
@@ -2161,6 +2184,16 @@
           <div class="media-chips" id="audioChips"></div>
           <span class="media-count" id="audioDoneCount">완료 0 / 전체 0</span>
         </div>
+        <div class="audio-resume-banner" id="audioResumeBanner" style="display:none;" role="region" aria-label="이어 듣기">
+          <div class="arb-info">
+            <span class="arb-ico" aria-hidden="true">🎧</span>
+            <div class="arb-txt">
+              <b id="audioResumeTitle">이어 듣기</b>
+              <span id="audioResumeSub"></span>
+            </div>
+          </div>
+          <button type="button" class="ghost-btn arb-btn" id="audioResumeBtn">이어 듣기 ▶</button>
+        </div>
         <div class="audio-summary" id="audioSummary" style="display:none;">
           <div class="as-head">
             <span class="as-lbl">오디오 리뷰 청취 현황</span>
@@ -2168,6 +2201,7 @@
           </div>
           <div class="pbar sm" id="audioSummaryBar" role="progressbar" aria-label="오디오 리뷰 청취 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="audioSummaryFill"></i></div>
           <div class="as-row"><button type="button" class="ghost-btn as-next" id="audioNextBtn">다음 미완료 트랙 보기 ↓</button></div>
+          <div class="as-done" id="audioAllDoneNote" style="display:none;">오디오 리뷰를 모두 들었습니다. 다시 들을 트랙을 눌러 복습할 수 있습니다.</div>
         </div>
         <div id="audioList"></div>
         <div class="empty filter-empty" id="audioFilterEmpty" style="display:none;"><span>검색·필터 조건에 맞는 오디오 리뷰가 없습니다.</span> <button type="button" class="ghost-btn fe-reset" id="audioFilterReset">검색·필터 초기화</button></div>
@@ -2235,34 +2269,10 @@
     <div class="omr-record-bar" id="omrRecordBar"></div>
     <div id="retryBox"></div>
     <div id="omrSummary"></div>
+    <div id="omrStarBar"></div>
     <div id="vocabList"></div>
     <div class="empty" id="vocabEmpty" style="display:none;">이 주차에는 등록된 어휘가 아직 없습니다.</div>
     <p class="hint" id="vocabHint">카드를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다. (PC: Space 뜻 보기 · 1 알아요 · 2 몰라요)</p>
-    <!-- v24: 학습 기록 백업·복원 (기기 이동용 — 외움·오답·OMR·시청 완료·별표) -->
-    <details class="backup-box" id="backupBox">
-      <summary><span class="bk-ico" aria-hidden="true">💾</span> 학습 기록 백업 · 복원 <span class="bk-sum" id="bkSum"></span></summary>
-      <div class="bk-body">
-        <p class="bk-desc">외움·오답·OMR·시청 완료·별표 기록은 이 기기에만 저장됩니다. 폰과 PC를 오가려면 <b>백업 코드</b>를 복사해 옮길 기기에 붙여넣고 <b>«불러오기»</b>를 누르세요.</p>
-        <div class="bk-row">
-          <button type="button" class="ghost-btn bk-btn on" id="bkExportBtn">백업 코드 만들기</button>
-          <button type="button" class="ghost-btn bk-btn" id="bkCopyBtn" disabled>코드 복사</button>
-          <button type="button" class="ghost-btn bk-btn" id="bkDownloadBtn" disabled>JSON 파일 저장</button>
-        </div>
-        <textarea id="bkExportOut" class="bk-code" rows="3" readonly placeholder="«백업 코드 만들기»를 누르면 여기에 백업 코드가 만들어집니다." aria-label="내 학습 기록 백업 코드"></textarea>
-        <div class="bk-sep" aria-hidden="true"></div>
-        <label class="bk-lbl" for="bkImportIn">백업 코드 붙여넣기</label>
-        <textarea id="bkImportIn" class="bk-code" rows="3" placeholder="다른 기기에서 만든 백업 코드(또는 JSON)를 여기에 붙여넣으세요." aria-label="불러올 백업 코드 붙여넣기"></textarea>
-        <div class="bk-row">
-          <button type="button" class="ghost-btn bk-btn" id="bkFileBtn">JSON 파일 선택</button>
-          <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden />
-          <button type="button" class="ghost-btn bk-btn on" id="bkImportBtn">불러오기</button>
-          <button type="button" class="ghost-btn bk-btn" id="bkCancelBtn" style="display:none;">취소</button>
-          <button type="button" class="ghost-btn bk-btn bk-confirm" id="bkConfirmBtn" style="display:none;">기존 기록 덮어쓰기</button>
-        </div>
-        <div class="bk-msg" id="bkMsg" role="status" aria-live="polite"></div>
-        <p class="bk-note">※ 불러오면 이 기기의 내 학습 기록(외움·오답·OMR·완료·별표)이 백업 내용으로 바뀝니다. 같은 학생의 백업만 불러올 수 있습니다.</p>
-      </div>
-    </details>
   </section>
 
   <section class="pane" id="pane-qna">
@@ -2403,6 +2413,7 @@
     vocabStarReview: false,
     starReviewDone: {},
     starReviewMiss: {},
+    starReviewMissLog: {},
     vocabScrollNext: false,
     vocabViewNos: [],
     vocabWeekItems: [],
@@ -3190,7 +3201,7 @@
       STATE.vocabStarOnly = false;
       STATE.vocabStarReview = false;
       STATE.starReviewDone = {};
-      STATE.starReviewMiss = {};
+      STATE.starReviewMiss = {}; STATE.starReviewMissLog = {};
       if ($('vocabSearch')) $('vocabSearch').value = '';
     }
     var isParentView = !isAdmin && (data.mode === 'parent' || !!(STATE.parentPreview && STATE.studentView));
@@ -3953,15 +3964,17 @@
       if (Object.prototype.hasOwnProperty.call(map, k)) { delete map[k]; saveAudioPosMap(map); }
       return;
     }
-    if (map[k] === v) return;
-    map[k] = v;
-    saveAudioPosMap(map);
+    if (map[k] !== v) { map[k] = v; saveAudioPosMap(map); }
+    /* v25: 마지막으로 들은 트랙 — 오디오 리뷰 «이어 듣기» 배너가 바로 찾아갈 수 있게 따로 기억한다 */
+    saveAudioLast_(a, v);
+    if (typeof renderAudioResumeBanner_ === 'function') renderAudioResumeBanner_();
   }
   function clearAudioPos(a) {
     if (!a) return;
     var map = loadAudioPosMap();
     var k = audioResumeKey(a);
     if (Object.prototype.hasOwnProperty.call(map, k)) { delete map[k]; saveAudioPosMap(map); }
+    clearAudioLast_(a);
   }
   function clearAudioPosForWeek(week) {
     var map = loadAudioPosMap();
@@ -3971,6 +3984,54 @@
       if (k.indexOf(prefix) === 0) { delete map[k]; changed = true; }
     });
     if (changed) saveAudioPosMap(map);
+    var last = loadAudioLast_();
+    if (last && String(last.key || '').indexOf(prefix) === 0) { try { localStorage.removeItem(AUDIO_LAST_KEY); } catch (e) {} }
+    var ord = audioLastOrder_();
+    var ord2 = ord.filter(function (k) { return String(k || '').indexOf(prefix) !== 0; });
+    if (ord2.length !== ord.length) { try { localStorage.setItem(AUDIO_LAST_ORDER_KEY, JSON.stringify(ord2)); } catch (e2) {} }
+  }
+  /* v25: 오디오 리뷰 «이어 듣기» — 마지막 들은 트랙·위치 */
+  var AUDIO_LAST_KEY = 'sdl_audio_last_v1';
+  var AUDIO_LAST_ORDER_KEY = 'sdl_audio_last_order_v1';
+  function audioLastOrder_() {
+    try {
+      var a = JSON.parse(localStorage.getItem(AUDIO_LAST_ORDER_KEY) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function pushAudioLastOrder_(key) {
+    if (!key) return;
+    var a = audioLastOrder_().filter(function (k) { return k !== key; });
+    a.unshift(key);
+    if (a.length > 12) a = a.slice(0, 12);
+    try { localStorage.setItem(AUDIO_LAST_ORDER_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+  function loadAudioLast_() {
+    try {
+      var o = JSON.parse(localStorage.getItem(AUDIO_LAST_KEY) || 'null');
+      if (o && typeof o === 'object' && o.key) return o;
+    } catch (e) {}
+    return null;
+  }
+  function saveAudioLast_(a, t) {
+    if (!a) return;
+    var key = audioResumeKey(a);
+    var pos = Math.round(Number(t) * 10) / 10;
+    var prev = loadAudioLast_();
+    if (prev && prev.key === key && prev.pos === pos) return;
+    try {
+      localStorage.setItem(AUDIO_LAST_KEY, JSON.stringify({
+        key: key, week: a.week || '', title: a.title || '',
+        pos: pos, at: Date.now()
+      }));
+    } catch (e) {}
+    pushAudioLastOrder_(key);
+  }
+  function clearAudioLast_(a) {
+    var o = loadAudioLast_();
+    if (!o) return;
+    if (a && o.key !== audioResumeKey(a)) return;
+    try { localStorage.removeItem(AUDIO_LAST_KEY); } catch (e) {}
   }
   function hideAudioResumeBadges(week) {
     document.querySelectorAll('.resume-badge').forEach(function (b) {
@@ -4109,6 +4170,7 @@
     var lastSaveAt = 0;
     var lastSavedT = -1;
     var restored = false;
+    var restoreSeekAt = 0;   /* v25: 복원 시크가 아직 반영되지 않은 순간에 위치를 지우지 않기 위한 기록 */
 
     function curDur() {
       if (isFinite(au.duration) && au.duration > 0) return au.duration;
@@ -4148,6 +4210,7 @@
       if (pos > 1 && pos < d * AUDIO_DONE_PCT && (d - pos) > 1) {
         try { au.currentTime = pos; } catch (e) {}
         restored = true;
+        restoreSeekAt = Date.now();
         showBadge(pos);
       } else if (pos >= d * AUDIO_DONE_PCT) {
         clearAudioPos(a);   // 이미 완주 구간에 들어선 위치는 되살리지 않는다
@@ -4158,7 +4221,26 @@
     au.addEventListener('durationchange', restore);
     au.addEventListener('timeupdate', function () { persist(false); });
     au.addEventListener('pause', function () { persist(true); });
-    au.addEventListener('seeked', function () { persist(true); });
+    au.addEventListener('seeked', function () {
+      /* v25: 복원·«이어 듣기» 시크가 아직 반영되기 전(데이터 미도착)에 0으로 돌아온 경우에는
+         저장 위치를 지우지 않고 canplay에서 한 번 더 시도한다 */
+      var guardAt = Math.max(restoreSeekAt, window.__audioSeekGuardAt || 0);
+      if (guardAt && Date.now() - guardAt < 1500 && au.currentTime <= 0.5) {
+        var p2 = savedAudioPos(a);
+        if (p2 > 1) {
+          restoreSeekAt = 0; window.__audioSeekGuardAt = 0;
+          var retry = function () {
+            if (isDone() || au.ended) return;
+            var d2 = curDur();
+            if (d2 && p2 > 1 && p2 < d2 * AUDIO_DONE_PCT) { try { au.currentTime = p2; } catch (e) {} }
+          };
+          au.addEventListener('canplay', retry, { once: true });
+          return;
+        }
+      }
+      restoreSeekAt = 0;
+      persist(true);
+    });
     au.addEventListener('ended', function () { clearAudioPos(a); hideBadge(); });
     // 페이지를 닫거나 다른 화면으로 갈 때 마지막 위치를 확실히 저장
     var flush = function () {
@@ -4201,6 +4283,9 @@
     function limitNow() {
       var dur = curDur();
       var lim = maxHeard;
+      /* v25: «이어 듣기» 배너로 저장된 위치에서 바로 재생해도 앞지르기 차단에 걸리지 않게 */
+      var spNow = savedAudioPos(a);
+      if (spNow > lim) lim = spNow;
       if (dur && lim > dur) lim = dur;
       return Math.max(0, lim);
     }
@@ -4415,13 +4500,31 @@
     var bar = $('videoSummaryBar'); if (bar) bar.setAttribute('aria-valuenow', String(pct));
     var txt = $('videoSummaryTxt'); if (txt) txt.textContent = '시청 완료 ' + done + ' / ' + total + ' · ' + pct + '%';
     var btn = $('videoNextBtn');
-    if (!btn) return;
+    var ob = $('videoOpenFirstBtn');
+    var dn = $('videoAllDoneNote');
     var target = videoNextTarget_();
-    if (!target) { btn.style.display = 'none'; return; }
-    btn.style.display = '';
-    var wk = (target.v && target.v.week) ? (target.v.week + '주차 ') : '';
-    btn.textContent = wk + '다음에 볼 강의 ↓';
-    btn.setAttribute('data-week', String((target.v && target.v.week) || ''));
+    if (!target) {
+      if (btn) btn.style.display = 'none';
+      if (ob) ob.style.display = 'none';
+      if (dn) dn.style.display = '';
+      return;
+    }
+    if (dn) dn.style.display = 'none';
+    if (btn) {
+      btn.style.display = '';
+      var wk = (target.v && target.v.week) ? (target.v.week + '주차 ') : '';
+      btn.textContent = wk + '다음에 볼 강의 ↓';
+      btn.setAttribute('data-week', String((target.v && target.v.week) || ''));
+    }
+    if (ob) {
+      /* v25: 미시청 첫 강의를 플레이어 모달로 바로 연다(원탭) */
+      ob.style.display = '';
+      var owk = (target.v && target.v.week) ? (target.v.week + '주차 ') : '';
+      ob.textContent = '▶ ' + owk + '미시청 강의 바로 보기';
+      ob.setAttribute('data-week', String((target.v && target.v.week) || ''));
+      ob.setAttribute('data-target-id', videoDoneId(target.v));
+      ob.setAttribute('aria-label', owk + '미시청 강의 바로 열기 (플레이어)');
+    }
   }
   function videoNextGo_() {
     var target = videoNextTarget_();
@@ -4442,6 +4545,21 @@
     target.el.classList.add('is-target');
     window.__videoTargetTimer = setTimeout(function () { target.el.classList.remove('is-target'); }, 1800);
     try { target.el.setAttribute('tabindex', '-1'); target.el.focus({ preventScroll: true }); } catch (e3) {}
+  }
+  function videoOpenFirstGo_() {
+    /* v25: 현재 필터·검색·접힘과 상관없이 첫 미시청 강의를 플레이어 모달로 바로 연다 */
+    var target = videoNextTarget_();
+    if (!target) { toast('모든 강의를 다 봤습니다. 다시 볼 강의를 눌러 주세요.'); return false; }
+    if (target.el.style.display === 'none') {
+      STATE.videoFilter = 'all';
+      STATE.videoQuery = '';
+      STATE.videoWeek = 'all';
+      var inp = $('videoSearch'); if (inp) inp.value = '';
+      if (isVideoWeekCollapsed_(target.v && target.v.week)) setVideoWeekCollapsed_(target.v.week, false);
+      applyVideoFilter();
+    }
+    openPlayer(target.v);
+    return true;
   }
   function applyVideoView_() {
     var view = (STATE.videoView === 'list') ? 'list' : 'card';
@@ -4785,14 +4903,92 @@
     var bar = $('audioSummaryBar'); if (bar) bar.setAttribute('aria-valuenow', String(pct));
     var txt = $('audioSummaryTxt'); if (txt) txt.textContent = '청취 완료 ' + done + ' / ' + total + ' · ' + pct + '%';
     var btn = $('audioNextBtn');
-    if (!btn) return;
     var target = audioNextTarget_();
+    var doneNote = $('audioAllDoneNote');
+    if (doneNote) doneNote.style.display = target ? 'none' : '';
+    if (!btn) return;
     if (!target) { btn.style.display = 'none'; return; }
     btn.style.display = '';
     var st = audioTrackStatus_(target.a);
     var wk = (target.a && target.a.week) ? (target.a.week + '주차 ') : '';
     btn.textContent = wk + (st.status === 'partial' ? ('트랙 이어 듣기 (' + st.pct + '%) ↓') : '미완료 트랙 듣기 ↓');
     btn.setAttribute('data-week', String((target.a && target.a.week) || ''));
+  }
+
+  /* v25: 오디오 리뷰 «이어 듣기» 배너 — 마지막 들은 트랙·위치로 바로 돌아가 이어서 재생한다 */
+  function audioResumeTarget_() {
+    var list = AUDIO_CARDS || [];
+    if (!list.length) return null;
+    var cands = [];
+    list.forEach(function (c) {
+      if (isAudioDoneItem(c.a)) return;
+      var pos = savedAudioPos(c.a);
+      if (pos > 1) cands.push({ c: c, a: c.a, pos: pos, key: audioResumeKey(c.a) });
+    });
+    if (!cands.length) return null;
+    var last = loadAudioLast_();
+    if (last) {
+      for (var i = 0; i < cands.length; i++) { if (cands[i].key === last.key) return cands[i]; }
+    }
+    /* 최근에 들은 순서대로 남은 후보를 고른다 */
+    var ord = audioLastOrder_();
+    for (var j = 0; j < ord.length; j++) {
+      for (var k = 0; k < cands.length; k++) { if (cands[k].key === ord[j]) return cands[k]; }
+    }
+    return cands[0];
+  }
+  function renderAudioResumeBanner_() {
+    var box = $('audioResumeBanner');
+    if (!box) return;
+    var t = audioResumeTarget_();
+    var show = !!t && !STATE.isParentView;
+    box.style.display = show ? '' : 'none';
+    if (!show) return;
+    var a = t.a || {};
+    var nm = a.title || '오디오 리뷰';
+    var wk = (a.week && nm.indexOf(String(a.week) + '주차') !== 0) ? (a.week + '주차 ') : '';
+    var titleEl = $('audioResumeTitle'), subEl = $('audioResumeSub'), btn = $('audioResumeBtn');
+    if (titleEl) titleEl.textContent = '이어 듣기 · ' + wk + nm;
+    if (subEl) subEl.textContent = '마지막으로 들은 곳 ' + fmtClock(t.pos) + '부터 바로 이어서 듣습니다.';
+    if (btn) {
+      btn.textContent = '이어 듣기 ▶';
+      btn.setAttribute('data-week', String(a.week || ''));
+      btn.setAttribute('data-pos', String(Math.round(t.pos)));
+      btn.setAttribute('aria-label', wk + nm + ' ' + fmtClock(t.pos) + '부터 이어 듣기');
+    }
+  }
+  function audioResumeGo_() {
+    var t = audioResumeTarget_();
+    if (!t) return false;
+    var c = t.c;
+    if (c.el.style.display === 'none') {
+      STATE.audioFilter = 'all';
+      STATE.audioQuery = '';
+      var inp = $('audioSearch'); if (inp) inp.value = '';
+      applyAudioFilter();
+    }
+    (AUDIO_CARDS || []).forEach(function (x) { x.el.classList.remove('is-target'); });
+    c.el.classList.add('is-target');
+    if (window.__audioTargetTimer) clearTimeout(window.__audioTargetTimer);
+    window.__audioTargetTimer = setTimeout(function () { c.el.classList.remove('is-target'); }, 1800);
+    try { c.el.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' }); }
+    catch (e) { try { c.el.scrollIntoView(true); } catch (e2) {} }
+    try { c.el.setAttribute('tabindex', '-1'); c.el.focus({ preventScroll: true }); } catch (e3) {}
+    var au = c.el.querySelector('audio');
+    if (au) {
+      var p = t.pos;
+      var applyPos = function () {
+        window.__audioSeekGuardAt = Date.now();
+        try { if (isFinite(au.duration) && au.duration > 0 && p < au.duration - 0.5) au.currentTime = p; } catch (e4) {}
+        try { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e5) {}
+      };
+      if (au.readyState >= 1) applyPos();
+      else {
+        au.addEventListener('loadedmetadata', applyPos, { once: true });
+        try { au.load(); } catch (e6) {}
+      }
+    }
+    return true;
   }
 
   function audioNextGo_() {
@@ -4931,6 +5127,7 @@
       b.classList.toggle('active', b.getAttribute('data-filter') === f);
     });
     renderAudioSummary_();
+    renderAudioResumeBanner_();
   }
 
   function initMediaControls() {
@@ -4976,10 +5173,14 @@
     if (vsc) vsc.addEventListener('click', function () { vocabSearchClear_(); });
     var anb = $('audioNextBtn');
     if (anb) anb.addEventListener('click', function () { audioNextGo_(); });
+    var arb = $('audioResumeBtn');
+    if (arb) arb.addEventListener('click', function () { audioResumeGo_(); });
     /* v20: 저장된 강의 보기 방식 · 다음에 볼 강의 · 검색 지우기/조건 초기화 */
     STATE.videoView = loadVideoView_();
     var vnb = $('videoNextBtn');
     if (vnb) vnb.addEventListener('click', function () { videoNextGo_(); });
+    var vob = $('videoOpenFirstBtn');
+    if (vob) vob.addEventListener('click', function () { videoOpenFirstGo_(); });
     /* v22: «모두 접기/모두 펼치기» */
     var vca = $('videoCollapseAll');
     if (vca) vca.addEventListener('click', function () { toggleAllVideoWeeks_(); });
@@ -5035,6 +5236,7 @@
       $('audioDoneCount').textContent = '완료 0 / 전체 0';
       box.innerHTML = '<div class="empty">이번 주 오디오 리뷰는 아직 올라오지 않았습니다.</div>';
       renderAudioSummary_();
+      renderAudioResumeBanner_();
       return;
     }
     if (tools) tools.classList.remove('hide');
@@ -9309,6 +9511,48 @@
     return sb;
   }
 
+  /* v25: 틀린 단어를 한 번에 별표 찍기/해제 — OMR 결과·자가 테스트 마무리·별표 5분 복습 완료 */
+  function vocabStarAllOn_(items) {
+    var m = vocabStarMap_();
+    return !!(items && items.length) && items.every(function (v) { return !!m[vocabStarId_(v)]; });
+  }
+  function vocabStarSetMany_(items, on) {
+    var m = vocabStarMap_();
+    var changed = 0;
+    (items || []).forEach(function (v) {
+      var id = vocabStarId_(v);
+      if (on) { if (!m[id]) { m[id] = 1; changed++; } }
+      else if (m[id]) { delete m[id]; changed++; }
+    });
+    if (changed) saveVocabStarMap_(m);
+    return changed;
+  }
+  function vocabStarAllBtn_(items, id, opts) {
+    if (!items || !items.length) return null;
+    opts = opts || {};
+    var all = vocabStarAllOn_(items);
+    var addTxt = opts.add || ('틀린 단어 ' + items.length + '개 한 번에 별표 찍기');
+    var delTxt = opts.del || ('틀린 단어 ' + items.length + '개 별표 해제');
+    var b = el('button', 'ghost-btn vocab-star-all-btn' + (all ? '' : ' on'), all ? delTxt : addTxt);
+    b.type = 'button';
+    if (id) b.id = id;
+    b.setAttribute('data-star-all', all ? 'on' : 'off');
+    b.setAttribute('aria-pressed', all ? 'true' : 'false');
+    b.setAttribute('title', all ? '이 단어들의 별표를 모두 해제합니다' : '이 단어들을 모두 별표해 «★ 별표 모아보기»에서 다시 볼 수 있게 합니다');
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var wasAll = vocabStarAllOn_(items);
+      vocabStarSetMany_(items, !wasAll);
+      var n = items.length;
+      var tAdd = opts.toastAdd || ('틀린 단어 ' + n + '개를 별표했습니다. «★ 별표 모아보기»와 5분 복습에서 다시 볼 수 있습니다.');
+      var tDel = opts.toastDel || ('틀린 단어 ' + n + '개 별표를 해제했습니다.');
+      toast(wasAll ? tDel : tAdd);
+      renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
+      if (typeof opts.after === 'function') opts.after();
+    });
+    return b;
+  }
+
   function renderVocabStarBar_(list, starN) {
     var bar = $('vocabStarBar');
     if (!bar) return;
@@ -9340,7 +9584,7 @@
       rb.addEventListener('click', function () {
         STATE.vocabStarReview = true;
         STATE.starReviewDone = {};
-        STATE.starReviewMiss = {};
+        STATE.starReviewMiss = {}; STATE.starReviewMissLog = {};
         STATE.vocabStarOnly = false;
         STATE.vocabOpenNos = {};
         renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
@@ -9354,353 +9598,9 @@
   function vocabStarReviewExit_() {
     STATE.vocabStarReview = false;
     STATE.starReviewDone = {};
-    STATE.starReviewMiss = {};
+    STATE.starReviewMiss = {}; STATE.starReviewMissLog = {};
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
   }
-
-  /* ===================== e클래스 v24: 학습 기록 백업·복원 (기기 이동용 코드/JSON) =====================
-     외움·오답·OMR·시청 완료·별표가 localStorage에만 있어 폰↔PC로 이어지지 않는 불편을 해소한다.
-     - 백업 코드: 'ECLASS-BACKUP-1.' + base64url(UTF-8 JSON)
-     - 불러오기: 붙여넣은 코드(또는 JSON 파일)를 검증 → 요약 미리보기 → «기존 기록 덮어쓰기» 확인 후 적용 */
-  var BACKUP_PREFIX = 'ECLASS-BACKUP-1.';
-  var BACKUP_PINNED_KEYS = ['sdl_audio_pos_v1', 'sdl_audio_heard_v1', 'sdl_video_collapsed', 'sdl_video_view', 'sdl_audio_rate_v1', 'sdl_speed'];
-  var BACKUP_SHARED_LIST_KEYS = ['sdl_wrong_vocab_v1', 'sdl_wrong_ox_v1'];
-
-  function backupIdentity_() {
-    var st = (STATE.data && STATE.data.student) || {};
-    var email = String(st.email || '').toLowerCase();
-    return { email: email, who: audioWho(), owner: mediaOwner(), scope: vocabStoreScope_(), qk: qnaWhoKey() };
-  }
-  function backupKeyIsMine_(k, id) {
-    if (typeof k !== 'string' || k.indexOf('sdl_') !== 0) return false;
-    if (id.email && k.indexOf('sdl_vocab_' + id.email + '_') === 0) return true;
-    if (id.scope) {
-      if (k === 'sdl_vocab_star_v1_' + id.scope) return true;
-      if (k.indexOf('sdl_vocab_omr_v1_' + id.scope + '_') === 0) return true;
-      if (k.indexOf('sdl_vocab_studied_v1_' + id.scope + '_') === 0) return true;
-      if (k.indexOf('sdl_vocab_test_done_v1_' + id.scope + '_') === 0) return true;
-    }
-    if (id.owner && (k === 'sdl_done_videos_' + id.owner || k === 'sdl_done_audios_' + id.owner)) return true;
-    if (id.who) {
-      if (k.indexOf('sdl_audio_done_' + id.who + '_') === 0) return true;
-      if (k.indexOf('sdl_audio_prog_' + id.who + '_') === 0) return true;
-      if (k === 'sdl_checklist_done_v1_' + id.who) return true;
-      if (k.indexOf('sdl_ox_choice_' + id.who + '_') === 0) return true;
-      if (k.indexOf('sdl_ox_recorded_' + id.who + '_') === 0) return true;
-    }
-    if (id.qk && k === 'sdl_qna_seen_' + id.qk) return true;
-    return false;
-  }
-  function backupKeyAllowed_(k, id) {
-    if (backupKeyIsMine_(k, id)) return true;
-    if (BACKUP_PINNED_KEYS.indexOf(k) >= 0) return true;
-    if (BACKUP_SHARED_LIST_KEYS.indexOf(k) >= 0) return true;
-    return false;
-  }
-  function backupWrongLists_() {
-    var out = {};
-    [WRONG_VOCAB_KEY, WRONG_OX_KEY].forEach(function (k) {
-      try {
-        var raw = localStorage.getItem(k);
-        if (!raw) return;
-        var arr = JSON.parse(raw);
-        if (!Array.isArray(arr)) return;
-        var mine = arr.filter(function (e) { return e && typeof e === 'object' && wrongScopeOk_(e); });
-        if (mine.length) out[k] = JSON.stringify(mine);
-      } catch (e) {}
-    });
-    return out;
-  }
-  function backupCollectData_() {
-    var id = backupIdentity_();
-    var data = {};
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (backupKeyIsMine_(k, id)) data[k] = localStorage.getItem(k);
-      }
-    } catch (e) {}
-    BACKUP_PINNED_KEYS.forEach(function (k) {
-      try { var v = localStorage.getItem(k); if (v !== null) data[k] = v; } catch (e) {}
-    });
-    var wrongs = backupWrongLists_();
-    Object.keys(wrongs).forEach(function (k) { data[k] = wrongs[k]; });
-    return data;
-  }
-  function backupCountsFromData_(data, id) {
-    id = id || backupIdentity_();
-    var c = { keys: 0, known: 0, star: 0, omr: 0, studied: 0, testDone: 0, videos: 0, audios: 0, checklist: 0, wrongVocab: 0, wrongOx: 0 };
-    var audioMapN = 0, audioLegacyN = 0;
-    Object.keys(data || {}).forEach(function (k) {
-      var v = data[k];
-      c.keys++;
-      if (id.email && k.indexOf('sdl_vocab_' + id.email + '_') === 0) { if (v === '1') c.known++; return; }
-      if (id.scope) {
-        if (k === 'sdl_vocab_star_v1_' + id.scope) { try { var sm = JSON.parse(v); c.star = sm && typeof sm === 'object' ? Object.keys(sm).length : 0; } catch (e) {} return; }
-        if (k.indexOf('sdl_vocab_omr_v1_' + id.scope + '_') === 0) { c.omr++; return; }
-        if (k.indexOf('sdl_vocab_studied_v1_' + id.scope + '_') === 0) { c.studied++; return; }
-        if (k.indexOf('sdl_vocab_test_done_v1_' + id.scope + '_') === 0) { c.testDone++; return; }
-      }
-      if (id.owner && k === 'sdl_done_videos_' + id.owner) { try { var vm = JSON.parse(v) || {}; Object.keys(vm).forEach(function (x) { if (vm[x]) c.videos++; }); } catch (e) {} return; }
-      if (id.owner && k === 'sdl_done_audios_' + id.owner) { try { var am = JSON.parse(v) || {}; Object.keys(am).forEach(function (x) { if (am[x]) audioMapN++; }); } catch (e) {} return; }
-      if (id.who && k.indexOf('sdl_audio_done_' + id.who + '_') === 0) { if (v === '1') audioLegacyN++; return; }
-      if (id.who && k === 'sdl_checklist_done_v1_' + id.who) { try { var cm = JSON.parse(v) || {}; c.checklist = Object.keys(cm).length; } catch (e) {} return; }
-      if (k === WRONG_VOCAB_KEY) { try { c.wrongVocab = (JSON.parse(v) || []).length; } catch (e) {} return; }
-      if (k === WRONG_OX_KEY) { try { c.wrongOx = (JSON.parse(v) || []).length; } catch (e) {} return; }
-    });
-    c.audios = Math.max(audioMapN, audioLegacyN);
-    return c;
-  }
-  function backupSummaryText_(c) {
-    c = c || {};
-    var bits = [];
-    if (c.known) bits.push('외움 ' + c.known + '개');
-    if (c.star) bits.push('별표 ' + c.star + '개');
-    if (c.omr) bits.push('OMR ' + c.omr + '주차');
-    if (c.videos) bits.push('완료 영상 ' + c.videos + '강');
-    if (c.audios) bits.push('오디오 완료 ' + c.audios + '개');
-    if (c.wrongVocab) bits.push('어휘 오답 ' + c.wrongVocab + '개');
-    if (c.wrongOx) bits.push('OX 오답 ' + c.wrongOx + '개');
-    if (c.checklist) bits.push('학습 체크 ' + c.checklist + '주차');
-    if (!bits.length) return '기록 없음';
-    return bits.join(' · ');
-  }
-  function backupB64Encode_(str) {
-    var bytes;
-    if (typeof TextEncoder !== 'undefined') bytes = new TextEncoder().encode(str);
-    else {
-      var e = unescape(encodeURIComponent(str));
-      bytes = new Uint8Array(e.length);
-      for (var i = 0; i < e.length; i++) bytes[i] = e.charCodeAt(i);
-    }
-    var bin = '';
-    for (var j = 0; j < bytes.length; j++) bin += String.fromCharCode(bytes[j]);
-    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-  function backupB64Decode_(code) {
-    var s = String(code || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
-    while (s.length % 4) s += '=';
-    var bin = atob(s);
-    if (typeof TextDecoder !== 'undefined') {
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new TextDecoder().decode(bytes);
-    }
-    return decodeURIComponent(escape(bin));
-  }
-  function backupBuildPayload_() {
-    var id = backupIdentity_();
-    var st = (STATE.data && STATE.data.student) || {};
-    var data = backupCollectData_();
-    return {
-      app: 'eclass', kind: 'student-backup', v: 1,
-      at: Date.now(), date: seoulTodayKey_(),
-      name: st.name || '', cls: st.cls || '', scope: id.scope,
-      counts: backupCountsFromData_(data, id), data: data
-    };
-  }
-  function backupParse_(raw) {
-    var txt = String(raw === undefined || raw === null ? '' : raw).trim();
-    if (!txt) return { ok: false, error: '붙여넣은 백업 코드가 없습니다. 다른 기기에서 만든 코드를 붙여넣어 주세요.' };
-    var json = txt;
-    if (txt.indexOf(BACKUP_PREFIX) === 0) {
-      try { json = backupB64Decode_(txt.slice(BACKUP_PREFIX.length)); }
-      catch (e) { return { ok: false, error: '백업 코드를 읽을 수 없습니다. 코드를 빠짐없이 복사했는지 확인해 주세요.' }; }
-    }
-    var obj;
-    try { obj = JSON.parse(json); }
-    catch (e2) { return { ok: false, error: '백업 코드(JSON) 형식이 올바르지 않습니다. 복사한 내용을 다시 확인해 주세요.' }; }
-    if (!obj || typeof obj !== 'object' || Array.isArray(obj) || obj.app !== 'eclass' || obj.kind !== 'student-backup') {
-      return { ok: false, error: 'e클래스 학생 학습 기록 백업이 아닙니다.' };
-    }
-    if (Number(obj.v) > 1) return { ok: false, error: '더 새로운 버전의 백업입니다. 앱을 새로 고친 뒤 다시 시도해 주세요.' };
-    if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return { ok: false, error: '백업에 불러올 기록이 없습니다.' };
-    var id = backupIdentity_();
-    if (!id.scope || String(obj.scope || '') !== String(id.scope)) {
-      return { ok: false, error: '다른 학생의 백업입니다. 본인 계정으로 만든 백업만 불러올 수 있습니다.' };
-    }
-    var keys = Object.keys(obj.data);
-    if (!keys.length) return { ok: false, error: '백업에 불러올 기록이 없습니다.' };
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i], v = obj.data[k];
-      if (!backupKeyAllowed_(k, id)) return { ok: false, error: '이 학생의 기록이 아니거나 허용되지 않는 항목이 들어 있어 불러올 수 없습니다.' };
-      if (typeof v !== 'string' || v.length > 500000) return { ok: false, error: '백업 값의 형식이 올바르지 않습니다.' };
-    }
-    return { ok: true, obj: obj, counts: backupCountsFromData_(obj.data, id) };
-  }
-  function backupMsg_(cls, text) {
-    var m = $('bkMsg');
-    if (!m) return;
-    m.className = 'bk-msg' + (cls ? ' ' + cls : '');
-    m.textContent = text || '';
-  }
-  function backupShowConfirm_(on) {
-    var cb = $('bkConfirmBtn'), cn = $('bkCancelBtn'), ib = $('bkImportBtn');
-    if (cb) cb.style.display = on ? '' : 'none';
-    if (cn) cn.style.display = on ? '' : 'none';
-    if (ib) ib.style.display = on ? 'none' : '';
-  }
-  function backupCancel_() {
-    STATE.backupPending = null;
-    backupShowConfirm_(false);
-  }
-  function backupExport_() {
-    var payload = backupBuildPayload_();
-    STATE.backupLast = payload;
-    var code = BACKUP_PREFIX + backupB64Encode_(JSON.stringify(payload));
-    var out = $('bkExportOut');
-    if (out) out.value = code;
-    var cp = $('bkCopyBtn'), dl = $('bkDownloadBtn');
-    if (cp) cp.disabled = false;
-    if (dl) dl.disabled = false;
-    backupCancel_();
-    backupMsg_('ok', '백업 코드를 만들었습니다 (' + backupSummaryText_(payload.counts) + '). «코드 복사» 또는 «JSON 파일 저장»으로 옮길 기기에 가져가세요.');
-    return payload;
-  }
-  function backupCopy_() {
-    var out = $('bkExportOut');
-    if (!out || !out.value) { backupMsg_('err', '먼저 «백업 코드 만들기»를 눌러 주세요.'); return; }
-    function done(ok) { toast(ok ? '백업 코드를 복사했습니다.' : '백업 코드를 선택했습니다. 길게 눌러 복사해 주세요.'); }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(out.value).then(function () { done(true); }, function () {
-          try { out.select(); done(document.execCommand('copy')); } catch (e) { done(false); }
-        });
-      } else {
-        out.select();
-        done(document.execCommand('copy'));
-      }
-    } catch (e) { try { out.select(); } catch (e2) {} done(false); }
-  }
-  function backupDownload_() {
-    var payload = STATE.backupLast || backupBuildPayload_();
-    var nm = String(payload.name || '학생').replace(/\s+/g, '') || '학생';
-    var fname = 'eclass_backup_' + nm + '_' + seoulTodayKey_().replace(/-/g, '') + '.json';
-    try {
-      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = fname; a.style.display = 'none';
-      document.body.appendChild(a); a.click();
-      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 800);
-      toast('백업 JSON 파일을 저장했습니다: ' + fname);
-    } catch (e) { backupMsg_('err', 'JSON 파일을 만들지 못했습니다. «백업 코드 만들기»로 코드를 복사해 주세요.'); }
-  }
-  function backupValidate_() {
-    var inp = $('bkImportIn');
-    var r = backupParse_(inp ? inp.value : '');
-    if (!r.ok) {
-      STATE.backupPending = null;
-      backupShowConfirm_(false);
-      backupMsg_('err', r.error);
-      return null;
-    }
-    STATE.backupPending = r.obj;
-    var pl = r.obj;
-    var nm = String(pl.name || '학생');
-    var lines = [
-      '백업을 확인했습니다: ' + nm + ' 학생' + (pl.cls ? ' · ' + pl.cls : '') + (pl.date ? ' · ' + pl.date + ' 저장' : ''),
-      backupSummaryText_(r.counts),
-      '«기존 기록 덮어쓰기»를 누르면 이 기기의 내 기록이 백업 내용으로 바뀝니다.'
-    ];
-    backupMsg_('', lines.join('\n'));
-    backupShowConfirm_(true);
-    return r;
-  }
-  function backupConfirm_() {
-    var obj = STATE.backupPending;
-    if (!obj || !obj.data) { backupMsg_('err', '먼저 불러올 백업 코드를 붙여넣고 «불러오기»를 눌러 확인해 주세요.'); return false; }
-    var id = backupIdentity_();
-    var data = obj.data;
-    try {
-      var cur = [];
-      for (var i = 0; i < localStorage.length; i++) {
-        var k0 = localStorage.key(i);
-        if (backupKeyIsMine_(k0, id)) cur.push(k0);
-      }
-      cur.forEach(function (k) { localStorage.removeItem(k); });
-      Object.keys(data).forEach(function (k) {
-        if (k === WRONG_VOCAB_KEY || k === WRONG_OX_KEY) {
-          /* 공용 오답 노트는 다른 학생 기록을 지우지 않도록 합친다(같은 문항은 백업 내용으로) */
-          var old = [];
-          try { old = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
-          var add = [];
-          try { add = JSON.parse(data[k] || '[]'); } catch (e2) {}
-          var byId = {};
-          (Array.isArray(old) ? old : []).forEach(function (e) { if (e && typeof e === 'object') byId[wrongId_(e.cls, e.week, e.no)] = e; });
-          (Array.isArray(add) ? add : []).forEach(function (e) { if (e && typeof e === 'object') byId[wrongId_(e.cls, e.week, e.no)] = e; });
-          localStorage.setItem(k, JSON.stringify(Object.keys(byId).map(function (x) { return byId[x]; })));
-          return;
-        }
-        localStorage.setItem(k, data[k]);
-      });
-    } catch (e) { backupMsg_('err', '저장 공간에 기록을 쓰지 못했습니다. 브라우저 저장 공간을 확인해 주세요.'); return false; }
-    var c = backupCountsFromData_(data, id);
-    STATE.backupPending = null;
-    backupShowConfirm_(false);
-    backupMsg_('ok', '학습 기록을 불러왔습니다 — ' + backupSummaryText_(c));
-    toast('학습 기록을 불러왔습니다.');
-    refreshAfterBackupRestore_();
-    return true;
-  }
-  function backupFilePicked_(file) {
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) { backupMsg_('err', '파일이 너무 큽니다. e클래스 백업 JSON 파일(2MB 이하)을 골라 주세요.'); return; }
-    var fr = new FileReader();
-    fr.onload = function () {
-      var inp = $('bkImportIn');
-      if (inp) inp.value = String(fr.result || '');
-      backupValidate_();
-    };
-    fr.onerror = function () { backupMsg_('err', '파일을 읽지 못했습니다. 다시 시도해 주세요.'); };
-    fr.readAsText(file, 'utf-8');
-  }
-  function refreshAfterBackupRestore_() {
-    try {
-      STATE.vDone = loadDoneMap('videos');
-      STATE.aDone = loadDoneMap('audios');
-      STATE.videoCollapsed = loadVideoCollapsed_();
-      STATE.videoView = loadVideoView_();
-      STATE.vocabStarOnly = false; STATE.vocabStarReview = false;
-      STATE.starReviewDone = {}; STATE.starReviewMiss = {};
-      STATE.vocabReviewMiss = {}; STATE.vocabReviewTotal = 0;
-      STATE.reviewAns = {}; STATE.reviewChoice = {};
-      STATE.omrRetry = null; STATE.omrChoice = {};
-      if (STATE.omr && STATE.week !== null && STATE.week !== undefined) loadOmrRecord_();
-      if (!STATE.data) return;
-      renderVocab(STATE.data.vocab || []);
-      applyVideoView_();
-      applyVideoFilter();
-      applyAudioFilter();
-      renderGrades(STATE.data.grades || []);
-      updateChecklist_();
-      renderQnaJump_(qnaUnreadCount_());
-    } catch (e) {}
-  }
-  function updateBackupBox_() {
-    var box = $('backupBox');
-    if (!box) return;
-    var show = !STATE.isAdmin && !STATE.studentView && !STATE.isParentView;
-    box.style.display = show ? '' : 'none';
-    if (!show) return;
-    var c = backupCountsFromData_(backupCollectData_());
-    var sum = $('bkSum');
-    if (sum) sum.textContent = '이 기기: 외움 ' + c.known + ' · 별표 ' + c.star + ' · OMR ' + c.omr + '주차 · 완료 ' + (c.videos + c.audios) + '개 · 오답 ' + (c.wrongVocab + c.wrongOx) + '개';
-  }
-  function initBackupBox_() {
-    var eb = $('bkExportBtn'); if (eb) eb.addEventListener('click', function () { backupExport_(); });
-    var cp = $('bkCopyBtn'); if (cp) cp.addEventListener('click', function () { backupCopy_(); });
-    var dl = $('bkDownloadBtn'); if (dl) dl.addEventListener('click', function () { backupDownload_(); });
-    var ib = $('bkImportBtn'); if (ib) ib.addEventListener('click', function () { backupValidate_(); });
-    var cf = $('bkConfirmBtn'); if (cf) cf.addEventListener('click', function () { backupConfirm_(); });
-    var cn = $('bkCancelBtn'); if (cn) cn.addEventListener('click', function () { backupCancel_(); backupMsg_('', '취소했습니다. 이 기기의 기록은 그대로입니다.'); });
-    var fb = $('bkFileBtn'), fi = $('bkFile');
-    if (fb && fi) {
-      fb.addEventListener('click', function () { try { fi.value = ''; } catch (e) {} fi.click(); });
-      fi.addEventListener('change', function () { backupFilePicked_(fi.files && fi.files[0]); });
-    }
-  }
-  initBackupBox_();
 
   function drawVocabStarReview_(allStar) {
     var bar = $('weekBar'); if (bar) { bar.innerHTML = ''; bar.style.display = 'none'; }
@@ -9709,6 +9609,7 @@
     var cbar0 = $('vocabClassBar'); if (cbar0) { cbar0.innerHTML = ''; cbar0.style.display = 'none'; }
     var leg0 = $('vocabAreaLegend'); if (leg0) leg0.innerHTML = '';
     var sum0 = $('omrSummary'); if (sum0) sum0.innerHTML = '';
+    clearOmrStarBar_();
     var orb0 = $('omrRecordBar'); if (orb0) orb0.innerHTML = '';
     var sb = $('vocabStudyBar'); if (sb) sb.style.display = 'none';
     if ($('vocabEmpty')) $('vocabEmpty').style.display = 'none';
@@ -9744,10 +9645,37 @@
       fe.id = 'vocabStarReviewDone';
       fe.appendChild(el('b', '', '별표 단어를 모두 확인했습니다'));
       fe.appendChild(el('span', '', '별표를 눌러 담은 단어를 모두 한 번씩 점검했습니다.'));
+      /* v25: 복습 완료 요약 — «몰라요»는 별표 유지/해제, «알아요»는 별표 정리 */
+      var missLog0 = STATE.starReviewMissLog || {};
+      var missList0 = allStar.filter(function (v) { return !!missLog0[vocabStarId_(v)]; });
+      var okList0 = allStar.filter(function (v) { return !missLog0[vocabStarId_(v)]; });
+      var missN = missList0.length, okN = okList0.length;
+      fe.appendChild(el('span', 'vsr-note', '«알아요» ' + okN + '개 · «몰라요» ' + missN + '개 — «몰라요»한 단어는 별표로 남겨 두고, 잘 외운 단어는 별표에서 해제할 수 있습니다.'));
+      /* «어휘 목록으로 돌아가기»가 첫 버튼이어야 한다(기존 흐름·검증 호환) */
       var fb = el('button', 'ghost-btn on', '어휘 목록으로 돌아가기');
       fb.type = 'button';
       fb.addEventListener('click', function () { vocabStarReviewExit_(); });
-      fe.appendChild(fb);
+      var acts = el('div', 'vsr-acts');
+      acts.appendChild(fb);
+      if (missN) {
+        var mb = vocabStarAllBtn_(missList0, 'starReviewMissBtn', {
+          add: '«몰라요» ' + missN + '개 다시 별표',
+          del: '«몰라요» ' + missN + '개 별표 해제',
+          toastAdd: '«몰라요» ' + missN + '개를 다시 별표했습니다.',
+          toastDel: '«몰라요» ' + missN + '개 별표를 해제했습니다.'
+        });
+        if (mb) acts.appendChild(mb);
+      }
+      if (okN) {
+        var ob = vocabStarAllBtn_(okList0, 'starReviewOkBtn', {
+          add: '«알아요» ' + okN + '개 다시 별표',
+          del: '«알아요» ' + okN + '개 별표 해제',
+          toastAdd: '«알아요» ' + okN + '개를 다시 별표했습니다.',
+          toastDel: '«알아요» ' + okN + '개 별표를 해제했습니다.'
+        });
+        if (ob) acts.appendChild(ob);
+      }
+      fe.appendChild(acts);
       box.appendChild(fe);
       return;
     }
@@ -9790,6 +9718,8 @@
         ev.stopPropagation();
         STATE.starReviewMiss = STATE.starReviewMiss || {};
         STATE.starReviewMiss[sid] = 1;
+        STATE.starReviewMissLog = STATE.starReviewMissLog || {};
+        STATE.starReviewMissLog[sid] = 1;
         renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
       });
       tb.appendChild(yb);
@@ -9810,7 +9740,6 @@
   function renderVocab(list) {
     list = filterMediaForStudent_(list);
     renderVocabSearch_(false);
-    updateBackupBox_();   /* v24: 백업·복원 상자 표시 여부와 이 기기 기록 요약 갱신 */
     var wrongVocab = scopedWrong_(WRONG_VOCAB_KEY);
     if (STATE.vocabWrongReview && !wrongVocab.length) { STATE.vocabWrongReview = false; STATE.vocabReviewMiss = {}; STATE.vocabReviewFromOmr = false; }
     renderWrongBanner_('vocabWrongBanner', 'vocab', wrongVocab.length, !!STATE.vocabWrongReview);
@@ -9823,7 +9752,7 @@
     /* v23: 별표 단어 5분 복습 */
     if (STATE.vocabStarReview) {
       var starAll0 = vocabStarItems_(list0);
-      if (!starAll0.length) { STATE.vocabStarReview = false; STATE.starReviewDone = {}; STATE.starReviewMiss = {}; }
+      if (!starAll0.length) { STATE.vocabStarReview = false; STATE.starReviewDone = {}; STATE.starReviewMiss = {}; STATE.starReviewMissLog = {}; }
       else { drawVocabStarReview_(starAll0); return; }
     }
     var vtp0 = $('vocabTopProg'); if (vtp0) vtp0.classList.remove('hide');
@@ -9846,6 +9775,7 @@
       STATE.vocabCur = null; STATE.vocabWeekItems = []; STATE.vocabViewNos = []; STATE.vocabListRef = list;
       $('retryBox').innerHTML = '';
       if ($('omrSummary')) $('omrSummary').innerHTML = '';
+      clearOmrStarBar_();
       if ($('omrRecordBar')) $('omrRecordBar').innerHTML = '';
       if ($('vocabAreaLegend')) $('vocabAreaLegend').innerHTML = '';
       if ($('vocabFilterBar')) { $('vocabFilterBar').innerHTML = ''; $('vocabFilterBar').style.display = 'none'; }
@@ -10008,6 +9938,7 @@
     var cbar0 = $('vocabClassBar'); if (cbar0) { cbar0.innerHTML = ''; cbar0.style.display = 'none'; }
     var leg0 = $('vocabAreaLegend'); if (leg0) leg0.innerHTML = '';
     var sum0 = $('omrSummary'); if (sum0) sum0.innerHTML = '';
+    clearOmrStarBar_();
     var orb0 = $('omrRecordBar'); if (orb0) orb0.innerHTML = '';
     var sb = $('vocabStudyBar'); if (sb) sb.style.display = 'none';
     $('vocabEmpty').style.display = 'none';
@@ -10369,7 +10300,7 @@
     STATE.vocabStarOnly = false;
     STATE.vocabStarReview = false;
     STATE.starReviewDone = {};
-    STATE.starReviewMiss = {};
+    STATE.starReviewMiss = {}; STATE.starReviewMissLog = {};
     if ($('vocabSearch')) $('vocabSearch').value = '';
     $('revealAllBtn').textContent = '전체 뜻 보기';
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
@@ -10504,6 +10435,7 @@
     $('retryBox').innerHTML = '';
     /* v19: 일반 학습 보기로 돌아오거나 다른 방으로 바뀌면 OMR 결과 카드를 지운다 */
     if ($('omrSummary')) $('omrSummary').innerHTML = '';
+    clearOmrStarBar_();
     var knownCount = 0, unknownCount = 0;
     items.forEach(function (v) { if (isKnown(email, v.week, v.no)) knownCount++; else unknownCount++; });
 
@@ -10744,6 +10676,7 @@
     rb.appendChild(el('b', '', '몰라요 ' + wrong.length + '개 · 한 번 더'));
     rb.appendChild(el('div', '', '지금 다시 보고, 외운 단어는 «외움»에 남겨 둡니다.'));
     var row = el('div', 'row');
+    var wrongItemsT = items.filter(function (v) { return STATE.testJudge[v.no] === 'x'; });
     var go = el('button', 'ghost-btn on', '틀린 단어 ' + wrong.length + '개 다시 보기');
     go.type = 'button';
     go.addEventListener('click', function () {
@@ -10755,6 +10688,11 @@
       renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
     });
     row.appendChild(go);
+    /* v25: 자가 테스트 마무리 요약에서 몰라요(틀린) 단어를 한 번에 별표 찍기/해제 */
+    var stb = vocabStarAllBtn_(wrongItemsT, 'testStarAllBtn', { after: function () {
+      if (STATE.test) checkTestDone(vocabViewItems_());
+    } });
+    if (stb) row.appendChild(stb);
     rb.appendChild(row);
     box.appendChild(rb);
   }
@@ -10956,7 +10894,7 @@
     STATE.vocabStarOnly = false;
     STATE.vocabStarReview = false;
     STATE.starReviewDone = {};
-    STATE.starReviewMiss = {};
+    STATE.starReviewMiss = {}; STATE.starReviewMissLog = {};
     if ($('vocabSearch')) $('vocabSearch').value = '';
     loadOmrRecord_();
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
@@ -11751,6 +11689,10 @@
     return card;
   }
 
+  function clearOmrStarBar_() {
+    var b = $('omrStarBar');
+    if (b) { b.innerHTML = ''; b.style.display = 'none'; }
+  }
   function drawOmrCards_(list) {
     var email = STATE.data && STATE.data.student ? STATE.data.student.email : '';
     STATE.vocabListRef = list;
@@ -11760,6 +11702,7 @@
     var box = $('vocabList'); box.innerHTML = '';
     var rb0 = $('retryBox'); if (rb0) rb0.innerHTML = '';
     var sum = $('omrSummary'); if (sum) sum.innerHTML = '';
+    clearOmrStarBar_();
 
     var doneN = 0, rightN = 0, wrongNos = [];
     items.forEach(function (v) {
@@ -11829,6 +11772,24 @@
         srow.appendChild(again);
         card.appendChild(srow);
         sum.appendChild(card);
+      }
+      /* v25: 틀린 단어를 한 번에 별표 찍기/해제 — #omrSummary 밖(#omrStarBar)에 두어 결과 카드 버튼 목록은 그대로 유지 */
+      var sb = $('omrStarBar');
+      if (sb) {
+        sb.innerHTML = '';
+        var wrongItems = items.filter(function (v) { return wrongNos.indexOf(v.no) >= 0; });
+        if (wrongItems.length) {
+          var sbox = el('div', 'retry-box omr-star-box');
+          sbox.appendChild(el('div', 'osb-txt', '틀린 단어를 한 번에 별표해 두면 «★ 별표 모아보기»와 별표 5분 복습에서 다시 볼 수 있습니다.'));
+          var strow = el('div', 'row');
+          var stb = vocabStarAllBtn_(wrongItems, 'omrStarAllBtn', null);
+          if (stb) strow.appendChild(stb);
+          sbox.appendChild(strow);
+          sb.appendChild(sbox);
+          sb.style.display = '';
+        } else {
+          sb.style.display = 'none';
+        }
       }
       var toastKey = audioWho() + '|' + STATE.week + '|' + rightN + '|' + wrongNos.length;
       if (STATE.omrFocusNo !== null && STATE.omrFocusNo !== undefined && STATE.omrToastKey !== toastKey) {
