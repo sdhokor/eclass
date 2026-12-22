@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v23 (2026-12-23): 이번 주 할 일 대시보드(강의 탭 상단) · 어휘 별표(★) 모아보기·5분 복습 · 질문 빠른 입력 틀 · 모바일 접근성(질문 바로가기 40px·입력 aria-label) -->
+<!-- eclass v24 (2026-12-23): 학습 기록 백업·복원(기기 이동) · 강의 목록형 주차 머리글 고정 · 플레이어 «시청 완료» 안내 명확화 · 성적 탭·학부모님 화면 가독성 · 이번 주 할 일 «어휘·OMR» 완료 기준 명확화 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -1898,6 +1898,67 @@
     .qna-jump .qj-go { min-height: 40px; padding: 8px 14px; }
   }
 
+  /* ===================== e클래스 v24: 학습 기록 백업·복원 · 강의 목록형 주차 머리글 고정 · 플레이어 안내 · 성적 탭 가독성 (2026-12-23) ===================== */
+  /* 1) 학습 기록 백업·복원 (어휘 탭 하단 — 폰↔PC 기기 이동용) */
+  .backup-box { margin: 14px 0 4px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; }
+  .backup-box > summary { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; list-style: none; cursor: pointer; padding: 12px 0; font-size: 13px; font-weight: 800; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .backup-box > summary::-webkit-details-marker { display: none; }
+  .backup-box > summary::after { content: "▾"; margin-left: auto; font-size: 12px; color: var(--sub); }
+  .backup-box[open] > summary::after { content: "▴"; }
+  .backup-box > summary .bk-sum { font-size: 11px; font-weight: 700; color: var(--sub); }
+  .backup-box > summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 8px; }
+  .backup-box .bk-body { padding: 0 0 14px; border-top: 1px dashed var(--line); }
+  .backup-box .bk-desc { margin: 10px 0 8px; font-size: 11.5px; line-height: 1.6; color: var(--sub); }
+  .backup-box .bk-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .backup-box .bk-btn { flex: 0 0 auto; padding: 7px 12px; font-size: 12px; min-height: 36px; }
+  .backup-box .bk-btn:disabled { opacity: .45; cursor: default; }
+  .backup-box .bk-btn.bk-confirm { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .backup-box .bk-lbl { display: block; font-size: 11px; font-weight: 800; color: var(--sub); margin: 8px 0 4px; }
+  .backup-box .bk-code { width: 100%; min-height: 62px; font-size: 11.5px; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 10px; padding: 8px 10px; resize: vertical; word-break: break-all; }
+  .backup-box .bk-sep { height: 1px; background: var(--line); margin: 12px 0 2px; }
+  .backup-box .bk-msg { margin-top: 6px; font-size: 11.5px; line-height: 1.55; color: var(--sub); white-space: pre-line; }
+  .backup-box .bk-msg.ok { color: #1F7A57; }
+  .backup-box .bk-msg.err { color: #B23A18; }
+  .backup-box .bk-msg b { font-weight: 800; }
+  .backup-box .bk-note { margin: 8px 0 0; font-size: 10.5px; color: #8A8277; line-height: 1.5; }
+
+  /* 2) 강의 간단히 보기(목록형) — 스크롤 중 현재 주차 머리글만 탭 바로 아래에 고정 (JS가 활성 머리글 하나에만 .is-stuck) */
+  #videoGrid.is-list .video-week-head.is-stuck { position: sticky; top: var(--video-sticky-top, 118px); z-index: 12; }
+  #videoGrid.is-list .video-week-head.is-stuck::before { content: ""; position: absolute; left: -4px; right: -4px; top: -12px; bottom: -6px; background: var(--bg); z-index: -1; }
+  #videoGrid.is-list .video-week-head.is-stuck .vwh-wk { color: var(--ink); }
+
+  /* 3) 플레이어 모달 — «시청 완료» 안내 문구 */
+  .player-actions .pa-hint { flex: 1 1 100%; margin: 3px 0 0; padding-bottom: 2px; font-size: 11.5px; line-height: 1.55; color: #C8BFB2; }
+  .player-actions .pa-hint b { color: #FFE3A6; font-weight: 800; }
+  .player-actions .pa-hint.is-done { color: #B7E9CF; }
+  .player-actions .pa-hint.is-done b { color: #DFF6E7; }
+
+  /* 4) 성적 탭 · 학부모님 화면 — 주차 표기 위계 · 360~480px 간격·글자 크기 */
+  .week-sum .ws-title .ws-week { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: 0; }
+  @media (max-width: 480px) {
+    .study-check .sc-head, .week-sum .ws-head { margin-bottom: 8px; }
+    .study-check .sc-txt b { font-size: 13px; }
+    .study-check .sc-txt small { font-size: 11px; line-height: 1.5; }
+    .study-check .sc-state { font-size: 11px; padding: 3px 8px; }
+    .study-check .sc-list { gap: 6px; margin-top: 10px; }
+    .study-check .sc-foot { margin-top: 10px; }
+    .study-check .sc-hint { flex: 1 1 100%; margin-left: 0; }
+    .week-sum .ws-cell { padding: 10px 11px; }
+    .week-sum .ws-cell .lbl { font-size: 11px; }
+    .week-sum .ws-cell .sub { font-size: 11.5px; line-height: 1.5; }
+    .week-sum .ws-chip { font-size: 12px; padding: 8px 10px; }
+    .week-sum .ws-signal { font-size: 12px; padding: 6px 11px; }
+  }
+  /* 5) v24 자체 점검: #vocabStarBar 간격 — 필터 바와 구분되는 여백, 모바일에서 안내 문구를 한 줄 전체로 */
+  .vocab-star-bar { margin: 4px 0 10px; }
+  .vocab-star-bar .vsb-hint { line-height: 1.5; }
+  @media (max-width: 640px) {
+    .backup-box .bk-btn { min-height: 40px; }
+    .backup-box .bk-code { font-size: 12px; }
+    .vocab-star-bar { padding-top: 8px; border-top: 1px dashed var(--line); }
+    .vocab-star-bar .vsb-hint { flex: 1 1 100%; margin-top: 1px; }
+  }
+
 </style>
 </head>
 <body class="is-opening">
@@ -2177,6 +2238,31 @@
     <div id="vocabList"></div>
     <div class="empty" id="vocabEmpty" style="display:none;">이 주차에는 등록된 어휘가 아직 없습니다.</div>
     <p class="hint" id="vocabHint">카드를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다. (PC: Space 뜻 보기 · 1 알아요 · 2 몰라요)</p>
+    <!-- v24: 학습 기록 백업·복원 (기기 이동용 — 외움·오답·OMR·시청 완료·별표) -->
+    <details class="backup-box" id="backupBox">
+      <summary><span class="bk-ico" aria-hidden="true">💾</span> 학습 기록 백업 · 복원 <span class="bk-sum" id="bkSum"></span></summary>
+      <div class="bk-body">
+        <p class="bk-desc">외움·오답·OMR·시청 완료·별표 기록은 이 기기에만 저장됩니다. 폰과 PC를 오가려면 <b>백업 코드</b>를 복사해 옮길 기기에 붙여넣고 <b>«불러오기»</b>를 누르세요.</p>
+        <div class="bk-row">
+          <button type="button" class="ghost-btn bk-btn on" id="bkExportBtn">백업 코드 만들기</button>
+          <button type="button" class="ghost-btn bk-btn" id="bkCopyBtn" disabled>코드 복사</button>
+          <button type="button" class="ghost-btn bk-btn" id="bkDownloadBtn" disabled>JSON 파일 저장</button>
+        </div>
+        <textarea id="bkExportOut" class="bk-code" rows="3" readonly placeholder="«백업 코드 만들기»를 누르면 여기에 백업 코드가 만들어집니다." aria-label="내 학습 기록 백업 코드"></textarea>
+        <div class="bk-sep" aria-hidden="true"></div>
+        <label class="bk-lbl" for="bkImportIn">백업 코드 붙여넣기</label>
+        <textarea id="bkImportIn" class="bk-code" rows="3" placeholder="다른 기기에서 만든 백업 코드(또는 JSON)를 여기에 붙여넣으세요." aria-label="불러올 백업 코드 붙여넣기"></textarea>
+        <div class="bk-row">
+          <button type="button" class="ghost-btn bk-btn" id="bkFileBtn">JSON 파일 선택</button>
+          <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden />
+          <button type="button" class="ghost-btn bk-btn on" id="bkImportBtn">불러오기</button>
+          <button type="button" class="ghost-btn bk-btn" id="bkCancelBtn" style="display:none;">취소</button>
+          <button type="button" class="ghost-btn bk-btn bk-confirm" id="bkConfirmBtn" style="display:none;">기존 기록 덮어쓰기</button>
+        </div>
+        <div class="bk-msg" id="bkMsg" role="status" aria-live="polite"></div>
+        <p class="bk-note">※ 불러오면 이 기기의 내 학습 기록(외움·오답·OMR·완료·별표)이 백업 내용으로 바뀝니다. 같은 학생의 백업만 불러올 수 있습니다.</p>
+      </div>
+    </details>
   </section>
 
   <section class="pane" id="pane-qna">
@@ -2242,6 +2328,7 @@
       <span class="pa-status is-none" id="playerStatus" data-status="none">미시청</span>
       <button type="button" class="pa-btn pa-done" id="playerDoneBtn" aria-pressed="false">시청 완료 표시</button>
       <button type="button" class="pa-btn pa-next" id="playerNextBtn">다음 미시청 강의 ▶</button>
+      <p class="pa-hint" id="playerHint" aria-live="polite"></p>
     </div>
     <div class="player-foot">
       <span>재생이 안 되면 유튜브에서 열어 주세요.</span>
@@ -3789,6 +3876,7 @@
     });
     if (name === 'qna') { renderQnaJump_(qnaUnreadCount_()); markQnaSeen(); }
     window.scrollTo(0, 0);
+    if (typeof updateVideoSticky_ === 'function') updateVideoSticky_();
   }
 
   document.querySelectorAll('.tab-btn').forEach(function (b) {
@@ -4369,6 +4457,8 @@
     (VIDEO_CARDS || []).forEach(function (c) {
       if (c.playBtn) c.playBtn.textContent = (view === 'list') ? '시청' : '영상 시청하기';
     });
+    /* v24: 보기 전환 시 목록형 주차 머리글 고정 상태를 다시 계산한다 */
+    if (typeof updateVideoSticky_ === 'function') updateVideoSticky_();
   }
   function setVideoView_(view) {
     STATE.videoView = (view === 'list') ? 'list' : 'card';
@@ -4406,9 +4496,22 @@
       db.textContent = done ? '✓ 시청 완료' : '시청 완료 표시';
       db.setAttribute('aria-pressed', done ? 'true' : 'false');
     }
+    var nxNow = playerNextTarget_(v);
+    /* v24: 모달을 닫기 전에 «시청 완료»를 누르면 무엇이 저장되는지·닫는 방법을 버튼 아래에 분명히 안내 */
+    var hint = $('playerHint');
+    if (hint) {
+      hint.className = 'pa-hint' + (done ? ' is-done' : '');
+      if (done) {
+        hint.innerHTML = nxNow
+          ? '시청 완료로 저장했습니다 — «닫기 ✕»로 목록으로 돌아가거나 «다음 미시청 강의 ▶»로 이어 볼 수 있습니다.'
+          : '시청 완료로 저장했습니다 — 모든 강의를 다 봤습니다. «닫기 ✕»를 눌러 목록으로 돌아가세요.';
+      } else {
+        hint.innerHTML = '영상을 다 본 뒤 «시청 완료 표시»를 누르면 이 기기의 목록·진도에 바로 저장됩니다. (한 번 더 누르면 해제)';
+      }
+    }
     var nb = $('playerNextBtn');
     if (nb) {
-      var nx = playerNextTarget_(v);
+      var nx = nxNow;
       if (nx) {
         nb.disabled = false;
         nb.classList.remove('is-off');
@@ -4594,7 +4697,45 @@
       if (g.chev) g.chev.textContent = collapsed ? '▸' : '▾';
     });
     updateCollapseAllBtn_();
+    if (typeof updateVideoSticky_ === 'function') updateVideoSticky_();
   }
+  /* ---------- v24: 강의 간단히 보기(목록형) — 스크롤 중 현재 주차 머리글만 탭 바로 아래에 고정 ----------
+     #videoGrid의 직계 자식(H→C 순서) 구조는 그대로 두고, 고정 경계를 지난 마지막 머리글 하나에만 .is-stuck을 붙인다.
+     (flex 컨테이너의 자식은 모두 같은 컨테이너 안에서 sticky가 걸리므로, 하나만 고정하면 이전 머리글은 제자리로 돌아간다.) */
+  function docTopOfEl_(el) {
+    var y = 0, n = el;
+    while (n) { y += n.offsetTop; n = n.offsetParent; }
+    return y;
+  }
+  function videoStickyBoundary_() { return stickyTopOffset_() - 8; }
+  function updateVideoSticky_() {
+    var grid = $('videoGrid');
+    var heads = VIDEO_WEEK_HEADS || [];
+    var pane = $('pane-class');
+    var on = !!(grid && grid.classList.contains('is-list') && pane && pane.classList.contains('on'));
+    if (!on) {
+      heads.forEach(function (g) { g.el.classList.remove('is-stuck'); });
+      return;
+    }
+    var boundary = videoStickyBoundary_();
+    try { document.documentElement.style.setProperty('--video-sticky-top', boundary + 'px'); } catch (e) {}
+    var passed = window.scrollY + boundary + 2;
+    var active = null;
+    for (var i = 0; i < heads.length; i++) {
+      var g = heads[i];
+      if (g.el.style.display === 'none') continue;
+      if (docTopOfEl_(g.el) <= passed) active = g;
+    }
+    for (var j = 0; j < heads.length; j++) heads[j].el.classList.toggle('is-stuck', heads[j] === active);
+  }
+  var __v24StickyRaf = 0;
+  window.addEventListener('scroll', function () {
+    if (__v24StickyRaf) return;
+    __v24StickyRaf = window.requestAnimationFrame(function () {
+      __v24StickyRaf = 0;
+      try { updateVideoSticky_(); } catch (e) {}
+    });
+  }, { passive: true });
   function updateVideoCard(c) {
     var on = isVideoDone(c.v);
     c.el.classList.toggle('is-done', on);
@@ -5190,6 +5331,7 @@
   window.addEventListener('resize', function () {
     if (STATE.studentView) syncPreviewNoticeHeight();
     updatePreviewBtnLabels_();   // v13: 화면 폭이 바뀌면 헤더 라벨도 다시 고른다
+    try { updateVideoSticky_(); } catch (e) {}
   });
 
   /* ---------- 오답 노트 (오답만 5분 복습) ---------- */
@@ -6468,7 +6610,6 @@
     if (task) { var tw = gradeWeekNum_(task); if (isFinite(tw)) latestWeek = Math.max(latestWeek, tw); }
     if (!latestWeek && last && last.week) latestWeek = Number(last.week) || 0;
     if (!latestWeek && task && task.week) latestWeek = Number(task.week) || 0;
-    var weekSuffix = latestWeek ? (' · ' + latestWeek + '주차') : '';
 
     // 리트머스 점수·차이 계산
     var sVal = '—';
@@ -6527,9 +6668,12 @@
     var head = el('div', 'ws-head');
     var left = el('div', '');
     left.appendChild(el('span', 'ws-kicker', isParent ? '주간 학습 리포트' : '주간 학습 요약'));
-    left.appendChild(el('h3', 'ws-title', (isParent ? '이번 주 학습 리포트' : '이번 주 내 학습 요약') + weekSuffix));
+    var wsH3 = el('h3', 'ws-title', (isParent ? '이번 주 학습 리포트' : '이번 주 내 학습 요약'));
+    if (latestWeek) wsH3.appendChild(el('span', 'ws-week', ' · ' + latestWeek + '주차'));
+    left.appendChild(wsH3);
     head.appendChild(left);
-    head.appendChild(el('span', 'ws-cap', '최근 등록 회차 기준'));
+    /* v24: «48주차»는 시험·과제 회차(성적표 주차) 기준임을 오른쪽 설명에 분명히 */
+    head.appendChild(el('span', 'ws-cap', '주차는 시험·과제 회차 기준'));
     sec.appendChild(head);
 
     if (isParent) {
@@ -6625,14 +6769,18 @@
       c1.appendChild(n1);
       var sub1 = el('div', 'sub');
       if (last) {
-        if (last.week) sub1.appendChild(document.createTextNode(last.week + '주차 '));
-        else if (last.exam) sub1.appendChild(document.createTextNode(last.exam + ' '));
-        if (diffPrev !== null) {
-          sub1.appendChild(document.createTextNode('직전 대비 '));
+        /* v24: «48주차 직전 대비» 처럼 읽히던 문구를 «직전 47주차 대비»로 분명히 */
+        if (diffPrev !== null && prevLit) {
+          var pw1 = gradeWeekNum_(prevLit);
+          sub1.appendChild(document.createTextNode('직전 ' + (isFinite(pw1) && pw1 > 0 ? pw1 + '주차 ' : '') + '대비 '));
           sub1.appendChild(el('span', 'delta ' + (diffPrev < 0 ? 'down' : 'up'), fmtPt(diffPrev) + '점'));
-        } else if (last.grade) {
-          var gTxt1 = studentGradeText(last.grade);
-          if (gTxt1) sub1.appendChild(document.createTextNode(gTxt1));
+        } else {
+          if (last.week) sub1.appendChild(document.createTextNode(last.week + '주차 '));
+          else if (last.exam) sub1.appendChild(document.createTextNode(last.exam + ' '));
+          if (last.grade) {
+            var gTxt1 = studentGradeText(last.grade);
+            if (gTxt1) sub1.appendChild(document.createTextNode(gTxt1));
+          }
         }
       } else {
         sub1.textContent = '기록 없음';
@@ -7095,7 +7243,7 @@
     var nm = el('div', '');
     nm.appendChild(el('b', '', (st.name || '수강생') + (isParent ? ' 학부모님' : ' 학생')));
     hm.appendChild(nm);
-    hm.appendChild(el('div', '', [st.cls || '', seoulTodayKey_() + ' 기준', latestWeek ? (latestWeek + '주차') : ''].filter(Boolean).join(' · ')));
+    hm.appendChild(el('div', '', [st.cls || '', seoulTodayKey_() + ' 기준', latestWeek ? ('최근 회차 ' + latestWeek + '주차') : ''].filter(Boolean).join(' · ')));
     hm.appendChild(el('span', 'rp-tag', isParent ? '학부모님용 리포트' : '학생용 리포트'));
     head.appendChild(hm);
     wrap.appendChild(head);
@@ -7159,7 +7307,8 @@
     if (!isParent) {
       var vkTxt = vItems.length ? (vKnown + ' / ' + vItems.length) : '—';
       var oxTxt = myOx ? (myOx.done ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || 0)) : '미응시') : '—';
-      kpis.appendChild(kpi('어휘 · OX', vkTxt, vItems.length ? '외움' : '', (vWeek !== null ? '어휘 ' + vWeek + '주차' : '어휘 기록 없음') + ' · OX ' + oxTxt));
+      var oxWkTxt = (myOx && myOx.week) ? (myOx.week + '주차 ') : '';
+      kpis.appendChild(kpi('어휘 · OX', vkTxt, vItems.length ? '외움' : '', (vWeek !== null ? '어휘 ' + vWeek + '주차' : '어휘 기록 없음') + ' · OX ' + oxWkTxt + oxTxt));
     } else {
       var nlast = naesin.length ? naesin[naesin.length - 1] : null;
       var nVal = nlast ? String(nlast.score === undefined || nlast.score === null || nlast.score === '' ? '—' : nlast.score) : '—';
@@ -7216,7 +7365,8 @@
     if (taskHist.length) {
       bTask.appendChild(el('div', 'rp-sub', '과제 이력'));
       taskHist.forEach(function (t) {
-        bTask.appendChild(row((gradeWeekNum_(t) ? gradeWeekNum_(t) + '주차' : '과제'), rpVal_(t) + (t.grade ? ' · ' + t.grade : ''), true));
+        var tScore = (t.score === undefined || t.score === null || t.score === '') ? rpVal_(t) : String(t.score);
+        bTask.appendChild(row((gradeWeekNum_(t) ? gradeWeekNum_(t) + '주차' : '과제'), tScore + (t.grade ? ' · ' + t.grade : ''), true));
       });
     }
     two.appendChild(bTask);
@@ -8967,7 +9117,7 @@
       items.push({ key: 'ox', ico: '🔁', label: '복습 OX 퀴즈 제출', done: false, na: true, week: null, detail: '등록된 OX 퀴즈 없음' });
     }
 
-    /* ③ 어휘 · OMR */
+    /* ③ 어휘 · OMR — v24: 완료 기준을 화면 문구에 분명히 (그 주차 단어를 모두 외움 또는 OMR·자가 테스트 끝까지 제출) */
     var vocabList = STATE.data.vocab || [];
     var vWeeks = vocabWeeks(vocabList);
     var vWeek = vWeeks.length ? vWeeks[vWeeks.length - 1] : null;
@@ -8975,13 +9125,19 @@
       var vItems = vocabList.filter(function (v) { return Number(v.week) === Number(vWeek); });
       var vKnown = 0;
       vItems.forEach(function (v) { if (isKnown(email, v.week, v.no)) vKnown++; });
-      var vDone = isVocabTestDone_(vWeek) || (vItems.length > 0 && vKnown >= vItems.length);
-      var vDetail = vWeek + '주차 · ' + vKnown + ' / ' + vItems.length + ' 외움';
+      var vAllKnown = vItems.length > 0 && vKnown >= vItems.length;
+      var vTestDone = isVocabTestDone_(vWeek);
+      var vDone = vAllKnown || vTestDone;
+      var vDetail;
+      if (vAllKnown) vDetail = vWeek + '주차 · ' + vItems.length + ' / ' + vItems.length + ' 외움';
+      else if (vTestDone) vDetail = vWeek + '주차 · 테스트 완료 · ' + vKnown + ' / ' + vItems.length + ' 외움';
+      else vDetail = vWeek + '주차 · ' + vKnown + ' / ' + vItems.length + ' 외움';
       var rec = vocabOmrLatestRecord_(vocabList);
       if (rec && Number(rec.week) === Number(vWeek)) {
         vDetail += ' · OMR ' + rec.right + '/' + rec.total + (rec.done < rec.total ? ' (채점 중)' : (rec.wrong ? ' · 오답 ' + rec.wrong : ' · 만점'));
       }
-      items.push({ key: 'vocab', ico: '📖', label: '어휘 · OMR', done: vDone, na: false, week: vWeek, detail: vDetail });
+      items.push({ key: 'vocab', ico: '📖', label: '어휘 · OMR', done: vDone, na: false, week: vWeek, detail: vDetail,
+        hint: '그 주차 단어를 모두 «외움» 표시하거나 OMR·자가 테스트를 끝까지 제출하면 완료됩니다.' });
     } else {
       items.push({ key: 'vocab', ico: '📖', label: '어휘 · OMR', done: false, na: true, week: null, detail: '등록된 어휘 없음' });
     }
@@ -9090,6 +9246,7 @@
       b.setAttribute('data-wt', it.key);
       b.setAttribute('data-state', it.na ? 'na' : (it.done ? 'done' : 'todo'));
       if (it.na) b.disabled = true;
+      if (it.hint) { b.title = it.hint; b.setAttribute('aria-description', it.hint); }
       var ic = el('span', 'wt-ico', it.ico);
       ic.setAttribute('aria-hidden', 'true');
       b.appendChild(ic);
@@ -9102,7 +9259,7 @@
       list.appendChild(b);
     });
     box.appendChild(list);
-    box.appendChild(el('div', 'wt-foot', '항목을 누르면 해당 탭으로 바로 이동합니다.'));
+    box.appendChild(el('div', 'wt-foot', '항목을 누르면 해당 탭으로 바로 이동합니다. «어휘 · OMR»은 그 주차 단어를 모두 «외움» 표시하거나 OMR·자가 테스트를 끝까지 제출하면 완료됩니다.'));
   }
 
   /* ---------- v23: 어휘 별표(북마크) — 학생별 localStorage 저장 ---------- */
@@ -9200,6 +9357,350 @@
     STATE.starReviewMiss = {};
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
   }
+
+  /* ===================== e클래스 v24: 학습 기록 백업·복원 (기기 이동용 코드/JSON) =====================
+     외움·오답·OMR·시청 완료·별표가 localStorage에만 있어 폰↔PC로 이어지지 않는 불편을 해소한다.
+     - 백업 코드: 'ECLASS-BACKUP-1.' + base64url(UTF-8 JSON)
+     - 불러오기: 붙여넣은 코드(또는 JSON 파일)를 검증 → 요약 미리보기 → «기존 기록 덮어쓰기» 확인 후 적용 */
+  var BACKUP_PREFIX = 'ECLASS-BACKUP-1.';
+  var BACKUP_PINNED_KEYS = ['sdl_audio_pos_v1', 'sdl_audio_heard_v1', 'sdl_video_collapsed', 'sdl_video_view', 'sdl_audio_rate_v1', 'sdl_speed'];
+  var BACKUP_SHARED_LIST_KEYS = ['sdl_wrong_vocab_v1', 'sdl_wrong_ox_v1'];
+
+  function backupIdentity_() {
+    var st = (STATE.data && STATE.data.student) || {};
+    var email = String(st.email || '').toLowerCase();
+    return { email: email, who: audioWho(), owner: mediaOwner(), scope: vocabStoreScope_(), qk: qnaWhoKey() };
+  }
+  function backupKeyIsMine_(k, id) {
+    if (typeof k !== 'string' || k.indexOf('sdl_') !== 0) return false;
+    if (id.email && k.indexOf('sdl_vocab_' + id.email + '_') === 0) return true;
+    if (id.scope) {
+      if (k === 'sdl_vocab_star_v1_' + id.scope) return true;
+      if (k.indexOf('sdl_vocab_omr_v1_' + id.scope + '_') === 0) return true;
+      if (k.indexOf('sdl_vocab_studied_v1_' + id.scope + '_') === 0) return true;
+      if (k.indexOf('sdl_vocab_test_done_v1_' + id.scope + '_') === 0) return true;
+    }
+    if (id.owner && (k === 'sdl_done_videos_' + id.owner || k === 'sdl_done_audios_' + id.owner)) return true;
+    if (id.who) {
+      if (k.indexOf('sdl_audio_done_' + id.who + '_') === 0) return true;
+      if (k.indexOf('sdl_audio_prog_' + id.who + '_') === 0) return true;
+      if (k === 'sdl_checklist_done_v1_' + id.who) return true;
+      if (k.indexOf('sdl_ox_choice_' + id.who + '_') === 0) return true;
+      if (k.indexOf('sdl_ox_recorded_' + id.who + '_') === 0) return true;
+    }
+    if (id.qk && k === 'sdl_qna_seen_' + id.qk) return true;
+    return false;
+  }
+  function backupKeyAllowed_(k, id) {
+    if (backupKeyIsMine_(k, id)) return true;
+    if (BACKUP_PINNED_KEYS.indexOf(k) >= 0) return true;
+    if (BACKUP_SHARED_LIST_KEYS.indexOf(k) >= 0) return true;
+    return false;
+  }
+  function backupWrongLists_() {
+    var out = {};
+    [WRONG_VOCAB_KEY, WRONG_OX_KEY].forEach(function (k) {
+      try {
+        var raw = localStorage.getItem(k);
+        if (!raw) return;
+        var arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return;
+        var mine = arr.filter(function (e) { return e && typeof e === 'object' && wrongScopeOk_(e); });
+        if (mine.length) out[k] = JSON.stringify(mine);
+      } catch (e) {}
+    });
+    return out;
+  }
+  function backupCollectData_() {
+    var id = backupIdentity_();
+    var data = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (backupKeyIsMine_(k, id)) data[k] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    BACKUP_PINNED_KEYS.forEach(function (k) {
+      try { var v = localStorage.getItem(k); if (v !== null) data[k] = v; } catch (e) {}
+    });
+    var wrongs = backupWrongLists_();
+    Object.keys(wrongs).forEach(function (k) { data[k] = wrongs[k]; });
+    return data;
+  }
+  function backupCountsFromData_(data, id) {
+    id = id || backupIdentity_();
+    var c = { keys: 0, known: 0, star: 0, omr: 0, studied: 0, testDone: 0, videos: 0, audios: 0, checklist: 0, wrongVocab: 0, wrongOx: 0 };
+    var audioMapN = 0, audioLegacyN = 0;
+    Object.keys(data || {}).forEach(function (k) {
+      var v = data[k];
+      c.keys++;
+      if (id.email && k.indexOf('sdl_vocab_' + id.email + '_') === 0) { if (v === '1') c.known++; return; }
+      if (id.scope) {
+        if (k === 'sdl_vocab_star_v1_' + id.scope) { try { var sm = JSON.parse(v); c.star = sm && typeof sm === 'object' ? Object.keys(sm).length : 0; } catch (e) {} return; }
+        if (k.indexOf('sdl_vocab_omr_v1_' + id.scope + '_') === 0) { c.omr++; return; }
+        if (k.indexOf('sdl_vocab_studied_v1_' + id.scope + '_') === 0) { c.studied++; return; }
+        if (k.indexOf('sdl_vocab_test_done_v1_' + id.scope + '_') === 0) { c.testDone++; return; }
+      }
+      if (id.owner && k === 'sdl_done_videos_' + id.owner) { try { var vm = JSON.parse(v) || {}; Object.keys(vm).forEach(function (x) { if (vm[x]) c.videos++; }); } catch (e) {} return; }
+      if (id.owner && k === 'sdl_done_audios_' + id.owner) { try { var am = JSON.parse(v) || {}; Object.keys(am).forEach(function (x) { if (am[x]) audioMapN++; }); } catch (e) {} return; }
+      if (id.who && k.indexOf('sdl_audio_done_' + id.who + '_') === 0) { if (v === '1') audioLegacyN++; return; }
+      if (id.who && k === 'sdl_checklist_done_v1_' + id.who) { try { var cm = JSON.parse(v) || {}; c.checklist = Object.keys(cm).length; } catch (e) {} return; }
+      if (k === WRONG_VOCAB_KEY) { try { c.wrongVocab = (JSON.parse(v) || []).length; } catch (e) {} return; }
+      if (k === WRONG_OX_KEY) { try { c.wrongOx = (JSON.parse(v) || []).length; } catch (e) {} return; }
+    });
+    c.audios = Math.max(audioMapN, audioLegacyN);
+    return c;
+  }
+  function backupSummaryText_(c) {
+    c = c || {};
+    var bits = [];
+    if (c.known) bits.push('외움 ' + c.known + '개');
+    if (c.star) bits.push('별표 ' + c.star + '개');
+    if (c.omr) bits.push('OMR ' + c.omr + '주차');
+    if (c.videos) bits.push('완료 영상 ' + c.videos + '강');
+    if (c.audios) bits.push('오디오 완료 ' + c.audios + '개');
+    if (c.wrongVocab) bits.push('어휘 오답 ' + c.wrongVocab + '개');
+    if (c.wrongOx) bits.push('OX 오답 ' + c.wrongOx + '개');
+    if (c.checklist) bits.push('학습 체크 ' + c.checklist + '주차');
+    if (!bits.length) return '기록 없음';
+    return bits.join(' · ');
+  }
+  function backupB64Encode_(str) {
+    var bytes;
+    if (typeof TextEncoder !== 'undefined') bytes = new TextEncoder().encode(str);
+    else {
+      var e = unescape(encodeURIComponent(str));
+      bytes = new Uint8Array(e.length);
+      for (var i = 0; i < e.length; i++) bytes[i] = e.charCodeAt(i);
+    }
+    var bin = '';
+    for (var j = 0; j < bytes.length; j++) bin += String.fromCharCode(bytes[j]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function backupB64Decode_(code) {
+    var s = String(code || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s);
+    if (typeof TextDecoder !== 'undefined') {
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    return decodeURIComponent(escape(bin));
+  }
+  function backupBuildPayload_() {
+    var id = backupIdentity_();
+    var st = (STATE.data && STATE.data.student) || {};
+    var data = backupCollectData_();
+    return {
+      app: 'eclass', kind: 'student-backup', v: 1,
+      at: Date.now(), date: seoulTodayKey_(),
+      name: st.name || '', cls: st.cls || '', scope: id.scope,
+      counts: backupCountsFromData_(data, id), data: data
+    };
+  }
+  function backupParse_(raw) {
+    var txt = String(raw === undefined || raw === null ? '' : raw).trim();
+    if (!txt) return { ok: false, error: '붙여넣은 백업 코드가 없습니다. 다른 기기에서 만든 코드를 붙여넣어 주세요.' };
+    var json = txt;
+    if (txt.indexOf(BACKUP_PREFIX) === 0) {
+      try { json = backupB64Decode_(txt.slice(BACKUP_PREFIX.length)); }
+      catch (e) { return { ok: false, error: '백업 코드를 읽을 수 없습니다. 코드를 빠짐없이 복사했는지 확인해 주세요.' }; }
+    }
+    var obj;
+    try { obj = JSON.parse(json); }
+    catch (e2) { return { ok: false, error: '백업 코드(JSON) 형식이 올바르지 않습니다. 복사한 내용을 다시 확인해 주세요.' }; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj) || obj.app !== 'eclass' || obj.kind !== 'student-backup') {
+      return { ok: false, error: 'e클래스 학생 학습 기록 백업이 아닙니다.' };
+    }
+    if (Number(obj.v) > 1) return { ok: false, error: '더 새로운 버전의 백업입니다. 앱을 새로 고친 뒤 다시 시도해 주세요.' };
+    if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return { ok: false, error: '백업에 불러올 기록이 없습니다.' };
+    var id = backupIdentity_();
+    if (!id.scope || String(obj.scope || '') !== String(id.scope)) {
+      return { ok: false, error: '다른 학생의 백업입니다. 본인 계정으로 만든 백업만 불러올 수 있습니다.' };
+    }
+    var keys = Object.keys(obj.data);
+    if (!keys.length) return { ok: false, error: '백업에 불러올 기록이 없습니다.' };
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i], v = obj.data[k];
+      if (!backupKeyAllowed_(k, id)) return { ok: false, error: '이 학생의 기록이 아니거나 허용되지 않는 항목이 들어 있어 불러올 수 없습니다.' };
+      if (typeof v !== 'string' || v.length > 500000) return { ok: false, error: '백업 값의 형식이 올바르지 않습니다.' };
+    }
+    return { ok: true, obj: obj, counts: backupCountsFromData_(obj.data, id) };
+  }
+  function backupMsg_(cls, text) {
+    var m = $('bkMsg');
+    if (!m) return;
+    m.className = 'bk-msg' + (cls ? ' ' + cls : '');
+    m.textContent = text || '';
+  }
+  function backupShowConfirm_(on) {
+    var cb = $('bkConfirmBtn'), cn = $('bkCancelBtn'), ib = $('bkImportBtn');
+    if (cb) cb.style.display = on ? '' : 'none';
+    if (cn) cn.style.display = on ? '' : 'none';
+    if (ib) ib.style.display = on ? 'none' : '';
+  }
+  function backupCancel_() {
+    STATE.backupPending = null;
+    backupShowConfirm_(false);
+  }
+  function backupExport_() {
+    var payload = backupBuildPayload_();
+    STATE.backupLast = payload;
+    var code = BACKUP_PREFIX + backupB64Encode_(JSON.stringify(payload));
+    var out = $('bkExportOut');
+    if (out) out.value = code;
+    var cp = $('bkCopyBtn'), dl = $('bkDownloadBtn');
+    if (cp) cp.disabled = false;
+    if (dl) dl.disabled = false;
+    backupCancel_();
+    backupMsg_('ok', '백업 코드를 만들었습니다 (' + backupSummaryText_(payload.counts) + '). «코드 복사» 또는 «JSON 파일 저장»으로 옮길 기기에 가져가세요.');
+    return payload;
+  }
+  function backupCopy_() {
+    var out = $('bkExportOut');
+    if (!out || !out.value) { backupMsg_('err', '먼저 «백업 코드 만들기»를 눌러 주세요.'); return; }
+    function done(ok) { toast(ok ? '백업 코드를 복사했습니다.' : '백업 코드를 선택했습니다. 길게 눌러 복사해 주세요.'); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out.value).then(function () { done(true); }, function () {
+          try { out.select(); done(document.execCommand('copy')); } catch (e) { done(false); }
+        });
+      } else {
+        out.select();
+        done(document.execCommand('copy'));
+      }
+    } catch (e) { try { out.select(); } catch (e2) {} done(false); }
+  }
+  function backupDownload_() {
+    var payload = STATE.backupLast || backupBuildPayload_();
+    var nm = String(payload.name || '학생').replace(/\s+/g, '') || '학생';
+    var fname = 'eclass_backup_' + nm + '_' + seoulTodayKey_().replace(/-/g, '') + '.json';
+    try {
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fname; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 800);
+      toast('백업 JSON 파일을 저장했습니다: ' + fname);
+    } catch (e) { backupMsg_('err', 'JSON 파일을 만들지 못했습니다. «백업 코드 만들기»로 코드를 복사해 주세요.'); }
+  }
+  function backupValidate_() {
+    var inp = $('bkImportIn');
+    var r = backupParse_(inp ? inp.value : '');
+    if (!r.ok) {
+      STATE.backupPending = null;
+      backupShowConfirm_(false);
+      backupMsg_('err', r.error);
+      return null;
+    }
+    STATE.backupPending = r.obj;
+    var pl = r.obj;
+    var nm = String(pl.name || '학생');
+    var lines = [
+      '백업을 확인했습니다: ' + nm + ' 학생' + (pl.cls ? ' · ' + pl.cls : '') + (pl.date ? ' · ' + pl.date + ' 저장' : ''),
+      backupSummaryText_(r.counts),
+      '«기존 기록 덮어쓰기»를 누르면 이 기기의 내 기록이 백업 내용으로 바뀝니다.'
+    ];
+    backupMsg_('', lines.join('\n'));
+    backupShowConfirm_(true);
+    return r;
+  }
+  function backupConfirm_() {
+    var obj = STATE.backupPending;
+    if (!obj || !obj.data) { backupMsg_('err', '먼저 불러올 백업 코드를 붙여넣고 «불러오기»를 눌러 확인해 주세요.'); return false; }
+    var id = backupIdentity_();
+    var data = obj.data;
+    try {
+      var cur = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k0 = localStorage.key(i);
+        if (backupKeyIsMine_(k0, id)) cur.push(k0);
+      }
+      cur.forEach(function (k) { localStorage.removeItem(k); });
+      Object.keys(data).forEach(function (k) {
+        if (k === WRONG_VOCAB_KEY || k === WRONG_OX_KEY) {
+          /* 공용 오답 노트는 다른 학생 기록을 지우지 않도록 합친다(같은 문항은 백업 내용으로) */
+          var old = [];
+          try { old = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+          var add = [];
+          try { add = JSON.parse(data[k] || '[]'); } catch (e2) {}
+          var byId = {};
+          (Array.isArray(old) ? old : []).forEach(function (e) { if (e && typeof e === 'object') byId[wrongId_(e.cls, e.week, e.no)] = e; });
+          (Array.isArray(add) ? add : []).forEach(function (e) { if (e && typeof e === 'object') byId[wrongId_(e.cls, e.week, e.no)] = e; });
+          localStorage.setItem(k, JSON.stringify(Object.keys(byId).map(function (x) { return byId[x]; })));
+          return;
+        }
+        localStorage.setItem(k, data[k]);
+      });
+    } catch (e) { backupMsg_('err', '저장 공간에 기록을 쓰지 못했습니다. 브라우저 저장 공간을 확인해 주세요.'); return false; }
+    var c = backupCountsFromData_(data, id);
+    STATE.backupPending = null;
+    backupShowConfirm_(false);
+    backupMsg_('ok', '학습 기록을 불러왔습니다 — ' + backupSummaryText_(c));
+    toast('학습 기록을 불러왔습니다.');
+    refreshAfterBackupRestore_();
+    return true;
+  }
+  function backupFilePicked_(file) {
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { backupMsg_('err', '파일이 너무 큽니다. e클래스 백업 JSON 파일(2MB 이하)을 골라 주세요.'); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var inp = $('bkImportIn');
+      if (inp) inp.value = String(fr.result || '');
+      backupValidate_();
+    };
+    fr.onerror = function () { backupMsg_('err', '파일을 읽지 못했습니다. 다시 시도해 주세요.'); };
+    fr.readAsText(file, 'utf-8');
+  }
+  function refreshAfterBackupRestore_() {
+    try {
+      STATE.vDone = loadDoneMap('videos');
+      STATE.aDone = loadDoneMap('audios');
+      STATE.videoCollapsed = loadVideoCollapsed_();
+      STATE.videoView = loadVideoView_();
+      STATE.vocabStarOnly = false; STATE.vocabStarReview = false;
+      STATE.starReviewDone = {}; STATE.starReviewMiss = {};
+      STATE.vocabReviewMiss = {}; STATE.vocabReviewTotal = 0;
+      STATE.reviewAns = {}; STATE.reviewChoice = {};
+      STATE.omrRetry = null; STATE.omrChoice = {};
+      if (STATE.omr && STATE.week !== null && STATE.week !== undefined) loadOmrRecord_();
+      if (!STATE.data) return;
+      renderVocab(STATE.data.vocab || []);
+      applyVideoView_();
+      applyVideoFilter();
+      applyAudioFilter();
+      renderGrades(STATE.data.grades || []);
+      updateChecklist_();
+      renderQnaJump_(qnaUnreadCount_());
+    } catch (e) {}
+  }
+  function updateBackupBox_() {
+    var box = $('backupBox');
+    if (!box) return;
+    var show = !STATE.isAdmin && !STATE.studentView && !STATE.isParentView;
+    box.style.display = show ? '' : 'none';
+    if (!show) return;
+    var c = backupCountsFromData_(backupCollectData_());
+    var sum = $('bkSum');
+    if (sum) sum.textContent = '이 기기: 외움 ' + c.known + ' · 별표 ' + c.star + ' · OMR ' + c.omr + '주차 · 완료 ' + (c.videos + c.audios) + '개 · 오답 ' + (c.wrongVocab + c.wrongOx) + '개';
+  }
+  function initBackupBox_() {
+    var eb = $('bkExportBtn'); if (eb) eb.addEventListener('click', function () { backupExport_(); });
+    var cp = $('bkCopyBtn'); if (cp) cp.addEventListener('click', function () { backupCopy_(); });
+    var dl = $('bkDownloadBtn'); if (dl) dl.addEventListener('click', function () { backupDownload_(); });
+    var ib = $('bkImportBtn'); if (ib) ib.addEventListener('click', function () { backupValidate_(); });
+    var cf = $('bkConfirmBtn'); if (cf) cf.addEventListener('click', function () { backupConfirm_(); });
+    var cn = $('bkCancelBtn'); if (cn) cn.addEventListener('click', function () { backupCancel_(); backupMsg_('', '취소했습니다. 이 기기의 기록은 그대로입니다.'); });
+    var fb = $('bkFileBtn'), fi = $('bkFile');
+    if (fb && fi) {
+      fb.addEventListener('click', function () { try { fi.value = ''; } catch (e) {} fi.click(); });
+      fi.addEventListener('change', function () { backupFilePicked_(fi.files && fi.files[0]); });
+    }
+  }
+  initBackupBox_();
 
   function drawVocabStarReview_(allStar) {
     var bar = $('weekBar'); if (bar) { bar.innerHTML = ''; bar.style.display = 'none'; }
@@ -9309,6 +9810,7 @@
   function renderVocab(list) {
     list = filterMediaForStudent_(list);
     renderVocabSearch_(false);
+    updateBackupBox_();   /* v24: 백업·복원 상자 표시 여부와 이 기기 기록 요약 갱신 */
     var wrongVocab = scopedWrong_(WRONG_VOCAB_KEY);
     if (STATE.vocabWrongReview && !wrongVocab.length) { STATE.vocabWrongReview = false; STATE.vocabReviewMiss = {}; STATE.vocabReviewFromOmr = false; }
     renderWrongBanner_('vocabWrongBanner', 'vocab', wrongVocab.length, !!STATE.vocabWrongReview);
@@ -10487,6 +10989,7 @@
     } catch (e) {}
     if (keys.length) markVocabWeekStudied_(STATE.week);
     refreshWeekSummary_();   /* v17: 성적 탭 이번 주 학습 요약에 최근 OMR 기록을 바로 반영 */
+    renderWeekTodo_();       /* v24: 강의 탭 «이번 주 할 일»의 OMR 진행·오답 수도 바로 반영 */
   }
 
   /* ---------- v16: OMR 주차별 최근 채점 기록 요약 · 상단 기록 바 · 기록 지우기 ---------- */
@@ -10870,6 +11373,7 @@
     STATE.omrScrollResult = false;
     renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
     refreshWeekSummary_();
+    renderWeekTodo_();
     toast('OMR 채점 기록을 지웠습니다.');
   }
 
@@ -11396,7 +11900,14 @@
     if (allDone && STATE.omrScrollResult) {
       STATE.omrScrollResult = false;
       if (sum) {
-        try { sum.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' }); }
+        /* v24: 긴 OMR 목록 아래 먼 곳에서 올라올 때는 기다림 없이 즉시, 가까우면 부드럽게 */
+        var farSum = false;
+        try {
+          var sr = sum.getBoundingClientRect();
+          var wantY = sr.top + window.scrollY - (window.innerHeight - sr.height) / 2;
+          farSum = Math.abs(wantY - window.scrollY) > window.innerHeight * 1.5;
+        } catch (e6) {}
+        try { sum.scrollIntoView({ block: 'center', behavior: (prefersReduced() || farSum) ? 'auto' : 'smooth' }); }
         catch (e4) { try { sum.scrollIntoView(); } catch (e5) {} }
       }
     }
