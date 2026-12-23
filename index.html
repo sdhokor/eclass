@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v26 (2026-12-23): 마지막으로 보던 탭 기억 · 성적 «회차 바로가기» · 등원 전 학생 빈 화면 안내 · 탭/모달 접근성 · 연결 오류 «다시 시도» -->
+<!-- eclass v27 (2026-12-23): 성적 정렬 통일(최신순 기본) · 등원 전 어휘 안내 중복 제거 · 추이 그래프 요약·1회차 안내 · «상위 100%» 미노출·과제 응시 정답률 · 연결 오류 화면 정리 · 학부모 단일 탭 바 숨김 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -2009,6 +2009,25 @@
     .error-box button { min-height: 40px; }
   }
 
+  /* ===================== e클래스 v27: 성적 정렬 통일 · 등원 전 중복 제거 · 추이 그래프 요약 · 오해 소지 문구 · 오류 화면 · 학부모 단일 탭 (2026-12-23) ===================== */
+  /* 1) 성적 탭 — 정렬 토글(최신순 기본) */
+  .grade-hrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 2px 8px; }
+  .grade-hrow h4 { margin: 0; }
+  .grade-sort-btn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--sub); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .grade-sort-btn:hover { border-color: #D9C7AE; color: var(--ink); }
+  @media (max-width: 640px) {
+    .grade-sort-btn { min-height: 40px; padding: 6px 12px; }
+  }
+
+  /* 2) 추이 그래프 카드 — 최신 값 요약 · 1회차 안내 */
+  .trend .cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .trend .cap-latest { font-size: 11.5px; font-weight: 700; color: #8A5620; }
+  .trend .trend-note { font-size: 11.5px; color: var(--sub); margin-top: 8px; line-height: 1.55; }
+
+  /* 3) 학부모 단일 탭 바 숨김 · 연결 오류 상태에서 설치 배너 숨김 */
+  #tabBar.solo { display: none; }
+  body.has-error .install-bar { display: none !important; }
+
 </style>
 </head>
 <body class="is-opening">
@@ -2463,6 +2482,7 @@
     omrLoadedKey: '',
     roomKey: '',
     adminVocabCls: '',
+    gradeSort: null,
     weekUserPicked: false,
     vocabLatestSeen: null,
     oxWrongReview: false,
@@ -3024,7 +3044,7 @@
 
   function showLoading() {
     $('logoutBtn').classList.remove('show');
-    document.body.classList.remove('is-opening');
+    document.body.classList.remove('is-opening', 'has-error');
     $('loginBox').style.display = 'none';
     $('errorBox').style.display = 'none';
     $('tabBar').classList.remove('on');
@@ -3046,7 +3066,7 @@
     STATE.qCatFilter = 'all';
     STATE.gradeFilter = 'all';
     document.documentElement.style.removeProperty('--notice-h');
-    document.body.classList.remove('student-preview', 'parent-mode', 'printing-report');
+    document.body.classList.remove('student-preview', 'parent-mode', 'printing-report', 'has-error');
     $('previewBtn').classList.remove('show', 'on');
     if ($('parentPreviewBtn')) $('parentPreviewBtn').classList.remove('show', 'on');
     if ($('pinBtn')) $('pinBtn').classList.remove('show');
@@ -3064,6 +3084,8 @@
   function showError(title, body, retryFn) {
     STATE.studentView = false;
     document.body.classList.remove('student-preview', 'is-opening');
+    /* v27: 연결 오류 상태에서는 «홈 화면에 앱으로 설치» 배너를 숨긴다 */
+    document.body.classList.add('has-error');
     $('loading').style.display = 'none';
     $('loginBox').style.display = 'none';
     $('tabBar').classList.remove('on');
@@ -3180,7 +3202,7 @@
     callApi({ id_token: token }, function (data) {
       var tryAgain = function () { showLoading(); requestRoom(token); };
       if (!data) {
-        showError('연결이 잠시 끊겼습니다', '서버 응답을 읽지 못했습니다. 인터넷 연결을 확인하고 «다시 시도»를 눌러 주세요.', tryAgain);
+        showError('연결이 잠시 끊겼습니다', '서버 응답을 읽지 못했습니다. 인터넷 연결을 확인한 뒤 아래 다시 시도 버튼을 눌러 주세요.', tryAgain);
         return;
       }
       if (!data.ok) {
@@ -3193,7 +3215,7 @@
         if (quiet) { toast(data.message || '다시 확인해 주세요.'); return; }
         var transient = (data.code === 'TIMEOUT' || data.code === 'NETWORK');
         if (transient) {
-          showError(title, '인터넷 연결을 확인하고 «다시 시도»를 눌러 주세요. 문제가 계속되면 잠시 후 다시 시도해 주세요.', tryAgain);
+          showError(title, '인터넷 연결을 확인한 뒤 아래 다시 시도 버튼을 눌러 주세요. 문제가 계속되면 잠시 후 다시 열어 보세요.', tryAgain);
         } else {
           showError(title, data.message || '잠시 후 다시 시도해 주세요.');
         }
@@ -3266,7 +3288,7 @@
     }
     var isParentView = !isAdmin && (data.mode === 'parent' || !!(STATE.parentPreview && STATE.studentView));
     STATE.isParentView = isParentView;
-    document.body.classList.remove('is-opening');
+    document.body.classList.remove('is-opening', 'has-error');
     document.body.classList.toggle('student-preview', !!STATE.studentView);
     document.body.classList.toggle('parent-mode', isParentView);
     document.body.classList.toggle('admin-mode', isAdmin);   // v13: 좁은 화면 관리자 헤더 다이어트
@@ -3287,6 +3309,9 @@
       var hide = isParentView ? (tab !== 'grade') : (tab === 'mileage' && !isAdmin);
       b.classList.toggle('hide', hide);
     });
+    /* v27: 학부모님 화면처럼 보이는 탭이 하나뿐이면 탭 바를 숨긴다(큰 주황 «성적» 버튼만 남는 문제) */
+    var soloTabs = document.querySelectorAll('#tabBar .tab-btn:not(.hide)').length;
+    $('tabBar').classList.toggle('solo', soloTabs <= 1);
     var narrow = window.innerWidth < 900;
     if (isAdmin) {
       $('pill').textContent = narrow ? ((st.name || '관리자') + ' 선생님') : ((st.name || '관리자') + ' · 전체 열람');
@@ -3314,7 +3339,7 @@
     $('stuMeta').textContent = scope;
     if ($('pageFoot')) $('pageFoot').textContent = isParentView ? '신동호국어 학부모님께만 열린 화면입니다.' : '신동호국어 수강생만 볼 수 있습니다.';
     if (isAdmin) $('audioNote').textContent = '전체 반 · 주차 제한 없음';
-    else if (notStarted) $('audioNote').textContent = '등원일(' + sdKey + ')부터 이용 가능합니다.';
+    else if (notStarted) $('audioNote').textContent = '등원 전';
     else $('audioNote').textContent = '내 등원 주차부터 노출';
     $('qTitle').textContent = isAdmin ? '전체 학생 질문 (답변 대기 먼저)' : '내가 보낸 질문';
     $('qHint').textContent = isAdmin ? '관리자 화면입니다. 카드에서 바로 답변을 저장하거나 시트 질문답변 탭에서 달 수 있습니다.' : '질문과 답변은 나만 볼 수 있습니다. 선생님이 확인한 뒤 답변을 달면 이 화면에 바로 표시됩니다.';
@@ -6457,13 +6482,35 @@
       }
     }
     if (rank > 0 && total > 0 && rank <= total) {
-      return '상위 ' + Math.min(100, Math.max(1, Math.round((rank / total) * 100))) + '%';
+      /* v27: 꼴찌(상위 100%)는 학부모님께 어색·불쾌하게 읽히므로 백분위를 숨긴다(«—»). 점수·반 평균 대비는 옆 줄에 그대로 보인다. */
+      var pct = Math.min(100, Math.max(1, Math.round((rank / total) * 100)));
+      if (pct >= 100) return '';
+      return '상위 ' + pct + '%';
     }
     // 분모 없이 석차만 적힌 값(예: "3위", "6")이나 인원수가 섞인 값은 백분위를 못 구하므로 숨긴다.
     // "1등급" 같은 등급 표기는 그대로 둔다.
     if (/^\d+$/.test(s) || /\d+\s*(?:위|등)(?!급)/.test(s)) return '';
     if (/명|인원|등수|석차/.test(s)) return '';
     return s;
+  }
+
+  /* v27: 과제 «정답률»은 응시한 문항 기준(미풀이 제외)이라, 미풀이 문항이 있으면 응시 기준임을 함께 보여 준다.
+     예: «30문항 중 0문항 오답. 과제 일부 제출. 14문항 미풀이.» → {total:30, blank:14, answered:16} */
+  function taskAttemptInfo_(task) {
+    if (!task) return null;
+    var c = String(task.comment || '');
+    var mT = c.match(/(\d+)\s*문항\s*중/);
+    var mB = c.match(/(\d+)\s*문항\s*미풀이/);
+    if (!mB) return null;
+    var total = mT ? parseInt(mT[1], 10) : 0;
+    var blank = parseInt(mB[1], 10) || 0;
+    if (!blank) return null;
+    var answered = (total > blank) ? (total - blank) : 0;
+    return { total: total, blank: blank, answered: answered };
+  }
+  function taskAttemptNote_(ai) {
+    if (!ai) return '';
+    return (ai.answered > 0 ? ('응시 ' + ai.answered + '문항 기준 · ') : '') + ai.blank + '문항 미풀이';
   }
 
   /* 종합 스코어 표기 — 이 스코어는 소수 첫째 자리까지 쓰는 값이라 78 → 78.0 으로 맞춘다 */
@@ -7099,9 +7146,10 @@
       p2.appendChild(el('div', 'sub', (last && last.exam) ? last.exam : '기록 없음'));
       grid.appendChild(p2);
 
-      // ③ 최근 과제 정답률 (+ 과제 메달)
+      // ③ 최근 과제 정답률 (+ 과제 메달) — v27: 미풀이 문항이 있으면 «응시 정답률»로 구분하고 응시 기준·미풀이 수를 병기
       var p3 = el('div', 'ws-cell');
-      p3.appendChild(el('div', 'lbl', '최근 과제 정답률'));
+      var tInfoP = task ? taskAttemptInfo_(task) : null;
+      p3.appendChild(el('div', 'lbl', tInfoP ? '최근 과제 응시 정답률' : '최근 과제 정답률'));
       var pn3 = el('div', 'num');
       var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
       pn3.appendChild(document.createTextNode(tVal));
@@ -7111,6 +7159,7 @@
       if (task) {
         ps3.appendChild(document.createTextNode(task.exam || '최근 과제'));
         if (medal) ps3.appendChild(el('span', 'grade-pill', medal));
+        if (tInfoP) ps3.appendChild(document.createTextNode(' · ' + taskAttemptNote_(tInfoP)));
       } else {
         ps3.textContent = '과제 기록 없음';
       }
@@ -7165,9 +7214,10 @@
       c2.appendChild(sub2);
       grid.appendChild(c2);
 
-      // ③ 최근 과제 정답률
+      // ③ 최근 과제 정답률 — v27: 미풀이 문항이 있으면 «응시 정답률»로 구분하고 응시 기준·미풀이 수를 병기
       var c3 = el('div', 'ws-cell');
-      c3.appendChild(el('div', 'lbl', '최근 과제 정답률'));
+      var tInfoS = task ? taskAttemptInfo_(task) : null;
+      c3.appendChild(el('div', 'lbl', tInfoS ? '최근 과제 응시 정답률' : '최근 과제 정답률'));
       var n3 = el('div', 'num');
       var tVal3 = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
       n3.appendChild(document.createTextNode(tVal3));
@@ -7177,6 +7227,7 @@
       if (task) {
         sub3.appendChild(document.createTextNode(task.exam || '최근 과제'));
         if (medal) sub3.appendChild(el('span', 'grade-pill', medal));
+        if (tInfoS) sub3.appendChild(document.createTextNode(' · ' + taskAttemptNote_(tInfoS)));
       } else {
         sub3.textContent = '과제 기록 없음';
       }
@@ -7322,6 +7373,47 @@
     return true;
   }
 
+  /* v27: 성적표 정렬 — 기본 «최신순»(최근 회차 먼저, 회차 칩과 같은 방향), «정렬» 토글로 오래된순 전환 · 이 기기에 기억 */
+  function gradeSortMode_() {
+    if (STATE.gradeSort === 'old' || STATE.gradeSort === 'new') return STATE.gradeSort;
+    var v = 'new';
+    try { if (localStorage.getItem('sdl_grade_sort_v1') === 'old') v = 'old'; } catch (e) {}
+    STATE.gradeSort = v;
+    return v;
+  }
+  function setGradeSortMode_(v) {
+    STATE.gradeSort = (v === 'old') ? 'old' : 'new';
+    try { localStorage.setItem('sdl_grade_sort_v1', STATE.gradeSort); } catch (e) {}
+  }
+  /* 주차 번호가 있는 행을 회차 순으로 정렬(같은 주차 안에서는 원래 순서 = 리트머스 → 과제 유지). 주차 없는 행(내신 등)은 맨 아래 */
+  function gradeSortRows_(rows) {
+    var dir = (gradeSortMode_() === 'old') ? 1 : -1;
+    return (rows || []).map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) {
+      var wa = gradeWeekNum_(a.r), wb = gradeWeekNum_(b.r);
+      var va = (isFinite(wa) && wa > 0) ? Math.floor(wa) : -1;
+      var vb = (isFinite(wb) && wb > 0) ? Math.floor(wb) : -1;
+      if (va !== vb) {
+        if (va < 0) return 1;
+        if (vb < 0) return -1;
+        return (va - vb) * dir;
+      }
+      return a.i - b.i;
+    }).map(function (x) { return x.r; });
+  }
+  function buildGradeSortBtn_() {
+    var b = el('button', 'grade-sort-btn');
+    b.type = 'button';
+    b.id = 'gradeSortBtn';
+    var mode = gradeSortMode_();
+    b.textContent = (mode === 'old') ? '정렬 · 오래된순 ⇅' : '정렬 · 최신순 ⇅';
+    b.setAttribute('aria-label', '성적표 정렬: ' + ((mode === 'old') ? '오래된순' : '최신순') + '. 누르면 ' + ((mode === 'old') ? '최신순' : '오래된순') + '으로 바꿉니다.');
+    b.addEventListener('click', function () {
+      setGradeSortMode_((gradeSortMode_() === 'old') ? 'new' : 'old');
+      renderGrades((STATE.data && STATE.data.grades) || []);
+    });
+    return b;
+  }
+
   /* v26: 성적표 회차 칩 — 필터 바 아래에 두고, 누르면 그 회차 첫 줄로 스크롤·강조 */
   function buildGradeWeekJump_(weeks) {
     var wrap = el('div', 'grade-jump');
@@ -7440,8 +7532,22 @@
       var chartRows = lit.filter(function (r) { return r.scoreNum !== null || r.avgNum !== null; });
       if (chartRows.length) {
         var trend = el('div', 'trend');
-        trend.appendChild(el('div', 'cap', '리트머스 복테 추이 · 주차별 점수와 반 평균'));
+        /* v27: 캡션에 최신 회차 값 요약을 함께 보여 주고(«비어 보이는 카드» 방지), 1회차뿐이면 의미 있는 안내를 붙인다 */
+        var trPar = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+        var cap = el('div', 'cap');
+        cap.appendChild(el('span', '', '리트머스 복테 추이 · 주차별 점수와 반 평균'));
+        var trLast = chartRows[chartRows.length - 1];
+        var trLw = gradeWeekNum_(trLast);
+        var trBits = [];
+        if (isFinite(trLw) && trLw > 0) trBits.push('최근 ' + trLw + '주차');
+        if (trLast.scoreNum !== null && trLast.scoreNum !== undefined && isFinite(Number(trLast.scoreNum))) trBits.push((trPar ? '내 아이 ' : '내 ') + Number(trLast.scoreNum) + '점');
+        if (trLast.avgNum !== null && trLast.avgNum !== undefined && isFinite(Number(trLast.avgNum))) trBits.push('반 평균 ' + Number(trLast.avgNum) + '점');
+        if (trBits.length) cap.appendChild(el('span', 'cap-latest', trBits.join(' · ')));
+        trend.appendChild(cap);
         trend.appendChild(buildTrendChart_(chartRows));
+        if (chartRows.length === 1) {
+          trend.appendChild(el('div', 'trend-note', '리트머스 복테 기록이 1회차뿐이라 점 하나로 표시합니다. 다음 회차부터 추이 선이 이어집니다.'));
+        }
         var legend = el('div', 'legend');
         var l1 = el('span', ''); l1.innerHTML = '<i class="lg-line"></i>내 점수';
         var l2 = el('span', ''); l2.innerHTML = '<i class="lg-line avg"></i>반 평균';
@@ -7480,7 +7586,8 @@
           if (jumpWeeks.indexOf(jw) < 0) jumpWeeks.push(jw);
         });
       });
-      jumpWeeks.sort(function (a, b) { return b - a; });
+      /* v27: 회차 칩 순서를 표 정렬 방향과 통일 — 기본 «최신순»(내림차순), «오래된순»이면 오름차순 */
+      jumpWeeks.sort(function (a, b) { return (gradeSortMode_() === 'old') ? (a - b) : (b - a); });
       if (jumpWeeks.length >= 2) body.appendChild(buildGradeWeekJump_(jumpWeeks));
     }
 
@@ -7492,15 +7599,20 @@
       });
       if (!rows.length) return;
       shownGroups++;
+      /* v27: 학생·학부모님 성적표는 회차 정렬(기본 최신순) 적용 — 회차 칩 순서와 같은 방향 */
+      if (!isAdminView) rows = gradeSortRows_(rows);
       var wrap = el('div', 'grade-group');
       if (STATE.isAdmin) {
         var h = el('h4', '', (stu.who || stu.email) + ' ');
         h.appendChild(el('span', '', '· ' + (stu.cls || '') + ' · ' + stu.email));
         wrap.appendChild(h);
       } else {
+        var hrow = el('div', 'grade-hrow');
         var h2 = el('h4', '', '주차별 성적표 ');
         h2.appendChild(el('span', '', '· ' + (stu.cls || '')));
-        wrap.appendChild(h2);
+        hrow.appendChild(h2);
+        hrow.appendChild(buildGradeSortBtn_());
+        wrap.appendChild(hrow);
       }
       var tbl = el('table', 'gtable');
       var thead = document.createElement('thead');
@@ -7537,6 +7649,11 @@
             if (dNum === null) dTone = dAvg < 0 ? 'down' : (dAvg > 0 ? 'up' : 'mute');
           }
           if (dBits.length) tdExam.appendChild(el('span', 'g-sub ' + dTone, dBits.join(' · ')));
+        }
+        /* v27: 과제 정답률 «100%»가 미풀이 문항이 있는데도 만점처럼 보이지 않게, 응시 문항 기준·미풀이 수를 옆에 병기 */
+        if (!isAdminView && String(r.kind || '').indexOf('과제') >= 0) {
+          var tAi = taskAttemptInfo_(r);
+          if (tAi) tdExam.appendChild(el('span', 'g-sub mute', taskAttemptNote_(tAi)));
         }
         row.appendChild(tdExam);
         row.appendChild(el('td', 'num', r.score));
@@ -7720,8 +7837,9 @@
     var avTxt = (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') ? String(last.avg) : '—';
     kpis.appendChild(kpi('반 평균', avTxt, avTxt !== '—' ? '점' : '', last ? (last.exam || '') : '기록 없음'));
     var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
-    var sub3 = task ? ((task.exam || '최근 과제') + (medal ? ' · ' + medal : '')) : '과제 기록 없음';
-    kpis.appendChild(kpi('최근 과제 정답률', tVal, (tVal !== '—' && /^[0-9.]+$/.test(tVal)) ? '점' : '', sub3));
+    var tInfoR = task ? taskAttemptInfo_(task) : null;
+    var sub3 = task ? ((task.exam || '최근 과제') + (medal ? ' · ' + medal : '') + (tInfoR ? ' · ' + taskAttemptNote_(tInfoR) : '')) : '과제 기록 없음';
+    kpis.appendChild(kpi(tInfoR ? '최근 과제 응시 정답률' : '최근 과제 정답률', tVal, (tVal !== '—' && /^[0-9.]+$/.test(tVal)) ? '점' : '', sub3));
     if (!isParent) {
       var vkTxt = vItems.length ? (vKnown + ' / ' + vItems.length) : '—';
       var oxTxt = myOx ? (myOx.done ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || 0)) : '미응시') : '—';
@@ -7773,7 +7891,8 @@
     bTask.appendChild(el('div', 'rp-sub', '과제 현황'));
     if (task) {
       bTask.appendChild(row('최근 과제', task.exam || '—'));
-      bTask.appendChild(row('정답률', (task.score === undefined || task.score === null || task.score === '' ? '—' : String(task.score)) + (medal ? ' · ' + medal : '')));
+      var tInfoB = taskAttemptInfo_(task);
+      bTask.appendChild(row(tInfoB ? '응시 정답률' : '정답률', (task.score === undefined || task.score === null || task.score === '' ? '—' : String(task.score)) + (medal ? ' · ' + medal : '') + (tInfoB ? ' · ' + taskAttemptNote_(tInfoB) : '')));
       var tc = String(task.comment || '').trim();
       if (tc) bTask.appendChild(row('코멘트', tc, true));
     } else {
@@ -9961,7 +10080,7 @@
     renderWrongBanner_('vocabWrongBanner', 'vocab', wrongVocab.length, !!STATE.vocabWrongReview);
     var nsV = notStartedStudentInfo_();
     if (nsV.notStarted) { var wbv = $('vocabWrongBanner'); if (wbv) wbv.innerHTML = ''; }
-    else { var veb = $('vocabEmpty'); if (veb && veb.className.indexOf('notstarted-empty') >= 0) { veb.className = 'empty'; veb.textContent = '이 주차에는 등록된 어휘가 아직 없습니다.'; } }
+    else { var veb = $('vocabEmpty'); if (veb && veb.className.indexOf('notstarted-empty') >= 0) { veb.className = 'empty'; veb.textContent = '이 주차에는 등록된 어휘가 아직 없습니다.'; } if ($('vocabHint')) $('vocabHint').style.display = ''; }
     if (STATE.vocabWrongReview) {
       drawVocabWrongReview_(wrongVocab);
       return;
@@ -9993,15 +10112,18 @@
       if (nsV.notStarted) {
         $('weekBar').style.display = 'none';
         ve0.className = 'empty notstarted-empty';
-        ve0.innerHTML = '<b>등원일 전입니다</b><span>등원일(' + nsV.date + ')부터 어휘 학습이 열립니다.</span>';
+        /* v27: 점선 박스와 아래 hint에 같은 안내가 두 번 보이던 중복 제거 — 어휘 카드·자가 테스트·OMR 안내를 박스 한 곳으로 합치고 hint는 숨긴다 */
+        ve0.innerHTML = '<b>등원일 전입니다</b><span>등원일(' + nsV.date + ')부터 어휘 카드·자가 테스트·OMR로 어휘 학습이 열립니다.</span>';
         var sbh0 = $('vocabStudyBar'); if (sbh0) sbh0.style.display = 'none';
         var vtp0b = $('vocabTopProg'); if (vtp0b) vtp0b.classList.add('hide');
         var vk0b = $('vocabKeys'); if (vk0b) vk0b.classList.add('hide');
         var vbf1 = $('vocabBarFill'); if (vbf1 && vbf1.parentNode) vbf1.parentNode.style.display = 'none';
         $('vocabHint').textContent = '등원일(' + nsV.date + ')부터 어휘 카드와 자가 테스트가 열립니다.';
+        $('vocabHint').style.display = 'none';
       } else {
         ve0.className = 'empty';
         ve0.textContent = '이 주차에는 등록된 어휘가 아직 없습니다.';
+        $('vocabHint').style.display = '';
       }
       $('vocabEmpty').style.display = 'block';
       $('vocabProgress').textContent = '0 / 0 외움';
