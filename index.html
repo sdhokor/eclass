@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v28 (2026-12-23): 학부모 화면 과제 상태 배지↔코멘트 일치(일부 제출·미풀이) · 리트머스 행 코멘트의 과제 응시 정답률·미풀이 병기 -->
+<!-- eclass v29 (2026-12-24): SIMUL 과제 코멘트 «응시 N문항 중» 통일 · 학부모님 화면 반 평균 중복 칸 제거 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -945,6 +945,8 @@
   .week-sum .ws-signal.muted { background: var(--soft); color: var(--sub); border-color: var(--line); }
   .week-sum .ws-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .week-sum .ws-grid.three .ws-cell:first-child { grid-column: 1 / -1; }
+  /* v29: 학부모님 리포트 2칸(점수+비교 막대 / 최근 과제 응시 정답률) — «반 평균» 단독 칸은 바로 아래 요약 카드와 중복이라 제거 */
+  .week-sum .ws-grid.two { grid-template-columns: minmax(0, 1fr); }
   .week-sum.is-parent .ws-cell:first-child .num { font-size: 30px; }
   .week-sum .ws-cell .delta { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 2px; vertical-align: 1px; }
   .week-sum .ws-cell .delta.up { background: #EAF6F0; color: #1F7A57; }
@@ -966,6 +968,7 @@
   @media (min-width: 900px) {
     .week-sum .ws-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .week-sum .ws-grid.three .ws-cell:first-child { grid-column: auto; }
+    .week-sum .ws-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .week-sum.is-parent .ws-cell:first-child .num { font-size: 36px; }
     .week-sum .ws-comment { padding: 13px 16px; }
     .week-sum .ws-comment .txt { font-size: 14.5px; }
@@ -6545,22 +6548,37 @@
   /* v28: 리트머스 행 한줄코멘트는 같은 주차 과제(SIMUL)의 제출 상태·정답률을 함께 요약한 원문이다
      (예: «과제 일부 제출, 정답률 100%(0문항 오답). 수강 출석»).
      같은 주차 과제에 미풀이 문항이 있으면 그 «정답률»은 응시한 문항 기준이므로, 원문(시트)은 그대로 두고
-     표시할 때만 «과제 응시 정답률 100%(응시 16문항 기준 · 0문항 오답, 14문항 미풀이)»로 보정한다. */
+     표시할 때만 «과제 응시 정답률 100%(응시 16문항 기준 · 0문항 오답, 14문항 미풀이)»로 보정한다.
+     v29: 과제(SIMUL) 행도 같은 기준 — 원문 «30문항 중 0문항 오답 … 14문항 미풀이»는 30문항 전부를 푼 것처럼
+     읽히지만 정답률은 응시한 16문항 기준이다 → 표시할 때만 «응시 16문항 중 0문항 오답 …»으로 분모를 맞춘다. */
   function gradeCommentNote_(r, allRows) {
     var s = String((r && r.comment) || '').trim();
-    if (!s || String(r.kind || '').indexOf('리트머스') < 0) return s;
-    var m = s.match(/정답률\s*(\d+)%\s*\(\s*(\d+)\s*문항\s*오답\s*\)/);
-    if (!m) return s;
-    var w = gradeWeekNum_(r);
-    var task = null;
-    (allRows || []).forEach(function (x) {
-      if (!x || x === r || String(x.kind || '').indexOf('과제') < 0) return;
-      if (gradeWeekNum_(x) === w) task = x;
-    });
-    var ai = task ? taskAttemptInfo_(task) : null;
-    if (!ai) return s;
-    var qual = '과제 응시 정답률 ' + m[1] + '%(' + (ai.answered > 0 ? ('응시 ' + ai.answered + '문항 기준 · ') : '') + m[2] + '문항 오답, ' + ai.blank + '문항 미풀이)';
-    return s.replace(m[0], qual);
+    if (!s) return s;
+    var kind = String(r.kind || '');
+    if (kind.indexOf('리트머스') >= 0) {
+      var m = s.match(/정답률\s*(\d+)%\s*\(\s*(\d+)\s*문항\s*오답\s*\)/);
+      if (!m) return s;
+      var w = gradeWeekNum_(r);
+      var task = null;
+      (allRows || []).forEach(function (x) {
+        if (!x || x === r || String(x.kind || '').indexOf('과제') < 0) return;
+        if (gradeWeekNum_(x) === w) task = x;
+      });
+      var ai = task ? taskAttemptInfo_(task) : null;
+      if (!ai) return s;
+      var qual = '과제 응시 정답률 ' + m[1] + '%(' + (ai.answered > 0 ? ('응시 ' + ai.answered + '문항 기준 · ') : '') + m[2] + '문항 오답, ' + ai.blank + '문항 미풀이)';
+      return s.replace(m[0], qual);
+    }
+    if (kind.indexOf('과제') >= 0 || /SIMUL/i.test(String(r.exam || ''))) {
+      /* 이미 «응시 N문항 중»으로 적힌 원문은 건드리지 않는다(두 번 보정 방지) */
+      if (/응시\s*\d+\s*문항\s*중/.test(s)) return s;
+      var aiT = taskAttemptInfo_(r);
+      if (!aiT || aiT.blank <= 0 || aiT.answered <= 0) return s;
+      var mT = s.match(/(\d+)\s*문항\s*중/);
+      if (!mT) return s;
+      return s.replace(mT[0], '응시 ' + aiT.answered + '문항 중');
+    }
+    return s;
   }
 
   /* 종합 스코어 표기 — 이 스코어는 소수 첫째 자리까지 쓰는 값이라 78 → 78.0 으로 맞춘다 */
@@ -7128,7 +7146,8 @@
       sec.appendChild(badges);
     }
 
-    var grid = el('div', 'ws-grid' + (isParent ? ' three' : ''));
+    /* v29: 학부모님 리포트는 2칸 — 반 평균 단독 칸은 ① 비교 막대·아래 요약 카드와 같은 값이라 뺐다 */
+    var grid = el('div', 'ws-grid' + (isParent ? ' two' : ''));
 
     if (isParent) {
       // ① 내 아이 리트머스 점수
@@ -7172,21 +7191,9 @@
       }
       grid.appendChild(p1);
 
-      // ② 반 평균
-      var p2 = el('div', 'ws-cell');
-      p2.appendChild(el('div', 'lbl', '반 평균'));
-      var pn2 = el('div', 'num');
-      if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
-        pn2.appendChild(document.createTextNode(String(last.avg)));
-        pn2.appendChild(el('small', '', '점'));
-      } else {
-        pn2.appendChild(document.createTextNode('—'));
-      }
-      p2.appendChild(pn2);
-      p2.appendChild(el('div', 'sub', (last && last.exam) ? last.exam : '기록 없음'));
-      grid.appendChild(p2);
+      /* v29: ② 반 평균 단독 칸 제거 — 같은 «반 평균 80.7»이 ① 점수 칸의 비교 막대와 바로 아래 요약 카드에 이미 있어 중복이었다 */
 
-      // ③ 최근 과제 정답률 (+ 과제 메달) — v27: 미풀이 문항이 있으면 «응시 정답률»로 구분하고 응시 기준·미풀이 수를 병기
+      // ② 최근 과제 정답률 (+ 과제 메달) — v27: 미풀이 문항이 있으면 «응시 정답률»로 구분하고 응시 기준·미풀이 수를 병기
       var p3 = el('div', 'ws-cell');
       var tInfoP = task ? taskAttemptInfo_(task) : null;
       p3.appendChild(el('div', 'lbl', tInfoP ? '최근 과제 응시 정답률' : '최근 과제 정답률'));
@@ -7926,7 +7933,7 @@
       bTask.appendChild(row('최근 과제', task.exam || '—'));
       var tInfoB = taskAttemptInfo_(task);
       bTask.appendChild(row(tInfoB ? '응시 정답률' : '정답률', (task.score === undefined || task.score === null || task.score === '' ? '—' : String(task.score)) + (medal ? ' · ' + medal : '') + (tInfoB ? ' · ' + taskAttemptNote_(tInfoB) : '')));
-      var tc = String(task.comment || '').trim();
+      var tc = gradeCommentNote_(task, rows);
       if (tc) bTask.appendChild(row('코멘트', tc, true));
     } else {
       bTask.appendChild(el('div', 'rp-empty', '등록된 과제 기록이 없습니다.'));
@@ -8230,7 +8237,9 @@
     var cls = opt.getAttribute('data-cls') || '';
     var sid = opt.getAttribute('data-sid') || '';
     var payload = { id_token: STATE.token, action: 'resetPin', name: name, cls: cls };
-    if (sid) payload.sid = sid;
+    /* v29: 쿼리 파라미터 이름 sid는 하이픈 포함 학생ID(D43-37 · HG-009)에서 Google HTTP 400을 내므로 studentId로 보낸다
+       (Code_v10/v10.1 resetPin_ 은 p.sid || p.studentId 모두 허용 · 구서버 v7.2안도 studentId 허용) */
+    if (sid) payload.studentId = sid;
     btn.disabled = true;
     adminPinMsg_('info', name + ' 학생의 학부모님 PIN을 초기화하는 중입니다…');
     callApi(payload, function (data) {
