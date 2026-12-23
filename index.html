@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v27 (2026-12-23): 성적 정렬 통일(최신순 기본) · 등원 전 어휘 안내 중복 제거 · 추이 그래프 요약·1회차 안내 · «상위 100%» 미노출·과제 응시 정답률 · 연결 오류 화면 정리 · 학부모 단일 탭 바 숨김 -->
+<!-- eclass v28 (2026-12-23): 학부모 화면 과제 상태 배지↔코멘트 일치(일부 제출·미풀이) · 리트머스 행 코멘트의 과제 응시 정답률·미풀이 병기 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -6513,6 +6513,56 @@
     return (ai.answered > 0 ? ('응시 ' + ai.answered + '문항 기준 · ') : '') + ai.blank + '문항 미풀이';
   }
 
+  /* v28: 주간 요약·인쇄 리포트의 «과제 상태» 배지 — 바로 아래 «선생님 한줄 코멘트»와 같은 회차(cRow)의 실제 제출 상태를 따른다.
+     «과제 일부 제출» · «N문항 미풀이»가 있으면 초록 «과제 완료»가 아니라 경고색 «과제 일부 제출 · N문항 미풀이»로 표시한다. */
+  function taskSignalInfo_(cRow, task, lit, comment) {
+    var medal = task ? String(task.grade || '').trim() : '';
+    if (medal === '—' || medal === '-' || medal === '없음') medal = '';
+    var cmt = String(comment || '');
+    var st = '';
+    if (/과제\s*일부\s*제출/.test(cmt)) st = 'partial';
+    else if (/미제출/.test(cmt)) st = 'none';
+    else if (/과제\s*완료/.test(cmt)) st = 'done';
+    if (!st) {
+      /* 코멘트에 과제 상태가 없으면 최신 과제 행 → 최신 리트머스 행 순으로 판단(기존 동작 유지) */
+      var tc = String((task && task.comment) || '');
+      var lc = String((lit && lit.comment) || '');
+      if (/과제\s*일부\s*제출/.test(tc) || /과제\s*일부\s*제출/.test(lc)) st = 'partial';
+      else if (/미제출/.test(tc) || /미제출/.test(lc)) st = 'none';
+      else if (/과제\s*완료/.test(tc) || /과제\s*완료/.test(lc) || task) st = 'done';
+    }
+    if (st === 'partial') {
+      var ai = null;
+      if (cRow && String(cRow.kind || '').indexOf('과제') >= 0) ai = taskAttemptInfo_(cRow);
+      else if (cRow && task && gradeWeekNum_(task) === gradeWeekNum_(cRow)) ai = taskAttemptInfo_(task);
+      return { text: '과제 일부 제출' + (ai ? (' · ' + ai.blank + '문항 미풀이') : ''), tone: 'warn' };
+    }
+    if (st === 'none') return { text: '과제 미제출 주의', tone: 'warn' };
+    if (st === 'done') return { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
+    return { text: '과제 기록 없음', tone: '' };
+  }
+
+  /* v28: 리트머스 행 한줄코멘트는 같은 주차 과제(SIMUL)의 제출 상태·정답률을 함께 요약한 원문이다
+     (예: «과제 일부 제출, 정답률 100%(0문항 오답). 수강 출석»).
+     같은 주차 과제에 미풀이 문항이 있으면 그 «정답률»은 응시한 문항 기준이므로, 원문(시트)은 그대로 두고
+     표시할 때만 «과제 응시 정답률 100%(응시 16문항 기준 · 0문항 오답, 14문항 미풀이)»로 보정한다. */
+  function gradeCommentNote_(r, allRows) {
+    var s = String((r && r.comment) || '').trim();
+    if (!s || String(r.kind || '').indexOf('리트머스') < 0) return s;
+    var m = s.match(/정답률\s*(\d+)%\s*\(\s*(\d+)\s*문항\s*오답\s*\)/);
+    if (!m) return s;
+    var w = gradeWeekNum_(r);
+    var task = null;
+    (allRows || []).forEach(function (x) {
+      if (!x || x === r || String(x.kind || '').indexOf('과제') < 0) return;
+      if (gradeWeekNum_(x) === w) task = x;
+    });
+    var ai = task ? taskAttemptInfo_(task) : null;
+    if (!ai) return s;
+    var qual = '과제 응시 정답률 ' + m[1] + '%(' + (ai.answered > 0 ? ('응시 ' + ai.answered + '문항 기준 · ') : '') + m[2] + '문항 오답, ' + ai.blank + '문항 미풀이)';
+    return s.replace(m[0], qual);
+  }
+
   /* 종합 스코어 표기 — 이 스코어는 소수 첫째 자리까지 쓰는 값이라 78 → 78.0 으로 맞춘다 */
   function fmtScore(v) {
     if (v === null || v === undefined || v === '' || isNaN(Number(v))) return '—';
@@ -7041,11 +7091,9 @@
     var cRow = null;
     if (last && task) cRow = (gradeWeekNum_(task) >= gradeWeekNum_(last)) ? task : last;
     else cRow = task || last;
-    var comment = String((cRow && cRow.comment) || '').trim();
-    if (!comment) {
-      var otherRow = (cRow === task) ? last : task;
-      comment = String((otherRow && otherRow.comment) || '').trim();
-    }
+    /* v28: 코멘트 행의 리트머스 원문에 과제 정답률이 섞여 있으면 같은 주차 미풀이 수를 붙여 보정 */
+    var commentSrc = String((cRow && cRow.comment) || '').trim() ? cRow : ((cRow === task) ? last : task);
+    var comment = gradeCommentNote_(commentSrc, rows);
 
     // 출결 신호 (코멘트에서 읽음)
     var allCmt = [last && last.comment, task && task.comment].filter(function (x) { return !!x; }).join(' ');
@@ -7054,19 +7102,11 @@
     else if (/수강\s*출석/.test(allCmt)) attend = { text: '수강 출석', tone: 'good' };
     else if (/출석/.test(allCmt)) attend = { text: '출석', tone: 'good' };
 
-    // 과제 신호
-    var taskCmt = String((task && task.comment) || '');
-    var litCmt = String((last && last.comment) || '');
+    // 과제 신호 — v28: «선생님 한줄 코멘트»와 같은 회차의 실제 제출 상태로 배지 문구·색상을 맞춘다
     var medal = task ? String(task.grade || '').trim() : '';
     if (medal === '—' || medal === '-' || medal === '없음') medal = '';
-    var taskSignal = { text: '과제 기록 없음', tone: 'muted' };
-    if (task && !/미제출/.test(taskCmt)) {
-      taskSignal = { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
-    } else if (/미제출/.test(taskCmt) || (!task && /미제출/.test(litCmt))) {
-      taskSignal = { text: '과제 미제출 주의', tone: 'warn' };
-    } else if (/과제\s*완료/.test(litCmt)) {
-      taskSignal = { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
-    }
+    var taskSignal = taskSignalInfo_(cRow, task, last, comment);
+    if (!taskSignal.tone) taskSignal.tone = 'muted';
 
     var sec = el('section', 'week-sum' + (isParent ? ' is-parent' : ' is-student'));
     var head = el('div', 'ws-head');
@@ -7622,7 +7662,8 @@
       tbl.appendChild(thead);
       var tb = document.createElement('tbody');
       rows.forEach(function (r) {
-        var note = String(r.comment || '').trim();
+        /* v28: 같은 주차 과제에 미풀이 문항이 있으면 리트머스 코멘트의 «정답률»을 응시 기준·미풀이 수와 함께 표시 */
+        var note = gradeCommentNote_(r, stu.rows);
         var row = document.createElement('tr');
         if (note) row.className = 'has-comment';
         var wkRow = gradeWeekNum_(r);
@@ -7750,23 +7791,15 @@
     if (/결석/.test(allCmt)) attend = { text: '결석', tone: 'warn' };
     else if (/수강\s*출석/.test(allCmt)) attend = { text: '수강 출석', tone: 'good' };
     else if (/출석/.test(allCmt)) attend = { text: '출석', tone: 'good' };
-    var taskCmt = String((task && task.comment) || '');
-    var litCmt = String((last && last.comment) || '');
     var medal = task ? String(task.grade || '').trim() : '';
     if (medal === '—' || medal === '-' || medal === '없음') medal = '';
-    var taskSignal = { text: '과제 기록 없음', tone: '' };
-    if (task && !/미제출/.test(taskCmt)) taskSignal = { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
-    else if (/미제출/.test(taskCmt) || (!task && /미제출/.test(litCmt))) taskSignal = { text: '과제 미제출 주의', tone: 'warn' };
-    else if (/과제\s*완료/.test(litCmt)) taskSignal = { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
-
     var commentRow = null;
     if (last && task) commentRow = (gradeWeekNum_(task) >= gradeWeekNum_(last)) ? task : last;
     else commentRow = task || last;
-    var comment = String((commentRow && commentRow.comment) || '').trim();
-    if (!comment) {
-      var otherRow = (commentRow === task) ? last : task;
-      comment = String((otherRow && otherRow.comment) || '').trim();
-    }
+    var commentSrc = String((commentRow && commentRow.comment) || '').trim() ? commentRow : ((commentRow === task) ? last : task);
+    var comment = gradeCommentNote_(commentSrc, rows);
+    /* v28: 과제 상태 배지도 «선생님 한줄 코멘트»와 같은 회차의 실제 제출 상태를 따른다 */
+    var taskSignal = taskSignalInfo_(commentRow, task, last, comment);
 
     var wrap = el('div', 'rp-wrap');
     var head = el('div', 'rp-head');
@@ -8056,7 +8089,8 @@
         tr.appendChild(el('td', 'num', pct || '—'));
         tr.appendChild(el('td', 'num', (r.avg === undefined || r.avg === null || r.avg === '') ? '—' : String(r.avg)));
         var ctd = el('td', 'cmt');
-        if (r.comment) ctd.appendChild(el('div', 'cmt-txt', String(r.comment).trim()));
+        var rNote = gradeCommentNote_(r, rows);
+        if (rNote) ctd.appendChild(el('div', 'cmt-txt', rNote));
         tr.appendChild(ctd);
         tbody.appendChild(tr);
       });
