@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v35 (2026-12-25): 출결 행 제목 날짜 먼저 · «출결» 구분 필터 · 학부모님 과제/출결 라벨 동적 · 주간 리포트 메달 1줄 안내 · 학부모님 반 평균 단독 카드 정리 -->
 <!-- eclass v34 (2026-12-25): 내신 내부 메모 정리 · 과제 메달 기준 안내 · 출결 정렬 실제 날짜 기준 · 학부모님 «과제·출결 현황» 라벨 -->
 <!-- eclass v33 (2026-12-24): 음성 재생 그림·앱 아이콘을 연구소 로고로 교체 -->
 <!-- eclass v32 (2026-12-24): 첫 화면 «주간 학습 도구» 실제 화면 여섯 장 · «1:1 블라인드 질의응답» QR 안내 -->
@@ -972,6 +973,8 @@
   .week-sum .ws-cell .delta.up { background: #EAF6F0; color: #1F7A57; }
   .week-sum .ws-cell .delta.down { background: #FFF3EE; color: #B23A18; }
   .week-sum .ws-cell .grade-pill { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #FFF5E1; color: #A66E00; margin-left: 4px; vertical-align: 1px; }
+  /* v35: 주간 리포트 과제 메달 pill 아래 1줄 안내 — 모바일 터치에서는 pill title이 보이지 않는다 */
+  .week-sum .ws-cell .ws-medal-note { margin-top: 4px; font-size: 10.5px; font-weight: 600; color: #8A6A28; line-height: 1.45; word-break: keep-all; }
   /* v14: 학부모님 주간 리포트 — 내 아이 점수 vs 반 평균 비교 막대 · 직전 대비 줄 */
   .week-sum .ws-cell .sub.g-sub-line { margin-top: 3px; }
   .week-sum .ws-vs { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
@@ -6766,6 +6769,37 @@
     return v === '최우수' || v === '우수' || v === '장려';
   }
 
+  /* v35: 출결 행의 시트 제목은 «2주차 수업 결석»처럼 영상(강의) 주차가 먼저 보여, 실제 날짜 기준 정렬
+     (2026-12-20 → 48주차 → 47주차 → 2026-11-15)과 시각적 순서가 어긋나 보인다.
+     시트 원문(r.exam)은 그대로 두고 표시할 때만 날짜를 앞세운다:
+       «2주차 수업 결석» + 코멘트 «2026-12-20 수업 결석» → «2026-12-20 수업 결석 (2주차)»
+     날짜가 없는 출결 행·다른 구분 행은 원문 그대로다. */
+  function gradeExamDisplay_(r) {
+    var exam = String((r && r.exam) || '');
+    if (!r || String(r.kind || '').indexOf('출결') < 0) return exam;
+    var dk = gradeRowDateKey_(r);
+    if (!dk) return exam;
+    var y = Math.floor(dk / 10000), mo = Math.floor(dk / 100) % 100, d = dk % 100;
+    var ds = y + '-' + (mo < 10 ? '0' + mo : mo) + '-' + (d < 10 ? '0' + d : d);
+    if (exam.indexOf(ds) >= 0) return exam;
+    var m = exam.match(/^(\d+)\s*주차\s*(.*)$/);
+    if (m) {
+      var rest = String(m[2] || '').trim();
+      return ds + (rest ? ' ' + rest : '') + ' (' + m[1] + '주차)';
+    }
+    return ds + ' ' + exam;
+  }
+
+  /* v35: 주간 리포트 «과제·출결 현황» 박스 라벨 — 문구에 출결 단어(출석·결석·지각·공결·보강)가 실제로 있을 때만
+     «과제·출결 현황», 없으면 «과제 현황» (예: 과제 코멘트만 있으면 «과제 현황») */
+  var ATTEND_WORD_RE_ = /출석|결석|지각|공결|보강/;
+  function taskCommentLabel_(txt) {
+    return ATTEND_WORD_RE_.test(String(txt || '')) ? '과제·출결 현황' : '과제 현황';
+  }
+
+  /* v35: 주간 리포트 과제 메달 pill 아래 1줄 안내 — pill title은 모바일 터치에서 보이지 않는다 */
+  var TASK_MEDAL_SHORT_NOTE = '주간 과제 메달은 정답률 순위와 별도로 매깁니다.';
+
   /* v28: 리트머스 행 한줄코멘트는 같은 주차 과제(SIMUL)의 제출 상태·정답률을 함께 요약한 원문이다
      (예: «과제 일부 제출, 정답률 100%(0문항 오답). 수강 출석»).
      같은 주차 과제에 미풀이 문항이 있으면 그 «정답률»은 응시한 문항 기준이므로, 원문(시트)은 그대로 두고
@@ -7434,6 +7468,8 @@
         ps3.textContent = '과제 기록 없음';
       }
       p3.appendChild(ps3);
+      /* v35: 메달 pill의 title은 모바일 터치에서 보이지 않는다 — 메달이 있을 때만 pill 아래 1줄 안내 */
+      if (isTaskMedal_(medal)) p3.appendChild(el('div', 'ws-medal-note', TASK_MEDAL_SHORT_NOTE));
       grid.appendChild(p3);
     } else {
       // ① 최근 리트머스 + 직전 주차 대비 증감
@@ -7502,6 +7538,8 @@
         sub3.textContent = '과제 기록 없음';
       }
       c3.appendChild(sub3);
+      /* v35: 학생 주간 요약의 메달 pill에도 같은 1줄 안내(메달이 있을 때만) */
+      if (isTaskMedal_(medal)) c3.appendChild(el('div', 'ws-medal-note', TASK_MEDAL_SHORT_NOTE));
       grid.appendChild(c3);
 
       // ④ 오답 노트 잔여 (SIMUL X + 어휘 + OX 오답)
@@ -7524,7 +7562,7 @@
       // 과제·출결 현황(v34 이전 라벨 «선생님 한줄 코멘트») — 표를 뒤지지 않아도 바로 읽을 수 있게 카드 하단에 크게
       if (comment) {
         var cb = el('div', 'ws-comment');
-        cb.appendChild(el('div', 'lbl', '과제·출결 현황'));   /* v34: 시트 한줄코멘트 열은 자동 집계 문구 — 선생님 직접 작성 코멘트가 아니다 */
+        cb.appendChild(el('div', 'lbl', taskCommentLabel_(comment)));   /* v35: v34 라벨 정정 유지 + 문구에 출결 단어가 실제로 있을 때만 «과제·출결 현황», 없으면 «과제 현황» */
         cb.appendChild(el('div', 'txt', comment));
         sec.appendChild(cb);
       }
@@ -7617,11 +7655,11 @@
     return 'n:' + normCls(g.cls) + '|' + normCls(g.who || g.name);
   }
 
-  /* 주차별 성적표 상단 구분 필터: 전체 | 리트머스 | 과제 | 내신 */
+  /* 주차별 성적표 상단 구분 필터: 전체 | 리트머스 | 과제 | 내신 | 출결 (v35: 출결 탭 1개 추가) */
   function buildGradeFilterBar_(gf) {
     var bar = el('div', 'qfilter show');
     bar.id = 'gradeFilterBar';
-    [['all', '전체'], ['lit', '리트머스'], ['task', '과제'], ['naesin', '내신']].forEach(function (f) {
+    [['all', '전체'], ['lit', '리트머스'], ['task', '과제'], ['naesin', '내신'], ['att', '출결']].forEach(function (f) {
       var b = el('button', 'chip small' + (gf === f[0] ? ' active' : ''), f[1]);
       b.type = 'button';
       b.setAttribute('data-grade-filter', f[0]);
@@ -7640,6 +7678,7 @@
     if (gf === 'lit') return k.indexOf('리트머스') >= 0;
     if (gf === 'task') return k.indexOf('과제') >= 0;
     if (gf === 'naesin') return k.indexOf('내신') >= 0;
+    if (gf === 'att') return k.indexOf('출결') >= 0;
     return true;
   }
 
@@ -7682,9 +7721,10 @@
   /* v34: 정렬 키 — 날짜가 있는 행(출결)은 실제 날짜 기준, 날짜가 없으면 주차 번호로 돌아간다(fallback).
      연간 주차(≥20주차: 대일외고 46~51주차)를 쓰는 목록이면 출결 날짜를 ISO 주차로 환산해 같은 축에서 비교하고,
      학공 예비고1(프렙 1~6주차)처럼 주차가 작은 목록은 주차 번호 자체가 실제 날짜 순서와 같아 그대로 쓴다. */
-  function gradeSortKeyFn_(rows) {
+  function gradeSortKeyFn_(rows, allRows) {
     var annual = false;
-    (rows || []).forEach(function (r) { var w = gradeWeekNum_(r); if (isFinite(w) && w >= 20) annual = true; });
+    /* v35: «출결» 필터처럼 일부 행만 남으면 연간 주차(46~51)가 사라져 날짜 환산이 꺼진다 → 학생 전체 행(allRows)으로 판단한다 */
+    (allRows || rows || []).forEach(function (r) { var w = gradeWeekNum_(r); if (isFinite(w) && w >= 20) annual = true; });
     return function (r) {
       var w = gradeWeekNum_(r);
       var wk = (isFinite(w) && w > 0) ? Math.floor(w) : -1;
@@ -7696,9 +7736,9 @@
     };
   }
   /* 주차·날짜 순으로 정렬(같은 키 안에서는 원래 순서 = 리트머스 → 과제 유지). 주차도 날짜도 없는 행(내신 등)은 맨 아래 */
-  function gradeSortRows_(rows) {
+  function gradeSortRows_(rows, allRows) {
     var dir = (gradeSortMode_() === 'old') ? 1 : -1;
-    var keyFn = gradeSortKeyFn_(rows);
+    var keyFn = gradeSortKeyFn_(rows, allRows);
     return (rows || []).map(function (r, i) { return { r: r, i: i, k: keyFn(r) }; }).sort(function (a, b) {
       if (a.k !== b.k) {
         if (a.k < 0) return 1;
@@ -7765,6 +7805,7 @@
     var body = $('gradeBody');
     var gg = $('gradeGrid');
     var isAdminView = isRealAdmin();
+    var isParView = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
     if (gg) gg.classList.toggle('solo', isAdminView);
     var rb = $('reportBar');
     if (rb) rb.style.display = isAdminView ? 'none' : '';
@@ -7822,11 +7863,18 @@
       c1.appendChild(el('div', 's', last ? last.exam : '기록 없음'));
       cards.appendChild(c1);
 
-      var c2 = el('div', 'score-card');
-      c2.appendChild(el('div', 'k', '반 평균'));
-      c2.appendChild(el('div', 'v', avgLast ? avgLast.avg : '—'));
-      c2.appendChild(el('div', 's', avgLast ? avgLast.exam.replace(/^[0-9]+주차 /, '') + ' 기준' : ''));
-      cards.appendChild(c2);
+      /* v35: 학부모님 화면 — 바로 위 주간 리포트의 비교 막대(«내 아이 80 / 반 평균 80.7»)와 같은 «반 평균» 값을
+         단독 카드로 또 보여 주지 않는다. 비교 막대가 그려질 때(최근 리트머스 점수·반 평균이 모두 숫자일 때)만 정리하고,
+         그 밖에는 기존 «반 평균» 카드를 그대로 남긴다. 학생 화면 카드 구성은 그대로다. */
+      var hasVsBar_ = !!(last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum))
+        && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum)));
+      if (!(isParView && hasVsBar_)) {
+        var c2avg = el('div', 'score-card');
+        c2avg.appendChild(el('div', 'k', '반 평균'));
+        c2avg.appendChild(el('div', 'v', avgLast ? avgLast.avg : '—'));
+        c2avg.appendChild(el('div', 's', avgLast ? avgLast.exam.replace(/^[0-9]+주차 /, '') + ' 기준' : ''));
+        cards.appendChild(c2avg);
+      }
 
       var c3 = el('div', 'score-card');
       c3.appendChild(el('div', 'k', STATE.isAdmin ? '석차' : '백분위'));
@@ -7867,7 +7915,7 @@
     }
 
     var gf = STATE.gradeFilter || 'all';
-    if (['all', 'lit', 'task', 'naesin'].indexOf(gf) < 0) gf = 'all';
+    if (['all', 'lit', 'task', 'naesin', 'att'].indexOf(gf) < 0) gf = 'all';
     /* v34: 과제 메달 기준 안내 — 정답률과 메달 순서가 달라 보이는 오해를 막는다(학생·학부모님 화면 · 메달 행이 보일 때만) */
     var hasMedalRow = false;
     if (!isAdminView) {
@@ -7917,7 +7965,7 @@
       if (!rows.length) return;
       shownGroups++;
       /* v27: 학생·학부모님 성적표는 회차 정렬(기본 최신순) 적용 — 회차 칩 순서와 같은 방향 */
-      if (!isAdminView) rows = gradeSortRows_(rows);
+      if (!isAdminView) rows = gradeSortRows_(rows, stu.rows);   /* v35: 연간 주차 판단은 필터 전 전체 행으로 */
       var wrap = el('div', 'grade-group');
       if (STATE.isAdmin) {
         var h = el('h4', '', (stu.who || stu.email) + ' ');
@@ -7949,7 +7997,7 @@
         td0.appendChild(el('span', gradeKindCls(r.kind), r.kind || '—'));
         row.appendChild(td0);
         var tdExam = el('td');
-        tdExam.appendChild(document.createTextNode(r.exam));
+        tdExam.appendChild(document.createTextNode(gradeExamDisplay_(r)));   /* v35: 출결 행은 날짜를 앞세워 표시(시트 원문 불변) */
         if (!isAdminView && String(r.kind || '').indexOf('리트머스') >= 0) {
           var dBits = [];
           var dTone = 'mute';
@@ -8176,7 +8224,7 @@
     if (medal) secSum.appendChild(el('div', 'rp-medal-note', TASK_MEDAL_NOTE));
     if (comment) {
       var cb = el('div', 'rp-comment');
-      cb.appendChild(el('b', '', '과제·출결 현황'));   /* v34: 자동 집계 문구 라벨 정정(«선생님 한줄 코멘트» → «과제·출결 현황» — 옛 라벨 문자열은 UI에서 제거) */
+      cb.appendChild(el('b', '', taskCommentLabel_(comment)));   /* v35: v34 라벨 정정 유지 + 문구에 출결 단어가 실제로 있을 때만 «과제·출결 현황», 없으면 «과제 현황» */
       cb.appendChild(document.createTextNode(comment));
       secSum.appendChild(cb);
     }
@@ -8377,7 +8425,7 @@
         var td0 = document.createElement('td');
         td0.appendChild(el('span', 'rp-kind ' + rpKindCls_(r.kind), r.kind || '—'));
         tr.appendChild(td0);
-        tr.appendChild(el('td', '', r.exam || '—'));
+        tr.appendChild(el('td', '', gradeExamDisplay_(r) || '—'));   /* v35: 출결 행은 날짜를 앞세워 표시(시트 원문 불변) */
         tr.appendChild(el('td', 'num', (r.score === undefined || r.score === null || r.score === '') ? '—' : String(r.score)));
         var pct = r.grade ? studentGradeText(r.grade) : '';
         tr.appendChild(el('td', 'num', pct || '—'));
