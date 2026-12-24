@@ -10,13 +10,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v33 (2026-12-24): 음성 재생 그림·앱 아이콘을 연구소 로고로 교체 -->
 <!-- eclass v32 (2026-12-24): 첫 화면 «주간 학습 도구» 실제 화면 여섯 장 · «1:1 블라인드 질의응답» QR 안내 -->
 <!-- eclass v31 (2026-12-24): 웹툰 아래 제작 표기 삭제 -->
 <!-- eclass v30 (2026-12-24): 웹툰 리뷰 신설 · 첫 화면 기능 카드 다섯에 펼침 예시(오디오 30초·웹툰·성적·어휘·질문) -->
 <!-- eclass v29 (2026-12-24): SIMUL 과제 코멘트 «응시 N문항 중» 통일 · 학부모님 화면 반 평균 중복 칸 제거 -->
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/lab-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/lab-icon-192.png" />
 <style>
   :root {
     --bg: #FAF8F5;
@@ -2183,7 +2184,7 @@
         </summary>
         <div class="f-ex">
           <p class="fx-tag">43기 윈터 오리엔테이션 · 30초 듣기</p>
-          <audio controls preload="none" controlslist="nodownload" src="audio/winter-ot-30s.mp3" aria-label="오디오 리뷰 예시 30초"></audio>
+          <audio controls preload="none" controlslist="nodownload" data-title="오디오 리뷰 · 43기 윈터 오리엔테이션" src="audio/winter-ot-30s.mp3" aria-label="오디오 리뷰 예시 30초"></audio>
           <p class="fx-note">로그인하면 주차마다 10분 안팎의 전체 오디오와 복습 OX 5문항이 열립니다.</p>
         </div>
       </details>
@@ -4180,6 +4181,23 @@
   document.querySelectorAll('.features details.feat').forEach(function (d) {
     d.addEventListener('toggle', function () { var a = d.querySelector('audio'); if (a && !d.open) a.pause(); });
   });
+
+
+  /* v33: 음성을 틀 때 잠금 화면·알림 창에 뜨는 그림과 제목 — 정하지 않으면 휴대폰이 앱 아이콘을 가져다 쓴다 */
+  document.addEventListener('play', function (e) {
+    var a = e.target;
+    if (!a || a.tagName !== 'AUDIO' || !('mediaSession' in navigator) || !window.MediaMetadata) return;
+    var card = a.closest('.audio');
+    var at = card ? card.querySelector('.at') : null;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: at ? at.textContent.trim() : (a.getAttribute('data-title') || '오디오 리뷰'),
+        artist: '신동호국어연구소',
+        album: 'e클래스',
+        artwork: [{ src: new URL('assets/lab-cover-512.png', location.href).href, sizes: '512x512', type: 'image/png' }]
+      });
+    } catch (err) {}
+  }, true);
 
   document.querySelectorAll('.tab-btn').forEach(function (b) {
     b.addEventListener('click', function () { showPane(b.getAttribute('data-tab')); });
