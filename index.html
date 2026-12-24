@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v30 (2026-12-24): 웹툰 리뷰 신설 — 첫 화면·오디오 리뷰 탭에 「제망매가」 -->
 <!-- eclass v29 (2026-12-24): SIMUL 과제 코멘트 «응시 N문항 중» 통일 · 학부모님 화면 반 평균 중복 칸 제거 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -164,6 +165,23 @@
   #pinForm { display: flex; flex-direction: column; }
 
   /* ---- 네 가지 기능 카드 ---- */
+  /* v30: 웹툰 리뷰 — 접힌 카드, 펼치면 PC는 여섯 칸 한 장·휴대폰은 세로 한 줄 */
+  .wt-sec { position: relative; z-index: 1; max-width: 1140px; margin: 34px auto 0; }
+  .wt-pane { margin-bottom: 22px; }
+  .wt-card { background: var(--card); border: 1px solid #EDE2D2; border-radius: 16px; overflow: hidden; }
+  .wt-card summary { display: flex; align-items: center; gap: 13px; padding: 12px 14px; cursor: pointer; list-style: none; }
+  .wt-card summary::-webkit-details-marker { display: none; }
+  .wt-card summary:focus-visible { outline: 2px solid var(--terra); outline-offset: -2px; }
+  .wt-thumb { width: 64px; height: 64px; border-radius: 12px; border: 1px solid var(--line); flex: 0 0 auto; }
+  .wt-txt { flex: 1 1 auto; min-width: 0; }
+  .wt-txt b { display: block; font-size: 14.5px; letter-spacing: -0.3px; }
+  .wt-txt span { display: block; margin-top: 3px; font-size: 12px; color: var(--sub); line-height: 1.5; }
+  .wt-open { flex: 0 0 auto; border: 1px solid var(--terra); color: var(--terra); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+  .wt-open::after { content: '보기'; }
+  .wt-card[open] .wt-open::after { content: '접기'; }
+  .wt-body { border-top: 1px solid var(--line); }
+  .wt-body img { display: block; width: 100%; height: auto; }
+  .wt-body p { padding: 9px 14px 11px; font-size: 11.5px; color: #8A8378; }
   .features { margin-top: 34px; }
   .feat-head { margin-bottom: 13px; }
   .feat-head h3 { font-size: 14.5px; letter-spacing: -0.4px; color: var(--ink); }
@@ -2108,6 +2126,27 @@
     </section>
   </div>
 
+  <section class="wt-sec" aria-label="웹툰 리뷰">
+    <div class="feat-head">
+      <h3>🎨 웹툰 리뷰</h3>
+      <p>작품 한 편을 여섯 칸으로</p>
+    </div>
+    <details class="wt-card">
+      <summary>
+        <img class="wt-thumb" src="webtoon/jemangmaega-t.jpg" alt="" width="64" height="64" />
+        <span class="wt-txt"><b>제망매가</b><span>월명사 · 여섯 칸으로 다시 읽기</span></span>
+        <span class="wt-open" aria-hidden="true"></span>
+      </summary>
+      <div class="wt-body">
+        <picture>
+          <source media="(max-width: 720px)" srcset="webtoon/jemangmaega-m.jpg" width="1000" height="5545" />
+          <img src="webtoon/jemangmaega.jpg" width="2000" height="1227" loading="lazy" alt="웹툰 제망매가. 죽고 사는 길이 바로 여기 있어 차마 발이 떨어지지 않습니다. 나는 간다는 말도 못다 이르고 어찌 갑니까. 어느 가을 이른 바람에 여기저기 떨어지는 잎처럼 한 가지에 나고도 가는 곳을 모르겠습니다. 아아, 미타찰에서 만날 나 도 닦아 기다리겠습니다." />
+        </picture>
+        <p>글·구성 신동호국어연구소 · 그림 AI 활용</p>
+      </div>
+    </details>
+  </section>
+
   <section class="features">
     <div class="feat-head">
       <h3>수업 밖 학습을 붙잡는 네 가지</h3>
@@ -2224,6 +2263,26 @@
   </section>
 
   <section class="pane" id="pane-review" role="tabpanel" aria-labelledby="tabReview">
+    <div class="wt-pane">
+    <div class="sec-title" style="margin-top:2px;">
+      <h3>🎨 웹툰 리뷰</h3>
+      <span>작품 한 편을 여섯 칸으로</span>
+    </div>
+    <details class="wt-card">
+      <summary>
+        <img class="wt-thumb" src="webtoon/jemangmaega-t.jpg" alt="" width="64" height="64" />
+        <span class="wt-txt"><b>제망매가</b><span>월명사 · 여섯 칸으로 다시 읽기</span></span>
+        <span class="wt-open" aria-hidden="true"></span>
+      </summary>
+      <div class="wt-body">
+        <picture>
+          <source media="(max-width: 720px)" srcset="webtoon/jemangmaega-m.jpg" width="1000" height="5545" />
+          <img src="webtoon/jemangmaega.jpg" width="2000" height="1227" loading="lazy" alt="웹툰 제망매가. 죽고 사는 길이 바로 여기 있어 차마 발이 떨어지지 않습니다. 나는 간다는 말도 못다 이르고 어찌 갑니까. 어느 가을 이른 바람에 여기저기 떨어지는 잎처럼 한 가지에 나고도 가는 곳을 모르겠습니다. 아아, 미타찰에서 만날 나 도 닦아 기다리겠습니다." />
+        </picture>
+        <p>글·구성 신동호국어연구소 · 그림 AI 활용</p>
+      </div>
+    </details>
+    </div>
     <div class="review-grid">
       <div class="review-col review-audio">
         <div class="sec-title" style="margin-top:2px;">
