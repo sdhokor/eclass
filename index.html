@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
-<!-- eclass v30 (2026-12-24): 웹툰 리뷰 신설 — 첫 화면·오디오 리뷰 탭에 「제망매가」 -->
+<!-- eclass v30 (2026-12-24): 웹툰 리뷰 신설 · 첫 화면 기능 카드 다섯에 펼침 예시(오디오 30초·웹툰·성적·어휘·질문) -->
 <!-- eclass v29 (2026-12-24): SIMUL 과제 코멘트 «응시 N문항 중» 통일 · 학부모님 화면 반 평균 중복 칸 제거 -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -166,7 +166,6 @@
 
   /* ---- 네 가지 기능 카드 ---- */
   /* v30: 웹툰 리뷰 — 접힌 카드, 펼치면 PC는 여섯 칸 한 장·휴대폰은 세로 한 줄 */
-  .wt-sec { position: relative; z-index: 1; max-width: 1140px; margin: 34px auto 0; }
   .wt-pane { margin-bottom: 22px; }
   .wt-card { background: var(--card); border: 1px solid #EDE2D2; border-radius: 16px; overflow: hidden; }
   .wt-card summary { display: flex; align-items: center; gap: 13px; padding: 12px 14px; cursor: pointer; list-style: none; }
@@ -2049,6 +2048,47 @@
   #tabBar.solo { display: none; }
   body.has-error .install-bar { display: none !important; }
 
+  /* v30: 기능 카드 다섯 — 화살표를 누르면 예시가 펼쳐진다 */
+  details.feat { display: block; padding: 0; }
+  .feat summary { display: flex; align-items: center; gap: 12px; padding: 14px 15px; cursor: pointer; list-style: none; }
+  .feat summary::-webkit-details-marker { display: none; }
+  .feat summary:focus-visible { outline: 2px solid var(--terra); outline-offset: -2px; border-radius: 14px; }
+  .f-txt { flex: 1 1 auto; min-width: 0; }
+  .f-txt b { display: block; font-size: 13.5px; letter-spacing: -0.3px; margin-bottom: 3px; color: var(--ink); }
+  .f-txt span { display: block; font-size: 12px; line-height: 1.6; color: #6B655C; }
+  .f-arrow { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #EDE2D2; display: grid; place-items: center; transition: transform 180ms ease; }
+  .f-arrow::before { content: ''; width: 7px; height: 7px; margin-top: -3px; border-right: 2px solid var(--terra); border-bottom: 2px solid var(--terra); transform: rotate(45deg); }
+  .feat[open] .f-arrow { transform: rotate(180deg); }
+  .f-ex { border-top: 1px solid var(--line); padding: 13px 15px 15px; }
+  .f-ex audio { display: block; width: 100%; height: 42px; }
+  .feat .f-ex .fx-tag { font-size: 11.5px; font-weight: 800; color: #8A5620; margin-bottom: 9px; }
+  .feat .f-ex .fx-note { margin-top: 9px; }
+  .f-ex .wt-body { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .fx-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; color: var(--sub); }
+  .fx-row span { flex: 0 0 38px; } .fx-row b { flex: 0 0 24px; text-align: right; color: var(--ink); }
+  .fx-bars { flex: 1 1 auto; }
+  .fx-bars i { display: block; height: 8px; border-radius: 4px; background: var(--terra); }
+  .fx-bars i.av { height: 5px; margin-top: 3px; background: var(--sand); }
+  .feat .f-ex .fx-leg { display: flex; align-items: center; gap: 6px; font-size: 11.5px; }
+  .fx-leg i { width: 10px; height: 10px; border-radius: 3px; background: var(--terra); } .fx-leg i.av { background: var(--sand); margin-left: 8px; }
+  .feat .f-ex .fx-word { font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 9px; }
+  .fx-opts { display: grid; gap: 7px; }
+  .fx-opts button { text-align: left; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; cursor: pointer; }
+  .fx-opts button.ok { border-color: var(--green); background: #EAF6F0; color: #1F5C42; font-weight: 700; }
+  .fx-opts button.no { border-color: var(--terra); background: #FFF3EE; color: #8A3A1C; }
+  .feat .f-ex .fx-ans:not(:empty) { margin-top: 9px; }
+  .fx-q, .fx-a { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.65; }
+  .fx-q { margin-left: auto; background: #FFF1E9; border-bottom-right-radius: 4px; }
+  .fx-a { margin-top: 8px; background: var(--soft); border-bottom-left-radius: 4px; }
+  @media (min-width: 900px) {
+    .feat-grid { align-items: start; grid-auto-flow: row dense; }
+    details.feat { padding: 0; }
+    .feat summary { padding: 15px 18px; gap: 14px; }
+    .f-txt b { font-size: 14.5px; } .f-txt span { font-size: 12.5px; }
+    .f-ex { padding: 15px 18px 18px; }
+    .feat-wt[open], .feat-last { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .f-arrow { transition: none; } }
 </style>
 </head>
 <body class="is-opening">
@@ -2126,49 +2166,87 @@
     </section>
   </div>
 
-  <section class="wt-sec" aria-label="웹툰 리뷰">
+  <section class="features">
     <div class="feat-head">
-      <h3>🎨 웹툰 리뷰</h3>
-      <p>작품 한 편을 여섯 칸으로</p>
+      <h3>수업 후에도 학습은 계속됩니다</h3>
+      <p>화살표를 누르면 예시가 열립니다</p>
     </div>
-    <details class="wt-card">
-      <summary>
-        <img class="wt-thumb" src="webtoon/jemangmaega-t.jpg" alt="" width="64" height="64" />
-        <span class="wt-txt"><b>제망매가</b><span>월명사 · 여섯 칸으로 다시 읽기</span></span>
-        <span class="wt-open" aria-hidden="true"></span>
-      </summary>
-      <div class="wt-body">
+    <div class="feat-grid">
+      <details class="feat">
+        <summary>
+          <span class="f-ico" aria-hidden="true">🎧</span>
+          <span class="f-txt"><b>오디오 리뷰</b><span>이동 중·취침 전 강사 목소리로 핵심 요약 복습</span></span>
+          <span class="f-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="f-ex">
+          <p class="fx-tag">43기 윈터 오리엔테이션 · 30초 듣기</p>
+          <audio controls preload="none" controlslist="nodownload" src="audio/winter-ot-30s.mp3" aria-label="오디오 리뷰 예시 30초"></audio>
+          <p class="fx-note">로그인하면 주차마다 10분 안팎의 전체 오디오와 복습 OX 5문항이 열립니다.</p>
+        </div>
+      </details>
+      <details class="feat feat-wt">
+        <summary>
+          <span class="f-ico" aria-hidden="true">🎨</span>
+          <span class="f-txt"><b>웹툰 리뷰</b><span>작품 한 편을 여섯 칸으로 다시 읽기</span></span>
+          <span class="f-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="f-ex">
+          <p class="fx-tag">제망매가 · 월명사</p>
+          <div class="wt-body">
         <picture>
           <source media="(max-width: 720px)" srcset="webtoon/jemangmaega-m.jpg" width="1000" height="5545" />
           <img src="webtoon/jemangmaega.jpg" width="2000" height="1227" loading="lazy" alt="웹툰 제망매가. 죽고 사는 길이 바로 여기 있어 차마 발이 떨어지지 않습니다. 나는 간다는 말도 못다 이르고 어찌 갑니까. 어느 가을 이른 바람에 여기저기 떨어지는 잎처럼 한 가지에 나고도 가는 곳을 모르겠습니다. 아아, 미타찰에서 만날 나 도 닦아 기다리겠습니다." />
         </picture>
         <p>글·구성 신동호국어연구소 · 그림 AI 활용</p>
       </div>
-    </details>
-  </section>
-
-  <section class="features">
-    <div class="feat-head">
-      <h3>수업 밖 학습을 붙잡는 네 가지</h3>
-      <p>로그인하면 바로 쓰는 기능</p>
-    </div>
-    <div class="feat-grid">
-      <article class="feat">
-        <div class="f-ico">🎧</div>
-        <div><h4>오디오 리뷰</h4><p>이동 중·취침 전 강사 목소리로 핵심 요약 복습</p></div>
-      </article>
-      <article class="feat">
-        <div class="f-ico">📊</div>
-        <div><h4>리트머스·과제·내신 성적</h4><p>주차별 점수와 반 평균·백분위 추이, 내신 성적 누적 확인</p></div>
-      </article>
-      <article class="feat">
-        <div class="f-ico">📖</div>
-        <div><h4>모바일 어휘 테스트</h4><p>헷갈리는 고전어휘·한자 자가 점검 및 오답 재시험</p></div>
-      </article>
-      <article class="feat">
-        <div class="f-ico">💬</div>
-        <div><h4>1:1 질의응답</h4><p>24시간 질문 등록 및 연말 시상 마일리지 적립</p></div>
-      </article>
+        </div>
+      </details>
+      <details class="feat">
+        <summary>
+          <span class="f-ico" aria-hidden="true">📊</span>
+          <span class="f-txt"><b>리트머스·과제·내신 성적</b><span>주차별 점수와 반 평균·백분위 추이, 내신 성적 누적 확인</span></span>
+          <span class="f-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="f-ex">
+          <p class="fx-tag">예시 화면 · 실제 학생 기록이 아닙니다</p>
+          <div class="fx-chart" role="img" aria-label="리트머스 점수 예시. 1주차 72점, 2주차 80점, 3주차 84점, 4주차 92점">
+            <div class="fx-row"><span>1주차</span><div class="fx-bars"><i style="width:72%"></i><i class="av" style="width:74%"></i></div><b>72</b></div>
+            <div class="fx-row"><span>2주차</span><div class="fx-bars"><i style="width:80%"></i><i class="av" style="width:76%"></i></div><b>80</b></div>
+            <div class="fx-row"><span>3주차</span><div class="fx-bars"><i style="width:84%"></i><i class="av" style="width:75%"></i></div><b>84</b></div>
+            <div class="fx-row"><span>4주차</span><div class="fx-bars"><i style="width:92%"></i><i class="av" style="width:78%"></i></div><b>92</b></div>
+          </div>
+          <p class="fx-leg"><i></i>내 점수 <i class="av"></i>반 평균</p>
+          <p class="fx-note">주차별 추이와 함께 자주 놓치는 영역도 보여 줍니다.</p>
+        </div>
+      </details>
+      <details class="feat">
+        <summary>
+          <span class="f-ico" aria-hidden="true">📖</span>
+          <span class="f-txt"><b>모바일 어휘 테스트</b><span>헷갈리는 고전어휘·한자 자가 점검 및 오답 재시험</span></span>
+          <span class="f-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="f-ex">
+          <p class="fx-tag">한 문항 풀어 보기</p>
+          <p class="fx-word">하릴없다</p>
+          <div class="fx-opts">
+            <button type="button" onclick="featQuiz(this,false)">할 일이 없어 한가하다</button>
+            <button type="button" onclick="featQuiz(this,true)">달리 어떻게 할 도리가 없다</button>
+          </div>
+          <p class="fx-ans" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+      <details class="feat feat-last">
+        <summary>
+          <span class="f-ico" aria-hidden="true">💬</span>
+          <span class="f-txt"><b>1:1 질의응답</b><span>24시간 질문 등록 및 연말 시상 마일리지 적립</span></span>
+          <span class="f-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="f-ex">
+          <p class="fx-tag">이렇게 묻고 답을 받습니다</p>
+          <div class="fx-q">선생님, ‘밝혀지다’는 피동이 두 번 쓰인 말인가요?</div>
+          <div class="fx-a">‘밝히다’는 밝게 한다는 뜻의 사동이고, 거기에 피동의 ‘-어지다’가 붙었어요. 그래서 이중 피동이 아니라 <b>사동 더하기 피동</b>이에요.</div>
+        </div>
+      </details>
     </div>
   </section>
 </main>
@@ -4071,6 +4149,18 @@
     window.scrollTo(0, 0);
     if (typeof updateVideoSticky_ === 'function') updateVideoSticky_();
   }
+
+
+  /* v30: 첫 화면 예시 — 어휘 한 문항, 카드를 접으면 오디오 정지 */
+  window.featQuiz = function (b, ok) {
+    var box = b.closest('.f-ex');
+    box.querySelectorAll('.fx-opts button').forEach(function (x) { x.classList.remove('ok', 'no'); });
+    b.classList.add(ok ? 'ok' : 'no');
+    box.querySelector('.fx-ans').textContent = ok ? '맞았습니다. ‘어쩔 수 없다’에 가까운 말입니다.' : '자주 헷갈리는 뜻입니다. 다시 골라 보세요.';
+  };
+  document.querySelectorAll('.features details.feat').forEach(function (d) {
+    d.addEventListener('toggle', function () { var a = d.querySelector('audio'); if (a && !d.open) a.pause(); });
+  });
 
   document.querySelectorAll('.tab-btn').forEach(function (b) {
     b.addEventListener('click', function () { showPane(b.getAttribute('data-tab')); });
