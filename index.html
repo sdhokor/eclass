@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v39 r2 (2026-12-26): @sdho 비서 적대적 검토 4건 반영 — 주차 기준 안내·전 화면 겹화살괄호 정리, 체크리스트·어휘 '강의 주차' 기준 라벨, 학부모님 과제·출결 현황 박스 배지 중복 정리, 학공 비공개 안내 문구 통일 -->
 <!-- eclass v39 (2026-12-26): 학공 예비고1 반 평균·등수(백분위) 비공개 가드 · 학부모님 화면 «○○○ 학생» 호칭·상담 창구 010-8420-2072 · 가운뎃점 줄바꿈 정리 · 성적표 인접 행 과제 코멘트 중복 제거 · 주차 기준 안내 · 초기 PIN 오타 -->
 <!-- eclass v38 (2026-12-25): 전 화면 서체 Pretendard 단일 고딕체 통일(명조·바탕체 제거) · 숫자 tabular-nums · 학생 주간 요약 «대비 ±N점» 줄바꿈 방지 · 과제 카드 메달 배지 정렬 -->
 <!-- eclass v37 (2026-12-25): 과제 카드 «N문항 미풀이» 줄바꿈 쪼개짐 방지 · 성적표 과제 행 부제↔코멘트 중복 제거 · 학생 주간 요약 메달 안내 2칸 격자 아래 전폭 1줄 -->
@@ -2164,6 +2165,9 @@
   @media (max-width: 480px) {
     .parent-contact .pc-btn { font-size: 12.5px; padding: 10px 8px; }
   }
+  /* ===================== e클래스 v39 r2 (2026-12-26) — @sdho 비서 검토 4건 ===================== */
+  /* 2) 학습 체크리스트 주차는 '강의 주차' — 아래 주간 요약의 시험·과제 '회차'와 기준이 다르다 */
+  .study-check .sc-title .sc-week-basis { display: inline-block; margin-left: 3px; padding: 1px 6px; border-radius: 6px; background: #EEF6F1; border: 1px solid #CFE6DA; color: #2E7D5B; font-size: 10px; font-weight: 800; letter-spacing: 0; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
 </style>
 </head>
 <body class="is-opening">
@@ -2871,13 +2875,13 @@
           renderInstallUI();
         }
       } catch (e) {
-        toast('브라우저 메뉴의 «앱 설치»에서 홈 화면에 추가할 수 있습니다.');
+        toast('브라우저 메뉴의 \'앱 설치\'에서 홈 화면에 추가할 수 있습니다.');
         renderInstallUI();
       }
       return;
     }
-    if (/Android/i.test(navigator.userAgent || '')) toast('브라우저 오른쪽 위 메뉴 ⋮ → «홈 화면에 추가»를 선택하세요.');
-    else toast('주소창 오른쪽의 설치 아이콘 또는 브라우저 메뉴의 «앱 설치»를 선택하세요.');
+    if (/Android/i.test(navigator.userAgent || '')) toast('브라우저 오른쪽 위 메뉴 ⋮ → \'홈 화면에 추가\'를 선택하세요.');
+    else toast('주소창 오른쪽의 설치 아이콘 또는 브라우저 메뉴의 \'앱 설치\'를 선택하세요.');
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -5021,10 +5025,10 @@
       hint.className = 'pa-hint' + (done ? ' is-done' : '');
       if (done) {
         hint.innerHTML = nxNow
-          ? '시청 완료로 저장했습니다 — «닫기 ✕»로 목록으로 돌아가거나 «다음 미시청 강의 ▶»로 이어 볼 수 있습니다.'
-          : '시청 완료로 저장했습니다 — 모든 강의를 다 봤습니다. «닫기 ✕»를 눌러 목록으로 돌아가세요.';
+          ? '시청 완료로 저장했습니다 — \'닫기 ✕\'로 목록으로 돌아가거나 \'다음 미시청 강의 ▶\'로 이어 볼 수 있습니다.'
+          : '시청 완료로 저장했습니다 — 모든 강의를 다 봤습니다. \'닫기 ✕\'를 눌러 목록으로 돌아가세요.';
       } else {
-        hint.innerHTML = '영상을 다 본 뒤 «시청 완료 표시»를 누르면 이 기기의 목록·진도에 바로 저장됩니다. (한 번 더 누르면 해제)';
+        hint.innerHTML = '영상을 다 본 뒤 \'시청 완료 표시\'를 누르면 이 기기의 목록·진도에 바로 저장됩니다. (한 번 더 누르면 해제)';
       }
     }
     var nb = $('playerNextBtn');
@@ -6731,7 +6735,7 @@
      학생·학부모님 화면과 인쇄 리포트 전체에서 반 평균 숫자·«반 평균 대비 ±N점»·등수로 만든 «상위 XX%»를 숨긴다.
      대일외고 43기·42기 등 다른 반과 관리자 전체 열람은 기존 그대로 표시한다. (표시 레이어만 — STATE.data·시트 원문 불변) */
   var HAK_PRIVACY_NOTE = '학공 예비고1은 반 평균과 등수(백분위)를 공개하지 않습니다.';
-  var HAK_PRIVACY_NOTE_TABLE = '학공 예비고1은 반 평균·등수(백분위) 표시를 생략합니다.';
+  var HAK_PRIVACY_NOTE_TABLE = HAK_PRIVACY_NOTE;   /* v39 r2: 주간 요약 아래·성적표 위 안내 문구를 같은 한 문장으로 통일 */
   function isHakgongClass_(cls) { return /학공/.test(String(cls || '')); }
   function hideRankAvg_() {
     if (isRealAdmin()) return false;
@@ -6907,6 +6911,28 @@
   var ATTEND_WORD_RE_ = /출석|결석|지각|공결|보강/;
   function taskCommentLabel_(txt) {
     return ATTEND_WORD_RE_.test(String(txt || '')) ? '과제·출결 현황' : '과제 현황';
+  }
+
+  /* v39 r2 (검토 3): 학부모님 주간 리포트의 «과제·출결 현황» 박스와 상단 배지(출결 · 과제 상태)의 중복 정리.
+     배지가 이미 말하는 출결(수강 출석·출석·결석)·과제 제출 상태(과제 완료·과제 일부 제출·과제 미제출)·미풀이 수를
+     코멘트에서 덜어 내고, 남는 고유 내용(문항 수·오답 수 등)이 없으면 박스 자체를 그리지 않는다.
+     예) '수강 출석' → '' (숨김) · '과제 미제출. 수강 출석' → '' (숨김) · '68문항 중 4문항 오답. 과제 완료.' → '68문항 중 4문항 오답.'
+     시트 원문(r.comment)·STATE.data 는 그대로 두고 표시할 때만 정리한다. */
+  function parentCommentUnique_(comment, attendText, taskSignalText) {
+    var s = String(comment || '').trim();
+    if (!s) return '';
+    var att = String(attendText || '');
+    var sig = String(taskSignalText || '');
+    var out = s;
+    if (att === '수강 출석') out = out.replace(/수강\s*출석/g, ' ');
+    else if (att === '출석') out = out.replace(/출석/g, ' ');
+    else if (att === '결석') out = out.replace(/결석/g, ' ');
+    out = out.replace(/과제\s*일부\s*제출/g, ' ').replace(/과제\s*미제출/g, ' ').replace(/과제\s*완료/g, ' ');
+    var mb = sig.match(/(\d+)\s*문항\s*미풀이/);
+    if (mb) out = out.replace(new RegExp(mb[1] + '\\s*문항\\s*미풀이\\.?', 'g'), ' ');
+    out = out.replace(/\s+/g, ' ').replace(/\s+([.,])/g, '$1').replace(/\.{2,}/g, '.');
+    out = out.replace(/^[\s.,;:·]+/, '').replace(/[\s,;:·]+$/, '').trim();
+    return out;
   }
 
   /* v35: 주간 리포트 과제 메달 pill 아래 1줄 안내 — pill title은 모바일 터치에서 보이지 않는다 */
@@ -7260,7 +7286,7 @@
       var pctA = Math.max(aDone ? 100 : 0, audioPct(aWeek));
       items.push({
         key: 'audio', no: '①', label: '오디오 리뷰 듣기', done: aDone, na: false, week: aWeek,
-        detail: aDone ? (aWeek + '주차 · 완주 ' + pctA + '%') : (aWeek + '주차 · ' + (pctA > 0 ? ('청취 ' + pctA + '%') : '아직 안 들음'))
+        detail: aDone ? ('강의 ' + aWeek + '주차 · 완주 ' + pctA + '%') : ('강의 ' + aWeek + '주차 · ' + (pctA > 0 ? ('청취 ' + pctA + '%') : '아직 안 들음'))
       });
     } else {
       items.push({ key: 'audio', no: '①', label: '오디오 리뷰 듣기', done: false, na: true, detail: '등록된 오디오 리뷰 없음' });
@@ -7273,7 +7299,7 @@
       var oScore = (oGroup.myScore === null || oGroup.myScore === undefined) ? null : Number(oGroup.myScore);
       items.push({
         key: 'ox', no: '②', label: '복습 OX 퀴즈 제출', done: oDone, na: false, week: oWeek,
-        detail: oDone ? (oWeek + '주차 · ' + (oScore === null ? 0 : oScore) + ' / ' + (oGroup.myTotal || oTotal) + ' 정답') : (oWeek + '주차 · 아직 미제출')
+        detail: oDone ? ('강의 ' + oWeek + '주차 · ' + (oScore === null ? 0 : oScore) + ' / ' + (oGroup.myTotal || oTotal) + ' 정답') : ('강의 ' + oWeek + '주차 · 아직 미제출')
       });
     } else {
       items.push({ key: 'ox', no: '②', label: '복습 OX 퀴즈 제출', done: false, na: true, detail: '등록된 OX 퀴즈 없음' });
@@ -7286,7 +7312,7 @@
       var vDone = isVocabTestDone_(vWeek) || vKnown >= vItems.length;
       items.push({
         key: 'vocab', no: '③', label: '고전어휘 테스트 완료', done: vDone, na: false, week: vWeek,
-        detail: vDone ? (vWeek + '주차 · ' + (vKnown >= vItems.length ? (vItems.length + ' / ' + vItems.length + ' 외움') : '테스트 완료')) : (vWeek + '주차 · ' + vKnown + ' / ' + vItems.length + ' 외움')
+        detail: vDone ? ('강의 ' + vWeek + '주차 · ' + (vKnown >= vItems.length ? (vItems.length + ' / ' + vItems.length + ' 외움') : '테스트 완료')) : ('강의 ' + vWeek + '주차 · ' + vKnown + ' / ' + vItems.length + ' 외움')
       });
     } else {
       items.push({ key: 'vocab', no: '③', label: '고전어휘 테스트 완료', done: false, na: true, detail: '등록된 어휘 없음' });
@@ -7363,7 +7389,12 @@
     var left = el('div', '');
     left.appendChild(el('span', 'sc-kicker', 'WEEKLY CHECKLIST'));
     var h3 = el('h3', 'sc-title', '✅ 이번 주 학습 체크리스트');
-    if (d.week) h3.appendChild(el('span', 'sc-week', ' · ' + d.week + '주차'));
+    if (d.week) {
+      h3.appendChild(el('span', 'sc-week', ' · ' + d.week + '주차'));
+      /* v39 r2: 이 체크리스트(오디오·OX·어휘)의 주차는 강의(프렙) 주차 — 아래 주간 요약의 시험·과제 '회차'와 기준이 다르다 */
+      h3.appendChild(document.createTextNode(' '));
+      h3.appendChild(el('span', 'sc-week-basis', '강의 주차'));
+    }
     left.appendChild(h3);
     head.appendChild(left);
     var cnt = el('div', 'sc-count');
@@ -7774,10 +7805,12 @@
 
     if (isParent) {
       // 과제·출결 현황(v34 이전 라벨 «선생님 한줄 코멘트») — 표를 뒤지지 않아도 바로 읽을 수 있게 카드 하단에 크게
-      if (comment) {
+      /* v39 r2 (검토 3): 상단 배지와 겹치는 부분을 덜어 낸 고유 코멘트만 남긴다 — 남는 게 없으면 박스 자체를 그리지 않는다 */
+      var uniqCmt = parentCommentUnique_(comment, attend.text, taskSignal.text);
+      if (uniqCmt) {
         var cb = el('div', 'ws-comment');
-        cb.appendChild(el('div', 'lbl', taskCommentLabel_(comment)));   /* v35: v34 라벨 정정 유지 + 문구에 출결 단어가 실제로 있을 때만 «과제·출결 현황», 없으면 «과제 현황» */
-        cb.appendChild(el('div', 'txt', comment));
+        cb.appendChild(el('div', 'lbl', taskCommentLabel_(uniqCmt)));   /* v35: v34 라벨 정정 유지 + 문구에 출결 단어가 실제로 있을 때만 «과제·출결 현황», 없으면 «과제 현황» */
+        cb.appendChild(el('div', 'txt', uniqCmt));
         sec.appendChild(cb);
       }
     } else {
@@ -7786,7 +7819,7 @@
       // 하단 복습 상태 칩: 학생 모드에서만 표시
       var foot = el('div', 'ws-foot');
       var fx = el('div', 'ws-chip');
-      fx.appendChild(el('span', '', '🎧 OX' + (myOx ? ' ' + myOx.week + '주차' : '')));
+      fx.appendChild(el('span', '', '🎧 OX' + (myOx ? ' · 강의 ' + myOx.week + '주차' : '')));   /* v39 r2: 학습 콘텐츠 주차는 강의 주차 */
       var fxB = el('b', '');
       if (myOx) {
         fxB.textContent = myOx.done
@@ -7798,14 +7831,14 @@
       fx.appendChild(fxB);
       foot.appendChild(fx);
       var fv = el('div', 'ws-chip');
-      fv.appendChild(el('span', '', '📖 어휘' + (vWeek !== null ? ' ' + vWeek + '주차' : '')));
+      fv.appendChild(el('span', '', '📖 어휘' + (vWeek !== null ? ' · 강의 ' + vWeek + '주차' : '')));   /* v39 r2: 학습 콘텐츠 주차는 강의 주차 */
       fv.appendChild(el('b', '', vItems.length ? (vKnown + ' / ' + vItems.length + ' 외움') : '등록된 어휘 없음'));
       foot.appendChild(fv);
       /* v17: 최근 OMR 채점 기록이 있으면 주간 요약에 함께 보여 준다 */
       var omrRecW = vocabOmrLatestRecord_(vocabList);
       if (omrRecW) {
         var fo = el('div', 'ws-chip ws-chip-omr');
-        fo.appendChild(el('span', '', '📝 OMR' + (omrRecW.week ? ' ' + omrRecW.week + '주차' : '')));
+        fo.appendChild(el('span', '', '📝 OMR' + (omrRecW.week ? ' · 강의 ' + omrRecW.week + '주차' : '')));   /* v39 r2: 학습 콘텐츠 주차는 강의 주차 */
         var foTxt = omrRecW.done < omrRecW.total
           ? (omrRecW.right + ' / ' + omrRecW.total + ' · 채점 중')
           : (omrRecW.right + ' / ' + omrRecW.total + (omrRecW.wrong ? ' · 오답 ' + omrRecW.wrong : ' · 만점'));
@@ -8205,7 +8238,7 @@
         hrow.appendChild(buildGradeSortBtn_());
         wrap.appendChild(hrow);
         /* v39: 주차 표기 기준 안내 — 시험·과제 «48주차»(회차)와 출결 «(2주차)»(강의 주차)는 기준이 다르다 */
-        wrap.appendChild(el('div', 'grade-week-note', '주차 기준 · 시험·과제의 «N주차»는 회차, 출결의 «(N주차)»는 강의 주차입니다.'));
+        wrap.appendChild(el('div', 'grade-week-note', "주차 기준 · 시험·과제의 'N주차'는 회차, 출결의 '(N주차)'는 강의 주차입니다."));
       }
       var tbl = el('table', 'gtable');
       var thead = document.createElement('thead');
@@ -8497,8 +8530,8 @@
     if (!isParent) {
       var vkTxt = vItems.length ? (vKnown + ' / ' + vItems.length) : '—';
       var oxTxt = myOx ? (myOx.done ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || 0)) : '미응시') : '—';
-      var oxWkTxt = (myOx && myOx.week) ? (myOx.week + '주차 ') : '';
-      kpis.appendChild(kpi('어휘 · OX', vkTxt, vItems.length ? '외움' : '', (vWeek !== null ? '어휘 ' + vWeek + '주차' : '어휘 기록 없음') + ' · OX ' + oxWkTxt + oxTxt));
+      var oxWkTxt = (myOx && myOx.week) ? ('강의 ' + myOx.week + '주차 ') : '';
+      kpis.appendChild(kpi('어휘 · OX', vkTxt, vItems.length ? '외움' : '', (vWeek !== null ? '어휘 강의 ' + vWeek + '주차' : '어휘 기록 없음') + ' · OX ' + oxWkTxt + oxTxt));
     } else {
       var nlast = naesin.length ? naesin[naesin.length - 1] : null;
       var nVal = nlast ? String(nlast.score === undefined || nlast.score === null || nlast.score === '' ? '—' : nlast.score) : '—';
@@ -8508,10 +8541,12 @@
     secSum.appendChild(kpis);
     /* v34: 과제 메달 기준 안내 — 인쇄본에도 같은 기준을 짧게 남긴다 */
     if (medal) secSum.appendChild(el('div', 'rp-medal-note', TASK_MEDAL_NOTE));
-    if (comment) {
+    /* v39 r2 (검토 3): 인쇄 리포트도 상단 배지와 겹치는 부분을 덜어 낸 고유 코멘트만 — 남는 게 없으면 코멘트 상자 생략 */
+    var uniqCmtR = parentCommentUnique_(comment, attend.text, taskSignal.text);
+    if (uniqCmtR) {
       var cb = el('div', 'rp-comment');
-      cb.appendChild(el('b', '', taskCommentLabel_(comment)));   /* v35: v34 라벨 정정 유지 + 문구에 출결 단어가 실제로 있을 때만 «과제·출결 현황», 없으면 «과제 현황» */
-      cb.appendChild(document.createTextNode(comment));
+      cb.appendChild(el('b', '', taskCommentLabel_(uniqCmtR)));   /* v35: v34 라벨 정정 유지 + 문구에 출결 단어가 실제로 있을 때만 «과제·출결 현황», 없으면 «과제 현황» */
+      cb.appendChild(document.createTextNode(uniqCmtR));
       secSum.appendChild(cb);
     }
     wrap.appendChild(secSum);
@@ -10341,7 +10376,7 @@
         vDetail += ' · OMR ' + rec.right + '/' + rec.total + (rec.done < rec.total ? ' (채점 중)' : (rec.wrong ? ' · 오답 ' + rec.wrong : ' · 만점'));
       }
       items.push({ key: 'vocab', ico: '📖', label: '어휘 · OMR', done: vDone, na: false, week: vWeek, detail: vDetail,
-        hint: '그 주차 단어를 모두 «외움» 표시하거나 OMR·자가 테스트를 끝까지 제출하면 완료됩니다.' });
+        hint: '그 주차 단어를 모두 \'외움\' 표시하거나 OMR·자가 테스트를 끝까지 제출하면 완료됩니다.' });
     } else {
       items.push({ key: 'vocab', ico: '📖', label: '어휘 · OMR', done: false, na: true, week: null, detail: '등록된 어휘 없음' });
     }
@@ -10463,7 +10498,7 @@
       list.appendChild(b);
     });
     box.appendChild(list);
-    box.appendChild(el('div', 'wt-foot', '항목을 누르면 해당 탭으로 바로 이동합니다. «어휘 · OMR»은 그 주차 단어를 모두 «외움» 표시하거나 OMR·자가 테스트를 끝까지 제출하면 완료됩니다.'));
+    box.appendChild(el('div', 'wt-foot', '항목을 누르면 해당 탭으로 바로 이동합니다. \'어휘 · OMR\'은 그 주차 단어를 모두 \'외움\' 표시하거나 OMR·자가 테스트를 끝까지 제출하면 완료됩니다.'));
   }
 
   /* ---------- v23: 어휘 별표(북마크) — 학생별 localStorage 저장 ---------- */
@@ -10540,13 +10575,13 @@
     if (id) b.id = id;
     b.setAttribute('data-star-all', all ? 'on' : 'off');
     b.setAttribute('aria-pressed', all ? 'true' : 'false');
-    b.setAttribute('title', all ? '이 단어들의 별표를 모두 해제합니다' : '이 단어들을 모두 별표해 «★ 별표 모아보기»에서 다시 볼 수 있게 합니다');
+    b.setAttribute('title', all ? '이 단어들의 별표를 모두 해제합니다' : '이 단어들을 모두 별표해 \'★ 별표 모아보기\'에서 다시 볼 수 있게 합니다');
     b.addEventListener('click', function (ev) {
       ev.stopPropagation();
       var wasAll = vocabStarAllOn_(items);
       vocabStarSetMany_(items, !wasAll);
       var n = items.length;
-      var tAdd = opts.toastAdd || ('틀린 단어 ' + n + '개를 별표했습니다. «★ 별표 모아보기»와 5분 복습에서 다시 볼 수 있습니다.');
+      var tAdd = opts.toastAdd || ('틀린 단어 ' + n + '개를 별표했습니다. \'★ 별표 모아보기\'와 5분 복습에서 다시 볼 수 있습니다.');
       var tDel = opts.toastDel || ('틀린 단어 ' + n + '개 별표를 해제했습니다.');
       toast(wasAll ? tDel : tAdd);
       renderVocab(STATE.data ? (STATE.data.vocab || []) : []);
@@ -10616,7 +10651,7 @@
     var sb = $('vocabStudyBar'); if (sb) sb.style.display = 'none';
     if ($('vocabEmpty')) $('vocabEmpty').style.display = 'none';
     renderVocabSearch_(false);
-    $('vocabHint').textContent = '별표 단어 5분 복습 — 표제어를 보고 «알아요»를 누르면 이번 복습에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다. 별표는 카드의 ★ 버튼으로 해제할 수 있습니다.';
+    $('vocabHint').textContent = '별표 단어 5분 복습 — 표제어를 보고 \'알아요\'를 누르면 이번 복습에서 빠지고, \'몰라요\'는 뜻과 예문을 확인한 뒤 다시 도전합니다. 별표는 카드의 ★ 버튼으로 해제할 수 있습니다.';
     var box = $('vocabList'); box.innerHTML = '';
     var rb = $('retryBox'); rb.innerHTML = '';
 
@@ -10633,7 +10668,7 @@
 
     var head = el('div', 'review-head star-review-head');
     head.appendChild(el('b', '', '★ 별표 단어 5분 복습 · ' + remain.length + '문항 남음'));
-    head.appendChild(el('div', '', '헷갈려서 별표한 단어만 모았습니다. «알아요»를 누르면 이번 복습에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다.'));
+    head.appendChild(el('div', '', '헷갈려서 별표한 단어만 모았습니다. \'알아요\'를 누르면 이번 복습에서 빠지고, \'몰라요\'는 뜻과 예문을 확인한 뒤 다시 도전합니다.'));
     var row = el('div', 'row');
     var back = el('button', 'ghost-btn', '그만 보기 · 어휘 목록으로');
     back.type = 'button';
@@ -10652,7 +10687,7 @@
       var missList0 = allStar.filter(function (v) { return !!missLog0[vocabStarId_(v)]; });
       var okList0 = allStar.filter(function (v) { return !missLog0[vocabStarId_(v)]; });
       var missN = missList0.length, okN = okList0.length;
-      fe.appendChild(el('span', 'vsr-note', '«알아요» ' + okN + '개 · «몰라요» ' + missN + '개 — «몰라요»한 단어는 별표로 남겨 두고, 잘 외운 단어는 별표에서 해제할 수 있습니다.'));
+      fe.appendChild(el('span', 'vsr-note', '\'알아요\' ' + okN + '개 · \'몰라요\' ' + missN + '개 — \'몰라요\'한 단어는 별표로 남겨 두고, 잘 외운 단어는 별표에서 해제할 수 있습니다.'));
       /* «어휘 목록으로 돌아가기»가 첫 버튼이어야 한다(기존 흐름·검증 호환) */
       var fb = el('button', 'ghost-btn on', '어휘 목록으로 돌아가기');
       fb.type = 'button';
@@ -10661,19 +10696,19 @@
       acts.appendChild(fb);
       if (missN) {
         var mb = vocabStarAllBtn_(missList0, 'starReviewMissBtn', {
-          add: '«몰라요» ' + missN + '개 다시 별표',
-          del: '«몰라요» ' + missN + '개 별표 해제',
-          toastAdd: '«몰라요» ' + missN + '개를 다시 별표했습니다.',
-          toastDel: '«몰라요» ' + missN + '개 별표를 해제했습니다.'
+          add: '\'몰라요\' ' + missN + '개 다시 별표',
+          del: '\'몰라요\' ' + missN + '개 별표 해제',
+          toastAdd: '\'몰라요\' ' + missN + '개를 다시 별표했습니다.',
+          toastDel: '\'몰라요\' ' + missN + '개 별표를 해제했습니다.'
         });
         if (mb) acts.appendChild(mb);
       }
       if (okN) {
         var ob = vocabStarAllBtn_(okList0, 'starReviewOkBtn', {
-          add: '«알아요» ' + okN + '개 다시 별표',
-          del: '«알아요» ' + okN + '개 별표 해제',
-          toastAdd: '«알아요» ' + okN + '개를 다시 별표했습니다.',
-          toastDel: '«알아요» ' + okN + '개 별표를 해제했습니다.'
+          add: '\'알아요\' ' + okN + '개 다시 별표',
+          del: '\'알아요\' ' + okN + '개 별표 해제',
+          toastAdd: '\'알아요\' ' + okN + '개를 다시 별표했습니다.',
+          toastDel: '\'알아요\' ' + okN + '개 별표를 해제했습니다.'
         });
         if (ob) acts.appendChild(ob);
       }
@@ -10868,9 +10903,9 @@
     if ($('revealAllBtn')) $('revealAllBtn').style.display = STATE.omr ? 'none' : '';
     if (vk0) vk0.classList.toggle('hide', !!STATE.omr);
     if (STATE.omr) {
-      $('vocabHint').textContent = 'OMR 실전(뜻 써 보기) — 표제어만 보고 뜻을 직접 쓴 뒤 «정답 확인»을 누릅니다. 자동 채점 결과(맞았어요 / 아쉽지만 틀렸어요)는 직접 고칠 수 있고, 틀린 문항은 오답 노트에 남습니다. (PC: Enter 정답 확인)';
+      $('vocabHint').textContent = 'OMR 실전(뜻 써 보기) — 표제어만 보고 뜻을 직접 쓴 뒤 \'정답 확인\'을 누릅니다. 자동 채점 결과(맞았어요 / 아쉽지만 틀렸어요)는 직접 고칠 수 있고, 틀린 문항은 오답 노트에 남습니다. (PC: Enter 정답 확인)';
     } else if (STATE.test) {
-      $('vocabHint').textContent = '표제어만 보고 «알아요 / 몰라요»로 넘깁니다. 몰라요로 표시한 단어는 마지막에 다시 냅니다. 카드를 누르거나 Space로 뜻을 펼쳐 볼 수 있습니다. (PC: 1 알아요 · 2 몰라요)';
+      $('vocabHint').textContent = '표제어만 보고 \'알아요 / 몰라요\'로 넘깁니다. 몰라요로 표시한 단어는 마지막에 다시 냅니다. 카드를 누르거나 Space로 뜻을 펼쳐 볼 수 있습니다. (PC: 1 알아요 · 2 몰라요)';
     } else {
       $('vocabHint').textContent = '카드를 누르거나 Space를 누르면 뜻과 예문이 열립니다. ‘외움’ 표시는 이 기기에만 저장됩니다. (PC: 1 알아요 · 2 몰라요)';
     }
@@ -10967,9 +11002,9 @@
     $('vocabEmpty').style.display = 'none';
     var writeMode = !!STATE.reviewWrite;
     if (writeMode) {
-      $('vocabHint').textContent = '오답만 5분 복습 · 뜻 쓰기 — 표제어만 보고 뜻(한자는 훈·음)을 직접 쓴 뒤 «정답 확인»을 누릅니다. 틀리면 정답과 예문을 확인한 뒤 «다시 쓰기»로 다시 도전하고, 맞히면 오답 노트에서 빠집니다. (PC: Enter 정답 확인)';
+      $('vocabHint').textContent = '오답만 5분 복습 · 뜻 쓰기 — 표제어만 보고 뜻(한자는 훈·음)을 직접 쓴 뒤 \'정답 확인\'을 누릅니다. 틀리면 정답과 예문을 확인한 뒤 \'다시 쓰기\'로 다시 도전하고, 맞히면 오답 노트에서 빠집니다. (PC: Enter 정답 확인)';
     } else {
-      $('vocabHint').textContent = '오답만 5분 복습 · «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 남습니다.';
+      $('vocabHint').textContent = '오답만 5분 복습 · \'알아요\'를 누르면 오답 노트에서 빠지고, \'몰라요\'는 뜻과 예문을 확인한 뒤 다시 남습니다.';
     }
     var box = $('vocabList'); box.innerHTML = '';
     var rb = $('retryBox'); rb.innerHTML = '';
@@ -10992,8 +11027,8 @@
         : '틀린 단어만 다시 냅니다. 표제어만 보고 뜻을 직접 쓰면 자동으로 채점되고, 맞히면 오답 노트에서 빠지고, 틀린 문항은 정답과 예문을 확인한 뒤 다시 씁니다.';
     } else {
       desc = fromOmr
-        ? 'OMR에서 틀린 단어만 모았습니다. «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다. 다 마치면 원래 OMR 화면으로 돌아갑니다.'
-        : '틀린 단어만 다시 냅니다. 표제어를 보고 «알아요»를 누르면 오답 노트에서 빠지고, «몰라요»는 뜻과 예문을 확인한 뒤 다시 도전합니다.';
+        ? 'OMR에서 틀린 단어만 모았습니다. \'알아요\'를 누르면 오답 노트에서 빠지고, \'몰라요\'는 뜻과 예문을 확인한 뒤 다시 도전합니다. 다 마치면 원래 OMR 화면으로 돌아갑니다.'
+        : '틀린 단어만 다시 냅니다. 표제어를 보고 \'알아요\'를 누르면 오답 노트에서 빠지고, \'몰라요\'는 뜻과 예문을 확인한 뒤 다시 도전합니다.';
     }
     head.appendChild(el('div', '', desc));
     /* 뒤로 가기 버튼을 복습 헤더의 첫 버튼으로 유지한다(기존 흐름·검증 호환). */
@@ -11146,7 +11181,7 @@
           inputRow.appendChild(cbw);
           card.appendChild(inputRow);
           var wrow = el('div', 'omr-actions');
-          wrow.appendChild(el('span', 'omr-tip', area.key === 'hanja' ? '한자의 훈(뜻)과 음(소리)을 써 보세요. (PC: Enter)' : '뜻을 직접 쓴 뒤 «정답 확인»을 누르세요. (PC: Enter)'));
+          wrow.appendChild(el('span', 'omr-tip', area.key === 'hanja' ? '한자의 훈(뜻)과 음(소리)을 써 보세요. (PC: Enter)' : '뜻을 직접 쓴 뒤 \'정답 확인\'을 누르세요. (PC: Enter)'));
           card.appendChild(wrow);
         }
       } else {
@@ -11697,7 +11732,7 @@
     box.innerHTML = '';
     var rb = el('div', 'retry-box');
     rb.appendChild(el('b', '', '몰라요 ' + wrong.length + '개 · 한 번 더'));
-    rb.appendChild(el('div', '', '지금 다시 보고, 외운 단어는 «외움»에 남겨 둡니다.'));
+    rb.appendChild(el('div', '', '지금 다시 보고, 외운 단어는 \'외움\'에 남겨 둡니다.'));
     var row = el('div', 'row');
     var wrongItemsT = items.filter(function (v) { return STATE.testJudge[v.no] === 'x'; });
     var go = el('button', 'ghost-btn on', '틀린 단어 ' + wrong.length + '개 다시 보기');
@@ -12433,7 +12468,7 @@
     return false;
   }
 
-  /* 주관식 뜻 쓰기 자동 채점 — 반자동: 학생이 «맞았어요 / 아쉽지만 틀렸어요»로 고칠 수 있다. */
+  /* 주관식 뜻 쓰기 자동 채점 — 반자동: 학생이 \'맞았어요 / 아쉽지만 틀렸어요\'로 고칠 수 있다. */
   function vocabOmrGradeWrite_(v, input) {
     var uFlat = omrFlat_(input);
     if (!uFlat) return false;
@@ -12580,9 +12615,9 @@
       var info = vocabOmrChoiceInfo_(v);
       note = ok ? '고른 번호가 정답입니다.' : ('정답은 ' + (info.ansNo || '-') + '번입니다.');
     } else if (ok) {
-      note = '자동 채점 결과입니다. 정답이면 그대로, 다르면 아래 «아쉽지만 틀렸어요»를 눌러 고쳐 주세요.';
+      note = '자동 채점 결과입니다. 정답이면 그대로, 다르면 아래 \'아쉽지만 틀렸어요\'를 눌러 고쳐 주세요.';
     } else {
-      note = '입력한 답: ' + (a.input || '') + ' · 내 뜻이 맞다고 생각되면 아래 «맞았어요»를 눌러 고쳐 주세요.';
+      note = '입력한 답: ' + (a.input || '') + ' · 내 뜻이 맞다고 생각되면 아래 \'맞았어요\'를 눌러 고쳐 주세요.';
     }
     box.appendChild(el('span', '', note));
     return box;
@@ -12703,7 +12738,7 @@
     card.appendChild(inputRow);
     if (!graded) {
       var wrow = el('div', 'omr-actions');
-      wrow.appendChild(el('span', 'omr-tip', area.key === 'hanja' ? '한자의 훈(뜻)과 음(소리)을 써 보세요.' : '뜻을 직접 쓴 뒤 «정답 확인»을 누르세요. (PC: Enter)'));
+      wrow.appendChild(el('span', 'omr-tip', area.key === 'hanja' ? '한자의 훈(뜻)과 음(소리)을 써 보세요.' : '뜻을 직접 쓴 뒤 \'정답 확인\'을 누르세요. (PC: Enter)'));
       card.appendChild(wrow);
     } else {
       card.appendChild(omrVerdictEl_(v, a));
@@ -12745,7 +12780,7 @@
       if (rb0) {
         var rbox = el('div', 'retry-box omr-retry-box');
         rbox.appendChild(el('b', '', '틀린 문항 ' + view.length + '개만 다시 풀기'));
-        rbox.appendChild(el('div', '', '틀린 문항의 답을 지웠습니다. 다시 쓰고 «정답 확인»을 누르면 전체 ' + items.length + '문항 점수에 다시 반영됩니다.'));
+        rbox.appendChild(el('div', '', '틀린 문항의 답을 지웠습니다. 다시 쓰고 \'정답 확인\'을 누르면 전체 ' + items.length + '문항 점수에 다시 반영됩니다.'));
         var rrow = el('div', 'row');
         var back = el('button', 'ghost-btn', '전체 문항 보기로 돌아가기');
         back.type = 'button';
@@ -12804,7 +12839,7 @@
         var wrongItems = items.filter(function (v) { return wrongNos.indexOf(v.no) >= 0; });
         if (wrongItems.length) {
           var sbox = el('div', 'retry-box omr-star-box');
-          sbox.appendChild(el('div', 'osb-txt', '틀린 단어를 한 번에 별표해 두면 «★ 별표 모아보기»와 별표 5분 복습에서 다시 볼 수 있습니다.'));
+          sbox.appendChild(el('div', 'osb-txt', '틀린 단어를 한 번에 별표해 두면 \'★ 별표 모아보기\'와 별표 5분 복습에서 다시 볼 수 있습니다.'));
           var strow = el('div', 'row');
           var stb = vocabStarAllBtn_(wrongItems, 'omrStarAllBtn', null);
           if (stb) strow.appendChild(stb);
@@ -12849,7 +12884,7 @@
       var area = vocabAreaInfo_(v);
       if (area.key !== lastAreaKey) { box.appendChild(vocabAreaHead_(area, areaCounts[area.key])); lastAreaKey = area.key; }
       var card = buildOmrCard_(v, email);
-      /* v16 UX: 채점한 카드의 채점 고치기 줄 끝에 «다음 문항 →»(다음 미채점) 버튼 */
+      /* v16 UX: 채점한 카드의 채점 고치기 줄 끝에 \'다음 문항 →\'(다음 미채점) 버튼 */
       if (card.classList.contains('graded') && !allDone) {
         var nextNo = omrNextUngradedNo_(view, v.no);
         if (nextNo !== null) {
