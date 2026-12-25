@@ -2,7 +2,7 @@
  * - 앱 쉘(index.html·manifest·아이콘 등 같은 출처 정적 파일): Network-First (항상 최신 우선, 오프라인 시 캐시 fallback)
  * - script.google.com API, Google 로그인, 유튜브 등 다른 출처 요청과 .mp3 오디오 스트리밍은 가로채지 않고 그대로 통과
  */
-var CACHE_NAME = 'eclass-shell-v37';
+var CACHE_NAME = 'eclass-shell-v38';
 var SHELL_PATHS = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ var SHELL_PATHS = [
   './assets/lab-icon-192.png',
   './assets/lab-icon-512.png',
   './assets/lab-touch-icon.png',
-  './assets/lab-cover-512.png'
+  './assets/lab-cover-512.png',
+  './assets/fonts/PretendardVariable.woff2'   /* v38: Pretendard 단일 고딕체 — 오프라인 캐시 */
 ];
 
 self.addEventListener('install', function (event) {

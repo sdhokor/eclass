@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v38 (2026-12-25): 전 화면 서체 Pretendard 단일 고딕체 통일(명조·바탕체 제거) · 숫자 tabular-nums · 학생 주간 요약 «대비 ±N점» 줄바꿈 방지 · 과제 카드 메달 배지 정렬 -->
 <!-- eclass v37 (2026-12-25): 과제 카드 «N문항 미풀이» 줄바꿈 쪼개짐 방지 · 성적표 과제 행 부제↔코멘트 중복 제거 · 학생 주간 요약 메달 안내 2칸 격자 아래 전폭 1줄 -->
 <!-- eclass v36 (2026-12-25): 주간 리포트 이전 주차 과제 기록 표기(이전 기록(N주차)) · 출결 행 중복 코멘트 생략 · 출결 행 점수 칸 — 통일 -->
 <!-- eclass v35 (2026-12-25): 출결 행 제목 날짜 먼저 · «출결» 구분 필터 · 학부모님 과제/출결 라벨 동적 · 주간 리포트 메달 1줄 안내 · 학부모님 반 평균 단독 카드 정리 -->
@@ -22,6 +23,8 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/lab-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/lab-icon-192.png" />
+<!-- v38: Pretendard 단일 고딕체 — 자체 호스팅 가변 폰트(45~920) -->
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
 <style>
   :root {
     --bg: #FAF8F5;
@@ -38,8 +41,22 @@
     --header-h: 56px;
     --notice-h: 34px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; }
-  body { background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  /* v38: Pretendard 단일 고딕체 — 시스템 폰트 폴백(명조로 떨어지는 기기)을 없애고
+     카드·리포트·표·모달·인쇄까지 같은 고딕체로 통일한다(assets/fonts/PretendardVariable.woff2, OFL) */
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('assets/fonts/PretendardVariable.woff2') format('woff2-variations');
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; word-break: keep-all; font-variant-numeric: tabular-nums; }
+  /* v38: 숫자 표시 요소 자릿수 정렬(tabular-nums) — 점수·백분위·평균·대비·문항 수·주차·날짜·표 숫자 셀 */
+  .num, .score-card .v, .score-card .s, .delta, .vs-val, .gtable td.num, .gtable td .g-sub, .medal-tag, .grade-pill,
+  .week-sum .ws-week, .week-sum .ws-cap, .week-sum .ws-cell .num, .week-sum .ws-cell .sub, .week-sum .ws-prev-note,
+  .week-sum .ws-chip b, .week-sum .ws-signal, .rp-kpi .v, .rp-meta, .rp-table td.num, .rp-table td .g-sub,
+  .trend-chart text, .bar-val, .tc-row strong, .tc-diff, .ws-vs .vs-val { font-variant-numeric: tabular-nums; }
   header {
     background: rgba(255,255,255,0.94); border-bottom: 1px solid var(--line);
     padding: 9px 16px; min-height: var(--header-h);
@@ -975,6 +992,8 @@
   .week-sum .ws-cell .delta.up { background: #EAF6F0; color: #1F7A57; }
   .week-sum .ws-cell .delta.down { background: #FFF3EE; color: #B23A18; }
   .week-sum .ws-cell .grade-pill { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #FFF5E1; color: #A66E00; margin-left: 4px; vertical-align: 1px; }
+  /* v38: 학생 과제 카드 «[장려]» 배지 — 줄 첫머리로 떨어질 때 여백 없이 제목과 왼쪽 정렬 */
+  .week-sum .ws-cell .sub .ws-pill-slot .grade-pill { margin-left: 0; }
   /* v35: 주간 리포트 과제 메달 pill 아래 1줄 안내 — 모바일 터치에서는 pill title이 보이지 않는다 */
   .week-sum .ws-cell .ws-medal-note { margin-top: 4px; font-size: 10.5px; font-weight: 600; color: #8A6A28; line-height: 1.45; word-break: keep-all; }
   /* v37: «응시 73문항 기준»·«103문항 미풀이» — 숫자+단위와 라벨이 좁은 화면에서 «103문항 / 미풀이»로 쪼개지지 않게 덩어리로 묶는다 */
@@ -1007,6 +1026,7 @@
 
   /* v14: 주차별 성적표 — 리트머스 행 보조줄(직전 대비 · 반 평균 대비) */
   .gtable td .g-sub { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; line-height: 1.4; white-space: normal; word-break: keep-all; letter-spacing: -0.2px; }
+  .gtable td .g-sub .ws-nw { white-space: nowrap; }   /* v38: «직전 47주차 대비 −20점» 덩어리 */
   .gtable td .g-sub.down { color: #B23A18; }
   .gtable td .g-sub.up { color: #1F7A57; }
   .gtable td .g-sub.mute { color: var(--sub); }
@@ -1363,7 +1383,7 @@
     html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body.printing-report > * { display: none !important; }
     body.printing-report > .report-print-host { display: block !important; }
-    .report-print-host .rp-wrap { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1D1D1F; }
+    .report-print-host .rp-wrap { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #1D1D1F; }   /* v38: 인쇄도 Pretendard 단일 고딕체 */
     .report-print-host .rp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; border-bottom: 2.2pt solid #D9622B; padding-bottom: 2.0mm; margin-bottom: 2.4mm; }
     .report-print-host .rp-kicker { font-size: 7.3pt; font-weight: 800; letter-spacing: .5pt; color: #A66E00; }
     .report-print-host .rp-head h1 { font-size: 17pt; font-weight: 800; letter-spacing: -0.6pt; line-height: 1.15; margin-top: .8mm; }
@@ -7476,8 +7496,9 @@
       p1.appendChild(pn1);
       var ps1 = el('div', 'sub');
       if (diffAvg !== null) {
-        ps1.appendChild(document.createTextNode('반 평균 대비 '));
-        ps1.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
+        var nwP1 = el('span', 'ws-nw', '반 평균 대비 ');   /* v38: «반 평균 대비 −12.3점» nowrap 덩어리 */
+        nwP1.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
+        ps1.appendChild(nwP1);
       } else {
         ps1.textContent = last ? (last.exam || '기록 없음') : '기록 없음';
       }
@@ -7486,8 +7507,10 @@
       if (diffPrev !== null && prevLit) {
         var ps1b = el('div', 'sub g-sub-line');
         var pw = gradeWeekNum_(prevLit);
-        ps1b.appendChild(document.createTextNode('직전 ' + (isFinite(pw) && pw > 0 ? pw + '주차 ' : '') + '리트머스 ' + prevLit.scoreNum + '점 대비 '));
-        ps1b.appendChild(el('b', diffPrev < 0 ? 'down' : '', fmtDiffPt_(diffPrev) + '점'));
+        ps1b.appendChild(document.createTextNode('직전 ' + (isFinite(pw) && pw > 0 ? pw + '주차 ' : '') + '리트머스 ' + prevLit.scoreNum + '점 '));
+        var nwP1b = el('span', 'ws-nw', '대비 ');   /* v38: «대비 −25점» nowrap 덩어리 */
+        nwP1b.appendChild(el('b', diffPrev < 0 ? 'down' : '', fmtDiffPt_(diffPrev) + '점'));
+        ps1b.appendChild(nwP1b);
         p1.appendChild(ps1b);
       }
       /* v14: 내 아이 점수 · 반 평균 비교 막대 */
@@ -7546,8 +7569,10 @@
         /* v24: «48주차 직전 대비» 처럼 읽히던 문구를 «직전 47주차 대비»로 분명히 */
         if (diffPrev !== null && prevLit) {
           var pw1 = gradeWeekNum_(prevLit);
-          sub1.appendChild(document.createTextNode('직전 ' + (isFinite(pw1) && pw1 > 0 ? pw1 + '주차 ' : '') + '대비 '));
-          sub1.appendChild(el('span', 'delta ' + (diffPrev < 0 ? 'down' : 'up'), fmtPt(diffPrev) + '점'));
+          sub1.appendChild(document.createTextNode('직전 ' + (isFinite(pw1) && pw1 > 0 ? pw1 + '주차 ' : '')));
+          var nwPrev = el('span', 'ws-nw', '대비 ');   /* v38: «대비 −25점» nowrap 덩어리 */
+          nwPrev.appendChild(el('span', 'delta ' + (diffPrev < 0 ? 'down' : 'up'), fmtPt(diffPrev) + '점'));
+          sub1.appendChild(nwPrev);
         } else {
           if (last.week) sub1.appendChild(document.createTextNode(last.week + '주차 '));
           else if (last.exam) sub1.appendChild(document.createTextNode(last.exam + ' '));
@@ -7573,8 +7598,10 @@
       if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
         sub2.appendChild(document.createTextNode('반 평균 ' + last.avg + '점'));
         if (diffAvg !== null) {
-          sub2.appendChild(document.createTextNode(' · 대비 '));
-          sub2.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
+          sub2.appendChild(document.createTextNode(' · '));
+          var nwAvg = el('span', 'ws-nw', '대비 ');   /* v38: «대비 +11.5점» nowrap 덩어리 */
+          nwAvg.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
+          sub2.appendChild(nwAvg);
         }
       } else {
         sub2.textContent = '반 평균 없음';
@@ -7596,7 +7623,14 @@
       var sub3 = el('div', 'sub');
       if (task) {
         sub3.appendChild(document.createTextNode(task.exam || '최근 과제'));
-        if (medal) { var mp2 = el('span', 'grade-pill', medal); mp2.setAttribute('title', TASK_MEDAL_NOTE); sub3.appendChild(mp2); }
+        if (medal) {
+          /* v38: «[장려]» 배지가 «47주차 SIMUL 정답률»과 다른 줄로 떨어질 때도 배지 앞이 벌어지지 않게
+             margin-left 대신 공백 문자로 띄운다 — 줄 첫머리에서는 공백이 사라져 제목과 왼쪽 정렬이 맞는다 */
+          var pillSlot = el('span', 'ws-pill-slot');
+          pillSlot.appendChild(document.createTextNode(' '));
+          var mp2 = el('span', 'grade-pill', medal); mp2.setAttribute('title', TASK_MEDAL_NOTE); pillSlot.appendChild(mp2);
+          sub3.appendChild(pillSlot);
+        }
         if (tInfoS) { sub3.appendChild(document.createTextNode(' · ')); appendTaskAttemptNote_(sub3, tInfoS); }   /* v37: «103문항 미풀이» nowrap 덩어리 */
       } else {
         sub3.textContent = '과제 기록 없음';
@@ -8082,7 +8116,15 @@
             dBits.push('반 평균 대비 ' + fmtDiffPt_(dAvg) + '점');
             if (dNum === null) dTone = dAvg < 0 ? 'down' : (dAvg > 0 ? 'up' : 'mute');
           }
-          if (dBits.length) tdExam.appendChild(el('span', 'g-sub ' + dTone, dBits.join(' · ')));
+          if (dBits.length) {
+            /* v38: «… 대비 −20점» 덩어리(ws-nw)로 넣어 좁은 화면에서 «대비»와 수치가 두 줄로 갈라지지 않게 한다 */
+            var gSub = el('span', 'g-sub ' + dTone);
+            dBits.forEach(function (bit, bi) {
+              if (bi) gSub.appendChild(document.createTextNode(' · '));
+              gSub.appendChild(el('span', 'ws-nw', bit));
+            });
+            tdExam.appendChild(gSub);
+          }
         }
         /* v27: 과제 정답률 «100%»가 미풀이 문항이 있는데도 만점처럼 보이지 않게, 응시 문항 기준·미풀이 수를 옆에 병기 */
         if (!isAdminView && String(r.kind || '').indexOf('과제') >= 0) {
