@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v39 (2026-12-26): 학공 예비고1 반 평균·등수(백분위) 비공개 가드 · 학부모님 화면 «○○○ 학생» 호칭·상담 창구 010-8420-2072 · 가운뎃점 줄바꿈 정리 · 성적표 인접 행 과제 코멘트 중복 제거 · 주차 기준 안내 · 초기 PIN 오타 -->
 <!-- eclass v38 (2026-12-25): 전 화면 서체 Pretendard 단일 고딕체 통일(명조·바탕체 제거) · 숫자 tabular-nums · 학생 주간 요약 «대비 ±N점» 줄바꿈 방지 · 과제 카드 메달 배지 정렬 -->
 <!-- eclass v37 (2026-12-25): 과제 카드 «N문항 미풀이» 줄바꿈 쪼개짐 방지 · 성적표 과제 행 부제↔코멘트 중복 제거 · 학생 주간 요약 메달 안내 2칸 격자 아래 전폭 1줄 -->
 <!-- eclass v36 (2026-12-25): 주간 리포트 이전 주차 과제 기록 표기(이전 기록(N주차)) · 출결 행 중복 코멘트 생략 · 출결 행 점수 칸 — 통일 -->
@@ -2130,6 +2131,39 @@
     .feat-wide[open], .feat-last { grid-column: 1 / -1; }
   }
   @media (prefers-reduced-motion: reduce) { .f-arrow { transition: none; } }
+  /* ===================== e클래스 v39 (2026-12-26) ===================== */
+  /* 1) 학부모님 리포트 상단 위계: 학생명 칩(«박시영 학생») · 회차 강조 · 핵심 배지 */
+  .week-sum .ws-badges .ws-who { display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; background: var(--ink); color: #FFFFFF; border: 1px solid var(--ink); line-height: 1.3; letter-spacing: -0.1px; }
+  .week-sum .ws-title .ws-week { color: #8A5A00; font-weight: 800; }
+  .week-sum .ws-signal { padding: 7px 12px; border-width: 1.5px; }
+  .week-sum .ws-vs .vs-row { grid-template-columns: max-content minmax(0, 1fr) 34px; }
+  .week-sum .ws-vs .vs-lbl { white-space: nowrap; }
+  .report-print-host .rp-vs .vs-row { grid-template-columns: max-content minmax(0, 1fr) 7.5mm; }
+  /* 2) 가운뎃점(·)이 줄 끝·첫머리에 걸치지 않게 — 줄바꿈되는 구간은 가운뎃점 없이 별도 줄로 */
+  .week-sum .ws-cell .sub .ws-line { display: block; }
+  .gtable td .g-sub .ws-line { display: block; }
+  .week-sum .ws-privacy-note { margin-top: 8px; font-size: 10.5px; font-weight: 600; color: #8A6A28; line-height: 1.45; word-break: keep-all; }
+  .grade-privacy-note { margin: 2px 0 10px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; background: #FFFBF2; font-size: 11px; line-height: 1.55; color: var(--sub); word-break: keep-all; }
+  /* 3) 학공 예비고1 주간 요약 — «백분위 / 반 평균» 칸 없이 3칸(마지막 칸이 한 줄 전체) */
+  .week-sum .ws-grid.no-rank .ws-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* 4) 성적표 주차 기준 안내 · 출결 행 «강의 주차» 표시 */
+  .grade-week-note { margin: -2px 2px 8px; font-size: 11px; line-height: 1.5; color: var(--sub); word-break: keep-all; }
+  .gtable td .g-sub.g-weekbasis { font-weight: 600; }
+  /* 5) 학부모님 화면 하단 상담·문의 창구 (전화 걸기 tel: · 메시지 남기기 sms:) */
+  .parent-contact { margin-top: 16px; }
+  .parent-contact .pc-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px 14px; position: relative; overflow: hidden; }
+  .parent-contact .pc-card::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--sand), var(--amber) 52%, var(--terra)); }
+  .parent-contact .pc-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #A66E00; margin-bottom: 2px; }
+  .parent-contact .pc-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.4; }
+  .parent-contact .pc-note { margin-top: 5px; font-size: 12px; color: var(--sub); line-height: 1.55; word-break: keep-all; }
+  .parent-contact .pc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+  .parent-contact .pc-btn { flex: 1 1 220px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 46px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; line-height: 1.3; white-space: nowrap; }
+  .parent-contact .pc-btn.tel { background: var(--terra); color: #FFFFFF; }
+  .parent-contact .pc-btn.sms { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+  .parent-contact .pc-btn b { font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) {
+    .parent-contact .pc-btn { font-size: 12.5px; padding: 10px 8px; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -2486,6 +2520,8 @@
         <div id="mileMini"></div>
       </div>
     </div>
+    <!-- v39: 학부모님 화면 하단 상담·문의 창구 (010-8420-2072 · tel: / sms:) -->
+    <div id="parentContact" class="parent-contact"></div>
   </section>
 
   <section class="pane" id="pane-vocab" role="tabpanel" aria-labelledby="tabVocab">
@@ -3056,7 +3092,7 @@
       data.mode = 'parent';
       showLoading();
       renderRoom(data);
-      if (data.pinInitial) toast('초기 PIN으로 로그인했습니다. 상단 PIN 변경에서 새 PIN으로 바뀌어 주세요.');
+      if (data.pinInitial) toast('초기 PIN으로 로그인했습니다. 상단 PIN 변경에서 새 PIN으로 바꿔 주세요.');
     });
     return false;
   }
@@ -3549,6 +3585,7 @@
     renderVideos(data.videos || []);
     renderOx(data.ox || []);
     renderGrades(data.grades || []);
+    renderParentContact_();   /* v39: 학부모님 화면 하단 상담·문의 창구 */
     renderMileage(data.mileage || null);
     renderBooks();
     renderCatChips();
@@ -6434,6 +6471,10 @@
   function buildTrendChart_(rows, opts) {
     opts = opts || {};
     var isPrint = !!opts.print;
+    /* v39: hideAvg=true면 반 평균 선·라벨·툴팁을 그리지 않는다(학공 예비고1) · mineLabel 로 «내 점수» 대신 «○○○ 학생» */
+    var hideAvg = !!opts.hideAvg;
+    var mineLabel = opts.mineLabel || '내 점수';
+    var ariaMine = (mineLabel === '내 점수') ? '내 점수' : (mineLabel + ' 점수');
     var SVGNS = 'http://www.w3.org/2000/svg';
     var W = isPrint ? 720 : 420, H = isPrint ? 190 : 256;   /* v18: 인쇄본 OMR 추이 블록 자리를 만들고도 A4 1장 유지 */
     var padL = isPrint ? 42 : 34, padR = isPrint ? 18 : 16, padT = isPrint ? 30 : 30, padB = isPrint ? 36 : 40;
@@ -6464,7 +6505,7 @@
     var svg = sv('svg', {
       viewBox: '0 0 ' + W + ' ' + H,
       role: 'img',
-      'aria-label': '리트머스 주차별 내 점수와 반 평균 추이',
+      'aria-label': '리트머스 주차별 ' + ariaMine + (hideAvg ? ' 추이' : '와 반 평균 추이'),
       preserveAspectRatio: 'xMidYMid meet'
     });
 
@@ -6493,7 +6534,8 @@
       if (r.scoreNum !== null && r.scoreNum !== undefined && isFinite(Number(r.scoreNum))) {
         myPts.push({ i: i, x: xOf(i), y: yOf(r.scoreNum), v: Number(r.scoreNum) });
       }
-      if (r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) {
+      /* v39: hideAvg(학공 예비고1)면 반 평균 포인트를 모으지 않아 선·점·수치 라벨이 모두 그려지지 않는다 */
+      if (!hideAvg && r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) {
         avgPts.push({ i: i, x: xOf(i), y: yOf(r.avgNum), v: Number(r.avgNum) });
       }
     });
@@ -6604,7 +6646,7 @@
         var r = rows[i] || {};
         var wv = gradeWeekNum_(r);
         var sc = (r.scoreNum !== null && r.scoreNum !== undefined && isFinite(Number(r.scoreNum))) ? Number(r.scoreNum) : null;
-        var av = (r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) ? Number(r.avgNum) : null;
+        var av = (!hideAvg && r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) ? Number(r.avgNum) : null;
         var ex = String(r.exam || '').trim();
         var title = ex;
         if (isFinite(wv)) {
@@ -6614,8 +6656,8 @@
         }
         tip.innerHTML = '';
         tip.appendChild(el('b', '', title || '성적 기록'));
-        var row1 = el('div', 'tc-row'); row1.appendChild(el('span', '', '내 점수')); row1.appendChild(el('strong', '', sc === null ? '—' : (sc + '점'))); tip.appendChild(row1);
-        var row2 = el('div', 'tc-row'); row2.appendChild(el('span', '', '반 평균')); row2.appendChild(el('strong', '', av === null ? '—' : (av + '점'))); tip.appendChild(row2);
+        var row1 = el('div', 'tc-row'); row1.appendChild(el('span', '', mineLabel)); row1.appendChild(el('strong', '', sc === null ? '—' : (sc + '점'))); tip.appendChild(row1);
+        if (!hideAvg) { var row2 = el('div', 'tc-row'); row2.appendChild(el('span', '', '반 평균')); row2.appendChild(el('strong', '', av === null ? '—' : (av + '점'))); tip.appendChild(row2); }
         if (sc !== null && av !== null) {
           var d = Math.round((sc - av) * 10) / 10;
           tip.appendChild(el('div', 'tc-diff' + (d < 0 ? ' down' : ''), '반 평균 대비 ' + (d === 0 ? '±0' : ((d > 0 ? '+' : '−') + Math.abs(d))) + '점'));
@@ -6685,6 +6727,29 @@
 
   function isOverallRow(kind) { return String(kind || '').indexOf('종합') >= 0; }
 
+  /* v39: 학공 예비고1 — «반 평균 숫자 비공개» · 등수(백분위) 비공개 가드.
+     학생·학부모님 화면과 인쇄 리포트 전체에서 반 평균 숫자·«반 평균 대비 ±N점»·등수로 만든 «상위 XX%»를 숨긴다.
+     대일외고 43기·42기 등 다른 반과 관리자 전체 열람은 기존 그대로 표시한다. (표시 레이어만 — STATE.data·시트 원문 불변) */
+  var HAK_PRIVACY_NOTE = '학공 예비고1은 반 평균과 등수(백분위)를 공개하지 않습니다.';
+  var HAK_PRIVACY_NOTE_TABLE = '학공 예비고1은 반 평균·등수(백분위) 표시를 생략합니다.';
+  function isHakgongClass_(cls) { return /학공/.test(String(cls || '')); }
+  function hideRankAvg_() {
+    if (isRealAdmin()) return false;
+    var st = (STATE.data && STATE.data.student) || {};
+    return isHakgongClass_(st.cls);
+  }
+  /* v39: 학공 예비고1은 등수(«3위/8명» → «상위 XX%»)를 숨기고 과제 메달(최우수·우수·장려)만 그대로 둔다 */
+  function hakGradeText_(g) {
+    return isTaskMedal_(g) ? String(g).trim() : '';
+  }
+  /* v39: 학부모님 화면 호칭 — «내 아이» 대신 «○○○ 학생» */
+  function viewerWho_(isParent) {
+    if (!isParent) return '';
+    var st = (STATE.data && STATE.data.student) || {};
+    var nm = String(st.name || '').trim();
+    return (nm || '수강생') + ' 학생';
+  }
+
   /* 학생 화면용 석차 표기 — 전체 인원(분모)은 절대 보여 주지 않고 백분위(상위 XX%)만 보여 준다.
      예) "3위/23명", "6 / 25", "23명 중 3위" → "상위 13%"
      분모가 없는 단문(등급 B 등)은 그대로 두고, 인원수가 섞였는데 분모를 알 수 없는 값은 숨긴다. */
@@ -6748,6 +6813,13 @@
       parent.appendChild(document.createTextNode(' · '));
     }
     parent.appendChild(el('span', 'ws-nw', ai.blank + '문항 미풀이'));
+  }
+  /* v39: 과제 카드 부제를 줄 단위로 — «응시 73문항 기준» / «103문항 미풀이» 각각 한 줄(가운뎃점 없음).
+     가운뎃점이 줄 끝·첫머리에 걸치지 않게 한다. 글자는 taskAttemptNote_ 와 같다. */
+  function appendTaskAttemptLines_(parent, ai) {
+    if (!ai) return;
+    if (ai.answered > 0) { parent.appendChild(el('span', 'ws-line ws-nw', '응시 ' + ai.answered + '문항 기준')); parent.appendChild(document.createTextNode(' ')); }
+    parent.appendChild(el('span', 'ws-line ws-nw', ai.blank + '문항 미풀이'));
   }
 
   /* v28: 주간 요약·인쇄 리포트의 «과제 상태» 배지 — 바로 아래 «과제·출결 현황»(v34 이전 라벨 «선생님 한줄 코멘트»)과 같은 회차(cRow)의 실제 제출 상태를 따른다.
@@ -6868,6 +6940,33 @@
     if (out && !/[.?!]$/.test(out)) out += '.';
     return out;
   }
+
+  /* v39: 성적표에서 리트머스 행 코멘트의 «과제 요약»(«과제 일부 제출, 과제 응시 정답률 100%(응시 16문항 기준 · 0문항 오답, 14문항 미풀이)»)은
+     바로 아래 같은 주차 «과제» 행(정답률·응시 기준·오답 수·제출 상태)과 같은 내용이라 중복이다.
+     같은 주차 과제 행이 표(shownRows)에 함께 보일 때만 리트머스 코멘트에서 과제 요약을 덜어 내고 출결 등 나머지만 남긴다.
+     시트 원문(r.comment)·STATE.data 는 그대로 두고 표시할 때만 정리한다. */
+  function gradeLitTaskDup_(r, note, shownRows) {
+    var s = String(note || '').trim();
+    if (!s || !r || String(r.kind || '').indexOf('리트머스') < 0) return s;
+    var w = gradeWeekNum_(r);
+    var hasTask = false;
+    (shownRows || []).forEach(function (x) {
+      if (!x || x === r) return;
+      if (String(x.kind || '').indexOf('과제') < 0) return;
+      if (gradeWeekNum_(x) !== w) return;
+      if (String(x.comment || '').trim()) hasTask = true;   /* 과제 행이 자기 코멘트(오답 수·제출 상태)를 함께 보여 줄 때만 */
+    });
+    if (!hasTask) return s;
+    var out = s;
+    /* «과제 응시 정답률 100%(…)» 또는 «정답률 100%(0문항 오답)» 덩어리 */
+    out = out.replace(/(?:과제\s*)?(?:응시\s*)?정답률\s*\d+%\s*\([^)]*\)\s*[,.]?\s*/g, '');
+    /* «과제 일부 제출,» «과제 완료,» «과제 미제출.» 같은 제출 상태 말머리 */
+    out = out.replace(/(^|[,.]\s*)과제\s*(?:일부\s*제출|미제출|완료)\s*[,.]?\s*/g, '$1');
+    if (out === s) return s;   /* 덜어 낼 과제 요약이 없으면 원문 그대로(문장 끝 마침표 유지) */
+    out = out.replace(/\s{2,}/g, ' ').replace(/^[\s,.;:·]+/, '').replace(/[\s,;:·]+$/, '').trim();
+    return out;
+  }
+
 
   /* v36: 주간 리포트 제목의 주차(예: 51주차)보다 과제 카드의 과제 주차(예: 47주차)가 이전이면
      «이전 기록(47주차)» 보조 표기를 붙인다 — 이번 주 성적처럼 읽히지 않게(표시 레이어만). */
@@ -7389,6 +7488,9 @@
     if (STATE.isAdmin) return;
 
     var isParent = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+    /* v39: 학부모님 호칭 «○○○ 학생» · 학공 예비고1 반 평균·등수 비공개 */
+    var whoP = viewerWho_(true);
+    var hideRankAvg = hideRankAvg_();
     var rows = list || [];
     /* 이번 주 학습 요약은 리트머스·과제만 집계한다 — 내신 행은 구분 필터 '내신'에서만 본다 */
     var lit = sortByWeekAsc_(rows.filter(function (r) { return String(r.kind || '').indexOf('리트머스') >= 0; }));
@@ -7427,7 +7529,8 @@
       else if (last.score !== undefined && last.score !== null && last.score !== '') sVal = String(last.score);
     }
     var diffAvg = null;
-    if (last && last.avgNum !== null && last.avgNum !== undefined && last.scoreNum !== null && last.scoreNum !== undefined) {
+    /* v39: 학공 예비고1은 반 평균을 공개하지 않는다 — «반 평균 대비 ±N점»도 만들지 않는다 */
+    if (!hideRankAvg && last && last.avgNum !== null && last.avgNum !== undefined && last.scoreNum !== null && last.scoreNum !== undefined) {
       diffAvg = Number(last.scoreNum) - Number(last.avgNum);
     }
     var prevLit = null;
@@ -7478,18 +7581,21 @@
     if (isParent) {
       // 최상단 핵심 배지 줄: 출결 + 과제 상태
       var badges = el('div', 'ws-badges');
+      /* v39: 상단 위계 — 학생명(«박시영 학생»)을 맨 앞에, 출결·과제 핵심 배지를 바로 뒤에 */
+      if (whoP) badges.appendChild(el('span', 'ws-who', whoP));
       badges.appendChild(el('span', 'ws-signal ' + attend.tone, '출결 · ' + attend.text));
       badges.appendChild(el('span', 'ws-signal ' + taskSignal.tone, taskSignal.text));
       sec.appendChild(badges);
     }
 
     /* v29: 학부모님 리포트는 2칸 — 반 평균 단독 칸은 ① 비교 막대·아래 요약 카드와 같은 값이라 뺐다 */
-    var grid = el('div', 'ws-grid' + (isParent ? ' two' : ''));
+    /* v39: 학공 예비고1 학생은 «백분위 / 반 평균» 칸을 빼고 3칸 — 마지막 칸이 한 줄 전체를 쓰도록 no-rank */
+    var grid = el('div', 'ws-grid' + (isParent ? ' two' : '') + (hideRankAvg && !isParent ? ' no-rank' : ''));
 
     if (isParent) {
       // ① 내 아이 리트머스 점수
       var p1 = el('div', 'ws-cell');
-      p1.appendChild(el('div', 'lbl', '내 아이 리트머스 점수'));
+      p1.appendChild(el('div', 'lbl', whoP + ' 리트머스 점수'));   /* v39: «내 아이» → «박시영 학생» */
       var pn1 = el('div', 'num');
       pn1.appendChild(document.createTextNode(sVal));
       if (sVal !== '—' && /^[0-9.]+$/.test(sVal)) pn1.appendChild(el('small', '', '점'));
@@ -7513,10 +7619,10 @@
         ps1b.appendChild(nwP1b);
         p1.appendChild(ps1b);
       }
-      /* v14: 내 아이 점수 · 반 평균 비교 막대 */
-      if (last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum)) && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum))) {
+      /* v14: 내 아이 점수 · 반 평균 비교 막대 — v39: 학공 예비고1은 반 평균 비공개라 막대를 그리지 않고, 학부모님 호칭은 «○○○ 학생» */
+      if (!hideRankAvg && last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum)) && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum))) {
         var vsBar = el('div', 'ws-vs');
-        [['내 아이', Number(last.scoreNum), ''], ['반 평균', Number(last.avgNum), ' avg']].forEach(function (pair) {
+        [[whoP, Number(last.scoreNum), ''], ['반 평균', Number(last.avgNum), ' avg']].forEach(function (pair) {
           var vrow = el('div', 'vs-row' + pair[2]);
           vrow.appendChild(el('span', 'vs-lbl', pair[0]));
           var vtrack = el('div', 'vs-track');
@@ -7546,9 +7652,11 @@
       p3.appendChild(pn3);
       var ps3 = el('div', 'sub');
       if (task) {
-        ps3.appendChild(document.createTextNode(task.exam || '최근 과제'));
-        if (medal) { var mp1 = el('span', 'grade-pill', medal); mp1.setAttribute('title', TASK_MEDAL_NOTE); ps3.appendChild(mp1); }
-        if (tInfoP) { ps3.appendChild(document.createTextNode(' · ')); appendTaskAttemptNote_(ps3, tInfoP); }   /* v37: «103문항 미풀이» nowrap 덩어리 */
+        /* v39: 가운뎃점이 줄 끝·첫머리에 걸치지 않게 — 과제명(+메달) · 응시 기준 · 미풀이를 각 줄로 나눈다 */
+        var p3l1 = el('span', 'ws-line', (task.exam || '최근 과제'));
+        if (medal) { var mp1 = el('span', 'grade-pill', medal); mp1.setAttribute('title', TASK_MEDAL_NOTE); p3l1.appendChild(mp1); }
+        ps3.appendChild(p3l1);
+        if (tInfoP) { ps3.appendChild(document.createTextNode(' ')); appendTaskAttemptLines_(ps3, tInfoP); }
       } else {
         ps3.textContent = '과제 기록 없음';
       }
@@ -7576,7 +7684,8 @@
         } else {
           if (last.week) sub1.appendChild(document.createTextNode(last.week + '주차 '));
           else if (last.exam) sub1.appendChild(document.createTextNode(last.exam + ' '));
-          if (last.grade) {
+          /* v39: 학공 예비고1은 등수(백분위)를 표시하지 않는다 */
+          if (!hideRankAvg && last.grade) {
             var gTxt1 = studentGradeText(last.grade);
             if (gTxt1) sub1.appendChild(document.createTextNode(gTxt1));
           }
@@ -7587,27 +7696,30 @@
       c1.appendChild(sub1);
       grid.appendChild(c1);
 
-      // ② 백분위 / 반 평균
-      var c2 = el('div', 'ws-cell');
-      c2.appendChild(el('div', 'lbl', '백분위 / 반 평균'));
-      var n2 = el('div', 'num');
-      var pctTxt = (last && last.grade) ? studentGradeText(last.grade) : '';
-      n2.appendChild(document.createTextNode(pctTxt || '—'));
-      c2.appendChild(n2);
-      var sub2 = el('div', 'sub');
-      if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
-        sub2.appendChild(document.createTextNode('반 평균 ' + last.avg + '점'));
-        if (diffAvg !== null) {
-          sub2.appendChild(document.createTextNode(' · '));
-          var nwAvg = el('span', 'ws-nw', '대비 ');   /* v38: «대비 +11.5점» nowrap 덩어리 */
-          nwAvg.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
-          sub2.appendChild(nwAvg);
+      // ② 백분위 / 반 평균 — v39: 학공 예비고1은 등수(백분위)·반 평균을 공개하지 않아 칸 자체를 그리지 않는다
+      if (!hideRankAvg) {
+        var c2 = el('div', 'ws-cell');
+        c2.appendChild(el('div', 'lbl', '백분위 / 반 평균'));
+        var n2 = el('div', 'num');
+        var pctTxt = (last && last.grade) ? studentGradeText(last.grade) : '';
+        n2.appendChild(document.createTextNode(pctTxt || '—'));
+        c2.appendChild(n2);
+        var sub2 = el('div', 'sub');
+        if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
+          /* v39: «반 평균 58.5점 · 대비 +11.5점» — 가운뎃점 없이 두 줄로 */
+          sub2.appendChild(el('span', 'ws-line', '반 평균 ' + last.avg + '점'));
+          sub2.appendChild(document.createTextNode(' '));
+          if (diffAvg !== null) {
+            var nwAvg = el('span', 'ws-line ws-nw', '대비 ');   /* v38: «대비 +11.5점» nowrap 덩어리 */
+            nwAvg.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
+            sub2.appendChild(nwAvg);
+          }
+        } else {
+          sub2.textContent = '반 평균 없음';
         }
-      } else {
-        sub2.textContent = '반 평균 없음';
+        c2.appendChild(sub2);
+        grid.appendChild(c2);
       }
-      c2.appendChild(sub2);
-      grid.appendChild(c2);
 
       // ③ 최근 과제 정답률 — v27: 미풀이 문항이 있으면 «응시 정답률»로 구분하고 응시 기준·미풀이 수를 병기
       var c3 = el('div', 'ws-cell');
@@ -7622,16 +7734,18 @@
       c3.appendChild(n3);
       var sub3 = el('div', 'sub');
       if (task) {
-        sub3.appendChild(document.createTextNode(task.exam || '최근 과제'));
+        /* v39: «47주차 SIMUL 정답률 [장려]» / «응시 73문항 기준» / «103문항 미풀이» — 가운뎃점 없이 각 줄로 */
+        var s3l1 = el('span', 'ws-line', (task.exam || '최근 과제'));
         if (medal) {
           /* v38: «[장려]» 배지가 «47주차 SIMUL 정답률»과 다른 줄로 떨어질 때도 배지 앞이 벌어지지 않게
              margin-left 대신 공백 문자로 띄운다 — 줄 첫머리에서는 공백이 사라져 제목과 왼쪽 정렬이 맞는다 */
           var pillSlot = el('span', 'ws-pill-slot');
           pillSlot.appendChild(document.createTextNode(' '));
           var mp2 = el('span', 'grade-pill', medal); mp2.setAttribute('title', TASK_MEDAL_NOTE); pillSlot.appendChild(mp2);
-          sub3.appendChild(pillSlot);
+          s3l1.appendChild(pillSlot);
         }
-        if (tInfoS) { sub3.appendChild(document.createTextNode(' · ')); appendTaskAttemptNote_(sub3, tInfoS); }   /* v37: «103문항 미풀이» nowrap 덩어리 */
+        sub3.appendChild(s3l1);
+        if (tInfoS) { sub3.appendChild(document.createTextNode(' ')); appendTaskAttemptLines_(sub3, tInfoS); }
       } else {
         sub3.textContent = '과제 기록 없음';
       }
@@ -7654,6 +7768,9 @@
     }
 
     sec.appendChild(grid);
+
+    /* v39: 학공 예비고1 — 반 평균·등수(백분위)를 공개하지 않는다는 한 줄 안내 */
+    if (hideRankAvg) sec.appendChild(el('div', 'ws-privacy-note', HAK_PRIVACY_NOTE));
 
     if (isParent) {
       // 과제·출결 현황(v34 이전 라벨 «선생님 한줄 코멘트») — 표를 뒤지지 않아도 바로 읽을 수 있게 카드 하단에 크게
@@ -7905,6 +8022,9 @@
     var gg = $('gradeGrid');
     var isAdminView = isRealAdmin();
     var isParView = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+    /* v39: 학공 예비고1 반 평균·등수(백분위) 비공개 / 학부모님 호칭 «○○○ 학생» */
+    var hideRank = hideRankAvg_();
+    var whoP = viewerWho_(true);
     if (gg) gg.classList.toggle('solo', isAdminView);
     var rb = $('reportBar');
     if (rb) rb.style.display = isAdminView ? 'none' : '';
@@ -7967,7 +8087,8 @@
          그 밖에는 기존 «반 평균» 카드를 그대로 남긴다. 학생 화면 카드 구성은 그대로다. */
       var hasVsBar_ = !!(last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum))
         && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum)));
-      if (!(isParView && hasVsBar_)) {
+      /* v39: 학공 예비고1은 반 평균 카드도 그리지 않는다 */
+      if (!hideRank && !(isParView && hasVsBar_)) {
         var c2avg = el('div', 'score-card');
         c2avg.appendChild(el('div', 'k', '반 평균'));
         c2avg.appendChild(el('div', 'v', avgLast ? avgLast.avg : '—'));
@@ -7975,38 +8096,42 @@
         cards.appendChild(c2avg);
       }
 
-      var c3 = el('div', 'score-card');
-      c3.appendChild(el('div', 'k', STATE.isAdmin ? '석차' : '백분위'));
-      var c3txt = last && last.grade ? (STATE.isAdmin ? last.grade : studentGradeText(last.grade)) : '';
-      c3.appendChild(el('div', 'v', c3txt || '—'));
-      var rankCls = (mine && mine.cls) || (STATE.data && STATE.data.student && STATE.data.student.cls) || '';
-      c3.appendChild(el('div', 's', rankCls ? rankCls + ' 응시생 기준' : '반 응시생 기준'));
-      cards.appendChild(c3);
+      /* v39: 학공 예비고1은 등수(백분위) 카드를 그리지 않는다 */
+      if (!hideRank) {
+        var c3 = el('div', 'score-card');
+        c3.appendChild(el('div', 'k', STATE.isAdmin ? '석차' : '백분위'));
+        var c3txt = last && last.grade ? (STATE.isAdmin ? last.grade : studentGradeText(last.grade)) : '';
+        c3.appendChild(el('div', 'v', c3txt || '—'));
+        var rankCls = (mine && mine.cls) || (STATE.data && STATE.data.student && STATE.data.student.cls) || '';
+        c3.appendChild(el('div', 's', rankCls ? rankCls + ' 응시생 기준' : '반 응시생 기준'));
+        cards.appendChild(c3);
+      }
       head.appendChild(cards);
 
-      var chartRows = lit.filter(function (r) { return r.scoreNum !== null || r.avgNum !== null; });
+      var chartRows = lit.filter(function (r) { return r.scoreNum !== null || (!hideRank && r.avgNum !== null); });
       if (chartRows.length) {
         var trend = el('div', 'trend');
         /* v27: 캡션에 최신 회차 값 요약을 함께 보여 주고(«비어 보이는 카드» 방지), 1회차뿐이면 의미 있는 안내를 붙인다 */
         var trPar = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+        var trMine = trPar ? whoP : '내 점수';   /* v39: 학부모님 화면은 «내 아이» 대신 «○○○ 학생» */
         var cap = el('div', 'cap');
-        cap.appendChild(el('span', '', '리트머스 복테 추이 · 주차별 점수와 반 평균'));
+        cap.appendChild(el('span', '', hideRank ? '리트머스 복테 추이 · 주차별 점수' : '리트머스 복테 추이 · 주차별 점수와 반 평균'));
         var trLast = chartRows[chartRows.length - 1];
         var trLw = gradeWeekNum_(trLast);
         var trBits = [];
         if (isFinite(trLw) && trLw > 0) trBits.push('최근 ' + trLw + '주차');
-        if (trLast.scoreNum !== null && trLast.scoreNum !== undefined && isFinite(Number(trLast.scoreNum))) trBits.push((trPar ? '내 아이 ' : '내 ') + Number(trLast.scoreNum) + '점');
-        if (trLast.avgNum !== null && trLast.avgNum !== undefined && isFinite(Number(trLast.avgNum))) trBits.push('반 평균 ' + Number(trLast.avgNum) + '점');
+        if (trLast.scoreNum !== null && trLast.scoreNum !== undefined && isFinite(Number(trLast.scoreNum))) trBits.push((trPar ? whoP + ' ' : '내 ') + Number(trLast.scoreNum) + '점');
+        if (!hideRank && trLast.avgNum !== null && trLast.avgNum !== undefined && isFinite(Number(trLast.avgNum))) trBits.push('반 평균 ' + Number(trLast.avgNum) + '점');
         if (trBits.length) cap.appendChild(el('span', 'cap-latest', trBits.join(' · ')));
         trend.appendChild(cap);
-        trend.appendChild(buildTrendChart_(chartRows));
+        trend.appendChild(buildTrendChart_(chartRows, { hideAvg: hideRank, mineLabel: trMine }));
         if (chartRows.length === 1) {
           trend.appendChild(el('div', 'trend-note', '리트머스 복테 기록이 1회차뿐이라 점 하나로 표시합니다. 다음 회차부터 추이 선이 이어집니다.'));
         }
         var legend = el('div', 'legend');
-        var l1 = el('span', ''); l1.innerHTML = '<i class="lg-line"></i>내 점수';
-        var l2 = el('span', ''); l2.innerHTML = '<i class="lg-line avg"></i>반 평균';
-        legend.appendChild(l1); legend.appendChild(l2);
+        var l1 = el('span', ''); l1.innerHTML = '<i class="lg-line"></i>' + trMine;
+        legend.appendChild(l1);
+        if (!hideRank) { var l2 = el('span', ''); l2.innerHTML = '<i class="lg-line avg"></i>반 평균'; legend.appendChild(l2); }
         legend.appendChild(el('span', 'lg-hint', '점·주차를 눌러 상세 보기'));
         trend.appendChild(legend);
         head.appendChild(trend);
@@ -8024,6 +8149,8 @@
     }
     if (hasMedalRow) body.appendChild(el('div', 'grade-medal-note', TASK_MEDAL_NOTE));
     body.appendChild(buildGradeFilterBar_(gf));
+    /* v39: 학공 예비고1 — 반 평균·등수(백분위) 비공개 안내 */
+    if (hideRank && !isAdminView) body.appendChild(el('div', 'grade-privacy-note', HAK_PRIVACY_NOTE_TABLE));
 
     /* v14: 비관리자(학생·학부모님) 화면 — 리트머스 행마다 직전 리트머스 대비 증감을 보여 주려고 이전 행을 연결한다 */
     if (!isAdminView) {
@@ -8077,11 +8204,16 @@
         hrow.appendChild(h2);
         hrow.appendChild(buildGradeSortBtn_());
         wrap.appendChild(hrow);
+        /* v39: 주차 표기 기준 안내 — 시험·과제 «48주차»(회차)와 출결 «(2주차)»(강의 주차)는 기준이 다르다 */
+        wrap.appendChild(el('div', 'grade-week-note', '주차 기준 · 시험·과제의 «N주차»는 회차, 출결의 «(N주차)»는 강의 주차입니다.'));
       }
       var tbl = el('table', 'gtable');
       var thead = document.createElement('thead');
       var tr = document.createElement('tr');
-      ['구분', '주차·시험', '점수', STATE.isAdmin ? '석차·메달' : '백분위·메달', '반 평균'].forEach(function (t) { tr.appendChild(el('th', '', t)); });
+      /* v39: 학공 예비고1(비관리자)은 등수(백분위)·반 평균 열을 빼고 «메달» 열만 둔다 */
+      var hideRankCols = hideRank && !STATE.isAdmin;
+      (hideRankCols ? ['구분', '주차·시험', '점수', '메달']
+        : ['구분', '주차·시험', '점수', STATE.isAdmin ? '석차·메달' : '백분위·메달', '반 평균']).forEach(function (t) { tr.appendChild(el('th', '', t)); });
       thead.appendChild(tr);
       tbl.appendChild(thead);
       var tb = document.createElement('tbody');
@@ -8091,6 +8223,8 @@
         if (gradeAttendCommentDup_(r, note)) note = '';   /* v36: 제목과 같은 출결 코멘트 줄(💬)은 중복이라 생략 */
         /* v37: 과제 행은 부제(«응시 16문항 기준 · 14문항 미풀이»)와 겹치는 «응시 N문항 중»·«N문항 미풀이»를 💬 코멘트에서 덜어 낸다 */
         if (!isAdminView) note = gradeTaskCommentDedup_(r, note);
+        /* v39: 리트머스 행 코멘트의 과제 요약은 바로 아래 같은 주차 과제 행과 겹친다 — 과제 행이 함께 보일 때만 덜어 낸다 */
+        if (!isAdminView) note = gradeLitTaskDup_(r, note, rows);
         var row = document.createElement('tr');
         if (note) row.className = 'has-comment';
         var wkRow = gradeWeekNum_(r);
@@ -8100,6 +8234,8 @@
         row.appendChild(td0);
         var tdExam = el('td');
         tdExam.appendChild(document.createTextNode(gradeExamDisplay_(r)));   /* v35: 출결 행은 날짜를 앞세워 표시(시트 원문 불변) */
+        /* v39: 출결 행 «(2주차)»는 강의 주차 — 시험·과제의 회차(«48주차»)와 다른 기준임을 제목 아래 한 줄로 밝힌다 */
+        if (!isAdminView && String(r.kind || '').indexOf('출결') >= 0) tdExam.appendChild(el('span', 'g-sub mute g-weekbasis', '강의 주차'));
         if (!isAdminView && String(r.kind || '').indexOf('리트머스') >= 0) {
           var dBits = [];
           var dTone = 'mute';
@@ -8111,17 +8247,18 @@
             dBits.push('직전' + (isFinite(pwv) && pwv > 0 ? ' ' + pwv + '주차' : '') + ' 대비 ' + fmtDiffPt_(dNum) + '점');
             dTone = dNum < 0 ? 'down' : (dNum > 0 ? 'up' : 'mute');
           }
-          if (hasMy && r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) {
+          if (!hideRank && hasMy && r.avgNum !== null && r.avgNum !== undefined && isFinite(Number(r.avgNum))) {
             var dAvg = Number(r.scoreNum) - Number(r.avgNum);
             dBits.push('반 평균 대비 ' + fmtDiffPt_(dAvg) + '점');
             if (dNum === null) dTone = dAvg < 0 ? 'down' : (dAvg > 0 ? 'up' : 'mute');
           }
           if (dBits.length) {
-            /* v38: «… 대비 −20점» 덩어리(ws-nw)로 넣어 좁은 화면에서 «대비»와 수치가 두 줄로 갈라지지 않게 한다 */
+            /* v38: «… 대비 −20점» 덩어리(ws-nw)로 넣어 좁은 화면에서 «대비»와 수치가 두 줄로 갈라지지 않게 한다
+               v39: 두 덩어리 사이 « · »가 줄 끝에 걸치지 않게 각각 한 줄(.ws-line)로 나눈다 */
             var gSub = el('span', 'g-sub ' + dTone);
             dBits.forEach(function (bit, bi) {
-              if (bi) gSub.appendChild(document.createTextNode(' · '));
-              gSub.appendChild(el('span', 'ws-nw', bit));
+              if (bi) gSub.appendChild(document.createTextNode(' '));
+              gSub.appendChild(el('span', 'ws-line ws-nw', bit));
             });
             tdExam.appendChild(gSub);
           }
@@ -8137,7 +8274,7 @@
         if (scTxt === '' && String(r.kind || '').indexOf('출결') >= 0) scTxt = '—';
         row.appendChild(el('td', 'num', scTxt));
         /* v34: 과제 «등급»(최우수·우수·장려)은 백분위가 아니라 과제 메달 — 메달 배지로 표시하고 기준 안내를 title로 붙인다 */
-        var gTxt = STATE.isAdmin ? (r.grade || '—') : (studentGradeText(r.grade) || '—');
+        var gTxt = STATE.isAdmin ? (r.grade || '—') : ((hideRank ? hakGradeText_(r.grade) : studentGradeText(r.grade)) || '—');
         if (String(r.kind || '').indexOf('과제') >= 0 && isTaskMedal_(r.grade)) {
           var gTd = el('td', 'num');
           var gSp = el('span', 'medal-tag', gTxt);
@@ -8147,13 +8284,13 @@
         } else {
           row.appendChild(el('td', 'num', gTxt));
         }
-        row.appendChild(el('td', 'num', r.avg || '—'));
+        if (!hideRankCols) row.appendChild(el('td', 'num', r.avg || '—'));
         tb.appendChild(row);
         if (note) {
           var crow = document.createElement('tr');
           crow.className = 'grade-comment-row';
           var ctd = document.createElement('td');
-          ctd.colSpan = 5;
+          ctd.colSpan = hideRankCols ? 4 : 5;
           ctd.className = 'cmt';
           ctd.textContent = '💬 ' + note;
           crow.appendChild(ctd);
@@ -8169,6 +8306,34 @@
     if (!shownGroups) {
       body.appendChild(el('div', 'empty', '해당 구분의 성적 기록이 없습니다.'));
     }
+  }
+
+  /* v39: 학부모님 화면 하단 상담·문의 창구 — 전화 걸기(tel:01084202072) · 메시지 남기기(sms:01084202072) */
+  var PARENT_CONTACT_TEL = '010-8420-2072';
+  function renderParentContact_() {
+    var box = $('parentContact');
+    if (!box) return;
+    box.innerHTML = '';
+    var isParent = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+    if (!isParent || isRealAdmin()) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    var card = el('section', 'pc-card');
+    card.setAttribute('aria-label', '상담 · 문의');
+    card.appendChild(el('span', 'pc-kicker', '상담 · 문의'));
+    card.appendChild(el('h3', 'pc-title', '선생님께 상담·문의'));
+    card.appendChild(el('div', 'pc-note', '통화가 어려울 수 있으니 메시지를 남겨 주시면 확인 후 연락드리겠습니다.'));
+    var acts = el('div', 'pc-actions');
+    var a1 = document.createElement('a');
+    a1.className = 'pc-btn tel'; a1.href = 'tel:01084202072';
+    a1.appendChild(document.createTextNode('📞 전화 걸기 '));
+    a1.appendChild(el('b', '', PARENT_CONTACT_TEL));
+    acts.appendChild(a1);
+    var a2 = document.createElement('a');
+    a2.className = 'pc-btn sms'; a2.href = 'sms:01084202072';
+    a2.appendChild(document.createTextNode('💬 메시지 남기기'));
+    acts.appendChild(a2);
+    card.appendChild(acts);
+    box.appendChild(card);
   }
 
   /* ---------- 주간 학습 리포트 인쇄 · PDF 저장 (v10, A4 1장) ---------- */
@@ -8203,6 +8368,9 @@
     var data = STATE.data || {};
     var st = data.student || {};
     var isParent = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+    /* v39: 학공 예비고1 반 평균·등수(백분위) 비공개 · 학부모님 호칭 «○○○ 학생» */
+    var hideRank = hideRankAvg_();
+    var whoP = viewerWho_(true);
     var rows = (data.grades || []).map(normalizeGradeRow_).filter(function (g) {
       if (!g) return false;
       var act = (g.active === undefined || g.active === null) ? 'TRUE' : String(g.active).toUpperCase();
@@ -8217,9 +8385,9 @@
     for (var i = lit.length - 2; i >= 0; i--) {
       if (lit[i].scoreNum !== null && lit[i].scoreNum !== undefined && !isNaN(Number(lit[i].scoreNum))) { prevLit = lit[i]; break; }
     }
-    var diffAvg = (last && last.avgNum !== null && last.avgNum !== undefined && last.scoreNum !== null && last.scoreNum !== undefined) ? Number(last.scoreNum) - Number(last.avgNum) : null;
+    var diffAvg = (!hideRank && last && last.avgNum !== null && last.avgNum !== undefined && last.scoreNum !== null && last.scoreNum !== undefined) ? Number(last.scoreNum) - Number(last.avgNum) : null;
     var diffPrev = (last && prevLit && last.scoreNum !== null && last.scoreNum !== undefined) ? (Number(last.scoreNum) - Number(prevLit.scoreNum)) : null;
-    var chartRows = lit.filter(function (r) { return r.scoreNum !== null || r.avgNum !== null; });
+    var chartRows = lit.filter(function (r) { return r.scoreNum !== null || (!hideRank && r.avgNum !== null); });
     var latestWeek = 0;
     if (last) { var lw = gradeWeekNum_(last); if (isFinite(lw)) latestWeek = Math.max(latestWeek, lw); }
     if (task) { var tw = gradeWeekNum_(task); if (isFinite(tw)) latestWeek = Math.max(latestWeek, tw); }
@@ -8300,10 +8468,11 @@
       pvLine.appendChild(el('b', diffPrev < 0 ? 'down' : 'up', rpSigned_(diffPrev) + '점'));
       kpLit.appendChild(pvLine);
     }
-    /* v15: 내 아이 vs 반 평균 비교 막대 — 화면 카드(v14)의 가로 막대를 인쇄본에도 */
-    if (last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum)) && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum))) {
+    /* v15: 내 아이 vs 반 평균 비교 막대 — 화면 카드(v14)의 가로 막대를 인쇄본에도
+       v39: 학공 예비고1은 반 평균 비공개라 막대를 빼고, 학부모님 호칭은 «○○○ 학생» */
+    if (!hideRank && last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum)) && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum))) {
       var pvs = el('div', 'rp-vs');
-      [[isParent ? '내 아이' : '내 점수', Number(last.scoreNum), ''], ['반 평균', Number(last.avgNum), ' avg']].forEach(function (pair) {
+      [[isParent ? whoP : '내 점수', Number(last.scoreNum), ''], ['반 평균', Number(last.avgNum), ' avg']].forEach(function (pair) {
         var vr = el('div', 'vs-row' + pair[2]);
         vr.appendChild(el('span', 'vs-lbl', pair[0]));
         var vt = el('div', 'vs-track');
@@ -8317,8 +8486,8 @@
       kpLit.appendChild(pvs);
     }
     kpis.appendChild(kpLit);
-    var avTxt = (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') ? String(last.avg) : '—';
-    kpis.appendChild(kpi('반 평균', avTxt, avTxt !== '—' ? '점' : '', last ? (last.exam || '') : '기록 없음'));
+    var avTxt = (!hideRank && last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') ? String(last.avg) : '—';
+    if (!hideRank) kpis.appendChild(kpi('반 평균', avTxt, avTxt !== '—' ? '점' : '', last ? (last.exam || '') : '기록 없음'));
     var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
     var tInfoR = task ? taskAttemptInfo_(task) : null;
     var sub3 = task ? ((task.exam || '최근 과제') + (medal ? ' · ' + medal : '') + (tInfoR ? ' · ' + taskAttemptNote_(tInfoR) : '')) : '과제 기록 없음';
@@ -8333,7 +8502,7 @@
     } else {
       var nlast = naesin.length ? naesin[naesin.length - 1] : null;
       var nVal = nlast ? String(nlast.score === undefined || nlast.score === null || nlast.score === '' ? '—' : nlast.score) : '—';
-      var nSub = nlast ? ((nlast.exam || '내신 기록') + (nlast.grade ? ' · ' + studentGradeText(nlast.grade) : '')) : '내신 기록 없음';
+      var nSub = nlast ? ((nlast.exam || '내신 기록') + (nlast.grade && (hideRank ? hakGradeText_(nlast.grade) : studentGradeText(nlast.grade)) ? ' · ' + (hideRank ? hakGradeText_(nlast.grade) : studentGradeText(nlast.grade)) : '')) : '내신 기록 없음';
       kpis.appendChild(kpi('최근 내신', nVal, (nVal !== '—' && /^[0-9.]+$/.test(nVal)) ? '점' : '', nSub));
     }
     secSum.appendChild(kpis);
@@ -8352,11 +8521,11 @@
     secChart.appendChild(el('h2', '', '리트머스 복테 성적 추이'));
     if (chartRows.length) {
       var cw = el('div', 'rp-chart-wrap');
-      cw.appendChild(buildTrendChart_(chartRows, { print: true }));
+      cw.appendChild(buildTrendChart_(chartRows, { print: true, hideAvg: hideRank, mineLabel: isParent ? whoP : '내 점수' }));
       var lg = el('div', 'rp-legend');
-      var li1 = el('span', ''); li1.innerHTML = '<i class="lg-line"></i>내 점수';
-      var li2 = el('span', ''); li2.innerHTML = '<i class="lg-line avg"></i>반 평균';
-      lg.appendChild(li1); lg.appendChild(li2);
+      var li1 = el('span', ''); li1.innerHTML = '<i class="lg-line"></i>' + (isParent ? whoP : '내 점수');
+      lg.appendChild(li1);
+      if (!hideRank) { var li2 = el('span', ''); li2.innerHTML = '<i class="lg-line avg"></i>반 평균'; lg.appendChild(li2); }
       cw.appendChild(lg);
       secChart.appendChild(cw);
     } else {
@@ -8495,7 +8664,7 @@
       if (naesin.length) {
         bVoc.appendChild(el('div', 'rp-sub', '내신 성적 (성적DB)'));
         naesin.slice(-2).reverse().forEach(function (n) {
-          bVoc.appendChild(row('내신', (n.exam || '내신') + ' · ' + rpVal_(n) + (n.grade ? ' (' + studentGradeText(n.grade) + ')' : ''), true));
+          bVoc.appendChild(row('내신', (n.exam || '내신') + ' · ' + rpVal_(n) + (n.grade && (hideRank ? hakGradeText_(n.grade) : studentGradeText(n.grade)) ? ' (' + (hideRank ? hakGradeText_(n.grade) : studentGradeText(n.grade)) + ')' : ''), true));
         });
       }
     }
@@ -8523,7 +8692,8 @@
       tbl.className = 'rp-table';
       /* v16: 고정 열 너비(table-layout: fixed) — 긴 코멘트도 표를 가로로 넘치게 하지 않고 셀 안에서 줄바꿈한다 */
       var colgroup = document.createElement('colgroup');
-      ['rp-c-kind|9%', 'rp-c-exam|23%', 'rp-c-score|7%', 'rp-c-pct|10%', 'rp-c-avg|8%', 'rp-c-cmt|43%'].forEach(function (spec) {
+      (hideRank ? ['rp-c-kind|9%', 'rp-c-exam|25%', 'rp-c-score|8%', 'rp-c-pct|12%', 'rp-c-cmt|46%']
+        : ['rp-c-kind|9%', 'rp-c-exam|23%', 'rp-c-score|7%', 'rp-c-pct|10%', 'rp-c-avg|8%', 'rp-c-cmt|43%']).forEach(function (spec) {
         var sp = spec.split('|');
         var col = document.createElement('col');
         col.className = sp[0];
@@ -8533,7 +8703,7 @@
       tbl.appendChild(colgroup);
       var thead = document.createElement('thead');
       var trh = document.createElement('tr');
-      ['구분', '주차 · 시험', '점수', '백분위·메달', '반 평균', '코멘트'].forEach(function (t) { trh.appendChild(el('th', '', t)); });
+      (hideRank ? ['구분', '주차 · 시험', '점수', '메달', '코멘트'] : ['구분', '주차 · 시험', '점수', '백분위·메달', '반 평균', '코멘트']).forEach(function (t) { trh.appendChild(el('th', '', t)); });
       thead.appendChild(trh);
       tbl.appendChild(thead);
       var tbody = document.createElement('tbody');
@@ -8544,12 +8714,13 @@
         tr.appendChild(td0);
         tr.appendChild(el('td', '', gradeExamDisplay_(r) || '—'));   /* v35: 출결 행은 날짜를 앞세워 표시(시트 원문 불변) */
         tr.appendChild(el('td', 'num', (r.score === undefined || r.score === null || r.score === '') ? '—' : String(r.score)));
-        var pct = r.grade ? studentGradeText(r.grade) : '';
+        var pct = r.grade ? (hideRank ? hakGradeText_(r.grade) : studentGradeText(r.grade)) : '';
         tr.appendChild(el('td', 'num', pct || '—'));
-        tr.appendChild(el('td', 'num', (r.avg === undefined || r.avg === null || r.avg === '') ? '—' : String(r.avg)));
+        if (!hideRank) tr.appendChild(el('td', 'num', (r.avg === undefined || r.avg === null || r.avg === '') ? '—' : String(r.avg)));
         var ctd = el('td', 'cmt');
         var rNote = gradeCommentNote_(r, rows);
         if (gradeAttendCommentDup_(r, rNote)) rNote = '';   /* v36: 제목과 같은 출결 코멘트는 중복이라 생략 */
+        rNote = gradeLitTaskDup_(r, rNote, recs);   /* v39: 같은 주차 과제 행이 함께 보이면 리트머스 코멘트의 과제 요약은 중복이라 생략 */
         if (rNote) ctd.appendChild(el('div', 'cmt-txt', rNote));
         tr.appendChild(ctd);
         tbody.appendChild(tr);
