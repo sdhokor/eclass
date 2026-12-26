@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
 <!-- eclass v39 r3 (2026-12-26): 학부모님 로그인 직후 첫 화면 상단 전화·문자 상담 버튼 — 010-8420-2072 · 스크롤 0에서 바로 보임(tel: / sms:) -->
+<!-- eclass v40 (2026-12-26): 조교 전용 로그인(조교 이름 + PIN · 첫 로그인 본인 PIN 변경) · 피드백 사진 업로드 화면(반·주차·학생ID·사진 여러 장 미리보기·올리기·완료 목록 · 학공 예비고1 HG-001~009 포함) · 백엔드 v10.2 미배포 시 안내 -->
 <!-- eclass v39 r2 (2026-12-26): @sdho 비서 적대적 검토 4건 반영 — 주차 기준 안내·전 화면 겹화살괄호 정리, 체크리스트·어휘 '강의 주차' 기준 라벨, 학부모님 과제·출결 현황 박스 배지 중복 정리, 학공 비공개 안내 문구 통일 -->
 <!-- eclass v39 (2026-12-26): 학공 예비고1 반 평균·등수(백분위) 비공개 가드 · 학부모님 화면 «○○○ 학생» 호칭·상담 창구 010-8420-2072 · 가운뎃점 줄바꿈 정리 · 성적표 인접 행 과제 코멘트 중복 제거 · 주차 기준 안내 · 초기 PIN 오타 -->
 <!-- eclass v38 (2026-12-25): 전 화면 서체 Pretendard 단일 고딕체 통일(명조·바탕체 제거) · 숫자 tabular-nums · 학생 주간 요약 «대비 ±N점» 줄바꿈 방지 · 과제 카드 메달 배지 정렬 -->
@@ -2185,6 +2186,98 @@
     .parent-top-contact .ptc-card { padding: 11px 12px; }
     .parent-top-contact .ptc-btn { font-size: 12.5px; padding: 9px 6px; }
   }
+  /* ===================== e클래스 v40 (2026-12-26) — 조교 전용 로그인 + 피드백 사진 업로드 ===================== */
+  /* 1) 로그인 탭 3개(학생·학부모님·조교)가 360px에서도 한 줄에 들어가게 */
+  .login-tabs { max-width: 340px; }
+  .login-tab { padding: 8px 6px; white-space: nowrap; }
+  .ta-backend-note { margin-top: 12px; background: #FFF6EA; border: 1px solid #F0D9A8; border-radius: 11px; padding: 10px 12px; font-size: 12px; line-height: 1.55; color: #8A4A12; text-align: left; }
+  .ta-backend-note.hide { display: none; }
+  /* 2) 조교 화면 — 로그인 화면·학생/학부모님 탭 화면과 분리(최소 권한: 성적·관리자 화면 없음) */
+  body.ta-mode .container > *:not(#taScreen) { display: none !important; }
+  body.ta-mode .install-bar { display: none !important; }
+  .ta-screen { max-width: 720px; margin: 0 auto; padding-bottom: 40px; }
+  .ta-screen.hide { display: none; }
+  .ta-hero { padding: 6px 2px 2px; }
+  .ta-hero .kick { font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--terra); }
+  .ta-hero h1 { font-size: 22px; font-weight: 800; letter-spacing: -.7px; line-height: 1.3; margin-top: 3px; }
+  .ta-hero .sub { font-size: 12.5px; color: var(--sub); margin-top: 4px; }
+  .ta-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-top: 10px; }
+  .ta-step-h { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; letter-spacing: -.2px; }
+  .ta-step-h i { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #F7F0E4; display: grid; place-items: center; font-style: normal; font-size: 10.5px; font-weight: 800; flex: 0 0 auto; }
+  .ta-step-h small { font-size: 10.5px; font-weight: 600; color: var(--sub); margin-left: auto; text-align: right; }
+  .ta-kv { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 3px; margin-top: 9px; font-size: 12px; }
+  .ta-kv .k { color: var(--sub); }
+  .ta-kv .v { font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+  .ta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .ta-c { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--soft); border-radius: 8px; padding: 3px 7px; font-size: 10.5px; font-weight: 700; }
+  .ta-c.ok { background: #E8F3EC; border-color: #BFDCCB; color: #1F5C41; }
+  .ta-actions2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .ta-mini { min-height: 42px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .ta-mini:active { transform: scale(.98); }
+  .ta-banner { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #FFF6EA; border: 1px solid #F0D9A8; border-radius: 11px; padding: 9px 11px; font-size: 11.5px; font-weight: 700; color: #8A4A12; line-height: 1.5; }
+  .ta-banner.hide { display: none; }
+  .ta-banner button { border: 0; border-radius: 9px; background: var(--terra); color: #fff; font-size: 11.5px; font-weight: 800; padding: 8px 11px; cursor: pointer; min-height: 36px; }
+  .ta-note { font-size: 10.5px; color: var(--sub); line-height: 1.55; margin-top: 8px; word-break: keep-all; }
+  .ta-warn { font-size: 11px; color: #A0401A; font-weight: 700; line-height: 1.5; margin-top: 6px; }
+  .ta-cards-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .ta-chip { min-height: 40px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; color: var(--sub); cursor: pointer; }
+  .ta-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ta-chip.off { background: var(--soft); color: #A9A196; border-style: dashed; cursor: default; }
+  .ta-weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; max-height: 372px; overflow-y: auto; padding-right: 2px; overscroll-behavior: contain; }
+  .ta-wk { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 10px; cursor: pointer; min-width: 0; }
+  .ta-wk.on { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink) inset; }
+  .ta-wk .k { font-size: 13px; font-weight: 800; letter-spacing: -.2px; }
+  .ta-wk .v { font-size: 11px; font-weight: 700; margin-top: 1px; overflow-wrap: anywhere; }
+  .ta-wk.on .v { color: var(--terra); }
+  .ta-wk .l { font-size: 9.5px; color: var(--sub); margin-top: 2px; line-height: 1.4; }
+  .ta-wk .badge { display: inline-block; margin-top: 4px; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 6px; background: #FBEDE4; color: #A0401A; }
+  .ta-wk.unconf .v { color: #8A8378; }
+  .ta-search { width: 100%; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 11px 12px; font-size: 13px; color: var(--ink); outline: none; }
+  .ta-search:focus { border-color: var(--terra); box-shadow: 0 0 0 3px rgba(217,98,43,.12); }
+  .ta-stulist { margin-top: 6px; max-height: 330px; overflow-y: auto; }
+  .ta-stu { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--line); background: #fff; border-radius: 11px; padding: 9px 11px; margin-top: 6px; cursor: pointer; text-align: left; min-height: 48px; }
+  .ta-stu.on { border-color: var(--ink); background: #FFFDF9; box-shadow: 0 0 0 1.5px var(--ink) inset; }
+  .ta-stu .who { font-size: 13px; font-weight: 800; }
+  .ta-stu .id { font-size: 10.5px; color: var(--sub); font-weight: 600; }
+  .ta-stu .pill { flex: 0 0 auto; font-size: 10px; font-weight: 800; border-radius: 999px; padding: 3px 8px; background: var(--soft); color: var(--sub); }
+  .ta-stu.on .pill { background: var(--ink); color: #fff; }
+  .ta-empty { font-size: 11.5px; color: var(--sub); padding: 10px 2px; line-height: 1.5; }
+  .ta-file-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; width: 100%; margin-top: 10px; border: 1px dashed var(--sand); border-radius: 12px; background: #FFFDF9; color: #8A5620; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .ta-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+  .ta-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  .ta-thumbs.hide { display: none; }
+  .ta-thumb { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .ta-thumb .pic { height: 86px; background: linear-gradient(135deg, #F5E7D8 0%, #E9D7C3 45%, #DCC3A8 100%); display: grid; place-items: center; font-size: 22px; color: #A88C6C; overflow: hidden; }
+  .ta-thumb .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ta-thumb .n { font-size: 10px; font-weight: 800; padding: 4px 6px 5px; }
+  .ta-thumb .x { position: absolute; top: 5px; right: 5px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(29,29,31,.78); color: #fff; font-size: 12px; display: grid; place-items: center; cursor: pointer; }
+  .ta-fnames { margin-top: 10px; border: 1px dashed var(--sand); border-radius: 12px; background: #FFFDF9; padding: 9px 11px; }
+  .ta-fnames.hide { display: none; }
+  .ta-fnames .lb { font-size: 9.5px; font-weight: 800; color: var(--terra); }
+  .ta-fnames .fn { font-size: 11.5px; font-weight: 800; margin-top: 4px; letter-spacing: -.1px; overflow-wrap: anywhere; }
+  .ta-fnames .fn span { display: inline-block; font-size: 9px; font-weight: 800; color: var(--terra); background: #FBEDE4; border-radius: 5px; padding: 1px 5px; margin-right: 5px; }
+  .ta-upload-btn { display: block; width: 100%; border: 0; border-radius: 12px; background: var(--terra); color: #fff; font-size: 13px; font-weight: 800; padding: 13px 10px; margin-top: 11px; cursor: pointer; line-height: 1.4; word-break: keep-all; }
+  .ta-upload-btn:disabled { background: #D9CEC0; cursor: default; }
+  .ta-msg { margin-top: 8px; font-size: 11.5px; line-height: 1.5; color: var(--sub); min-height: 17px; }
+  .ta-msg.ok { color: #1F5C41; font-weight: 700; }
+  .ta-msg.bad { color: #A0401A; font-weight: 700; }
+  .ta-uplist { margin-top: 8px; }
+  .ta-up { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 8px 0; font-size: 11px; }
+  .ta-up:first-child { border-top: 0; }
+  .ta-up .l1 { font-weight: 800; overflow-wrap: anywhere; }
+  .ta-up .l2 { font-size: 10px; color: var(--sub); margin-top: 1px; line-height: 1.45; }
+  .ta-up .st { flex: 0 0 auto; font-size: 9.5px; font-weight: 800; border-radius: 6px; padding: 2px 6px; background: #E8F3EC; color: #1F5C41; white-space: nowrap; }
+  .ta-up .st.wait { background: #FFF3E2; color: #7A5215; }
+  .ta-cta { display: block; width: 100%; text-align: center; background: var(--ink); color: #F7F0E4; border: 0; border-radius: 12px; padding: 13px 0; font-size: 12.5px; font-weight: 800; margin-top: 12px; cursor: pointer; }
+  .ta-foot { padding: 12px 2px 0; font-size: 10px; color: var(--sub); line-height: 1.55; }
+  @media (min-width: 900px) {
+    .ta-weeks { grid-template-columns: repeat(4, minmax(0, 1fr)); max-height: 420px; }
+    .ta-thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (max-width: 360px) {
+    .ta-card { padding: 12px; }
+    .ta-chip { padding: 7px 9px; font-size: 11.5px; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -2231,6 +2324,7 @@
       <div class="login-tabs" role="tablist" aria-label="로그인 구분">
         <button class="login-tab active" id="tabStuLogin" type="button" role="tab" aria-selected="true" aria-controls="loginStudent" onclick="setLoginMode('student')">학생 로그인</button>
         <button class="login-tab" id="tabParLogin" type="button" role="tab" aria-selected="false" aria-controls="loginParent" onclick="setLoginMode('parent')">학부모님 로그인</button>
+        <button class="login-tab" id="tabTaLogin" type="button" role="tab" aria-selected="false" aria-controls="loginTa" onclick="setLoginMode('ta')">조교 로그인</button>
       </div>
       <div class="login-pane" id="loginStudent">
         <h2>수강생 로그인</h2>
@@ -2257,7 +2351,25 @@
           <span>로그인 후 상단 ‘PIN 변경’에서 새 PIN으로 바꿀 수 있습니다.</span>
         </div>
       </div>
-      <p class="lc-foot">신동호국어연구소 · 학생·학부모님 전용</p>
+      <div class="login-pane hide" id="loginTa">
+        <h2>조교 로그인</h2>
+        <p class="lc-desc">조교 이름과 PIN 4자리로 들어가 피드백 사진을 올립니다.</p>
+        <form class="parent-form" id="taForm" onsubmit="return submitTaLogin(event)" novalidate>
+          <label class="pf-label" for="taName">조교 이름</label>
+          <input class="pf-input" id="taName" name="name" type="text" list="taNameList" autocomplete="off" placeholder="조교 이름" required />
+          <datalist id="taNameList"><option value="원영빈"></option><option value="김도우"></option><option value="신지윤"></option></datalist>
+          <label class="pf-label" for="taPin">PIN 4자리</label>
+          <input class="pf-input" id="taPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="숫자 4자리" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required />
+          <div class="pf-err" id="taErr" role="alert" aria-live="polite"></div>
+          <button class="pf-submit" id="taSubmit" type="submit">조교 로그인</button>
+        </form>
+        <div class="ta-backend-note hide" id="taBackendNote" role="status"></div>
+        <div class="lc-note">
+          <b>초기 PIN은 학원에 등록한 조교 휴대폰 번호의 뒤 4자리입니다.</b>
+          <span>처음 로그인하면 본인만 아는 4자리 PIN으로 바꿔 주세요. PIN은 솔트 해시로 저장하고, 잊으면 관리자가 초기화합니다.</span>
+        </div>
+      </div>
+      <p class="lc-foot">신동호국어연구소 · 학생·학부모님·조교 전용</p>
       <div class="install-box" id="installOpening"></div>
     </section>
   </div>
@@ -2365,6 +2477,69 @@
 </main>
 
 <div class="container">
+
+<main class="ta-screen hide" id="taScreen" aria-label="조교 전용 피드백 사진 업로드">
+  <section class="ta-hero">
+    <div class="kick">조교 전용 · 피드백 사진 업로드</div>
+    <h1>피드백 사진 올리기</h1>
+    <div class="sub" id="taHeroSub">반 · 주차 · 학생ID를 고르고 사진을 올립니다</div>
+  </section>
+
+  <section class="ta-card" id="taAccountCard">
+    <div class="ta-step-h"><i aria-hidden="true">👤</i>조교 로그인<small>조교 전용 · 이름 + PIN</small></div>
+    <div class="ta-kv">
+      <span class="k">조교 이름</span><span class="v" id="taAccountName">조교</span>
+      <span class="k">PIN 상태</span><span class="v" id="taAccountPin">—</span>
+    </div>
+    <div class="ta-chips"><span class="ta-c">초기 PIN(휴대폰 뒷자리 4자리)</span><span class="ta-c ok">첫 로그인 때 본인 PIN으로 변경</span></div>
+    <div class="ta-actions2">
+      <button type="button" class="ta-mini" id="taChangePinBtn" onclick="openTaPinModal()">내 PIN 바꾸기</button>
+      <button type="button" class="ta-mini" id="taLogoutBtn2" onclick="resetRoom()">로그아웃</button>
+    </div>
+    <div class="ta-banner hide" id="taMustChangeBanner" role="status"><span>초기 PIN으로 로그인했습니다. 본인만 아는 4자리 PIN으로 바꿔 주세요.</span><button type="button" id="taMustChangeBtn" onclick="openTaPinModal()">PIN 바꾸기</button></div>
+    <div class="ta-note">로그인은 <b>조교 이름 + PIN</b>입니다. 처음에는 <b>초기 PIN(휴대폰 뒷자리 4자리)</b>으로 들어와 본인만 아는 4자리로 바꿉니다. PIN은 서버에 <b>솔트 해시</b>로 저장하고, 잊으면 관리자가 초기화합니다.</div>
+  </section>
+
+  <section class="ta-card" id="taStepClass">
+    <div class="ta-step-h"><i aria-hidden="true">1</i>반 선택</div>
+    <div class="ta-cards-chips" id="taClassChips" role="group" aria-label="반 선택"></div>
+  </section>
+
+  <section class="ta-card" id="taStepWeek">
+    <div class="ta-step-h"><i aria-hidden="true">2</i>주차 선택<small>주차 기준표 라벨 병기</small></div>
+    <div class="ta-weeks" id="taWeekBoxes" role="group" aria-label="주차 선택"></div>
+    <div class="ta-note" id="taWeekSummary" role="status" aria-live="polite"></div>
+    <div class="ta-note">기준표에서 확정되지 않은 주차는 「미확정 · PC 복사 보류」 배지가 붙고, 확정된 주차에만 올릴 수 있습니다.</div>
+  </section>
+
+  <section class="ta-card" id="taStepStudent">
+    <div class="ta-step-h"><i aria-hidden="true">3</i>학생ID · 이름 선택<small id="taStuCount">수강생명단에서</small></div>
+    <input class="ta-search" id="taStuSearch" type="search" placeholder="🔎 이름 · 학생ID 검색" aria-label="학생 이름 또는 학생ID 검색" autocomplete="off" oninput="onTaStudentSearch_(this.value)" />
+    <div class="ta-stulist" id="taStuList" role="group" aria-label="학생 목록"></div>
+    <div class="ta-note">조교에게는 학생ID · 분반 · 이름만 보입니다. 이메일 · 전화번호 · 학부모 연락처 · 성적은 보이지 않습니다.</div>
+  </section>
+
+  <section class="ta-card" id="taStepFiles">
+    <div class="ta-step-h"><i aria-hidden="true">4</i>사진 선택 · 미리보기<small id="taFileCount">0장 선택됨 · 최대 5장</small></div>
+    <label class="ta-file-btn" for="taFileInput">📷 사진 고르기 (여러 장 가능)</label>
+    <input class="ta-file-input" id="taFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/bmp,.jpg,.jpeg,.png,.webp,.heic,.bmp" multiple onchange="onTaFilesPicked_(event)" />
+    <div class="ta-thumbs hide" id="taThumbs"></div>
+    <div class="ta-fnames hide" id="taFileNames"></div>
+    <div class="ta-msg" id="taFileMsg" role="status" aria-live="polite"></div>
+    <button class="ta-upload-btn" id="taUploadBtn" type="button" onclick="uploadTaFiles_()" disabled>⬆️ 올리기 (0장)</button>
+    <div class="ta-msg" id="taUploadMsg" role="status" aria-live="polite"></div>
+    <div class="ta-note">파일 이름이나 사진 내용으로 학생을 추측하지 않습니다. 반 · 주차 · 학생ID만으로 자리를 정합니다.</div>
+  </section>
+
+  <section class="ta-card" id="taStepRecent">
+    <div class="ta-step-h"><i aria-hidden="true">5</i>업로드 완료 목록<small id="taRecentCap">이번 주차</small></div>
+    <div class="ta-uplist" id="taRecent"></div>
+    <div class="ta-note">업로드한 사진은 5분마다 도는 PC 자동 복사 프로그램이 <b>주간 학습 보고\&lt;기준표 카드 폴더&gt;\</b>에 <b>-피드백N</b> 이름으로 복사합니다. 줄은 <b>피드백사진</b> 탭에 기록됩니다.</div>
+  </section>
+
+  <button class="ta-cta" id="taCta" type="button" onclick="resetRoom()">업로드 현황 보기 · 로그아웃</button>
+  <p class="ta-foot">신동호국어 e클래스 · 조교 전용 피드백 사진 업로드<br />실제 전화번호 · PIN 원문은 화면과 저장소 어디에도 적지 않습니다 · 초기 PIN은 휴대폰 뒷자리 4자리 · 로그인 후 본인 PIN 변경</p>
+</main>
 
   <div class="spinner" id="loading" style="display:none;" role="status" aria-live="polite">
     <div class="spin-inner">
@@ -2682,6 +2857,34 @@
   </div>
 </div>
 
+<div class="modal" id="taPinModal" role="dialog" aria-modal="true" aria-labelledby="taPinModalTitle">
+  <div class="pin-box">
+    <div class="pin-head">
+      <div>
+        <div class="pin-kicker">조교 PIN 관리</div>
+        <div class="pt" id="taPinModalTitle">조교 PIN 변경</div>
+      </div>
+      <button class="px" type="button" onclick="closeTaPinModal()">닫기 ✕</button>
+    </div>
+    <div class="pin-acct" id="taPinAcct"></div>
+    <div class="pin-status" id="taPinStatus" role="status" aria-live="polite"></div>
+    <form id="taPinForm" onsubmit="return submitTaChangePin(event)" novalidate>
+      <div class="pin-step"><span>1</span>현재 PIN으로 본인 확인</div>
+      <label class="pf-label" for="taPinNow">현재 PIN</label>
+      <input class="pf-input pin-digit" id="taPinNow" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="현재 PIN 4자리" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required />
+      <div class="pin-step"><span>2</span>새 PIN 입력</div>
+      <label class="pf-label" for="taPinNew">새 PIN 4자리</label>
+      <input class="pf-input pin-digit" id="taPinNew" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="새 PIN 4자리" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required />
+      <label class="pf-label" for="taPinNew2">새 PIN 확인</label>
+      <input class="pf-input pin-digit" id="taPinNew2" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="새 PIN 한 번 더" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required />
+      <div class="pf-err" id="taPinErr" role="alert" aria-live="polite"></div>
+      <button class="pf-submit" id="taPinSubmit" type="submit">PIN 변경하기</button>
+      <button class="pf-cancel" type="button" onclick="closeTaPinModal()">취소</button>
+      <div class="pin-note">처음 PIN은 관리자가 정한 <b>초기 PIN(휴대폰 뒷자리 4자리)</b>입니다. 새 PIN은 숫자 4자리로 정할 수 있으며, 5회 잘못 입력하면 10분간 잠깁니다.</div>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <div id="reportPrintHost" class="report-print-host" aria-hidden="true"></div>
@@ -2769,6 +2972,19 @@
     vDone: null,
     aDone: null,
     parentToken: '',
+    taToken: '',
+    ta: null,
+    taData: null,
+    taCls: '',
+    taWeek: null,
+    taStudent: null,
+    taFiles: [],
+    taQuery: '',
+    taLogging: false,
+    taPinSaving: false,
+    taUploading: false,
+    taUploadDone: 0,
+    taBackend: null,
     parentSession: false,
     parentPreview: false,
     loginMode: 'student',
@@ -3075,16 +3291,18 @@
   }
 
   function setLoginMode(mode) {
-    var isParent = mode === 'parent';
-    STATE.loginMode = isParent ? 'parent' : 'student';
-    var ls = $('loginStudent'), lp = $('loginParent');
-    if (ls) ls.classList.toggle('hide', isParent);
-    if (lp) lp.classList.toggle('hide', !isParent);
-    var ts = $('tabStuLogin'), tp = $('tabParLogin');
-    if (ts) { ts.classList.toggle('active', !isParent); ts.setAttribute('aria-selected', String(!isParent)); }
-    if (tp) { tp.classList.toggle('active', isParent); tp.setAttribute('aria-selected', String(isParent)); }
+    var m = (mode === 'parent' || mode === 'ta') ? mode : 'student';
+    STATE.loginMode = m;
+    var panes = { student: $('loginStudent'), parent: $('loginParent'), ta: $('loginTa') };
+    var tabs = { student: $('tabStuLogin'), parent: $('tabParLogin'), ta: $('tabTaLogin') };
+    ['student', 'parent', 'ta'].forEach(function (k) {
+      if (panes[k]) panes[k].classList.toggle('hide', k !== m);
+      if (tabs[k]) { tabs[k].classList.toggle('active', k === m); tabs[k].setAttribute('aria-selected', String(k === m)); }
+    });
     if ($('pErr')) $('pErr').textContent = '';
-    if (!isParent) initGsi();
+    if ($('taErr')) $('taErr').textContent = '';
+    if (m === 'student') initGsi();
+    if (m === 'ta') checkTaBackend_();
   }
 
   function submitParentLogin(ev) {
@@ -3322,7 +3540,9 @@
     STATE.qCatFilter = 'all';
     STATE.gradeFilter = 'all';
     document.documentElement.style.removeProperty('--notice-h');
-    document.body.classList.remove('student-preview', 'parent-mode', 'printing-report', 'has-error');
+    document.body.classList.remove('student-preview', 'parent-mode', 'ta-mode', 'printing-report', 'has-error');
+    if ($('taScreen')) $('taScreen').classList.add('hide');
+    if ($('taPinModal')) $('taPinModal').classList.remove('open');
     $('previewBtn').classList.remove('show', 'on');
     if ($('parentPreviewBtn')) $('parentPreviewBtn').classList.remove('show', 'on');
     if ($('pinBtn')) $('pinBtn').classList.remove('show');
@@ -3368,8 +3588,12 @@
   }
 
   function resetRoom() {
+    var wasTa = document.body.classList.contains('ta-mode');
     try { sessionStorage.removeItem('sdl_id_token'); } catch (e) {}
     clearParentToken();
+    clearTaToken_();
+    clearTaState_();
+    hideTaScreen_();
     STATE.parentSession = false;
     STATE.parentPreview = false;
     STATE.parentLogging = false;
@@ -3385,8 +3609,662 @@
     STATE.token = '';
     STATE.data = null;
     showLogin();
-    setLoginMode('student');
+    setLoginMode(wasTa ? 'ta' : 'student');
     window.scrollTo(0, 0);
+  }
+
+  /* ================= e클래스 v40 (2026-12-26): 조교 전용 로그인 + 피드백 사진 업로드 =================
+     · 로그인: 조교 이름 + PIN 4자리(taLogin) → taToken(6시간, sessionStorage·localStorage 'sdl_ta_token')
+     · 화면: 반 → 주차(주차 기준표 라벨) → 학생ID/이름 → 사진 여러 장 미리보기 → 올리기(POST feedbackUpload) → 완료 목록
+     · 조교는 학생 성적·관리자 화면에 접근하지 못한다(이 화면에는 학생ID·분반·이름·상태만 온다).
+     · 백엔드가 아직 v10.2가 아니면(v7 등) «백엔드 새 버전(v10.2) 배포 후 사용할 수 있습니다» 안내만 띄운다. */
+  var TA_WEEK_TABLE = {"classes":{"대일외고 43기":{"card_class_folder":"대일 43기","weeks":[{"w":1,"d":"2026-12-12","f":"2026-12-12 50주차","c":true,"l":"윈터 OT · 연간 50주차(4분기 11주차)"},{"w":2,"d":"2026-12-19","f":"2026-12-19 51주차","c":true,"l":"윈터 2주차 · 연간 51주차(4분기 12주차)"},{"w":3,"d":"2026-12-26","f":"2026-12-26 52주차","c":true,"l":"윈터 3주차 · 연간 52주차(4분기 13주차)"},{"w":4,"d":"2027-01-02","f":"2027-01-02 1주차","c":true,"l":"윈터 4주차 · 연간 53주차"},{"w":5,"d":"2027-01-09","f":"2027-01-09 2주차","c":false,"l":""},{"w":6,"d":"2027-01-16","f":"2027-01-16 3주차","c":false,"l":""},{"w":7,"d":"2027-01-23","f":"2027-01-23 4주차","c":false,"l":""},{"w":8,"d":"2027-01-30","f":"2027-01-30 5주차","c":false,"l":""},{"w":9,"d":"2027-02-06","f":"2027-02-06 6주차","c":false,"l":""},{"w":10,"d":"2027-02-13","f":"2027-02-13 7주차","c":false,"l":""},{"w":11,"d":"2027-02-20","f":"2027-02-20 8주차","c":false,"l":""},{"w":12,"d":"2027-02-27","f":"2027-02-27 9주차","c":false,"l":""},{"w":13,"d":"2027-03-06","f":"2027-03-06 10주차","c":false,"l":""},{"w":14,"d":"2027-03-13","f":"2027-03-13 11주차","c":false,"l":""},{"w":15,"d":"2027-03-20","f":"2027-03-20 12주차","c":false,"l":""},{"w":16,"d":"2027-03-27","f":"2027-03-27 13주차","c":false,"l":""}]},"대일외고 42기":{"card_class_folder":"대일 42기","weeks":[{"w":1,"d":"2026-12-12","f":"2026-12-12 50주차","c":false,"l":"연간 50주차(4분기 11주차)"},{"w":2,"d":"2026-12-19","f":"2026-12-19 51주차","c":false,"l":"연간 51주차(4분기 12주차)"},{"w":3,"d":"2026-12-26","f":"2026-12-26 52주차","c":false,"l":"연간 52주차(4분기 13주차)"},{"w":4,"d":"2027-01-02","f":"2027-01-02 1주차","c":false,"l":"윈터 개강"},{"w":5,"d":"2027-01-09","f":"2027-01-09 2주차","c":false,"l":""},{"w":6,"d":"2027-01-16","f":"2027-01-16 3주차","c":false,"l":""},{"w":7,"d":"2027-01-23","f":"2027-01-23 4주차","c":false,"l":""},{"w":8,"d":"2027-01-30","f":"2027-01-30 5주차","c":false,"l":""},{"w":9,"d":"2027-02-06","f":"2027-02-06 6주차","c":false,"l":""},{"w":10,"d":"2027-02-13","f":"2027-02-13 7주차","c":false,"l":""},{"w":11,"d":"2027-02-20","f":"2027-02-20 8주차","c":false,"l":""},{"w":12,"d":"2027-02-27","f":"2027-02-27 9주차","c":false,"l":""},{"w":13,"d":"2027-03-06","f":"2027-03-06 10주차","c":false,"l":""},{"w":14,"d":"2027-03-13","f":"2027-03-13 11주차","c":false,"l":""},{"w":15,"d":"2027-03-20","f":"2027-03-20 12주차","c":false,"l":""},{"w":16,"d":"2027-03-27","f":"2027-03-27 13주차","c":false,"l":""}]},"학공 예비고1":{"card_class_folder":"학공 예비고1","weeks":[{"w":1,"d":"2026-11-26","f":null,"c":true,"l":"프렙 1주차 OT · 연간 주차 전"},{"w":2,"d":"2026-12-03","f":"2026-12-03 1주차","c":true,"l":""},{"w":3,"d":"2026-12-12","f":"2026-12-12 2주차","c":true,"l":""},{"w":4,"d":"2026-12-17","f":"2026-12-17 3주차","c":true,"l":""},{"w":5,"d":"2026-12-19","f":"2026-12-19 4주차","c":true,"l":""},{"w":6,"d":"2027-01-02","f":"2027-01-02 5주차","c":true,"l":""},{"w":7,"d":"2027-01-09","f":"2027-01-09 6주차","c":false,"l":""},{"w":8,"d":"2027-01-16","f":"2027-01-16 7주차","c":false,"l":""},{"w":9,"d":"2027-01-23","f":"2027-01-23 8주차","c":false,"l":""},{"w":10,"d":"2027-01-30","f":"2027-01-30 9주차","c":false,"l":""},{"w":11,"d":"2027-02-06","f":"2027-02-06 10주차","c":false,"l":""},{"w":12,"d":"2027-02-13","f":"2027-02-13 11주차","c":false,"l":""},{"w":13,"d":"2027-02-20","f":"2027-02-20 12주차","c":false,"l":""},{"w":14,"d":"2027-02-27","f":"2027-02-27 13주차","c":false,"l":""}]},"대일외고 44기":{"card_class_folder":"대일 44기","weeks":[{"w":1,"d":"2027-01-04","f":null,"c":false,"l":"44기 윈터 1주차"},{"w":2,"d":"2027-01-11","f":null,"c":false,"l":"44기 윈터 2주차"},{"w":3,"d":"2027-01-18","f":null,"c":false,"l":"44기 윈터 3주차"},{"w":4,"d":"2027-01-25","f":null,"c":false,"l":"44기 윈터 4주차"},{"w":5,"d":"2027-02-01","f":null,"c":false,"l":"44기 윈터 5주차"},{"w":6,"d":"2027-02-08","f":null,"c":false,"l":"44기 윈터 6주차"},{"w":7,"d":"2027-02-15","f":null,"c":false,"l":"44기 윈터 7주차"},{"w":8,"d":"2027-02-22","f":null,"c":false,"l":"44기 윈터 8주차"}]},"신일고":{"card_class_folder":"신일고","weeks":[{"w":1,"d":"2027-01-03","f":null,"c":false,"l":"신일고 1주차"},{"w":2,"d":"2027-01-10","f":null,"c":false,"l":"신일고 2주차"},{"w":3,"d":"2027-01-17","f":null,"c":false,"l":"신일고 3주차"},{"w":4,"d":"2027-01-24","f":null,"c":false,"l":"신일고 4주차"},{"w":5,"d":"2027-01-31","f":null,"c":false,"l":"신일고 5주차"},{"w":6,"d":"2027-02-07","f":null,"c":false,"l":"신일고 6주차"},{"w":7,"d":"2027-02-14","f":null,"c":false,"l":"신일고 7주차"},{"w":8,"d":"2027-02-21","f":null,"c":false,"l":"신일고 8주차"},{"w":9,"d":"2027-02-28","f":null,"c":false,"l":"신일고 9주차"},{"w":10,"d":"2027-03-07","f":null,"c":false,"l":"신일고 10주차"},{"w":11,"d":"2027-03-14","f":null,"c":false,"l":"신일고 11주차"},{"w":12,"d":"2027-03-21","f":null,"c":false,"l":"신일고 12주차"},{"w":13,"d":"2027-03-28","f":null,"c":false,"l":"신일고 13주차"}]}}};
+  var TA_CLASS_FALLBACK = ['대일외고 43기', '대일외고 42기', '학공 예비고1', '대일외고 44기', '신일고'];
+  var TA_EXTS = ['jpg', 'jpeg', 'png', 'webp', 'heic', 'bmp'];
+  var TA_MAX_FILES = 5;
+  var TA_MAX_BYTES = 6 * 1024 * 1024;
+  var TA_BACKEND_MSG = '조교 피드백 사진 업로드 기능은 백엔드 새 버전(v10.2) 배포 후 사용할 수 있습니다.';
+  var taFileSeq = 0;
+
+  function taSavedToken_() {
+    var t = '';
+    try { t = sessionStorage.getItem('sdl_ta_token') || ''; } catch (e) {}
+    if (!t) { try { t = localStorage.getItem('sdl_ta_token') || ''; } catch (e2) {} }
+    return t;
+  }
+  function saveTaToken_(t) {
+    STATE.taToken = t || '';
+    try { sessionStorage.setItem('sdl_ta_token', t || ''); } catch (e) {}
+    try { localStorage.setItem('sdl_ta_token', t || ''); } catch (e2) {}
+  }
+  function clearTaToken_() {
+    STATE.taToken = '';
+    try { sessionStorage.removeItem('sdl_ta_token'); } catch (e) {}
+    try { localStorage.removeItem('sdl_ta_token'); } catch (e2) {}
+  }
+  function clearTaState_() {
+    STATE.ta = null;
+    STATE.taData = null;
+    STATE.taCls = '';
+    STATE.taWeek = null;
+    STATE.taStudent = null;
+    STATE.taFiles = [];
+    STATE.taQuery = '';
+    STATE.taLogging = false;
+    STATE.taPinSaving = false;
+    STATE.taUploading = false;
+    STATE.taUploadDone = 0;
+  }
+  function hideTaScreen_() {
+    document.body.classList.remove('ta-mode');
+    var ts = $('taScreen');
+    if (ts) ts.classList.add('hide');
+    closeTaPinModal();
+  }
+
+  /* ---------- 조교 로그인 탭 ---------- */
+  function checkTaBackend_() {
+    if (STATE.taBackend !== null) { taApplyBackendNotice_(); return; }
+    callApi({ ping: '1' }, function (data) {
+      if (data && data.ok && data.code === 'PONG' && data.taLogin !== true) { STATE.taBackend = false; }
+      else if (data && data.ok && data.taLogin === true) { STATE.taBackend = true; }
+      taApplyBackendNotice_();
+    });
+  }
+  function taApplyBackendNotice_() {
+    var box = $('taBackendNote'), btn = $('taSubmit'), err = $('taErr');
+    var unsupported = STATE.taBackend === false;
+    if (box) { box.classList.toggle('hide', !unsupported); box.textContent = unsupported ? TA_BACKEND_MSG : ''; }
+    if (btn) { btn.disabled = unsupported || !!STATE.taLogging; btn.textContent = STATE.taLogging ? '확인 중…' : '조교 로그인'; }
+    if (unsupported && err) err.textContent = '';
+  }
+  function taErrText_(data) {
+    var code = (data && data.code) || '';
+    if (code === 'TA_AUTH_FAILED') return (data && data.message) || '조교 이름 또는 PIN이 일치하지 않습니다.';
+    if (code === 'PIN_LOCKED') return (data && data.message) || 'PIN을 여러 번 잘못 입력해 잠겼습니다. 잠시 후 다시 시도해 주세요.';
+    if (code === 'NO_SHEET') return (data && data.message) || '조교 명단이 아직 준비되지 않았습니다. 관리자에게 문의해 주세요.';
+    if (code === 'TA_PIN_NOT_SET') return (data && data.message) || '조교 계정의 초기 PIN이 아직 설정되지 않았습니다. 관리자에게 문의해 주세요.';
+    if (code === 'NOT_ACTIVE') return (data && data.message) || '현재 이용할 수 없는 조교 계정입니다.';
+    return (data && data.message) || '조교 로그인에 실패했습니다. 다시 시도해 주세요.';
+  }
+  function submitTaLogin(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var name = String(($('taName') || {}).value || '').trim();
+    var pin = String(($('taPin') || {}).value || '').replace(/\D/g, '');
+    var err = $('taErr');
+    if (STATE.taBackend === false) { if (err) err.textContent = TA_BACKEND_MSG; return false; }
+    if (!name) { if (err) err.textContent = '조교 이름을 입력해 주세요.'; return false; }
+    if (!/^\d{4}$/.test(pin)) { if (err) err.textContent = 'PIN은 숫자 4자리입니다.'; return false; }
+    if (STATE.taLogging) return false;
+    STATE.taLogging = true;
+    var btn = $('taSubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+    if (err) err.textContent = '';
+    callApi({ action: 'taLogin', name: name, pin: pin }, function (data) {
+      STATE.taLogging = false;
+      if (btn) { btn.disabled = false; btn.textContent = '조교 로그인'; }
+      if (!data) { if (err) err.textContent = '서버 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
+      if (!data.ok) {
+        if (data.code === 'NO_TOKEN' || data.code === 'USE_POST') {
+          STATE.taBackend = false; taApplyBackendNotice_();
+          if (err) err.textContent = TA_BACKEND_MSG;
+          return;
+        }
+        if (err) err.textContent = taErrText_(data);
+        return;
+      }
+      var token = data.taToken || '';
+      if (!token) { if (err) err.textContent = '조교 로그인 응답을 읽지 못했습니다. 다시 시도해 주세요.'; return; }
+      STATE.taBackend = true;
+      saveTaToken_(token);
+      if ($('taPin')) $('taPin').value = '';
+      STATE.taCls = ''; STATE.taWeek = null; STATE.taStudent = null; STATE.taQuery = '';
+      renderTaRoom_(data, true);
+    });
+    return false;
+  }
+  function requestTaRoom_(token, quiet) {
+    callApi({ action: 'taRoom', taToken: token }, function (data) {
+      if (!data || !data.ok) {
+        clearTaToken_(); clearTaState_();
+        showLogin(); setLoginMode('ta');
+        if (quiet) toast((data && data.message) || '조교 로그인이 만료되었습니다. 다시 로그인해 주세요.');
+        else if ($('taErr')) $('taErr').textContent = (data && data.message) || '조교 로그인 정보를 확인하지 못했습니다. 다시 로그인해 주세요.';
+        return;
+      }
+      STATE.taBackend = true;
+      STATE.taCls = ''; STATE.taWeek = null; STATE.taStudent = null; STATE.taQuery = '';
+      renderTaRoom_(data, false);
+    });
+  }
+
+  /* ---------- 조교 화면 그리기 ---------- */
+  function taClasses_() {
+    var d = STATE.taData || {};
+    var list = (d.classes && d.classes.length) ? d.classes : null;
+    if (!list) {
+      list = TA_CLASS_FALLBACK.map(function (c) { return { cls: c, ready: false, weeks: [], students: [] }; });
+      STATE.taData = STATE.taData || {};
+      STATE.taData.classes = list;
+    }
+    return list.map(function (c) {
+      var weeks = (c.weeks && c.weeks.length) ? c.weeks : taEmbeddedWeeks_(c.cls);
+      var students = c.students || [];
+      return { cls: c.cls, ready: (c.ready !== undefined ? !!c.ready : students.length > 0), weeks: weeks, students: students };
+    });
+  }
+  function taEmbeddedWeeks_(cls) {
+    var t = (TA_WEEK_TABLE && TA_WEEK_TABLE.classes && TA_WEEK_TABLE.classes[cls]) || null;
+    if (!t) return [];
+    return (t.weeks || []).map(function (w) { return { week: w.w, date: w.d, card_folder: w.f || null, confirmed: !!w.c, label: w.l || '' }; });
+  }
+  function taDayDiff_(a, b) {
+    var pa = String(a || '').split('-'), pb = String(b || '').split('-');
+    if (pa.length !== 3 || pb.length !== 3) return 9999;
+    var ta = Date.UTC(Number(pa[0]), Number(pa[1]) - 1, Number(pa[2]));
+    var tb = Date.UTC(Number(pb[0]), Number(pb[1]) - 1, Number(pb[2]));
+    if (!isFinite(ta) || !isFinite(tb)) return 9999;
+    return Math.round((ta - tb) / 86400000);
+  }
+  function taDefaultWeek_(cls) {
+    var list = taClasses_(), c = null;
+    for (var i = 0; i < list.length; i++) if (list[i].cls === cls) c = list[i];
+    if (!c || !c.weeks.length) return null;
+    var today = seoulTodayKey_();
+    var cands = c.weeks.filter(function (w) { return w.confirmed && w.card_folder && /^\d{4}-\d{2}-\d{2}$/.test(w.date); });
+    if (!cands.length) cands = c.weeks.filter(function (w) { return w.confirmed; });
+    if (!cands.length) return c.weeks[0].week;
+    var best = cands[0], bestD = 99999, bestDiff = 99999;
+    for (var j = 0; j < cands.length; j++) {
+      var d = taDayDiff_(cands[j].date, today), ad = Math.abs(d);
+      if (ad < bestD || (ad === bestD && d <= 0 && bestDiff > 0)) { best = cands[j]; bestD = ad; bestDiff = d; }
+    }
+    return best.week;
+  }
+  function taCurrentClass_() {
+    var list = taClasses_();
+    for (var i = 0; i < list.length; i++) if (list[i].cls === STATE.taCls) return list[i];
+    return null;
+  }
+  function taCurrentWeek_() {
+    var c = taCurrentClass_();
+    if (!c) return null;
+    for (var i = 0; i < c.weeks.length; i++) if (c.weeks[i].week === STATE.taWeek) return c.weeks[i];
+    return null;
+  }
+  function taWeekLabel_(w) {
+    if (!w) return '';
+    return w.week + '주차' + (w.card_folder ? ' · ' + w.card_folder : '');
+  }
+  function taStudentLabel_(sid) {
+    var c = taCurrentClass_();
+    if (!c) return '';
+    for (var i = 0; i < (c.students || []).length; i++) if (c.students[i].sid === sid) return c.students[i].name;
+    return '';
+  }
+
+  function renderTaRoom_(data, fromLogin) {
+    STATE.ta = data.ta || {};
+    STATE.taData = data;
+    STATE.taFiles = [];
+    taRevokePreviews_();
+    var classes = taClasses_();
+    var cur = null;
+    for (var i = 0; i < classes.length; i++) if (classes[i].cls === STATE.taCls) cur = classes[i];
+    if (!cur) {
+      var firstReady = null;
+      for (var j = 0; j < classes.length; j++) { if (classes[j].ready) { firstReady = classes[j]; break; } }
+      STATE.taCls = (firstReady || classes[0] || {}).cls || '';
+      STATE.taWeek = null; STATE.taStudent = null;
+    }
+    if (STATE.taWeek === null || STATE.taWeek === undefined) STATE.taWeek = taDefaultWeek_(STATE.taCls);
+    showTaScreen_();
+    renderTaAccount_();
+    renderTaClasses_();
+    renderTaWeeks_();
+    renderTaStudents_();
+    renderTaFiles_();
+    renderTaRecent_();
+    if (fromLogin && STATE.ta && STATE.ta.mustChangePin) {
+      setTimeout(function () { try { if (document.body.classList.contains('ta-mode')) openTaPinModal(); } catch (e) {} }, 220);
+    }
+  }
+
+  function showTaScreen_() {
+    document.body.classList.remove('is-opening', 'has-error', 'student-preview', 'parent-mode', 'admin-mode');
+    document.body.classList.add('ta-mode');
+    $('loginBox').style.display = 'none';
+    $('loading').style.display = 'none';
+    $('errorBox').style.display = 'none';
+    $('tabBar').classList.remove('on');
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.remove('on'); });
+    var ts = $('taScreen'); if (ts) ts.classList.remove('hide');
+    var pill = $('pill');
+    if (pill) { pill.textContent = (STATE.ta && STATE.ta.name ? STATE.ta.name + ' 조교' : '조교'); pill.classList.remove('ghost'); }
+    var lb = $('logoutBtn'); if (lb) lb.classList.add('show');
+    if ($('previewBtn')) $('previewBtn').classList.remove('show', 'on');
+    if ($('parentPreviewBtn')) $('parentPreviewBtn').classList.remove('show', 'on');
+    if ($('pinBtn')) $('pinBtn').classList.remove('show');
+    var hs = $('taHeroSub');
+    if (hs) hs.textContent = (STATE.ta && STATE.ta.name ? STATE.ta.name + ' 조교' : '조교') + ' · 반 · 주차 · 학생ID를 고르고 사진을 올립니다';
+    window.scrollTo(0, 0);
+  }
+
+  function renderTaAccount_() {
+    var ta = STATE.ta || {};
+    if ($('taAccountName')) $('taAccountName').textContent = (ta.name || '조교') + ' 조교';
+    var pinEl = $('taAccountPin');
+    if (pinEl) pinEl.textContent = ta.mustChangePin ? '초기 PIN 사용 중' : ('본인 PIN 변경 완료' + (ta.pinChangedAt ? ' · ' + ta.pinChangedAt : ''));
+    var ban = $('taMustChangeBanner');
+    if (ban) ban.classList.toggle('hide', !ta.mustChangePin);
+  }
+
+  function renderTaClasses_() {
+    var box = $('taClassChips'); if (!box) return;
+    box.innerHTML = '';
+    taClasses_().forEach(function (c) {
+      var b = el('button', 'ta-chip' + (c.cls === STATE.taCls ? ' on' : '') + (c.ready ? '' : ' off'), c.ready ? c.cls : (c.cls + ' 준비 중'));
+      b.type = 'button';
+      b.setAttribute('data-cls', c.cls);
+      b.setAttribute('aria-pressed', String(c.cls === STATE.taCls));
+      if (!c.ready) { b.disabled = true; b.title = '아직 학생 명단이 없습니다'; }
+      else b.addEventListener('click', function () { selectTaClass_(c.cls); });
+      box.appendChild(b);
+    });
+  }
+
+  function selectTaClass_(cls) {
+    if (STATE.taCls === cls) return;
+    STATE.taCls = cls;
+    STATE.taWeek = taDefaultWeek_(cls);
+    STATE.taStudent = null;
+    STATE.taQuery = '';
+    if ($('taStuSearch')) $('taStuSearch').value = '';
+    taClearFiles_();
+    renderTaClasses_(); renderTaWeeks_(); renderTaStudents_(); renderTaFiles_(); renderTaRecent_();
+  }
+
+  function selectTaWeek_(week) {
+    if (STATE.taWeek === week) return;
+    STATE.taWeek = week;
+    taClearFiles_();
+    renderTaWeeks_(); renderTaFiles_(); renderTaRecent_();
+  }
+
+  function renderTaWeeks_() {
+    var box = $('taWeekBoxes'); if (!box) return;
+    box.innerHTML = '';
+    var c = taCurrentClass_();
+    var weeks = c ? c.weeks : [];
+    weeks.forEach(function (w) {
+      var on = w.week === STATE.taWeek;
+      var b = el('button', 'ta-wk' + (on ? ' on' : '') + (w.confirmed && w.card_folder ? '' : ' unconf'));
+      b.type = 'button';
+      b.setAttribute('data-week', String(w.week));
+      b.setAttribute('aria-pressed', String(on));
+      b.appendChild(el('div', 'k', w.week + '주차'));
+      b.appendChild(el('div', 'v', w.card_folder || '카드 폴더 미정'));
+      b.appendChild(el('div', 'l', (w.date || '') + (w.label ? ' · ' + w.label : '')));
+      if (!w.confirmed) b.appendChild(el('span', 'badge', '미확정 · PC 복사 보류'));
+      else if (!w.card_folder) b.appendChild(el('span', 'badge', '카드 폴더 없음 · PC 복사 보류'));
+      b.addEventListener('click', function () { selectTaWeek_(w.week); });
+      box.appendChild(b);
+    });
+    var sum = $('taWeekSummary');
+    if (sum) {
+      sum.innerHTML = '';
+      var w = taCurrentWeek_();
+      if (!w) { sum.textContent = '주차를 골라 주세요.'; return; }
+      var line = el('div', '', '고른 주차: ');
+      line.appendChild(el('b', '', taWeekLabel_(w)));
+      line.appendChild(document.createTextNode(' · 기준표 confirmed=' + (w.confirmed ? 'true' : 'false')));
+      sum.appendChild(line);
+      if (w.card_folder) sum.appendChild(el('div', 'ta-note', '카드 폴더: 주간 학습 보고\\' + w.card_folder));
+      if (!w.confirmed) sum.appendChild(el('div', 'ta-warn', '미확정 주차입니다. 확정된 뒤 올려 주세요(PC 복사 보류).'));
+      else if (!w.card_folder) sum.appendChild(el('div', 'ta-warn', '카드 폴더가 없는 주차(OT 등)입니다. PC 복사가 보류됩니다.'));
+    }
+  }
+
+  function onTaStudentSearch_(v) {
+    STATE.taQuery = String(v || '');
+    renderTaStudents_();
+  }
+  function renderTaStudents_() {
+    var box = $('taStuList'); if (!box) return;
+    box.innerHTML = '';
+    var c = taCurrentClass_();
+    var list = c ? (c.students || []) : [];
+    var q = String(STATE.taQuery || '').trim().toLowerCase();
+    if (q) {
+      list = list.filter(function (s) {
+        return String(s.name || '').toLowerCase().indexOf(q) >= 0 || String(s.sid || '').toLowerCase().indexOf(q) >= 0 || String(s.sub || '').toLowerCase().indexOf(q) >= 0;
+      });
+    }
+    var cnt = $('taStuCount');
+    if (cnt) cnt.textContent = (c ? c.cls : '') + ' · ' + (q ? (list.length + '명 찾음') : ('학생 ' + list.length + '명'));
+    if (!list.length) {
+      box.appendChild(el('div', 'ta-empty', (c && c.ready) ? '검색 결과가 없습니다. 이름이나 학생ID를 다시 확인해 주세요.' : '이 반은 아직 학생 명단이 없습니다. 준비 중입니다.'));
+      return;
+    }
+    list.forEach(function (s) {
+      var on = !!(STATE.taStudent && STATE.taStudent.sid === s.sid);
+      var b = el('button', 'ta-stu' + (on ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('data-sid', s.sid);
+      b.setAttribute('aria-pressed', String(on));
+      var wrap = el('div', 'ta-stu-txt');
+      wrap.appendChild(el('div', 'who', s.name || ''));
+      wrap.appendChild(el('div', 'id', (s.sid || '') + ' · ' + (s.sub || '분반 미정') + ' · ' + (s.status || '')));
+      b.appendChild(wrap);
+      b.appendChild(el('span', 'pill', on ? '선택됨' : '선택'));
+      b.addEventListener('click', function () { selectTaStudent_(s); });
+      box.appendChild(b);
+    });
+  }
+  function selectTaStudent_(s) {
+    STATE.taStudent = { sid: s.sid, name: s.name, sub: s.sub, status: s.status };
+    taClearFiles_();
+    renderTaStudents_(); renderTaFiles_(); renderTaRecent_();
+  }
+
+  function taRevokePreviews_() {
+    (STATE.taFiles || []).forEach(function (f) { try { if (f.previewUrl) URL.revokeObjectURL(f.previewUrl); } catch (e) {} });
+  }
+  function taClearFiles_() {
+    taRevokePreviews_();
+    STATE.taFiles = [];
+    if ($('taFileMsg')) $('taFileMsg').textContent = '';
+    if ($('taUploadMsg')) { $('taUploadMsg').textContent = ''; $('taUploadMsg').className = 'ta-msg'; }
+  }
+  function taFileExt_(name) { var m = String(name || '').match(/\.([A-Za-z0-9]+)$/); return m ? m[1].toLowerCase() : ''; }
+  function taExpectedNameIn_(items, i) {
+    var st = STATE.taStudent; if (!st) return '';
+    var f = items[i]; if (!f) return '';
+    var base = (st.sub ? st.sub + ' ' : '') + (st.name || '');
+    return base + '-피드백' + (items.length === 1 ? '' : String(i + 1)) + (f.ext ? '.' + f.ext : '');
+  }
+  function taExpectedName_(i) { return taExpectedNameIn_(STATE.taFiles, i); }
+
+  function onTaFilesPicked_(ev) {
+    var inp = (ev && ev.target) ? ev.target : $('taFileInput');
+    var list = (inp && inp.files) ? Array.prototype.slice.call(inp.files) : [];
+    var msg = $('taFileMsg');
+    if (msg) msg.textContent = '';
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      if (STATE.taFiles.length >= TA_MAX_FILES) { if (msg) msg.textContent = '한 번에 ' + TA_MAX_FILES + '장까지만 고를 수 있습니다.'; break; }
+      var ext = taFileExt_(f.name);
+      if (TA_EXTS.indexOf(ext) < 0) { if (msg) msg.textContent = '지원하지 않는 파일 형식입니다(jpg·jpeg·png·webp·heic·bmp만 가능): ' + f.name; continue; }
+      if (f.size > TA_MAX_BYTES) { if (msg) msg.textContent = '사진 한 장은 ' + Math.round(TA_MAX_BYTES / 1048576) + 'MB까지 올릴 수 있습니다: ' + f.name; continue; }
+      var item = { id: 'taf-' + (++taFileSeq), file: f, name: f.name, size: f.size, mime: f.type || '', ext: ext, previewUrl: '' };
+      try { item.previewUrl = URL.createObjectURL(f); } catch (e) {}
+      STATE.taFiles.push(item);
+    }
+    try { if (inp) inp.value = ''; } catch (e2) {}
+    renderTaFiles_();
+  }
+  function removeTaFile_(i) {
+    var f = STATE.taFiles[i];
+    if (!f) return;
+    try { if (f.previewUrl) URL.revokeObjectURL(f.previewUrl); } catch (e) {}
+    STATE.taFiles.splice(i, 1);
+    renderTaFiles_();
+  }
+  function renderTaFiles_() {
+    var th = $('taThumbs'), fn = $('taFileNames'), cnt = $('taFileCount');
+    if (cnt) cnt.textContent = STATE.taFiles.length + '장 선택됨 · 최대 ' + TA_MAX_FILES + '장';
+    if (th) {
+      th.innerHTML = '';
+      STATE.taFiles.forEach(function (f, i) {
+        var card = el('div', 'ta-thumb');
+        var pic = el('div', 'pic');
+        if (f.previewUrl) { var img = document.createElement('img'); img.src = f.previewUrl; img.alt = '피드백 사진 ' + (i + 1); pic.appendChild(img); }
+        else pic.textContent = '📷';
+        card.appendChild(pic);
+        card.appendChild(el('div', 'n', '피드백 ' + (i + 1)));
+        var x = el('button', 'x', '✕');
+        x.type = 'button';
+        x.setAttribute('aria-label', '피드백 사진 ' + (i + 1) + ' 빼기');
+        x.addEventListener('click', function () { removeTaFile_(i); });
+        card.appendChild(x);
+        th.appendChild(card);
+      });
+      th.classList.toggle('hide', !STATE.taFiles.length);
+    }
+    if (fn) {
+      fn.innerHTML = '';
+      fn.classList.toggle('hide', !STATE.taFiles.length);
+      if (STATE.taFiles.length) {
+        fn.appendChild(el('div', 'lb', '저장 예정 파일명 (PC 자동 복사 규칙)'));
+        STATE.taFiles.forEach(function (f, i) {
+          var row = el('div', 'fn');
+          row.appendChild(el('span', '', String(i + 1)));
+          row.appendChild(document.createTextNode(taExpectedName_(i)));
+          fn.appendChild(row);
+        });
+        fn.appendChild(el('div', 'ta-note', '1장이면 -피드백.ext, 여러 장이면 -피드백1.ext부터 · 확장자는 원본 그대로 · 분반·이름은 학생명단 기준'));
+      }
+    }
+    updateTaUploadBtn_();
+  }
+  function updateTaUploadBtn_() {
+    var btn = $('taUploadBtn'); if (!btn) return;
+    var w = taCurrentWeek_();
+    var ready = !!(STATE.taCls && STATE.taStudent && w && w.confirmed && w.card_folder && STATE.taFiles.length);
+    btn.disabled = !ready || !!STATE.taUploading;
+    var label = STATE.taUploading ? ('올리는 중… ' + (STATE.taUploadDone || 0) + '/' + STATE.taFiles.length) : ('⬆️ 올리기 (' + STATE.taFiles.length + '장)');
+    if (STATE.taCls) label += ' · ' + STATE.taCls;
+    if (w) label += ' · ' + w.week + '주차';
+    if (STATE.taStudent) label += ' · ' + STATE.taStudent.sid + ' ' + STATE.taStudent.name;
+    btn.textContent = label;
+  }
+
+  function taReadDataUrl_(file, cb) {
+    try {
+      var r = new FileReader();
+      r.onload = function () { cb(String(r.result || '')); };
+      r.onerror = function () { cb(''); };
+      r.readAsDataURL(file);
+    } catch (e) { cb(''); }
+  }
+  function taPost_(params, done) {
+    var finished = false;
+    var timer = setTimeout(function () { if (finished) return; finished = true; done({ ok: false, code: 'TIMEOUT', message: '서버 응답이 없습니다. 잠시 후 다시 시도해 주세요.' }); }, 60000);
+    function fin(d) { if (finished) return; finished = true; clearTimeout(timer); done(d); }
+    if (typeof window.fetch !== 'function') { fin({ ok: false, code: 'NETWORK', message: '이 브라우저에서는 사진을 올릴 수 없습니다.' }); return; }
+    fetch(API_URL, {
+      method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(params)
+    }).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var d = null;
+        try { d = JSON.parse(t); } catch (e) { d = null; }
+        fin(d || { ok: false, code: 'BAD_RESPONSE', message: '서버 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.' });
+      })
+      .catch(function () { fin({ ok: false, code: 'NETWORK', message: '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.' }); });
+  }
+  function taPushFeedback_(u) {
+    if (!STATE.taData) STATE.taData = {};
+    if (!STATE.taData.feedback) STATE.taData.feedback = [];
+    STATE.taData.feedback.unshift({
+      id: u.id || '',
+      '업로드시각': u['업로드시각'] || '',
+      '반': u['반'] || STATE.taCls,
+      '주차': Number(u['주차'] || STATE.taWeek),
+      '학생ID': u['학생ID'] || (STATE.taStudent ? STATE.taStudent.sid : ''),
+      '파일': u['파일'] || '',
+      url: u.url || '',
+      drive_file_id: u.drive_file_id || '',
+      '업로더': u['업로더'] || (STATE.ta ? STATE.ta.name : ''),
+      '상태': u['상태'] || '업로드완료',
+      '메모': u['메모'] || ''
+    });
+  }
+  function taSessionExpired_() {
+    STATE.taUploading = false;
+    closeTaPinModal();
+    clearTaToken_(); clearTaState_();
+    showLogin(); setLoginMode('ta');
+    if ($('taErr')) $('taErr').textContent = '조교 로그인이 만료되었습니다. 다시 로그인해 주세요.';
+  }
+  function uploadTaFiles_() {
+    if (STATE.taUploading) return;
+    var w = taCurrentWeek_();
+    var msg = $('taUploadMsg');
+    if (!STATE.taCls || !STATE.taStudent || !w || !STATE.taFiles.length) return;
+    if (!w.confirmed) { if (msg) { msg.className = 'ta-msg bad'; msg.textContent = '미확정 주차라 올릴 수 없습니다. 확정된 주차를 골라 주세요.'; } return; }
+    if (!w.card_folder) { if (msg) { msg.className = 'ta-msg bad'; msg.textContent = '카드 폴더가 없는 주차(OT 등)라 올릴 수 없습니다.'; } return; }
+    var items = STATE.taFiles.slice();
+    var names = items.map(function (_, i) { return taExpectedNameIn_(items, i); });
+    STATE.taUploading = true; STATE.taUploadDone = 0;
+    updateTaUploadBtn_();
+    if (msg) { msg.className = 'ta-msg'; msg.textContent = '사진을 올리는 중…'; }
+    var uploadedTotal = 0, lastErr = '';
+    function finish() {
+      STATE.taUploading = false;
+      renderTaFiles_(); renderTaRecent_();
+      var m = $('taUploadMsg');
+      if (uploadedTotal) {
+        if (m) { m.className = 'ta-msg ok'; m.textContent = uploadedTotal + '장을 올렸습니다. PC 자동 복사 프로그램이 5분마다 주간 학습 보고 폴더로 복사합니다.' + (lastErr ? ' (' + lastErr + ')' : ''); }
+        toast(uploadedTotal + '장 업로드 완료');
+      } else if (m) { m.className = 'ta-msg bad'; m.textContent = lastErr || '사진을 올리지 못했습니다. 다시 시도해 주세요.'; }
+    }
+    function next(k) {
+      if (k >= items.length) { finish(); return; }
+      var it = items[k];
+      taReadDataUrl_(it.file, function (dataUrl) {
+        var b64 = dataUrl && dataUrl.indexOf(',') >= 0 ? dataUrl.slice(dataUrl.indexOf(',') + 1) : '';
+        taPost_({
+          action: 'feedbackUpload', taToken: STATE.taToken || taSavedToken_(),
+          '반': STATE.taCls, '주차': STATE.taWeek, '학생ID': STATE.taStudent.sid,
+          files: [{ '파일': names[k], '원본명': it.name, mime: it.mime || 'application/octet-stream', dataBase64: b64 }]
+        }, function (data) {
+          if (!data || !data.ok) {
+            lastErr = (data && data.message) || '업로드에 실패했습니다.';
+            if (data && (data.code === 'INVALID_TOKEN' || data.code === 'EXPIRED')) { taSessionExpired_(); return; }
+            if (data && data.code === 'NO_TOKEN') { STATE.taBackend = false; lastErr = TA_BACKEND_MSG; }
+            STATE.taUploadDone = k + 1;
+            next(k + 1);
+            return;
+          }
+          var ups = data.uploaded || [];
+          for (var u = 0; u < ups.length; u++) { taPushFeedback_(ups[u]); uploadedTotal++; }
+          if (data.failed && data.failed.length) lastErr = data.failed[0].message || '';
+          var idx = STATE.taFiles.indexOf(it);
+          if (idx >= 0) {
+            try { if (it.previewUrl) URL.revokeObjectURL(it.previewUrl); } catch (e) {}
+            STATE.taFiles.splice(idx, 1);
+          }
+          STATE.taUploadDone = k + 1;
+          renderTaFiles_();
+          next(k + 1);
+        });
+      });
+    }
+    next(0);
+  }
+
+  function renderTaRecent_() {
+    var box = $('taRecent'); if (!box) return;
+    box.innerHTML = '';
+    var w = taCurrentWeek_();
+    var cap = $('taRecentCap');
+    if (cap) cap.textContent = (STATE.taCls || '') + (w ? ' · ' + w.week + '주차' : '');
+    var list = (STATE.taData && STATE.taData.feedback) || [];
+    var rows = list.filter(function (r) { return r['반'] === STATE.taCls && (!w || Number(r['주차']) === Number(w.week)); });
+    if (!rows.length) { box.appendChild(el('div', 'ta-empty', '이 반 · 주차에 아직 올린 사진이 없습니다.')); return; }
+    rows.slice(0, 20).forEach(function (r) {
+      var row = el('div', 'ta-up');
+      var left = el('div', 'l');
+      left.appendChild(el('div', 'l1', r['파일'] || ''));
+      var who = taStudentLabel_(r['학생ID']);
+      var hm = String(r['업로드시각'] || '').slice(11, 16);
+      left.appendChild(el('div', 'l2', [hm, r['주차'] + '주차', r['학생ID'] + (who ? ' ' + who : ''), r['업로더'] ? '업로더 ' + r['업로더'] : ''].filter(Boolean).join(' · ')));
+      row.appendChild(left);
+      row.appendChild(el('span', 'st' + (r['상태'] === '복사확인' ? ' wait' : ''), r['상태'] || '업로드완료'));
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- 조교 PIN 변경 모달 ---------- */
+  var taPinModalOpener = null;
+  function openTaPinModal() {
+    if (!STATE.ta) return;
+    taPinModalOpener = document.activeElement;
+    var acct = $('taPinAcct');
+    if (acct) { acct.innerHTML = ''; acct.appendChild(el('b', '', (STATE.ta.name || '조교') + ' 조교')); acct.appendChild(el('span', '', '조교 전용 PIN')); }
+    var stat = $('taPinStatus');
+    if (stat) {
+      stat.innerHTML = '';
+      if (STATE.ta.mustChangePin) {
+        stat.className = 'pin-status initial';
+        stat.appendChild(el('b', '', '초기 PIN 사용 중'));
+        stat.appendChild(document.createTextNode(' — 관리자가 정한 초기 PIN(휴대폰 뒷자리 4자리)입니다. 지금 본인만 아는 4자리로 바꿔 주세요.'));
+      } else {
+        stat.className = 'pin-status changed';
+        stat.appendChild(el('b', '', 'PIN 변경 완료'));
+        if (STATE.ta.pinChangedAt) stat.appendChild(el('span', 'pin-date', '최근 변경 ' + STATE.ta.pinChangedAt));
+      }
+    }
+    ['taPinNow', 'taPinNew', 'taPinNew2'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+    if ($('taPinErr')) $('taPinErr').textContent = '';
+    if ($('taPinSubmit')) { $('taPinSubmit').disabled = false; $('taPinSubmit').textContent = 'PIN 변경하기'; }
+    $('taPinModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { $('taPinNow').focus(); } catch (e) {} }, 30);
+  }
+  function closeTaPinModal() {
+    var m = $('taPinModal');
+    var wasOpen = !!(m && m.classList.contains('open'));
+    if (m) m.classList.remove('open');
+    if (wasOpen) document.body.style.overflow = '';
+    if (wasOpen && taPinModalOpener && document.contains(taPinModalOpener)) { try { taPinModalOpener.focus(); } catch (e1) {} }
+    if (wasOpen) taPinModalOpener = null;
+  }
+  function taPinErrText_(data) {
+    var code = (data && data.code) || '';
+    if (code === 'PIN_MISMATCH') return (data && data.message) || '현재 PIN이 일치하지 않습니다. 다시 확인해 주세요.';
+    if (code === 'PIN_LOCKED') return (data && data.message) || 'PIN을 여러 번 잘못 입력해 잠겼습니다. 잠시 후 다시 시도해 주세요.';
+    if (code === 'PIN_SAME') return '현재 PIN과 다른 새 PIN을 입력해 주세요.';
+    if (code === 'BAD_PIN') return '새 PIN은 숫자 4자리로 입력해 주세요.';
+    return (data && data.message) || 'PIN을 바꾸지 못했습니다. 다시 시도해 주세요.';
+  }
+  function submitTaChangePin(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var now = String(($('taPinNow') || {}).value || '').replace(/\D/g, '');
+    var n1 = String(($('taPinNew') || {}).value || '').replace(/\D/g, '');
+    var n2 = String(($('taPinNew2') || {}).value || '').replace(/\D/g, '');
+    var err = $('taPinErr');
+    if (!/^\d{4}$/.test(now)) { if (err) err.textContent = '현재 PIN 4자리를 입력해 주세요.'; return false; }
+    if (!/^\d{4}$/.test(n1)) { if (err) err.textContent = '새 PIN은 숫자 4자리입니다.'; return false; }
+    if (n1 !== n2) { if (err) err.textContent = '새 PIN 두 번 입력이 서로 다릅니다.'; return false; }
+    if (n1 === now) { if (err) err.textContent = '현재 PIN과 다른 새 PIN을 입력해 주세요.'; return false; }
+    if (STATE.taPinSaving) return false;
+    STATE.taPinSaving = true;
+    var btn = $('taPinSubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '변경 중…'; }
+    if (err) err.textContent = '';
+    callApi({ action: 'taChangePin', taToken: STATE.taToken || taSavedToken_(), currentPin: now, newPin: n1 }, function (data) {
+      STATE.taPinSaving = false;
+      if (btn) { btn.disabled = false; btn.textContent = 'PIN 변경하기'; }
+      if (!data || !data.ok) {
+        var code = (data && data.code) || '';
+        if (code === 'INVALID_TOKEN' || code === 'EXPIRED') { taSessionExpired_(); return; }
+        if (code === 'NO_TOKEN') { if (err) err.textContent = TA_BACKEND_MSG; return; }
+        if (err) err.textContent = taPinErrText_(data);
+        return;
+      }
+      if (STATE.ta) {
+        STATE.ta.mustChangePin = false;
+        STATE.ta.pinChangedAt = data.changedAt || data.pinChangedAt || STATE.ta.pinChangedAt || '';
+      }
+      closeTaPinModal();
+      renderTaAccount_();
+      var when = (STATE.ta && STATE.ta.pinChangedAt) || '';
+      toast('PIN이 변경되었습니다.' + (when ? ' (' + when + ')' : '') + ' 다음 로그인부터 새 PIN을 입력해 주세요.');
+    });
+    return false;
   }
 
   /* ---------- 서버 호출 ---------- */
@@ -13003,6 +13881,13 @@
       STATE.parentSession = true;
       showLoading();
       requestParentRoom(savedParent, true);
+      return;
+    }
+    var savedTa = taSavedToken_();
+    if (savedTa) {
+      STATE.taToken = savedTa;
+      showLoading();
+      requestTaRoom_(savedTa, true);
     }
   });
 </script>
