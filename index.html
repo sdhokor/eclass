@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v39 r3 (2026-12-26): 학부모님 로그인 직후 첫 화면 상단 전화·문자 상담 버튼 — 010-8420-2072 · 스크롤 0에서 바로 보임(tel: / sms:) -->
 <!-- eclass v39 r2 (2026-12-26): @sdho 비서 적대적 검토 4건 반영 — 주차 기준 안내·전 화면 겹화살괄호 정리, 체크리스트·어휘 '강의 주차' 기준 라벨, 학부모님 과제·출결 현황 박스 배지 중복 정리, 학공 비공개 안내 문구 통일 -->
 <!-- eclass v39 (2026-12-26): 학공 예비고1 반 평균·등수(백분위) 비공개 가드 · 학부모님 화면 «○○○ 학생» 호칭·상담 창구 010-8420-2072 · 가운뎃점 줄바꿈 정리 · 성적표 인접 행 과제 코멘트 중복 제거 · 주차 기준 안내 · 초기 PIN 오타 -->
 <!-- eclass v38 (2026-12-25): 전 화면 서체 Pretendard 단일 고딕체 통일(명조·바탕체 제거) · 숫자 tabular-nums · 학생 주간 요약 «대비 ±N점» 줄바꿈 방지 · 과제 카드 메달 배지 정렬 -->
@@ -2168,6 +2169,22 @@
   /* ===================== e클래스 v39 r2 (2026-12-26) — @sdho 비서 검토 4건 ===================== */
   /* 2) 학습 체크리스트 주차는 '강의 주차' — 아래 주간 요약의 시험·과제 '회차'와 기준이 다르다 */
   .study-check .sc-title .sc-week-basis { display: inline-block; margin-left: 3px; padding: 1px 6px; border-radius: 6px; background: #EEF6F1; border: 1px solid #CFE6DA; color: #2E7D5B; font-size: 10px; font-weight: 800; letter-spacing: 0; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
+  /* ===================== e클래스 v39 r3 (2026-12-26) — 학부모님 로그인 직후 첫 화면 상단 전화·문자 상담 버튼 ===================== */
+  .parent-top-contact { margin: 0 0 12px; }
+  .parent-top-contact .ptc-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 12px; position: relative; overflow: hidden; }
+  .parent-top-contact .ptc-card::before { content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--sand), var(--amber) 52%, var(--terra)); }
+  .parent-top-contact .ptc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .parent-top-contact .ptc-title { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.4; color: var(--ink); white-space: nowrap; }
+  .parent-top-contact .ptc-num { font-size: 14.5px; font-weight: 800; letter-spacing: 0.1px; line-height: 1.4; color: #A6521E; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .parent-top-contact .ptc-actions { display: flex; gap: 8px; margin-top: 9px; }
+  .parent-top-contact .ptc-btn { flex: 1 1 0; min-width: 0; max-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 9px 10px; border-radius: 12px; font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; line-height: 1.25; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .parent-top-contact .ptc-btn.tel { background: var(--terra); color: #FFFFFF; }
+  .parent-top-contact .ptc-btn.sms { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+  .parent-top-contact .ptc-btn:active { transform: scale(0.97); }
+  @media (max-width: 360px) {
+    .parent-top-contact .ptc-card { padding: 11px 12px; }
+    .parent-top-contact .ptc-btn { font-size: 12.5px; padding: 9px 6px; }
+  }
 </style>
 </head>
 <body class="is-opening">
@@ -2508,6 +2525,8 @@
   </section>
 
   <section class="pane" id="pane-grade" role="tabpanel" aria-labelledby="tabGrade">
+    <!-- v39 r3: 학부모님 로그인 직후 첫 화면 상단 상담 버튼 (스크롤 0에서 바로 보임 · 010-8420-2072 · tel: / sms:) -->
+    <div id="parentTopContact" class="parent-top-contact"></div>
     <div class="report-bar" id="reportBar">
       <button class="report-print-btn" id="reportPrintBtn" type="button" onclick="printWeekReport()">🖨️ 리포트 인쇄 · PDF 저장</button>
       <span class="rb-hint">이번 주 요약 · 성적 추이 · 과제/어휘 현황을 A4 1장으로 인쇄하거나 PDF로 저장합니다.</span>
@@ -3589,6 +3608,7 @@
     renderVideos(data.videos || []);
     renderOx(data.ox || []);
     renderGrades(data.grades || []);
+    renderParentTopContact_();   /* v39 r3: 학부모님 첫 화면 상단 전화·문자 상담 버튼 */
     renderParentContact_();   /* v39: 학부모님 화면 하단 상담·문의 창구 */
     renderMileage(data.mileage || null);
     renderBooks();
@@ -8364,6 +8384,35 @@
     var a2 = document.createElement('a');
     a2.className = 'pc-btn sms'; a2.href = 'sms:01084202072';
     a2.appendChild(document.createTextNode('💬 메시지 남기기'));
+    acts.appendChild(a2);
+    card.appendChild(acts);
+    box.appendChild(card);
+  }
+
+  /* v39 r3: 학부모님 로그인 직후 첫 화면 상단 상담 버튼 — 전화 상담(tel:01084202072) · 문자 문의(sms:01084202072) */
+  function renderParentTopContact_() {
+    var box = $('parentTopContact');
+    if (!box) return;
+    box.innerHTML = '';
+    var isParent = !!STATE.isParentView || !!(document.body && document.body.classList.contains('parent-mode'));
+    if (!isParent || isRealAdmin()) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    var card = el('section', 'ptc-card');
+    card.setAttribute('aria-label', '선생님께 전화 상담과 문자 문의');
+    var head = el('div', 'ptc-head');
+    head.appendChild(el('span', 'ptc-title', '선생님께 상담'));
+    head.appendChild(el('b', 'ptc-num', PARENT_CONTACT_TEL));
+    card.appendChild(head);
+    var acts = el('div', 'ptc-actions');
+    var a1 = document.createElement('a');
+    a1.className = 'ptc-btn tel'; a1.href = 'tel:01084202072';
+    a1.setAttribute('aria-label', '010-8420-2072로 전화 상담 걸기');
+    a1.appendChild(document.createTextNode('📞 전화 상담'));
+    acts.appendChild(a1);
+    var a2 = document.createElement('a');
+    a2.className = 'ptc-btn sms'; a2.href = 'sms:01084202072';
+    a2.setAttribute('aria-label', '010-8420-2072로 문자 문의 보내기');
+    a2.appendChild(document.createTextNode('💬 문자 문의'));
     acts.appendChild(a2);
     card.appendChild(acts);
     box.appendChild(card);
