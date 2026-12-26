@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
 <!-- eclass v39 r3 (2026-12-26): 학부모님 로그인 직후 첫 화면 상단 전화·문자 상담 버튼 — 010-8420-2072 · 스크롤 0에서 바로 보임(tel: / sms:) -->
+<!-- eclass v41 (2026-12-26): 어휘 탭 독서어휘(대일 21번부터 · 어휘끝) 영역 추가, 뜻 여러 개는 한 줄씩, 캐시 v41 -->
 <!-- eclass v40 (2026-12-26): 조교 전용 로그인(조교 이름 + PIN · 첫 로그인 본인 PIN 변경) · 피드백 사진 업로드 화면(반·주차·학생ID·사진 여러 장 미리보기·올리기·완료 목록 · 학공 예비고1 HG-001~009 포함) · 백엔드 v10.2 미배포 시 안내 -->
 <!-- eclass v39 r2 (2026-12-26): @sdho 비서 적대적 검토 4건 반영 — 주차 기준 안내·전 화면 겹화살괄호 정리, 체크리스트·어휘 '강의 주차' 기준 라벨, 학부모님 과제·출결 현황 박스 배지 중복 정리, 학공 비공개 안내 문구 통일 -->
 <!-- eclass v39 (2026-12-26): 학공 예비고1 반 평균·등수(백분위) 비공개 가드 · 학부모님 화면 «○○○ 학생» 호칭·상담 창구 010-8420-2072 · 가운뎃점 줄바꿈 정리 · 성적표 인접 행 과제 코멘트 중복 제거 · 주차 기준 안내 · 초기 PIN 오타 -->
@@ -376,6 +377,7 @@
   .flash-hanja { font-size: 12.5px; color: var(--sub); margin-top: 3px; }
   .flash-body { display: none; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
   .flash.open .flash-body { display: block; }
+  .flash-mean, .omr-answer-mean { white-space: pre-line; }
   .flash-mean { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
   .flash-ex { font-size: 13px; color: var(--sub); line-height: 1.7; }
   /* v12: 어휘 예문 박스 · 현대어 풀이 · 출처 칩 */
@@ -11170,7 +11172,7 @@
       if (allDash) {
         var items = parts.map(vocabExParseOne_).filter(function (x) { return !!x; });
         for (var j = 1; j < items.length; j++) {
-          if (!items[j].code && items[0].code && !/^대일\d+-\d+-\d+Q$/.test(items[0].code) && items[0].code !== '원문자료집') items[j].code = items[0].code;
+          if (!items[j].code && items[0].code && !/^[①-⑳]$/.test(items[j].trans) && !/^대일\d+-\d+-\d+Q$/.test(items[0].code) && items[0].code !== '원문자료집') items[j].code = items[0].code;
         }
         return { kind: 'multi', items: items };
       }
@@ -11212,7 +11214,7 @@
         item.appendChild(meta);
       } else if (it.trans) {
         var tr = el('div', 'ex-trans');
-        tr.appendChild(el('b', '', '현대어 풀이'));
+        tr.appendChild(el('b', '', /^[①-⑳]$/.test(it.trans) ? '뜻' : '현대어 풀이'));
         tr.appendChild(document.createTextNode(it.trans));
         item.appendChild(tr);
       }
@@ -11693,7 +11695,7 @@
       card.appendChild(top);
 
       var body = el('div', 'flash-body');
-      if (v.mean) body.appendChild(el('div', 'flash-mean', v.mean));
+      if (v.mean) body.appendChild(el('div', 'flash-mean', vocabMeanLines_(v.mean)));
       if (v.ex) { var exv = vocabExEl_(v); if (exv) body.appendChild(exv); }
       card.appendChild(body);
       card.addEventListener('click', function () { card.classList.toggle('open'); });
@@ -12045,7 +12047,7 @@
 
       if (!writeMode) {
         var body = el('div', 'flash-body');
-        if (w.mean) body.appendChild(el('div', 'flash-mean', w.mean));
+        if (w.mean) body.appendChild(el('div', 'flash-mean', vocabMeanLines_(w.mean)));
         if (w.ex) { var exw = vocabExEl_(w.ex); if (exw) body.appendChild(exw); }
         card.appendChild(body);
         box.appendChild(card);
@@ -12537,7 +12539,7 @@
       card.appendChild(el('div', 'flash-tap', '카드를 눌러 뜻 보기 ▾'));
 
       var body = el('div', 'flash-body');
-      if (v.mean) body.appendChild(el('div', 'flash-mean', v.mean));
+      if (v.mean) body.appendChild(el('div', 'flash-mean', vocabMeanLines_(v.mean)));
       if (v.ex) { var exv = vocabExEl_(v.ex); if (exv) body.appendChild(exv); }
       card.appendChild(body);
       card.addEventListener('click', function () {
@@ -12721,7 +12723,7 @@
   }
 
   /* 문항 영역(OMR 지면 구성) 판별
-     대일외고: 1~10 고전어휘 / 11~20 한자
+     대일외고: 1~10 고전어휘 / 11~20 한자 / 21번부터 독서어휘(어휘끝)
      학공 예비고1: 1~8 고전어휘 / 9~14 한자성어 / 15~20 독서어휘 */
   function vocabAreaInfo_(v) {
     var cls = normCls(v && v.cls);
@@ -12735,9 +12737,13 @@
       if (no >= 9) return { key: 'seong', label: '한자성어', full: '9~14 한자성어' };
       return { key: 'classic', label: '고전어휘', full: '1~8 고전어휘' };
     }
+    if (no >= 21) return { key: 'reading', label: '독서어휘', full: '독서어휘' };
     if (no >= 11) return { key: 'hanja', label: '한자', full: '11~20 한자' };
     return { key: 'classic', label: '고전어휘', full: '1~10 고전어휘' };
   }
+
+  /* 어휘끝 독서어휘 '① 뜻 / ② 뜻' → 뜻마다 한 줄 */
+  function vocabMeanLines_(mean) { return String(mean || '').replace(/ \/ (?=[①-⑳] )/g, '\n'); }
 
   function vocabTagsEl_(v, showWeek) {
     var area = vocabAreaInfo_(v);
@@ -13553,7 +13559,7 @@
   function omrAnswerRevealEl_(v) {
     var box = el('div', 'omr-answer');
     box.appendChild(el('div', 'omr-answer-lbl', '정답'));
-    if (v.mean) box.appendChild(el('div', 'omr-answer-mean', String(v.mean)));
+    if (v.mean) box.appendChild(el('div', 'omr-answer-mean', vocabMeanLines_(v.mean)));
     if (v.hanja) box.appendChild(el('div', 'omr-answer-hanja', '한자 어원 · ' + v.hanja));
     if (v.ex) { var exa = vocabExEl_(v.ex); if (exa) box.appendChild(exa); }
     return box;
