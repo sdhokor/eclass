@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v43 (2026-12-30): 주간 학습 리포트 4칸 지표 — 리트머스 원점수 · 리트머스 백분위 · 과제 정답률(응시 문항 비율 병기) · 출석률(수업 N회 중 M회), 데이터 없는 «세부 과제 정답률» 칸 숨김, 학부모님 카드도 같은 이름, 인쇄 리포트 출석률 KPI, 카드 숫자 자간(-0.2~-0.3px), 캐시 v43 -->
 <!-- eclass v42 (2026-12-30): 주간 학습 요약 카드 → «주간 학습 리포트» 통일 — 주차 날짜(회차 기준 기간) 제목 · 리트머스 원점수 · 리트머스 백분위 · 과제 정답률 · 세부 과제 정답률(공통·심화·맞춤), 캐시 v42 -->
 <!-- eclass v39 r3 (2026-12-26): 학부모님 로그인 직후 첫 화면 상단 전화·문자 상담 버튼 — 010-8420-2072 · 스크롤 0에서 바로 보임(tel: / sms:) -->
 <!-- eclass v41 (2026-12-26): 어휘 탭 독서어휘(대일 21번부터 · 어휘끝) 영역 추가, 뜻 여러 개는 한 줄씩, 캐시 v41 -->
@@ -974,16 +975,18 @@
   .week-sum .ws-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #A66E00; margin-bottom: 2px; }
   .week-sum .ws-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.4; }
   .week-sum .ws-cap { font-size: 11px; color: var(--sub); }
+  /* v43: 제목(기간) 아래 «51주차 · 카드 안 «N주차»는 시험·과제 회차입니다.» — 날짜와 회차 혼재 정리 */
+  .week-sum .ws-cap.ws-cap-week { display: block; margin-top: 3px; font-weight: 600; line-height: 1.45; letter-spacing: -0.2px; word-break: keep-all; }
   .week-sum .ws-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .week-sum .ws-cell { background: #FDFAF4; border: 1px solid #EFE5D4; border-radius: 11px; padding: 10px 11px; min-width: 0; }
   .week-sum .ws-cell .lbl { font-size: 10.5px; font-weight: 800; color: var(--sub); letter-spacing: -0.1px; }
   .week-sum .ws-cell .num { font-size: 20px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.25; margin-top: 2px; }
   .week-sum .ws-cell .num small { font-size: 11.5px; font-weight: 700; color: var(--sub); margin-left: 2px; letter-spacing: 0; }
-  .week-sum .ws-cell .sub { font-size: 11px; color: #7A7368; margin-top: 2px; line-height: 1.5; overflow-wrap: anywhere; }
+  .week-sum .ws-cell .sub { font-size: 11px; color: #7A7368; margin-top: 2px; line-height: 1.5; overflow-wrap: anywhere; letter-spacing: -0.3px; }   /* v43: 숫자 자간 */
   .week-sum .ws-cell .sub b { color: var(--green); font-weight: 800; }
   .week-sum .ws-cell .sub b.down { color: var(--terra); }
   .week-sum .ws-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .week-sum .ws-chip { flex: 1 1 140px; background: var(--soft); border-radius: 9px; padding: 7px 10px; font-size: 11.5px; color: var(--sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .week-sum .ws-chip { flex: 1 1 140px; background: var(--soft); border-radius: 9px; padding: 7px 10px; font-size: 11.5px; color: var(--sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; letter-spacing: -0.2px; }   /* v43: 숫자 자간 */
   .week-sum .ws-chip b { font-size: 12px; color: var(--ink); font-weight: 800; white-space: nowrap; }
   .week-sum .ws-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
   .week-sum .ws-signal { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; border: 1px solid transparent; line-height: 1.3; }
@@ -993,7 +996,13 @@
   .week-sum .ws-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .week-sum .ws-grid.three .ws-cell:first-child { grid-column: 1 / -1; }
   /* v29: 학부모님 리포트 2칸(점수+비교 막대 / 최근 과제 응시 정답률) — «반 평균» 단독 칸은 바로 아래 요약 카드와 중복이라 제거 */
-  .week-sum .ws-grid.two { grid-template-columns: minmax(0, 1fr); }
+  /* v43: 학부모님 4칸(원점수 · 백분위 · 과제 정답률 · 출석률) — 첫 칸(원점수·비교 막대)과 마지막 칸(출석률)은 전폭,
+     가운데 두 칸(백분위 · 과제)만 나란히 둔다(2×2에 가까운 짜임) */
+  .week-sum .ws-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .week-sum .ws-grid.two .ws-cell:first-child { grid-column: 1 / -1; }
+  .week-sum .ws-grid.two .ws-cell:last-child:nth-child(even) { grid-column: 1 / -1; }
+  /* v43: 세부 과제 정답률처럼 데이터가 생겼을 때만 붙는 전폭 칸 */
+  .week-sum .ws-cell.ws-span { grid-column: 1 / -1; }
   .week-sum.is-parent .ws-cell:first-child .num { font-size: 30px; }
   .week-sum .ws-cell .delta { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 2px; vertical-align: 1px; }
   .week-sum .ws-cell .delta.up { background: #EAF6F0; color: #1F7A57; }
@@ -1025,7 +1034,10 @@
   @media (min-width: 900px) {
     .week-sum .ws-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .week-sum .ws-grid.three .ws-cell:first-child { grid-column: auto; }
-    .week-sum .ws-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* v43 r2: PC에서는 학생 카드와 같은 4칸 한 줄 — 전폭 규칙은 좁은 화면 전용 */
+    .week-sum .ws-grid.two { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .week-sum .ws-grid.two .ws-cell:first-child { grid-column: auto; }
+    .week-sum .ws-grid.two .ws-cell:last-child:nth-child(even) { grid-column: auto; }
     .week-sum.is-parent .ws-cell:first-child .num { font-size: 36px; }
     .week-sum .ws-comment { padding: 13px 16px; }
     .week-sum .ws-comment .txt { font-size: 14.5px; }
@@ -1404,7 +1416,8 @@
     .report-print-host .rp-badge { font-size: 7.4pt; font-weight: 800; padding: .7mm 2.4mm; border-radius: 20pt; border: .6pt solid #E7DFD2; background: #F4EEE4; color: #5E5A54; }
     .report-print-host .rp-badge.good { background: #EAF6F0; border-color: #BFE3D2; color: #1F7A57; }
     .report-print-host .rp-badge.warn { background: #FFF3EE; border-color: #F3C9B8; color: #B23A18; }
-    .report-print-host .rp-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2mm; }
+    /* v43 r3: 출석률 칸이 늘어 5칸(학생) — A4 폭에 맞춰 한 줄에 들어가게 auto-fit */
+    .report-print-host .rp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 2mm; }
     .report-print-host .rp-kpi { border: .6pt solid #E7DFD2; border-radius: 2.2mm; background: #FDFAF4; padding: 2mm 2.5mm; min-width: 0; }
     .report-print-host .rp-kpi .k { font-size: 6.9pt; font-weight: 800; color: #5E5A54; letter-spacing: -0.1pt; }
     .report-print-host .rp-kpi .v { font-size: 14.5pt; font-weight: 800; letter-spacing: -0.4pt; line-height: 1.22; color: #1D1D1F; }
@@ -2447,8 +2460,8 @@
               <img src="tour/trap.webp" width="700" height="662" loading="lazy" decoding="async" alt="자주 놓치는 함정 화면 예시">
             </figure>
             <figure class="fx-shot">
-              <figcaption><b>이번 주 한눈에</b><span>리트머스 원점수, 리트머스 백분위, 과제 정답률, 세부 과제 정답률을 한 화면에서 봅니다.</span></figcaption>
-              <img src="tour/week.webp" width="744" height="764" loading="lazy" decoding="async" alt="이번 주 한눈에 화면 예시">
+              <figcaption><b>이번 주 한눈에</b><span>리트머스 원점수, 리트머스 백분위, 과제 정답률, 출석률을 한 화면에서 봅니다.</span></figcaption>
+              <img src="tour/week.webp" width="744" height="954" loading="lazy" decoding="async" alt="이번 주 한눈에 화면 예시">
             </figure>
             <figure class="fx-shot">
               <figcaption><b>리트머스 성적 추이</b><span>주차별 점수를 반 평균과 나란히 봅니다.</span></figcaption>
@@ -7724,7 +7737,9 @@
   }
   function taskAttemptNote_(ai) {
     if (!ai) return '';
-    return (ai.answered > 0 ? ('응시 ' + ai.answered + '문항 기준 · ') : '') + ai.blank + '문항 미풀이';
+    /* v43: 응시 문항 «비율»까지 — «96%»와 «103문항 미풀이»가 따로 읽히지 않게 */
+    var ans = (ai.answered > 0 && ai.total > 0) ? ('응시 ' + ai.answered + ' / ' + ai.total + '문항 (' + Math.round((ai.answered / ai.total) * 100) + '%) · ') : (ai.answered > 0 ? ('응시 ' + ai.answered + '문항 기준 · ') : '');
+    return ans + ai.blank + '문항 미풀이';
   }
   /* v37: 과제 카드 부제 — «응시 73문항 기준» «103문항 미풀이» 를 덩어리(nowrap span)로 넣어
      좁은 화면(360/390px)에서 «103문항 / 미풀이» 처럼 숫자+단위와 라벨이 쪼개지지 않게 한다.
@@ -7741,7 +7756,12 @@
      가운뎃점이 줄 끝·첫머리에 걸치지 않게 한다. 글자는 taskAttemptNote_ 와 같다. */
   function appendTaskAttemptLines_(parent, ai) {
     if (!ai) return;
-    if (ai.answered > 0) { parent.appendChild(el('span', 'ws-line ws-nw', '응시 ' + ai.answered + '문항 기준')); parent.appendChild(document.createTextNode(' ')); }
+    if (ai.answered > 0) {
+      /* v43: «응시 73 / 176문항 (41%)» — 응시 비율을 함께 보여 «96% + 103문항 미풀이»가 모순처럼 읽히지 않게 */
+      var ansTxt = (ai.total > 0) ? ('응시 ' + ai.answered + ' / ' + ai.total + '문항 (' + Math.round((ai.answered / ai.total) * 100) + '%)') : ('응시 ' + ai.answered + '문항 기준');
+      parent.appendChild(el('span', 'ws-line ws-nw', ansTxt));
+      parent.appendChild(document.createTextNode(' '));
+    }
     parent.appendChild(el('span', 'ws-line ws-nw', ai.blank + '문항 미풀이'));
   }
 
@@ -7767,11 +7787,11 @@
       var ai = null;
       if (cRow && String(cRow.kind || '').indexOf('과제') >= 0) ai = taskAttemptInfo_(cRow);
       else if (cRow && task && gradeWeekNum_(task) === gradeWeekNum_(cRow)) ai = taskAttemptInfo_(task);
-      return { text: '과제 일부 제출' + (ai ? (' · ' + ai.blank + '문항 미풀이') : ''), tone: 'warn' };
+      return { text: '과제 일부 제출' + (ai ? (' · ' + ai.blank + '문항 미풀이') : ''), tone: 'warn', state: 'partial' };
     }
-    if (st === 'none') return { text: '과제 미제출 주의', tone: 'warn' };
-    if (st === 'done') return { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good' };
-    return { text: '과제 기록 없음', tone: '' };
+    if (st === 'none') return { text: '과제 미제출 주의', tone: 'warn', state: 'none' };
+    if (st === 'done') return { text: '과제 완료' + (medal ? ' · ' + medal : ''), tone: 'good', state: 'done' };
+    return { text: '과제 기록 없음', tone: '', state: '' };
   }
 
   /* v34: 내신 행 코멘트에는 시트 적재·검수용 내부 메모가 섞여 있다
@@ -8511,6 +8531,112 @@
     cell.appendChild(list);
   }
 
+
+  /* ===================== e클래스 v43 (2026-12-30) — 4칸 지표 ===================== */
+  /* v43: 주간 리포트 대상 반 이름 — STATE의 학생 반(없으면 body 클래스가 아니라 빈 값) */
+  function repClsEarly() { return (STATE.data && STATE.data.student && STATE.data.student.cls) || ''; }
+  /* v43: 출석률 — 성적데이터 «출결» 기록과 반 주차 기준표(TA_WEEK_TABLE)·시험/과제 회차로
+     «수업 N회 중 M회 출석»을 센다. 서버 필드는 새로 받지 않는다(Code_v10.2 그대로).
+       · 회차 열쇠 = ISO 주차(연간) — 수업일·출결 날짜·시험/과제 주차를 같은 축에 모아 한 회차는 한 번만 센다.
+       · 시트에는 출석 행이 없고 «출결» 행(«… 수업 결석»)만 있다 → 결석 수를 세어 출석 = 수업 − 결석.
+       · 기준표의 앞날짜(아직 오지 않은 회차)는 분모에서 뺀다. */
+  function attendRateInfo_(cls, rows, allRows) {
+    var todayKey = Number(String(seoulTodayKey_() || '').replace(/-/g, ''));
+    var set = {}, abs = {}, i;
+    var t = TA_WEEK_TABLE && TA_WEEK_TABLE.classes && TA_WEEK_TABLE.classes[cls];
+    if (t && t.weeks) {
+      t.weeks.forEach(function (wk) {
+        var m = String((wk && wk.d) || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return;
+        var dk = Number(m[1] + m[2] + m[3]);
+        if (todayKey > 0 && dk > todayKey) return;          /* 아직 오지 않은 회차 */
+        var iw = isoWeekOfDateKey_(dk);
+        if (iw > 0) set[iw] = 1;
+      });
+    }
+    (rows || []).forEach(function (r) {
+      if (!r || String(r.kind || '').indexOf('출결') < 0) return;
+      var dk2 = gradeRowDateKey_(r);
+      var iw2 = dk2 ? isoWeekOfDateKey_(dk2) : 0;
+      if (!iw2) { var w2 = gradeWeekNum_(r); if (isFinite(w2) && w2 > 0) iw2 = Math.floor(w2); }
+      if (!iw2) return;
+      set[iw2] = 1;
+      if (/결석/.test(String(r.exam || '') + ' ' + String(r.comment || ''))) abs[iw2] = 1;
+    });
+    var annual = false;
+    (allRows || rows || []).forEach(function (x) { var w3 = gradeWeekNum_(x); if (isFinite(w3) && w3 >= 20) annual = true; });
+    (rows || []).forEach(function (r) {
+      var kind = String((r && r.kind) || '');
+      if (!/리트머스|과제/.test(kind)) return;
+      var w4 = gradeWeekNum_(r);
+      if (!isFinite(w4) || w4 <= 0) return;
+      if (annual) { set[Math.floor(w4)] = 1; return; }      /* 대일 42·43기: 연간 주차 = ISO 주차 */
+      var e = weekCalEntry_(cls, w4), m4 = String((e && e.d) || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m4) { var iw4 = isoWeekOfDateKey_(Number(m4[1] + m4[2] + m4[3])); if (iw4 > 0) set[iw4] = 1; }
+    });
+    var keys = Object.keys(set).map(Number).filter(function (k) { return isFinite(k) && k > 0; }).sort(function (a, b) { return a - b; });
+    if (!keys.length) return null;
+    var absentN = 0;
+    keys.forEach(function (k) { if (abs[k]) absentN++; });
+    var streak = 0;
+    for (i = keys.length - 1; i >= 0; i--) { if (abs[keys[i]]) break; streak++; }
+    return { total: keys.length, attended: keys.length - absentN, absent: absentN, streak: streak,
+             rate: Math.round(((keys.length - absentN) / keys.length) * 1000) / 10 };
+  }
+  /* v43: ④ 출석률 칸 — 큰 숫자는 %, 아래에 계산 근거(수업 N회 중 M회 출석)와 연속 출석·결석 횟수 */
+  function buildAttendCell_(info) {
+    var c = el('div', 'ws-cell');
+    c.appendChild(el('div', 'lbl', '출석률'));
+    var nn = el('div', 'num');
+    if (info) nn.appendChild(document.createTextNode(String(info.rate).replace(/\.0$/, '') + '%'));
+    else nn.appendChild(document.createTextNode('—'));
+    c.appendChild(nn);
+    var sub = el('div', 'sub');
+    if (info) {
+      sub.appendChild(el('span', 'ws-line ws-nw', '수업 ' + info.total + '회 중 ' + info.attended + '회 출석'));
+      /* v43: 결석과 연속 출석을 한 줄에 — 둘 다 있으면 «결석 2회 · 3주 연속 출석» */
+      var streakTxt = (info.streak >= 2) ? (info.streak + '주 연속 출석') : '';
+      var absTxt = (info.absent > 0) ? ('결석 ' + info.absent + '회') : '';
+      var line2 = [absTxt, streakTxt].filter(Boolean).join(' · ') || '결석 없음';
+      sub.appendChild(el('span', 'ws-line ws-nw', line2));
+    } else {
+      sub.textContent = '출결 기록 없음';
+    }
+    c.appendChild(sub);
+    return c;
+  }
+  /* v43: 합산 과제 행(«47주차 SIMUL 정답률»)은 «SIMUL 합산 정답률»로 읽히게 — 종류별 행은 건드리지 않는다 */
+  function taskExamLabel_(task) {
+    var s = String((task && task.exam) || '');
+    if (!s) return '';
+    /* v43 r2: 카드 안에서는 앞의 «47주차 »를 떼고(그 회차는 «이전 기록(47주차)» 배지가 말한다),
+       합산 행은 «SIMUL 합산 정답률»로 읽히게 — 메달 배지가 다음 줄로 떨어지지 않게 폭도 줄어든다 */
+    s = s.replace(/^\s*\d+\s*주차\s*/, '');
+    if (/SIMUL\s*정답률/i.test(s) && !/SIMUL\s*[O+X]|공통|심화|맞춤/i.test(s)) s = s.replace(/SIMUL(\s*정답률)/i, 'SIMUL 합산$1');
+    return s;
+  }
+  /* v43 r2: 제출 상태를 실제로 말한 행(과제/리트머스)의 회차 — 배지가 말한 주와 칩의 주가 어긋나지 않게 */
+  function submitStateWeek_(task, last, st) {
+    var re = (st === 'partial') ? /과제\s*일부\s*제출/ : (st === 'none') ? /미제출/ : (st === 'done') ? /과제\s*완료/ : null;
+    var rows = [task, last].filter(Boolean), i, w;
+    if (re) {
+      for (i = 0; i < rows.length; i++) {
+        w = gradeWeekNum_(rows[i]);
+        if (re.test(String(rows[i].comment || ''))) return (isFinite(w) && w > 0) ? w : 0;
+      }
+    }
+    w = task ? gradeWeekNum_(task) : 0;
+    return (isFinite(w) && w > 0) ? w : 0;
+  }
+  /* v43: 과제 제출 상태를 카드 한 칸(칩)으로 — 주간 학습 보고 카드의 «과제 제출» 줄과 같은 이름 */
+  function taskSubmitShort_(ts) {
+    var t = String((ts && ts.text) || '');
+    if (/일부\s*제출/.test(t)) return '일부 제출';
+    if (/미제출/.test(t)) return '미제출';
+    if (/과제\s*완료/.test(t)) return '완료';
+    return '기록 없음';
+  }
+
   function renderWeekSummary(list) {
     var box = $('weekSummary');
     if (!box) return;
@@ -8551,6 +8677,9 @@
     if (!latestWeek && task && task.week) latestWeek = Number(task.week) || 0;
     /* v36: 리포트 주차보다 과제 카드 주차가 이전이면 «이전 기록(N주차)» 표기 */
     var taskPrevNote = taskPrevRecordNote_(task, latestWeek);
+    /* v43: 출석률(수업 N회 중 M회) · 세부 과제 정답률(종류별 값이 있을 때만) */
+    var attendInfo = attendRateInfo_(repClsEarly(), rows, rows);
+    var bdInfo = taskCatBreakdown_(tasks, task ? gradeWeekNum_(task) : NaN);
 
     // 리트머스 점수·차이 계산
     var sVal = '—';
@@ -8606,6 +8735,8 @@
     var rangeTxt = latestWeek ? weekRangeText_(repCls, latestWeek) : '';
     var wsH3 = el('h3', 'ws-title ' + (rangeTxt ? 'ws-date' : 'ws-week-only'), rangeTxt || (latestWeek ? (latestWeek + '주차') : '최근 학습 기록'));
     left.appendChild(wsH3);
+    /* v43: 상단은 기간(날짜), 카드 안은 회차(«N주차») — 둘의 관계를 한 줄로 밝힌다 */
+    if (rangeTxt && latestWeek) left.appendChild(el('div', 'ws-cap ws-cap-week', latestWeek + '주차 · 카드 안 «N주차»는 시험·과제 회차입니다.'));
     head.appendChild(left);
     sec.appendChild(head);
 
@@ -8622,6 +8753,7 @@
     /* v29: 학부모님 리포트 2칸 — 반 평균 단독 칸은 ① 비교 막대·아래 요약 카드와 같은 값이라 뺐다 · v42: ③ 세부 과제 정답률 칸 추가 */
     /* v39: 학공 예비고1 학생은 «백분위 / 반 평균» 칸을 빼고 3칸 — 마지막 칸이 한 줄 전체를 쓰도록 no-rank */
     var grid = el('div', 'ws-grid' + (isParent ? ' two' : '') + (hideRankAvg && !isParent ? ' no-rank' : ''));
+    var parentMedalFoot = '';   /* v43 r2: 학부모님 카드 메달 안내(격자 아래 전폭 한 줄) */
 
     if (isParent) {
       // ① 리트머스 원점수
@@ -8631,25 +8763,18 @@
       pn1.appendChild(document.createTextNode(sVal));
       if (sVal !== '—' && /^[0-9.]+$/.test(sVal)) pn1.appendChild(el('small', '', '점'));
       p1.appendChild(pn1);
+      /* v43: «반 평균 대비» 줄은 ② 백분위 칸으로 옮겼다(카드와 같은 이름·같은 자리) — 여기엔 직전 회차 대비만 */
       var ps1 = el('div', 'sub');
-      if (diffAvg !== null) {
-        var nwP1 = el('span', 'ws-nw', '반 평균 대비 ');   /* v38: «반 평균 대비 −12.3점» nowrap 덩어리 */
-        nwP1.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
-        ps1.appendChild(nwP1);
+      if (diffPrev !== null && prevLit) {
+        var pw = gradeWeekNum_(prevLit);
+        ps1.appendChild(document.createTextNode('직전 ' + (isFinite(pw) && pw > 0 ? pw + '주차 ' : '') + '리트머스 ' + prevLit.scoreNum + '점 '));
+        var nwP1b = el('span', 'ws-nw', '대비 ');   /* v38: «대비 −25점» nowrap 덩어리 */
+        nwP1b.appendChild(el('b', diffPrev < 0 ? 'down' : '', fmtDiffPt_(diffPrev) + '점'));
+        ps1.appendChild(nwP1b);
       } else {
         ps1.textContent = last ? (last.exam || '기록 없음') : '기록 없음';
       }
       p1.appendChild(ps1);
-      /* v14: 직전 리트머스 대비 증감 — 학부모님이 추이를 한 줄로 바로 보도록 */
-      if (diffPrev !== null && prevLit) {
-        var ps1b = el('div', 'sub g-sub-line');
-        var pw = gradeWeekNum_(prevLit);
-        ps1b.appendChild(document.createTextNode('직전 ' + (isFinite(pw) && pw > 0 ? pw + '주차 ' : '') + '리트머스 ' + prevLit.scoreNum + '점 '));
-        var nwP1b = el('span', 'ws-nw', '대비 ');   /* v38: «대비 −25점» nowrap 덩어리 */
-        nwP1b.appendChild(el('b', diffPrev < 0 ? 'down' : '', fmtDiffPt_(diffPrev) + '점'));
-        ps1b.appendChild(nwP1b);
-        p1.appendChild(ps1b);
-      }
       /* v14: 내 아이 점수 · 반 평균 비교 막대 — v39: 학공 예비고1은 반 평균 비공개라 막대를 그리지 않고, 학부모님 호칭은 «○○○ 학생» */
       if (!hideRankAvg && last && last.scoreNum !== null && last.scoreNum !== undefined && isFinite(Number(last.scoreNum)) && last.avgNum !== null && last.avgNum !== undefined && isFinite(Number(last.avgNum))) {
         var vsBar = el('div', 'ws-vs');
@@ -8668,7 +8793,29 @@
       }
       grid.appendChild(p1);
 
-      /* v29: ② 반 평균 단독 칸 제거 — 같은 «반 평균 80.7»이 ① 점수 칸의 비교 막대와 바로 아래 요약 카드에 이미 있어 중복이었다 */
+      /* v43: ② 리트머스 백분위 — 주간 학습 보고 카드의 «리트머스 백분위 / 반 평균 · 대비» 칸과 같은 이름·같은 값
+         (학공 예비고1은 v39 가드대로 등수·반 평균을 공개하지 않아 이 칸 자체를 그리지 않는다) */
+      if (!hideRankAvg) {
+        var p2 = el('div', 'ws-cell');
+        p2.appendChild(el('div', 'lbl', '리트머스 백분위'));
+        var pn2 = el('div', 'num');
+        var pctTxtP = (last && last.grade) ? studentGradeText(last.grade) : '';
+        pn2.appendChild(document.createTextNode(pctTxtP || '—'));
+        p2.appendChild(pn2);
+        var ps2 = el('div', 'sub');
+        if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
+          ps2.appendChild(el('span', 'ws-line', '반 평균 ' + last.avg + '점'));
+          if (diffAvg !== null) {
+            var nwAvgP = el('span', 'ws-line ws-nw', '대비 ');
+            nwAvgP.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
+            ps2.appendChild(nwAvgP);
+          }
+        } else {
+          ps2.textContent = pctTxtP ? '반 평균 없음' : '등수 기록 없음';
+        }
+        p2.appendChild(ps2);
+        grid.appendChild(p2);
+      }
 
       // ② 과제 정답률 (+ 과제 메달) — v27: 미풀이 문항이 있으면 «응시 정답률»로 구분하고 응시 기준·미풀이 수를 병기 · v42: «최근» 제거
       var p3 = el('div', 'ws-cell');
@@ -8684,7 +8831,7 @@
       var ps3 = el('div', 'sub');
       if (task) {
         /* v39: 가운뎃점이 줄 끝·첫머리에 걸치지 않게 — 과제명(+메달) · 응시 기준 · 미풀이를 각 줄로 나눈다 */
-        var p3l1 = el('span', 'ws-line', (task.exam || '최근 과제'));
+        var p3l1 = el('span', 'ws-line', (taskExamLabel_(task) || '최근 과제'));   /* v43: 합산 행은 «SIMUL 합산 정답률» */
         if (medal) { var mp1 = el('span', 'grade-pill', medal); mp1.setAttribute('title', TASK_MEDAL_NOTE); p3l1.appendChild(mp1); }
         ps3.appendChild(p3l1);
         if (tInfoP) { ps3.appendChild(document.createTextNode(' ')); appendTaskAttemptLines_(ps3, tInfoP); }
@@ -8692,15 +8839,19 @@
         ps3.textContent = '과제 기록 없음';
       }
       p3.appendChild(ps3);
-      /* v35: 메달 pill의 title은 모바일 터치에서 보이지 않는다 — 메달이 있을 때만 pill 아래 1줄 안내 */
-      if (isTaskMedal_(medal)) p3.appendChild(el('div', 'ws-medal-note', TASK_MEDAL_SHORT_NOTE));
+      /* v43 r2: 메달 안내 1줄은 칸 안이 아니라 격자 아래 전폭 한 줄로(학생 카드와 같은 자리 · 칸 높이 균형) */
+      if (isTaskMedal_(medal)) parentMedalFoot = TASK_MEDAL_SHORT_NOTE;
       grid.appendChild(p3);
 
-      /* v42: 세부 과제 정답률 — 공통 · 심화 · 맞춤 (데이터 없는 항목은 —) · PC에서는 두 칸 전체 폭 */
-      var p4 = el('div', 'ws-cell ws-span');
-      p4.appendChild(el('div', 'lbl', '세부 과제 정답률'));
-      appendCatBreakdown_(p4, taskCatBreakdown_(tasks, task ? gradeWeekNum_(task) : NaN));
-      grid.appendChild(p4);
+      /* v43: ④ 출석률 — 성적데이터 출결 기록으로 «수업 N회 중 M회 출석» */
+      grid.appendChild(buildAttendCell_(attendInfo));
+      /* v42의 «세부 과제 정답률»은 시트에 종류별 값이 있을 때만 전폭 칸으로 — 지금처럼 합산 행 하나뿐이면 숨긴다 */
+      if (bdInfo) {
+        var p5 = el('div', 'ws-cell ws-span');
+        p5.appendChild(el('div', 'lbl', '세부 과제 정답률'));
+        appendCatBreakdown_(p5, bdInfo);
+        grid.appendChild(p5);
+      }
     } else {
       // ① 리트머스 원점수 + 직전 주차 대비 증감 (v42: «최근 리트머스» → «리트머스 원점수»)
       var c1 = el('div', 'ws-cell');
@@ -8772,7 +8923,7 @@
       var sub3 = el('div', 'sub');
       if (task) {
         /* v39: «47주차 SIMUL 정답률 [장려]» / «응시 73문항 기준» / «103문항 미풀이» — 가운뎃점 없이 각 줄로 */
-        var s3l1 = el('span', 'ws-line', (task.exam || '최근 과제'));
+        var s3l1 = el('span', 'ws-line', (taskExamLabel_(task) || '최근 과제'));   /* v43: 합산 행은 «SIMUL 합산 정답률» */
         if (medal) {
           /* v38: «[장려]» 배지가 «47주차 SIMUL 정답률»과 다른 줄로 떨어질 때도 배지 앞이 벌어지지 않게
              margin-left 대신 공백 문자로 띄운다 — 줄 첫머리에서는 공백이 사라져 제목과 왼쪽 정렬이 맞는다 */
@@ -8790,11 +8941,15 @@
       /* v37: 학생 주간 요약의 메달 안내 1줄은 과제 카드 안에 두면 좌우 카드 높이가 비대칭이 된다 → 2칸 격자 아래 전폭 1줄로 옮긴다 */
       grid.appendChild(c3);
 
-      // ④ 세부 과제 정답률 — v42: «오답 노트 잔여» 대신 공통 · 심화 · 맞춤 정답률(데이터 없는 항목은 —)
-      var c4 = el('div', 'ws-cell');
-      c4.appendChild(el('div', 'lbl', '세부 과제 정답률'));
-      appendCatBreakdown_(c4, taskCatBreakdown_(tasks, task ? gradeWeekNum_(task) : NaN));
-      grid.appendChild(c4);
+      // ④ 출석률 — v43: 성적데이터 출결 기록으로 «수업 N회 중 M회 출석» (v42의 빈 «세부 과제 정답률» 칸 대신)
+      grid.appendChild(buildAttendCell_(attendInfo));
+      /* v42의 «세부 과제 정답률»은 시트에 종류별 값이 있을 때만 전폭 칸으로 붙인다 */
+      if (bdInfo) {
+        var c5 = el('div', 'ws-cell ws-span');
+        c5.appendChild(el('div', 'lbl', '세부 과제 정답률'));
+        appendCatBreakdown_(c5, bdInfo);
+        grid.appendChild(c5);
+      }
     }
 
     sec.appendChild(grid);
@@ -8803,6 +8958,8 @@
     if (hideRankAvg) sec.appendChild(el('div', 'ws-privacy-note', HAK_PRIVACY_NOTE));
 
     if (isParent) {
+      /* v43 r2: 학부모님 카드도 메달 안내를 격자 아래 전폭 한 줄로 */
+      if (parentMedalFoot) sec.appendChild(el('div', 'ws-medal-note ws-medal-foot', parentMedalFoot));
       // 과제·출결 현황(v34 이전 라벨 «선생님 한줄 코멘트») — 표를 뒤지지 않아도 바로 읽을 수 있게 카드 하단에 크게
       /* v39 r2 (검토 3): 상단 배지와 겹치는 부분을 덜어 낸 고유 코멘트만 남긴다 — 남는 게 없으면 박스 자체를 그리지 않는다 */
       var uniqCmt = parentCommentUnique_(comment, attend.text, taskSignal.text);
@@ -8817,6 +8974,13 @@
       if (isTaskMedal_(medal)) sec.appendChild(el('div', 'ws-medal-note ws-medal-foot', TASK_MEDAL_SHORT_NOTE));
       // 하단 복습 상태 칩: 학생 모드에서만 표시
       var foot = el('div', 'ws-foot');
+      /* v43: 주간 학습 보고 카드의 «과제 제출» 줄 — 학생 화면에도 같은 이름으로 한 칩.
+         제출 상태는 그 회차(리포트 주차)의 것이라 카드 주차가 아니라 리포트 주차를 적는다 */
+      var fsub = el('div', 'ws-chip');
+      var subWk = task ? submitStateWeek_(task, last, taskSignal ? taskSignal.state : '') : 0;
+      fsub.appendChild(el('span', '', '📋 과제 제출' + (subWk ? ' · ' + subWk + '주차' : '')));
+      fsub.appendChild(el('b', '', task ? taskSubmitShort_(taskSignal) : '기록 없음'));
+      foot.appendChild(fsub);
       var fx = el('div', 'ws-chip');
       fx.appendChild(el('span', '', '🎧 OX' + (myOx ? ' · 강의 ' + myOx.week + '주차' : '')));   /* v39 r2: 학습 콘텐츠 주차는 강의 주차 */
       var fxB = el('b', '');
@@ -9480,6 +9644,9 @@
     /* v28: 과제 상태 배지도 «과제·출결 현황»(v34 이전 라벨 «선생님 한줄 코멘트»)과 같은 회차의 실제 제출 상태를 따른다 */
     var taskSignal = taskSignalInfo_(commentRow, task, last, comment);
 
+    /* v43: 인쇄본도 카드와 같은 기간 표기 — «12.19.~12.25. (51주차)» */
+    var reportRange = latestWeek ? weekRangeText_(st.cls || '', latestWeek) : '';
+    var rpAttend = attendRateInfo_(st.cls || '', rows, rows);
     var wrap = el('div', 'rp-wrap');
     var head = el('div', 'rp-head');
     var hl = el('div', '');
@@ -9497,7 +9664,7 @@
 
     // 1) 이번 주 요약
     var secSum = el('section', '');
-    secSum.appendChild(el('h2', '', '이번 주 학습 요약' + (latestWeek ? ' · ' + latestWeek + '주차' : '')));
+    secSum.appendChild(el('h2', '', '이번 주 학습 요약' + (latestWeek ? ' · ' + (reportRange ? reportRange + ' (' + latestWeek + '주차)' : latestWeek + '주차') : '')));
     var badges = el('div', 'rp-badges');
     badges.appendChild(el('span', 'rp-badge ' + attend.tone, '출결 · ' + attend.text));
     badges.appendChild(el('span', 'rp-badge ' + taskSignal.tone, taskSignal.text));
@@ -9551,10 +9718,13 @@
     if (!hideRank) kpis.appendChild(kpi('반 평균', avTxt, avTxt !== '—' ? '점' : '', last ? (last.exam || '') : '기록 없음'));
     var tVal = task ? String(task.score === undefined || task.score === null || task.score === '' ? '—' : task.score) : '—';
     var tInfoR = task ? taskAttemptInfo_(task) : null;
-    var sub3 = task ? ((task.exam || '최근 과제') + (medal ? ' · ' + medal : '') + (tInfoR ? ' · ' + taskAttemptNote_(tInfoR) : '')) : '과제 기록 없음';
+    var sub3 = task ? ((taskExamLabel_(task) || '최근 과제') + (medal ? ' · ' + medal : '') + (tInfoR ? ' · ' + taskAttemptNote_(tInfoR) : '')) : '과제 기록 없음';
     var kpTaskR = kpi(tInfoR ? '과제 응시 정답률' : '과제 정답률', tVal, (tVal !== '—' && /^[0-9.]+$/.test(tVal)) ? '점' : '', sub3);   /* v42: «최근» 제거 */
     if (taskPrevNote) kpTaskR.appendChild(el('div', 's rp-prev-note', taskPrevNote));   /* v36: 이전 주차 과제 기록 표기 */
     kpis.appendChild(kpTaskR);
+    /* v43: 인쇄본에도 ④ 출석률 — 카드·화면과 같은 이름·같은 셈 */
+    kpis.appendChild(kpi('출석률', rpAttend ? (String(rpAttend.rate).replace(/\.0$/, '') + '%') : '—', '',
+      rpAttend ? ('수업 ' + rpAttend.total + '회 중 ' + rpAttend.attended + '회 출석' + (rpAttend.streak >= 2 ? ' · ' + rpAttend.streak + '주 연속 출석' : (rpAttend.absent ? ' · 결석 ' + rpAttend.absent + '회' : ''))) : '출결 기록 없음'));
     if (!isParent) {
       var vkTxt = vItems.length ? (vKnown + ' / ' + vItems.length) : '—';
       var oxTxt = myOx ? (myOx.done ? ((myOx.myScore === null || myOx.myScore === undefined ? 0 : myOx.myScore) + ' / ' + (myOx.myTotal || myOx.total || 0)) : '미응시') : '—';
