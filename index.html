@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="e클래스" />
+<!-- eclass v44 (2026-12-30): 숫자 자간 — 문장 속 숫자는 비례 숫자(proportional-nums)로(«1 0 3» 벌어짐 해소), 표 숫자 칸·비교 막대 값·차트 눈금만 tabular 유지 · v43 임시 자간 되돌림 · 학부모님 «누적 출석률» + 주차별 출석 도트 · 백분위 카드 «반 평균» 중복 제거 · «N주차» → 'N주차', 캐시 v44 -->
 <!-- eclass v43 (2026-12-30): 주간 학습 리포트 4칸 지표 — 리트머스 원점수 · 리트머스 백분위 · 과제 정답률(응시 문항 비율 병기) · 출석률(수업 N회 중 M회), 데이터 없는 «세부 과제 정답률» 칸 숨김, 학부모님 카드도 같은 이름, 인쇄 리포트 출석률 KPI, 카드 숫자 자간(-0.2~-0.3px), 캐시 v43 -->
 <!-- eclass v42 (2026-12-30): 주간 학습 요약 카드 → «주간 학습 리포트» 통일 — 주차 날짜(회차 기준 기간) 제목 · 리트머스 원점수 · 리트머스 백분위 · 과제 정답률 · 세부 과제 정답률(공통·심화·맞춤), 캐시 v42 -->
 <!-- eclass v39 r3 (2026-12-26): 학부모님 로그인 직후 첫 화면 상단 전화·문자 상담 버튼 — 010-8420-2072 · 스크롤 0에서 바로 보임(tel: / sms:) -->
@@ -58,12 +59,13 @@
     font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
-  body { background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; word-break: keep-all; font-variant-numeric: tabular-nums; }
-  /* v38: 숫자 표시 요소 자릿수 정렬(tabular-nums) — 점수·백분위·평균·대비·문항 수·주차·날짜·표 숫자 셀 */
-  .num, .score-card .v, .score-card .s, .delta, .vs-val, .gtable td.num, .gtable td .g-sub, .medal-tag, .grade-pill,
-  .week-sum .ws-week, .week-sum .ws-cap, .week-sum .ws-cell .num, .week-sum .ws-cell .sub, .week-sum .ws-prev-note,
-  .week-sum .ws-chip b, .week-sum .ws-signal, .rp-kpi .v, .rp-meta, .rp-table td.num, .rp-table td .g-sub,
-  .trend-chart text, .bar-val, .tc-row strong, .tc-diff, .ws-vs .vs-val { font-variant-numeric: tabular-nums; }
+  body { background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; word-break: keep-all; font-variant-numeric: proportional-nums; }
+  /* v44: 숫자 자간 — v38의 전역 tabular-nums는 문장 속 «1 0 3»·«4 8주차»처럼 숫자 사이가 벌어져 보여 되돌린다.
+     글자는 비례 숫자(proportional-nums · 위 body)로 두고, 고정폭(tabular-nums)은 세로 열이 맞아야 하는
+     표의 숫자 칸(td.num)과 비교 막대 오른쪽 값·차트 눈금에만 남긴다. */
+  .gtable td.num, .rp-table td.num, .ws-vs .vs-val, .rp-vs .vs-val,
+  .omr-trend-card .ot-val, .omr-trend-card .ot-pct, .omr-trend-card .ot-frac, .omr-trend-card .ot-delta,
+  .report-print-host .rpot-val, .trend-chart text, .bar-val, .tc-row strong, .tc-diff { font-variant-numeric: tabular-nums; }
   header {
     background: rgba(255,255,255,0.94); border-bottom: 1px solid var(--line);
     padding: 9px 16px; min-height: var(--header-h);
@@ -333,7 +335,6 @@
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
   .q-char { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 11px; color: var(--sub); line-height: 1.4; }
-  .q-char .q-char-n { font-variant-numeric: tabular-nums; }
   .q-char .q-char-min { color: var(--terra); font-weight: 700; }
   .q-char .q-char-min:empty { display: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -982,11 +983,11 @@
   .week-sum .ws-cell .lbl { font-size: 10.5px; font-weight: 800; color: var(--sub); letter-spacing: -0.1px; }
   .week-sum .ws-cell .num { font-size: 20px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.25; margin-top: 2px; }
   .week-sum .ws-cell .num small { font-size: 11.5px; font-weight: 700; color: var(--sub); margin-left: 2px; letter-spacing: 0; }
-  .week-sum .ws-cell .sub { font-size: 11px; color: #7A7368; margin-top: 2px; line-height: 1.5; overflow-wrap: anywhere; letter-spacing: -0.3px; }   /* v43: 숫자 자간 */
+  .week-sum .ws-cell .sub { font-size: 11px; color: #7A7368; margin-top: 2px; line-height: 1.5; overflow-wrap: anywhere; }
   .week-sum .ws-cell .sub b { color: var(--green); font-weight: 800; }
   .week-sum .ws-cell .sub b.down { color: var(--terra); }
   .week-sum .ws-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .week-sum .ws-chip { flex: 1 1 140px; background: var(--soft); border-radius: 9px; padding: 7px 10px; font-size: 11.5px; color: var(--sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; letter-spacing: -0.2px; }   /* v43: 숫자 자간 */
+  .week-sum .ws-chip { flex: 1 1 140px; background: var(--soft); border-radius: 9px; padding: 7px 10px; font-size: 11.5px; color: var(--sub); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .week-sum .ws-chip b { font-size: 12px; color: var(--ink); font-weight: 800; white-space: nowrap; }
   .week-sum .ws-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
   .week-sum .ws-signal { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; border: 1px solid transparent; line-height: 1.3; }
@@ -1566,7 +1567,7 @@
 
   /* ===================== e클래스 v16: 5분 복습 뜻 쓰기 · OMR 주차별 기록 · 다음 문항 이동 (2026-12-21) ===================== */
   /* 주차 선택 칩 안의 최근 OMR 채점 기록 배지 */
-  .chip .chip-omr { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 999px; background: #FFF1E2; color: #A4501C; border: 1px solid #F0D3BA; font-size: 9.5px; font-weight: 800; letter-spacing: -.1px; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+  .chip .chip-omr { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 999px; background: #FFF1E2; color: #A4501C; border: 1px solid #F0D3BA; font-size: 9.5px; font-weight: 800; letter-spacing: -.1px; vertical-align: 1px; }
   .chip .chip-omr.perfect { background: #EAF6F0; color: #1F7A57; border-color: #BFE3D2; }
   .chip.active .chip-omr { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.35); }
   /* OMR 최근 채점 기록 바 */
@@ -1574,7 +1575,7 @@
   .omr-record-bar:empty { display: none; }
   .omr-record-bar .orb-lbl { font-size: 11px; font-weight: 800; color: #8A5620; white-space: nowrap; }
   .omr-record-bar .orb-main { display: inline-flex; align-items: baseline; gap: 4px; flex-wrap: wrap; font-weight: 700; }
-  .omr-record-bar .orb-main b { font-size: 14px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .omr-record-bar .orb-main b { font-size: 14px; font-weight: 800; color: var(--ink); }
   .omr-record-bar .orb-sub { font-size: 11.5px; }
   .omr-record-bar .orb-sub.bad { color: var(--terra); font-weight: 700; }
   .omr-record-bar .orb-at { font-size: 10.5px; color: #8A8277; margin-left: auto; white-space: nowrap; }
@@ -1600,7 +1601,7 @@
   /* OMR 영역별 맞음/전체 (결과 카드 · 최근 기록 바 공용) */
   .omr-areas { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; font-size: 11px; line-height: 1.4; }
   .omr-areas .oma-lbl { font-size: 10.5px; font-weight: 800; color: #8A5620; white-space: nowrap; }
-  .omr-areas .omr-area-stat { display: inline-flex; align-items: baseline; gap: 3px; padding: 2px 8px; border-radius: 999px; border-width: 1px; border-style: solid; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .omr-areas .omr-area-stat { display: inline-flex; align-items: baseline; gap: 3px; padding: 2px 8px; border-radius: 999px; border-width: 1px; border-style: solid; font-weight: 700; white-space: nowrap; }
   .omr-areas .omr-area-stat b { font-weight: 800; }
   .omr-areas .omr-area-stat.is-idle { opacity: .55; }
   .omr-areas .omr-sep { color: #C4B9A8; font-weight: 800; }
@@ -1624,8 +1625,8 @@
   .omr-trend-card .ot-weak-trend.is-clear { background: #F4F9F6; border-color: #CFE6DA; }
   .omr-trend-card .otwt-lbl { font-size: 10px; font-weight: 800; color: #A66E00; background: #FFEBC8; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
   .omr-trend-card .ot-weak-trend.is-clear .otwt-lbl { color: #1F7A57; background: #DCF0E6; }
-  .omr-trend-card .otwt-txt { font-size: 11.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .omr-trend-card .otwt-delta { font-size: 10px; font-weight: 800; border-radius: 999px; padding: 1px 5px; font-variant-numeric: tabular-nums; }
+  .omr-trend-card .otwt-txt { font-size: 11.5px; font-weight: 800; color: var(--ink); }
+  .omr-trend-card .otwt-delta { font-size: 10px; font-weight: 800; border-radius: 999px; padding: 1px 5px; }
   .omr-trend-card .otwt-delta.up { background: #EAF6F0; color: #1F7A57; }
   .omr-trend-card .otwt-delta.down { background: #FFF3EE; color: #B23A18; }
   .omr-trend-card .otwt-delta.flat { background: var(--soft); color: var(--sub); }
@@ -1645,7 +1646,7 @@
   .audio-summary { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
   .audio-summary .as-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
   .audio-summary .as-lbl { font-size: 11.5px; font-weight: 800; color: var(--sub); }
-  .audio-summary .as-count { font-size: 12px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .audio-summary .as-count { font-size: 12px; font-weight: 800; color: var(--ink); }
   .audio-summary .as-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   .audio-summary .as-next { padding: 6px 10px; font-size: 11.5px; min-height: 32px; }
   .audio .audio-status { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; white-space: nowrap; border: 1px solid transparent; }
@@ -1678,7 +1679,7 @@
   .omr-trend-card .ot-sub { font-size: 11px; font-weight: 800; color: var(--sub); margin-bottom: 7px; }
   .omr-trend-card .ot-weeks, .omr-trend-card .ot-areas { display: flex; flex-direction: column; gap: 7px; }
   .omr-trend-card .ot-week-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 56px 36px 34px; align-items: center; gap: 6px; font-size: 11.5px; }
-  .omr-trend-card .ot-wk { font-weight: 800; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .omr-trend-card .ot-wk { font-weight: 800; color: var(--sub); white-space: nowrap; }
   .omr-trend-card .ot-track { display: block; height: 10px; border-radius: 999px; background: #EFE5D4; overflow: hidden; }
   .omr-trend-card .ot-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #E8A44A, #D9622B); }
   .omr-trend-card .ot-week-row.is-perfect .ot-track i { background: linear-gradient(90deg, #7CC4A0, #2E8B62); }
@@ -1786,7 +1787,7 @@
   .video-summary { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
   .video-summary .as-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
   .video-summary .as-lbl { font-size: 11.5px; font-weight: 800; color: var(--sub); }
-  .video-summary .as-count { font-size: 12px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .video-summary .as-count { font-size: 12px; font-weight: 800; color: var(--ink); }
   .video-summary .as-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   .video-summary .as-next { padding: 6px 10px; font-size: 11.5px; min-height: 32px; }
   /* 강의 카드 — 상태 배지(완료 / 미시청) · 다음 강의 강조 */
@@ -1832,7 +1833,7 @@
     .report-print-host .rpot-weakt.is-clear { color: #1F7A57; }
     .report-print-host .rpotw-lbl { font-size: 6.3pt; font-weight: 800; color: #A66E00; background: #FFEBC8; border-radius: 6pt; padding: 0 1.2mm; white-space: nowrap; }
     .report-print-host .rpot-weakt.is-clear .rpotw-lbl { color: #1F7A57; background: #DCF0E6; }
-    .report-print-host .rpotw-txt { font-size: 6.8pt; font-weight: 800; color: #1D1D1F; font-variant-numeric: tabular-nums; }
+    .report-print-host .rpotw-txt { font-size: 6.8pt; font-weight: 800; color: #1D1D1F; }
     .report-print-host .rpotw-delta { font-size: 6.2pt; font-weight: 800; border-radius: 6pt; padding: 0 1mm; }
     .report-print-host .rpotw-delta.up { color: #1F7A57; background: #EAF6F0; }
     .report-print-host .rpotw-delta.down { color: #B23A18; background: #FFF3EE; }
@@ -1859,7 +1860,7 @@
   #videoGrid .video-week-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 6px 2px -5px; padding: 0; min-width: 0; }
   #videoGrid .video-week-head:first-child { margin-top: 0; }
   .video-week-head .vwh-wk { font-size: 14px; font-weight: 800; letter-spacing: -0.3px; color: var(--ink); white-space: nowrap; flex: 0 0 auto; }
-  .video-week-head .vwh-sub { font-size: 11.5px; font-weight: 700; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .video-week-head .vwh-sub { font-size: 11.5px; font-weight: 700; color: var(--sub); white-space: nowrap; flex: 0 0 auto; }
   .video-week-head .vwh-line { flex: 1 1 auto; height: 1px; background: var(--line); min-width: 12px; }
   #videoGrid.is-list .video-week-head { margin: 8px 2px -1px; }
   #videoGrid.is-list .video-week-head:first-child { margin-top: 0; }
@@ -2061,7 +2062,6 @@
   /* 1) 성적 탭 «회차 바로가기» */
   .grade-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
   .grade-jump .gj-lbl { font-size: 11.5px; font-weight: 800; color: #8A5620; margin-right: 2px; white-space: nowrap; }
-  .grade-jump .gj-chip { font-variant-numeric: tabular-nums; }
   .gtable tr.is-jump-hit td { background: #FFF6E5; }
   .gtable tr.is-jump-hit td:first-child { box-shadow: inset 3px 0 0 var(--terra); }
   .gtable tr.is-jump-hit + tr.grade-comment-row td { background: #FFFBF2; }
@@ -2182,7 +2182,6 @@
   .parent-contact .pc-btn { flex: 1 1 220px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 46px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; line-height: 1.3; white-space: nowrap; }
   .parent-contact .pc-btn.tel { background: var(--terra); color: #FFFFFF; }
   .parent-contact .pc-btn.sms { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
-  .parent-contact .pc-btn b { font-variant-numeric: tabular-nums; }
   @media (max-width: 480px) {
     .parent-contact .pc-btn { font-size: 12.5px; padding: 10px 8px; }
   }
@@ -2195,7 +2194,7 @@
   .parent-top-contact .ptc-card::before { content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--sand), var(--amber) 52%, var(--terra)); }
   .parent-top-contact .ptc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .parent-top-contact .ptc-title { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.4; color: var(--ink); white-space: nowrap; }
-  .parent-top-contact .ptc-num { font-size: 14.5px; font-weight: 800; letter-spacing: 0.1px; line-height: 1.4; color: #A6521E; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .parent-top-contact .ptc-num { font-size: 14.5px; font-weight: 800; letter-spacing: 0.1px; line-height: 1.4; color: #A6521E; white-space: nowrap; }
   .parent-top-contact .ptc-actions { display: flex; gap: 8px; margin-top: 9px; }
   .parent-top-contact .ptc-btn { flex: 1 1 0; min-width: 0; max-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 9px 10px; border-radius: 12px; font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; line-height: 1.25; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
   .parent-top-contact .ptc-btn.tel { background: var(--terra); color: #FFFFFF; }
@@ -2309,8 +2308,16 @@
   .week-sum .ws-cell .sub.ws-sub-list { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; line-height: 1.45; }
   .week-sum .ws-cell .sub .ws-sub-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .week-sum .ws-cell .sub .ws-sub-row > span { font-size: 12px; font-weight: 700; color: #4D4740; }
-  .week-sum .ws-cell .sub .ws-sub-row > b { font-size: 12.5px; font-weight: 800; color: #C95B26; font-variant-numeric: tabular-nums; }
+  .week-sum .ws-cell .sub .ws-sub-row > b { font-size: 12.5px; font-weight: 800; color: #C95B26; }
   .week-sum .ws-cell .sub .ws-sub-row.is-empty > b { color: var(--sub); font-weight: 700; }
+  /* v44: 학부모님 «누적 출석률» 전폭 카드 — 오른쪽 빈 곳에 주차별 출석(채운 점)·결석(빈 점) 미니 도트 */
+  .week-sum .ws-att-body { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .week-sum .ws-att-main { min-width: 0; }
+  .week-sum .ws-att-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: 52%; }
+  .week-sum .ws-att-dots-cap { font-size: 10px; font-weight: 700; color: var(--sub); white-space: nowrap; line-height: 1.2; }
+  .week-sum .ws-att-dots { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 5px; padding-right: 2px; }
+  .week-sum .ws-att-dot { width: 9px; height: 9px; border-radius: 50%; background: #2E8B62; flex: 0 0 auto; }
+  .week-sum .ws-att-dot.is-absent { background: #FFF3EE; border: 1.5px solid #C9522B; }
   /* 3) 학부모님 리포트 «세부 과제 정답률» 칸 — PC에서 두 칸 전체 폭 */
   @media (min-width: 900px) {
     .week-sum .ws-grid.two .ws-cell.ws-span { grid-column: 1 / -1; }
@@ -2463,7 +2470,7 @@
               <img src="tour/trap.webp" width="700" height="662" loading="lazy" decoding="async" alt="자주 놓치는 함정 화면 예시">
             </figure>
             <figure class="fx-shot">
-              <figcaption><b>이번 주 한눈에</b><span>리트머스 원점수, 리트머스 백분위, 과제 정답률, 출석률을 한 화면에서 봅니다.</span></figcaption>
+              <figcaption><b>이번 주 한눈에</b><span>리트머스 원점수, 리트머스 백분위, 과제 정답률, 누적 출석률을 한 화면에서 봅니다.</span></figcaption>
               <img src="tour/week.webp" width="744" height="954" loading="lazy" decoding="async" alt="이번 주 한눈에 화면 예시">
             </figure>
             <figure class="fx-shot">
@@ -8545,7 +8552,7 @@
        · 기준표의 앞날짜(아직 오지 않은 회차)는 분모에서 뺀다. */
   function attendRateInfo_(cls, rows, allRows) {
     var todayKey = Number(String(seoulTodayKey_() || '').replace(/-/g, ''));
-    var set = {}, abs = {}, i;
+    var set = {}, abs = {}, lbl = {}, i;
     var t = TA_WEEK_TABLE && TA_WEEK_TABLE.classes && TA_WEEK_TABLE.classes[cls];
     if (t && t.weeks) {
       t.weeks.forEach(function (wk) {
@@ -8554,7 +8561,7 @@
         var dk = Number(m[1] + m[2] + m[3]);
         if (todayKey > 0 && dk > todayKey) return;          /* 아직 오지 않은 회차 */
         var iw = isoWeekOfDateKey_(dk);
-        if (iw > 0) set[iw] = 1;
+        if (iw > 0) { set[iw] = 1; if (!lbl[iw]) lbl[iw] = m[2] + '.' + m[3]; }
       });
     }
     (rows || []).forEach(function (r) {
@@ -8564,6 +8571,7 @@
       if (!iw2) { var w2 = gradeWeekNum_(r); if (isFinite(w2) && w2 > 0) iw2 = Math.floor(w2); }
       if (!iw2) return;
       set[iw2] = 1;
+      if (!lbl[iw2] && dk2) { var s2 = String(dk2); lbl[iw2] = s2.slice(4, 6) + '.' + s2.slice(6, 8); }
       if (/결석/.test(String(r.exam || '') + ' ' + String(r.comment || ''))) abs[iw2] = 1;
     });
     var annual = false;
@@ -8575,7 +8583,7 @@
       if (!isFinite(w4) || w4 <= 0) return;
       if (annual) { set[Math.floor(w4)] = 1; return; }      /* 대일 42·43기: 연간 주차 = ISO 주차 */
       var e = weekCalEntry_(cls, w4), m4 = String((e && e.d) || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (m4) { var iw4 = isoWeekOfDateKey_(Number(m4[1] + m4[2] + m4[3])); if (iw4 > 0) set[iw4] = 1; }
+      if (m4) { var iw4 = isoWeekOfDateKey_(Number(m4[1] + m4[2] + m4[3])); if (iw4 > 0) { set[iw4] = 1; if (!lbl[iw4]) lbl[iw4] = m4[2] + '.' + m4[3]; } }
     });
     var keys = Object.keys(set).map(Number).filter(function (k) { return isFinite(k) && k > 0; }).sort(function (a, b) { return a - b; });
     if (!keys.length) return null;
@@ -8584,16 +8592,19 @@
     var streak = 0;
     for (i = keys.length - 1; i >= 0; i--) { if (abs[keys[i]]) break; streak++; }
     return { total: keys.length, attended: keys.length - absentN, absent: absentN, streak: streak,
-             rate: Math.round(((keys.length - absentN) / keys.length) * 1000) / 10 };
+             rate: Math.round(((keys.length - absentN) / keys.length) * 1000) / 10,
+             /* v44: 주차별 출석 위치 — 학부모님 카드 미니 도트(채운 점=출석, 빈 점=결석, d=수업일 MM.DD) */
+             marks: keys.map(function (k) { return { iw: k, ok: !abs[k], d: lbl[k] || '' }; }) };
   }
-  /* v43: ④ 출석률 칸 — 큰 숫자는 %, 아래에 계산 근거(수업 N회 중 M회 출석)와 연속 출석·결석 횟수 */
-  function buildAttendCell_(info) {
+  /* v44: ④ 누적 출석률 칸 — 큰 숫자는 %, 아래에 계산 근거(수업 N회 중 M회 출석)와 연속 출석·결석 횟수.
+     v44 골드 검토: 이번 주가 아니라 누적 기준임을 라벨 «누적 출석률»로 밝히고, 학부모님 전폭 카드(도트 켬)에는
+     오른쪽 빈 곳에 주차별 출석(채운 점)·결석(빈 점) 미니 도트를 놓는다. */
+  function buildAttendCell_(info, withDots) {
     var c = el('div', 'ws-cell');
-    c.appendChild(el('div', 'lbl', '출석률'));
+    c.appendChild(el('div', 'lbl', '누적 출석률'));
     var nn = el('div', 'num');
     if (info) nn.appendChild(document.createTextNode(String(info.rate).replace(/\.0$/, '') + '%'));
     else nn.appendChild(document.createTextNode('—'));
-    c.appendChild(nn);
     var sub = el('div', 'sub');
     if (info) {
       sub.appendChild(el('span', 'ws-line ws-nw', '수업 ' + info.total + '회 중 ' + info.attended + '회 출석'));
@@ -8605,6 +8616,28 @@
     } else {
       sub.textContent = '출결 기록 없음';
     }
+    if (withDots && info && info.marks && info.marks.length) {
+      var main = el('div', 'ws-att-main');
+      main.appendChild(nn);
+      main.appendChild(sub);
+      var body = el('div', 'ws-att-body');
+      body.appendChild(main);
+      var side = el('div', 'ws-att-side');
+      side.appendChild(el('span', 'ws-att-dots-cap', '주차별 출석'));
+      var dots = el('div', 'ws-att-dots');
+      dots.setAttribute('role', 'img');
+      dots.setAttribute('aria-label', '주차별 출석 기록 · 출석 ' + info.attended + '회 · 결석 ' + info.absent + '회');
+      info.marks.forEach(function (m) {
+        var d = el('span', 'ws-att-dot' + (m.ok ? '' : ' is-absent'));
+        d.setAttribute('title', (m.d ? m.d + ' ' : '') + (m.ok ? '출석' : '결석'));
+        dots.appendChild(d);
+      });
+      side.appendChild(dots);
+      body.appendChild(side);
+      c.appendChild(body);
+      return c;
+    }
+    c.appendChild(nn);
     c.appendChild(sub);
     return c;
   }
@@ -8739,7 +8772,7 @@
     var wsH3 = el('h3', 'ws-title ' + (rangeTxt ? 'ws-date' : 'ws-week-only'), rangeTxt || (latestWeek ? (latestWeek + '주차') : '최근 학습 기록'));
     left.appendChild(wsH3);
     /* v43: 상단은 기간(날짜), 카드 안은 회차(«N주차») — 둘의 관계를 한 줄로 밝힌다 */
-    if (rangeTxt && latestWeek) left.appendChild(el('div', 'ws-cap ws-cap-week', latestWeek + '주차 · 카드 안 «N주차»는 시험·과제 회차입니다.'));
+    if (rangeTxt && latestWeek) left.appendChild(el('div', 'ws-cap ws-cap-week', latestWeek + '주차 · 카드 안 ' + "'N주차'" + '는 시험·과제 회차입니다.'));
     head.appendChild(left);
     sec.appendChild(head);
 
@@ -8807,11 +8840,14 @@
         p2.appendChild(pn2);
         var ps2 = el('div', 'sub');
         if (last && last.avg !== undefined && last.avg !== null && last.avg !== '' && last.avg !== '—') {
-          ps2.appendChild(el('span', 'ws-line', '반 평균 ' + last.avg + '점'));
+          /* v44 골드 검토: 바로 위 원점수 카드의 비교 막대에 «반 평균 58.5»가 이미 있어 중복 —
+             여기서는 «반 평균 대비 +11.5점»만 남긴다(학생 카드는 막대가 없으니 반 평균 숫자를 그대로 유지) */
           if (diffAvg !== null) {
-            var nwAvgP = el('span', 'ws-line ws-nw', '대비 ');
+            var nwAvgP = el('span', 'ws-line ws-nw', '반 평균 대비 ');
             nwAvgP.appendChild(el('b', diffAvg < 0 ? 'down' : '', fmtSigned(diffAvg) + '점'));
             ps2.appendChild(nwAvgP);
+          } else {
+            ps2.appendChild(el('span', 'ws-line', '반 평균 ' + last.avg + '점'));
           }
         } else {
           ps2.textContent = pctTxtP ? '반 평균 없음' : '등수 기록 없음';
@@ -8847,7 +8883,7 @@
       grid.appendChild(p3);
 
       /* v43: ④ 출석률 — 성적데이터 출결 기록으로 «수업 N회 중 M회 출석» */
-      grid.appendChild(buildAttendCell_(attendInfo));
+      grid.appendChild(buildAttendCell_(attendInfo, true));   /* v44: 학부모님 전폭 카드에는 주차별 출석 도트 */
       /* v42의 «세부 과제 정답률»은 시트에 종류별 값이 있을 때만 전폭 칸으로 — 지금처럼 합산 행 하나뿐이면 숨긴다 */
       if (bdInfo) {
         var p5 = el('div', 'ws-cell ws-span');
@@ -9726,7 +9762,7 @@
     if (taskPrevNote) kpTaskR.appendChild(el('div', 's rp-prev-note', taskPrevNote));   /* v36: 이전 주차 과제 기록 표기 */
     kpis.appendChild(kpTaskR);
     /* v43: 인쇄본에도 ④ 출석률 — 카드·화면과 같은 이름·같은 셈 */
-    kpis.appendChild(kpi('출석률', rpAttend ? (String(rpAttend.rate).replace(/\.0$/, '') + '%') : '—', '',
+    kpis.appendChild(kpi('누적 출석률', rpAttend ? (String(rpAttend.rate).replace(/\.0$/, '') + '%') : '—', '',
       rpAttend ? ('수업 ' + rpAttend.total + '회 중 ' + rpAttend.attended + '회 출석' + (rpAttend.streak >= 2 ? ' · ' + rpAttend.streak + '주 연속 출석' : (rpAttend.absent ? ' · 결석 ' + rpAttend.absent + '회' : ''))) : '출결 기록 없음'));
     if (!isParent) {
       var vkTxt = vItems.length ? (vKnown + ' / ' + vItems.length) : '—';
