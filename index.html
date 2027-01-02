@@ -2286,6 +2286,9 @@
   .ta-up .l2 { font-size: 10px; color: var(--sub); margin-top: 1px; line-height: 1.45; }
   .ta-up .st { flex: 0 0 auto; font-size: 9.5px; font-weight: 800; border-radius: 6px; padding: 2px 6px; background: #E8F3EC; color: #1F5C41; white-space: nowrap; }
   .ta-up .st.wait { background: #FFF3E2; color: #7A5215; }
+  .ta-up .r { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .ta-up .re { border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--terra); font-size: 11px; font-weight: 800; padding: 6px 10px; min-height: 34px; cursor: pointer; white-space: nowrap; }
+  .ta-up .re:disabled, .ta-banner button:disabled { opacity: .5; cursor: default; }
   .ta-cta { display: block; width: 100%; text-align: center; background: var(--ink); color: #F7F0E4; border: 0; border-radius: 12px; padding: 13px 0; font-size: 12.5px; font-weight: 800; margin-top: 12px; cursor: pointer; }
   .ta-foot { padding: 12px 2px 0; font-size: 10px; color: var(--sub); line-height: 1.55; }
   @media (min-width: 900px) {
@@ -2567,6 +2570,7 @@
     <div class="ta-step-h"><i aria-hidden="true">4</i>사진 선택 · 미리보기<small id="taFileCount">0장 선택됨 · 최대 5장</small></div>
     <label class="ta-file-btn" for="taFileInput">📷 사진 고르기 (여러 장 가능)</label>
     <input class="ta-file-input" id="taFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/bmp,.jpg,.jpeg,.png,.webp,.heic,.bmp" multiple onchange="onTaFilesPicked_(event)" />
+    <div class="ta-banner hide" id="taRetakeBanner" role="status" aria-live="polite"><span id="taRetakeText"></span><button id="taRetakeBtn" type="button" onclick="toggleTaRetake_()">다시 찍어 바꾸기</button></div>
     <div class="ta-thumbs hide" id="taThumbs"></div>
     <div class="ta-fnames hide" id="taFileNames"></div>
     <div class="ta-msg" id="taFileMsg" role="status" aria-live="polite"></div>
@@ -3023,6 +3027,7 @@
     taWeek: null,
     taStudent: null,
     taFiles: [],
+    taRetake: null, // 다시 찍기 모드 {sid, cls, week, stamp}
     taQuery: '',
     taLogging: false,
     taPinSaving: false,
@@ -3693,6 +3698,7 @@
     STATE.taWeek = null;
     STATE.taStudent = null;
     STATE.taFiles = [];
+    STATE.taRetake = null;
     STATE.taQuery = '';
     STATE.taLogging = false;
     STATE.taPinSaving = false;
@@ -3851,6 +3857,7 @@
     STATE.ta = data.ta || {};
     STATE.taData = data;
     STATE.taFiles = [];
+    STATE.taRetake = null;
     taRevokePreviews_();
     var classes = taClasses_();
     var cur = null;
@@ -4017,6 +4024,7 @@
   function taClearFiles_() {
     taRevokePreviews_();
     STATE.taFiles = [];
+    STATE.taRetake = null;
     if ($('taFileMsg')) $('taFileMsg').textContent = '';
     if ($('taUploadMsg')) { $('taUploadMsg').textContent = ''; $('taUploadMsg').className = 'ta-msg'; }
   }
@@ -4025,9 +4033,76 @@
     var st = STATE.taStudent; if (!st) return '';
     var f = items[i]; if (!f) return '';
     var base = (st.sub ? st.sub + ' ' : '') + (st.name || '');
-    return base + '-피드백' + (items.length === 1 ? '' : String(i + 1)) + (f.ext ? '.' + f.ext : '');
+    var rt = taRetakeOn_();
+    return base + '-피드백' + (items.length === 1 ? '' : String(i + 1)) + (rt ? '-다시' + rt.stamp : '') + (f.ext ? '.' + f.ext : '');
   }
-  function taExpectedName_(i) { return taExpectedNameIn_(STATE.taFiles, i); }
+  function taExpectedName_(i) { return taHideStamp_(taExpectedNameIn_(STATE.taFiles, i)); }
+
+  /* ---------- 다시 찍기(재업로드) ----------
+     파일 이름 끝의 «-다시<14자리>» 표지로 PC 복사 프로그램에 «앞 사진을 바꾼다»를 알린다.
+     한 묶음은 표지가 같다. 같은 반·주차·학생 기록에서 가장 나중에 나온 표지가 처음 나온 기록보다 앞은 모두 옛 사진이다. */
+  var TA_STAMP_RE = /-다시(\d{14})\.[A-Za-z0-9]+$/;
+  function taStampOf_(name) { var m = String(name || '').match(TA_STAMP_RE); return m ? m[1] : ''; }
+  function taHideStamp_(name) { return String(name || '').replace(/-다시\d{14}(\.[A-Za-z0-9]+)$/, '$1'); }
+  function taNewStamp_() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+  // 지금 고른 반·주차·학생에 켜진 바꾸기 모드만 돌려준다
+  function taRetakeOn_() {
+    var r = STATE.taRetake, st = STATE.taStudent;
+    return (r && st && r.sid === st.sid && r.cls === STATE.taCls && r.week === STATE.taWeek) ? r : null;
+  }
+  // 유효한(새 사진으로 바뀌지 않은) 기록만 최신순으로
+  function taValidFeedback_(cls, week, sid) {
+    var rows = ((STATE.taData && STATE.taData.feedback) || []).filter(function (r) {
+      return r['반'] === cls && Number(r['주차']) === Number(week) && r['학생ID'] === sid;
+    });
+    var stamp = '', first = -1;
+    for (var i = 0; i < rows.length; i++) {
+      var s = taStampOf_(rows[i]['파일']);
+      if (s && !stamp) stamp = s;
+      if (s && s === stamp) first = i;
+    }
+    return first < 0 ? rows : rows.slice(0, first + 1);
+  }
+  function taStudentOf_(sid) {
+    var c = taCurrentClass_(), list = (c && c.students) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].sid === sid) return list[i];
+    return null;
+  }
+  function taSetRetake_() {
+    // 올리다 남은 사진이 있으면 그 묶음의 표지를 이어 쓴다(새 표지면 먼저 올라간 장이 옛 사진이 된다)
+    var stamp = '';
+    STATE.taFiles.forEach(function (f) { if (f.retakeStamp) stamp = f.retakeStamp; });
+    STATE.taRetake = { sid: STATE.taStudent.sid, cls: STATE.taCls, week: STATE.taWeek, stamp: stamp || taNewStamp_() };
+  }
+  function toggleTaRetake_() {
+    if (STATE.taUploading || !STATE.taStudent) return;
+    if (taRetakeOn_()) STATE.taRetake = null; else taSetRetake_();
+    renderTaFiles_();
+  }
+  function startTaRetake_(sid) {
+    if (STATE.taUploading) return;
+    var s = taStudentOf_(sid);
+    if (!s) return;
+    if (!STATE.taStudent || STATE.taStudent.sid !== sid) selectTaStudent_(s);
+    if (!taRetakeOn_() || !STATE.taFiles.length) taSetRetake_();
+    renderTaFiles_();
+    try { $('taStepFiles').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  function renderTaRetake_() {
+    var box = $('taRetakeBanner'), txt = $('taRetakeText'), btn = $('taRetakeBtn');
+    if (!box || !txt || !btn) return;
+    var st = STATE.taStudent, on = !!taRetakeOn_();
+    var n = (st && taCurrentWeek_()) ? taValidFeedback_(STATE.taCls, STATE.taWeek, st.sid).length : 0;
+    box.classList.toggle('hide', !on && !n);
+    txt.textContent = on ? (st.name + ' 학생의 이번 주차 사진을 새 사진으로 모두 바꿉니다.')
+      : (n ? st.name + ' 학생 사진이 이미 ' + n + '장 있습니다. 그냥 올리면 한 장 더 추가됩니다.' : '');
+    btn.textContent = on ? '바꾸기 취소' : '다시 찍어 바꾸기';
+    btn.disabled = !!STATE.taUploading;
+  }
 
   function onTaFilesPicked_(ev) {
     var inp = (ev && ev.target) ? ev.target : $('taFileInput');
@@ -4092,11 +4167,12 @@
     updateTaUploadBtn_();
   }
   function updateTaUploadBtn_() {
+    renderTaRetake_();
     var btn = $('taUploadBtn'); if (!btn) return;
     var w = taCurrentWeek_();
     var ready = !!(STATE.taCls && STATE.taStudent && w && w.confirmed && w.card_folder && STATE.taFiles.length);
     btn.disabled = !ready || !!STATE.taUploading;
-    var label = STATE.taUploading ? ('올리는 중… ' + (STATE.taUploadDone || 0) + '/' + STATE.taFiles.length) : ('⬆️ 올리기 (' + STATE.taFiles.length + '장)');
+    var label = STATE.taUploading ? ('올리는 중… ' + (STATE.taUploadDone || 0) + '/' + STATE.taFiles.length) : ((taRetakeOn_() ? '🔄 새 사진으로 바꾸기 (' : '⬆️ 올리기 (') + STATE.taFiles.length + '장)');
     if (STATE.taCls) label += ' · ' + STATE.taCls;
     if (w) label += ' · ' + w.week + '주차';
     if (STATE.taStudent) label += ' · ' + STATE.taStudent.sid + ' ' + STATE.taStudent.name;
@@ -4128,16 +4204,16 @@
       })
       .catch(function () { fin({ ok: false, code: 'NETWORK', message: '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.' }); });
   }
-  function taPushFeedback_(u) {
+  function taPushFeedback_(u, job) {
     if (!STATE.taData) STATE.taData = {};
     if (!STATE.taData.feedback) STATE.taData.feedback = [];
     STATE.taData.feedback.unshift({
       id: u.id || '',
       '업로드시각': u['업로드시각'] || '',
-      '반': u['반'] || STATE.taCls,
-      '주차': Number(u['주차'] || STATE.taWeek),
-      '학생ID': u['학생ID'] || (STATE.taStudent ? STATE.taStudent.sid : ''),
-      '파일': u['파일'] || '',
+      '반': u['반'] || job.cls,
+      '주차': Number(u['주차'] || job.week),
+      '학생ID': u['학생ID'] || job.sid,
+      '파일': u['파일'] || job.file,
       url: u.url || '',
       drive_file_id: u.drive_file_id || '',
       '업로더': u['업로더'] || (STATE.ta ? STATE.ta.name : ''),
@@ -4161,18 +4237,26 @@
     if (!w.card_folder) { if (msg) { msg.className = 'ta-msg bad'; msg.textContent = '카드 폴더가 없는 주차(OT 등)라 올릴 수 없습니다.'; } return; }
     var items = STATE.taFiles.slice();
     var names = items.map(function (_, i) { return taExpectedNameIn_(items, i); });
+    // 올리는 동안 반·주차·학생을 바꿔도 이 묶음은 시작할 때의 값으로 끝까지 간다
+    var retake = taRetakeOn_();
+    var cls = STATE.taCls, week = STATE.taWeek, sid = STATE.taStudent.sid, stuName = STATE.taStudent.name;
+    items.forEach(function (it) { it.retakeStamp = retake ? retake.stamp : ''; });
     STATE.taUploading = true; STATE.taUploadDone = 0;
-    updateTaUploadBtn_();
+    updateTaUploadBtn_(); renderTaRecent_();
     if (msg) { msg.className = 'ta-msg'; msg.textContent = '사진을 올리는 중…'; }
-    var uploadedTotal = 0, lastErr = '';
+    var uploadedTotal = 0, failedTotal = 0, lastErr = '';
     function finish() {
       STATE.taUploading = false;
+      // 못 올린 사진이 있으면 같은 표지로 다시 올리도록 모드를 남긴다
+      if (retake && !failedTotal && STATE.taRetake === retake) STATE.taRetake = null;
       renderTaFiles_(); renderTaRecent_();
       var m = $('taUploadMsg');
+      var same = STATE.taCls === cls && STATE.taWeek === week && STATE.taStudent && STATE.taStudent.sid === sid;
+      var who = same ? '' : stuName + ' 학생(' + week + '주차): ';
       if (uploadedTotal) {
-        if (m) { m.className = 'ta-msg ok'; m.textContent = uploadedTotal + '장을 올렸습니다. PC 자동 복사 프로그램이 5분마다 주간 학습 보고 폴더로 복사합니다.' + (lastErr ? ' (' + lastErr + ')' : ''); }
+        if (m) { m.className = 'ta-msg ok'; m.textContent = who + (retake ? uploadedTotal + '장을 다시 올렸습니다. 앞 사진은 새 사진으로 바뀝니다.' : uploadedTotal + '장을 올렸습니다. PC 자동 복사 프로그램이 5분마다 주간 학습 보고 폴더로 복사합니다.') + (lastErr ? ' (' + lastErr + ')' : ''); }
         toast(uploadedTotal + '장 업로드 완료');
-      } else if (m) { m.className = 'ta-msg bad'; m.textContent = lastErr || '사진을 올리지 못했습니다. 다시 시도해 주세요.'; }
+      } else if (m) { m.className = 'ta-msg bad'; m.textContent = who + (lastErr || '사진을 올리지 못했습니다. 다시 시도해 주세요.'); }
     }
     function next(k) {
       if (k >= items.length) { finish(); return; }
@@ -4181,21 +4265,23 @@
         var b64 = dataUrl && dataUrl.indexOf(',') >= 0 ? dataUrl.slice(dataUrl.indexOf(',') + 1) : '';
         taPost_({
           action: 'feedbackUpload', taToken: STATE.taToken || taSavedToken_(),
-          '반': STATE.taCls, '주차': STATE.taWeek, '학생ID': STATE.taStudent.sid,
+          '반': cls, '주차': week, '학생ID': sid,
           files: [{ '파일': names[k], '원본명': it.name, mime: it.mime || 'application/octet-stream', dataBase64: b64 }]
         }, function (data) {
           if (!data || !data.ok) {
             lastErr = (data && data.message) || '업로드에 실패했습니다.';
             if (data && (data.code === 'INVALID_TOKEN' || data.code === 'EXPIRED')) { taSessionExpired_(); return; }
             if (data && data.code === 'NO_TOKEN') { STATE.taBackend = false; lastErr = TA_BACKEND_MSG; }
+            failedTotal++;
             STATE.taUploadDone = k + 1;
             next(k + 1);
             return;
           }
           var ups = data.uploaded || [];
-          for (var u = 0; u < ups.length; u++) { taPushFeedback_(ups[u]); uploadedTotal++; }
+          for (var u = 0; u < ups.length; u++) { taPushFeedback_(ups[u], { cls: cls, week: week, sid: sid, file: names[k] }); uploadedTotal++; }
           if (data.failed && data.failed.length) lastErr = data.failed[0].message || '';
-          var idx = STATE.taFiles.indexOf(it);
+          if (!ups.length) failedTotal++;
+          var idx = ups.length ? STATE.taFiles.indexOf(it) : -1; // 저장되지 않은 사진은 남겨 다시 올린다
           if (idx >= 0) {
             try { if (it.previewUrl) URL.revokeObjectURL(it.previewUrl); } catch (e) {}
             STATE.taFiles.splice(idx, 1);
@@ -4219,14 +4305,25 @@
     var rows = list.filter(function (r) { return r['반'] === STATE.taCls && (!w || Number(r['주차']) === Number(w.week)); });
     if (!rows.length) { box.appendChild(el('div', 'ta-empty', '이 반 · 주차에 아직 올린 사진이 없습니다.')); return; }
     rows.slice(0, 20).forEach(function (r) {
+      var valid = taValidFeedback_(r['반'], r['주차'], r['학생ID']).indexOf(r) >= 0;
       var row = el('div', 'ta-up');
       var left = el('div', 'l');
-      left.appendChild(el('div', 'l1', r['파일'] || ''));
+      left.appendChild(el('div', 'l1', taHideStamp_(r['파일']) + (taStampOf_(r['파일']) ? ' (다시 찍음)' : '')));
       var who = taStudentLabel_(r['학생ID']);
       var hm = String(r['업로드시각'] || '').slice(11, 16);
       left.appendChild(el('div', 'l2', [hm, r['주차'] + '주차', r['학생ID'] + (who ? ' ' + who : ''), r['업로더'] ? '업로더 ' + r['업로더'] : ''].filter(Boolean).join(' · ')));
       row.appendChild(left);
-      row.appendChild(el('span', 'st' + (r['상태'] === '복사확인' ? ' wait' : ''), r['상태'] || '업로드완료'));
+      var right = el('div', 'r');
+      right.appendChild(el('span', 'st' + (!valid || r['상태'] === '복사확인' ? ' wait' : ''), valid ? (r['상태'] || '업로드완료') : '새 사진으로 바뀜'));
+      if (valid && w && taStudentOf_(r['학생ID'])) {
+        var re = el('button', 're', '다시 찍기');
+        re.type = 'button';
+        re.disabled = !!STATE.taUploading;
+        re.setAttribute('aria-label', (who || r['학생ID']) + ' 학생 사진 다시 찍기');
+        re.addEventListener('click', function () { startTaRetake_(r['학생ID']); });
+        right.appendChild(re);
+      }
+      row.appendChild(right);
       box.appendChild(row);
     });
   }
